@@ -15,7 +15,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
 
   return (
     <div className="min-h-screen relative" style={{
-      backgroundImage: `url('/attached_assets/image_1754021380019.png')`,
+      backgroundImage: `url('/attached_assets/App Background_1754080978605.png')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
       backgroundRepeat: 'no-repeat',

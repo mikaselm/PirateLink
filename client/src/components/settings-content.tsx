@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { User, Anchor, Save } from "lucide-react";
+import { User, Anchor, Save, Search } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { PUZZLE_PIRATES_OCEANS } from "@shared/schema";
 import { usePirate } from "@/context/pirate-context";
@@ -25,7 +25,8 @@ interface SettingsContentProps {
 export default function SettingsContent({ onClose }: SettingsContentProps) {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
-  const { defaultPirateName, defaultOcean, setDefaults } = usePirate();
+  const [isSearching, setIsSearching] = useState(false);
+  const { defaultPirateName, defaultOcean, setDefaults, setCurrentPirate } = usePirate();
 
   const form = useForm<SettingsForm>({
     resolver: zodResolver(settingsSchema),
@@ -56,6 +57,54 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
       });
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const searchAndLoad = async () => {
+    const formData = form.getValues();
+    if (!formData.defaultPirateName.trim()) {
+      toast({
+        title: "Error",
+        description: "Please enter a pirate name first",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsSearching(true);
+    try {
+      // First save the settings
+      setDefaults(formData.defaultPirateName, formData.defaultOcean);
+      
+      // Then search for and load the pirate
+      const response = await fetch(`/api/pirate-profile?pirateName=${encodeURIComponent(formData.defaultPirateName)}&ocean=${formData.defaultOcean}`);
+      const data = await response.json();
+      
+      setCurrentPirate({
+        html: data.html,
+        profileUrl: data.profileUrl,
+        pirateName: formData.defaultPirateName,
+        ocean: formData.defaultOcean,
+        reputations: data.reputations,
+        skills: data.skills
+      });
+
+      toast({
+        title: "Success",
+        description: `Loaded ${formData.defaultPirateName} from ${formData.defaultOcean}!`,
+      });
+      
+      if (onClose) {
+        onClose();
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to load pirate profile",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSearching(false);
     }
   };
 
@@ -113,14 +162,27 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
           )}
         />
 
-        <Button 
-          type="submit" 
-          className="w-full bg-ocean-teal hover:bg-ocean-deep text-white"
-          disabled={isLoading}
-        >
-          <Save className="mr-2" size={16} />
-          {isLoading ? "Saving..." : "Save Settings"}
-        </Button>
+        <div className="space-y-3">
+          <Button 
+            type="button"
+            onClick={searchAndLoad}
+            className="w-full bg-ocean-deep hover:bg-ocean-teal text-white"
+            disabled={isSearching || isLoading}
+          >
+            <Search className="mr-2" size={16} />
+            {isSearching ? "Loading Pirate..." : "Save & Load Pirate"}
+          </Button>
+          
+          <Button 
+            type="submit" 
+            variant="outline"
+            className="w-full"
+            disabled={isLoading || isSearching}
+          >
+            <Save className="mr-2" size={16} />
+            {isLoading ? "Saving..." : "Save Settings Only"}
+          </Button>
+        </div>
       </form>
     </Form>
   );
