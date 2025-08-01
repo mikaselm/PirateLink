@@ -15,7 +15,7 @@ export default function RecentSearches({ onSearchSelect }: RecentSearchesProps) 
 
   if (isLoading) {
     return (
-      <div className="mt-8 bg-white rounded-xl shadow-lg p-6">
+      <div className="mt-8 content-overlay rounded-xl shadow-lg p-6">
         <h3 className="font-semibold text-slate-dark mb-4 flex items-center">
           <History className="text-ocean-teal mr-2" />
           Recent Searches
@@ -31,7 +31,7 @@ export default function RecentSearches({ onSearchSelect }: RecentSearchesProps) 
 
   if (error) {
     return (
-      <div className="mt-8 bg-white rounded-xl shadow-lg p-6">
+      <div className="mt-8 content-overlay rounded-xl shadow-lg p-6">
         <h3 className="font-semibold text-slate-dark mb-4 flex items-center">
           <History className="text-ocean-teal mr-2" />
           Recent Searches
@@ -46,7 +46,7 @@ export default function RecentSearches({ onSearchSelect }: RecentSearchesProps) 
   const hasSearches = recentSearches && recentSearches.length > 0;
 
   return (
-    <div className="mt-8 bg-white rounded-xl shadow-lg p-6">
+    <div className="mt-8 content-overlay rounded-xl shadow-lg p-6">
       <h3 className="font-semibold text-slate-dark mb-4 flex items-center">
         <History className="text-ocean-teal mr-2" />
         Recent Searches

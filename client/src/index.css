@@ -124,4 +124,10 @@
   border-color: var(--ocean-teal);
 }
 
+/* Background overlay for better readability over background image */
+.content-overlay {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(2px);
+}
+
 

@@ -26,7 +26,13 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-slate-light min-h-screen">
+    <div className="min-h-screen relative" style={{
+      backgroundImage: `url('/attached_assets/image_1754018951960.png')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundRepeat: 'no-repeat',
+      backgroundAttachment: 'fixed'
+    }}>
       {/* Header */}
       <header className="bg-ocean-deep text-white shadow-lg">
         <div className="max-w-6xl mx-auto px-4 py-6">
@@ -38,7 +44,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 py-8">
+      <main className="max-w-6xl mx-auto px-4 py-8 relative z-10">
         <PirateSearchForm onProfileFound={handleProfileFound} />
         
         {profileData && (

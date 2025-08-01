@@ -133,7 +133,7 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
   const isLoading = generateUrlMutation.isPending || searchMutation.isPending;
 
   return (
-    <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
+    <div className="content-overlay rounded-xl shadow-lg p-6 mb-8">
       <div className="flex items-center space-x-2 mb-6">
         <Search className="text-ocean-teal text-xl" />
         <h2 className="text-xl font-semibold text-slate-dark">Search for a Pirate</h2>
