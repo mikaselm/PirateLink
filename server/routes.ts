@@ -46,70 +46,67 @@ function extractAllSkillsFromHtml(html: string): PirateSkills {
     crafting: null
   };
 
-  console.log("Looking for skills in HTML...");
-
-  // Look for skill headers more broadly
+  // Look for skill headers
   $('td, th, font').each((_, element) => {
     const text = $(element).text().trim();
-    console.log("Checking text:", text);
     
     // Check for skill category headers
-    if (text.match(/piracy/i) || text.match(/carousing/i) || text.match(/crafting/i)) {
-      console.log("Found potential skill category:", text);
-      
+    if (text.match(/piracy skills/i) || text.match(/carousing skills/i) || text.match(/crafting skills/i)) {
       let skillCategory: string | null = null;
       if (text.match(/piracy/i)) skillCategory = 'piracy';
       else if (text.match(/carousing/i)) skillCategory = 'carousing';
       else if (text.match(/crafting/i)) skillCategory = 'crafting';
       
-      if (skillCategory) {
-        console.log("Processing skill category:", skillCategory);
+      if (skillCategory && !skills[skillCategory as keyof PirateSkills]) {
+        console.log(`Processing ${skillCategory} skills...`);
         
-        // Look for standing and experience in surrounding elements
+        // Look for skill data in the same row or nearby rows
         const parentRow = $(element).closest('tr');
-        const nextRows = parentRow.nextAll('tr').slice(0, 10); // Look at next 10 rows
-        
-        let standing: PirateReputation | null = null;
-        let experience: PirateReputation | null = null;
-        
-        // Check current row and next rows
+        const nextRows = parentRow.nextAll('tr').slice(0, 15);
         const allRows = parentRow.add(nextRows);
+        
+        let bestStanding: PirateReputation | null = null;
+        let bestExperience: PirateReputation | null = null;
+        
         allRows.each((_, row) => {
           const rowText = $(row).text();
-          console.log(`Checking row for ${skillCategory}:`, rowText);
           
-          // Look for Standing
-          if (rowText.match(/standing/i)) {
-            console.log("Found standing row:", rowText);
-            const standingText = $(row).find('font').last().text().trim();
-            console.log("Standing text:", standingText);
-            const matchingStanding = STANDING_LEVELS.find(level => 
-              level.name.toLowerCase() === standingText.toLowerCase()
-            );
-            if (matchingStanding) {
-              standing = matchingStanding;
-              console.log("Matched standing:", standing);
-            }
-          }
-          
-          // Look for Experience
-          if (rowText.match(/experience/i)) {
-            console.log("Found experience row:", rowText);
-            const experienceText = $(row).find('font').last().text().trim();
-            console.log("Experience text:", experienceText);
-            const matchingExperience = EXPERIENCE_LEVELS.find(level => 
-              level.name.toLowerCase() === experienceText.toLowerCase()
-            );
-            if (matchingExperience) {
-              experience = matchingExperience;
-              console.log("Matched experience:", experience);
-            }
+          // Look for Experience/Standing format like "Solid/Ultimate"
+          const experienceStandingMatch = rowText.match(/(\w+)\/(\w+(?:-\w+)?)/g);
+          if (experienceStandingMatch) {
+            experienceStandingMatch.forEach(match => {
+              const [experienceName, standingName] = match.split('/');
+              
+              // Find matching experience level
+              const matchingExperience = EXPERIENCE_LEVELS.find(level => 
+                level.name.toLowerCase() === experienceName.toLowerCase()
+              );
+              
+              // Find matching standing level
+              const matchingStanding = STANDING_LEVELS.find(level => 
+                level.name.toLowerCase() === standingName.toLowerCase()
+              );
+              
+              // Keep the highest level found
+              if (matchingStanding && (!bestStanding || matchingStanding.level > bestStanding.level)) {
+                bestStanding = matchingStanding;
+                console.log(`Found ${skillCategory} standing: ${standingName} (level ${matchingStanding.level})`);
+              }
+              
+              if (matchingExperience && (!bestExperience || matchingExperience.level > bestExperience.level)) {
+                bestExperience = matchingExperience;
+                console.log(`Found ${skillCategory} experience: ${experienceName} (level ${matchingExperience.level})`);
+              }
+            });
           }
         });
         
-        if (standing || experience) {
-          skills[skillCategory as keyof PirateSkills] = { standing, experience };
-          console.log(`Set ${skillCategory} skills:`, { standing, experience });
+        if (bestStanding || bestExperience) {
+          skills[skillCategory as keyof PirateSkills] = { 
+            standing: bestStanding, 
+            experience: bestExperience 
+          };
+          console.log(`Set ${skillCategory} skills:`, { standing: bestStanding, experience: bestExperience });
         }
       }
     }
