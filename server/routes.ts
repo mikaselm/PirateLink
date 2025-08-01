@@ -1,8 +1,25 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertPirateSearchSchema, pirateSearchFormSchema } from "@shared/schema";
+import { insertPirateSearchSchema, pirateSearchFormSchema, REPUTATION_LEVELS, type PirateReputation } from "@shared/schema";
 import { z } from "zod";
+import * as cheerio from "cheerio";
+
+function extractReputationFromHtml(html: string): PirateReputation | null {
+  const $ = cheerio.load(html);
+  
+  // Look for reputation text in the HTML
+  const reputationText = $('body').text().toLowerCase();
+  
+  // Find which reputation level matches
+  for (const rep of REPUTATION_LEVELS) {
+    if (reputationText.includes(rep.name.toLowerCase())) {
+      return rep;
+    }
+  }
+  
+  return null;
+}
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Save pirate search
@@ -55,12 +72,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const html = await response.text();
       
+      // Extract reputation data
+      const reputation = extractReputationFromHtml(html);
+      
       // Return both the HTML content and the profile URL
       res.json({
         html,
         profileUrl: url,
         pirateName,
-        ocean
+        ocean,
+        reputation
       });
     } catch (error) {
       console.error("Error fetching pirate profile:", error);

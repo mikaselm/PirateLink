@@ -47,3 +47,21 @@ export const PUZZLE_PIRATES_OCEANS = [
   { value: "jade", label: "Jade Ocean" },
   { value: "opal", label: "Opal Ocean" },
 ];
+
+export const REPUTATION_LEVELS = [
+  { level: 1, name: "Aspiring", color: "#ff0000" },
+  { level: 2, name: "Obscure", color: "#ff4000" },
+  { level: 3, name: "Rumored", color: "#ff8000" },
+  { level: 4, name: "Noted", color: "#ffbf00" },
+  { level: 5, name: "Established", color: "#ffff00" },
+  { level: 6, name: "Renowned", color: "#80ff00" },
+  { level: 7, name: "Celebrated", color: "#40ff00" },
+  { level: 8, name: "Eminent", color: "#00ff80" },
+  { level: 9, name: "Illustrious", color: "#0080ff" },
+];
+
+export interface PirateReputation {
+  level: number;
+  name: string;
+  color: string;
+}

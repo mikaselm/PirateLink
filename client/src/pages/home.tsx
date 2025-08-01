@@ -3,12 +3,14 @@ import PirateSearchForm from "@/components/pirate-search-form";
 import PirateProfileDisplay from "@/components/pirate-profile-display";
 import RecentSearches from "@/components/recent-searches";
 import { useState } from "react";
+import { type PirateReputation } from "@shared/schema";
 
 interface PirateProfileData {
   html: string;
   profileUrl: string;
   pirateName: string;
   ocean: string;
+  reputation: PirateReputation | null;
 }
 
 export default function Home() {
