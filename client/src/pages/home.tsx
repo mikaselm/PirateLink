@@ -3,7 +3,7 @@ import PirateSearchForm from "@/components/pirate-search-form";
 import PirateProfileDisplay from "@/components/pirate-profile-display";
 import RecentSearches from "@/components/recent-searches";
 import { useState } from "react";
-import { type PirateReputations } from "@shared/schema";
+import { type PirateReputations, type PirateSkills } from "@shared/schema";
 
 interface PirateProfileData {
   html: string;
@@ -11,6 +11,7 @@ interface PirateProfileData {
   pirateName: string;
   ocean: string;
   reputations: PirateReputations | null;
+  skills: PirateSkills | null;
 }
 
 export default function Home() {
@@ -25,13 +26,18 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-slate-light min-h-screen">
+    <div className="min-h-screen" style={{ background: 'linear-gradient(135deg, var(--parchment-light) 0%, var(--parchment-dark) 100%)' }}>
       {/* Header */}
-      <header className="bg-ocean-deep text-white shadow-lg">
+      <header className="pirate-card-header" style={{ 
+        margin: '0', 
+        clipPath: 'none', 
+        background: 'linear-gradient(135deg, var(--ocean-blue) 0%, #1A2A47 100%)',
+        borderRadius: '0'
+      }}>
         <div className="max-w-6xl mx-auto px-4 py-6">
           <div className="flex items-center space-x-3">
-            <Anchor className="text-sand-gold text-2xl" />
-            <h1 className="text-2xl font-bold">Puzzle Pirates Companion</h1>
+            <i className="fas fa-skull-crossbones text-2xl" style={{ color: 'var(--compass-gold)' }}></i>
+            <h1 className="text-2xl font-bold text-white">Puzzle Pirates Companion</h1>
           </div>
           <p className="text-blue-200 mt-2">Find and view pirate profiles across the seven seas</p>
         </div>

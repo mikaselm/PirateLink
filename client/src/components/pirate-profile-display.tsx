@@ -72,13 +72,13 @@ export default function PirateProfileDisplay({ profileData, onClose }: PiratePro
   };
 
   return (
-    <div id="pirateProfileDisplay" className="bg-card rounded-xl shadow-lg overflow-hidden mb-8">
-      <div className="bg-ocean-deep text-white px-6 py-4">
+    <div id="pirateProfileDisplay" className="pirate-card rounded-xl shadow-lg overflow-hidden mb-8 relative">
+      <div className="pirate-card-header px-6 py-4" style={{ margin: '0', clipPath: 'none', background: 'linear-gradient(135deg, var(--ocean-blue) 0%, #1A2A47 100%)' }}>
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <UserCircle className="text-sand-gold text-2xl" />
+            <i className="fas fa-skull-crossbones text-2xl" style={{ color: 'var(--compass-gold)' }}></i>
             <div>
-              <h3 className="font-semibold text-lg">{profileData.pirateName}</h3>
+              <h3 className="font-semibold text-lg text-white">{profileData.pirateName}</h3>
               <p className="text-blue-200 text-sm">{oceanLabel}</p>
             </div>
           </div>

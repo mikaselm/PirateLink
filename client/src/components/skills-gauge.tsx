@@ -74,10 +74,10 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   };
 
   return (
-    <div className="bg-slate-light rounded-md p-2 text-center">
+    <div className="skill-card p-3 text-center">
       {/* Skill name label */}
-      <div className="text-xs font-medium text-slate-dark mb-2 truncate flex items-center justify-center">
-        <i className={`${skillIcon} mr-1`}></i>
+      <div className="text-xs font-medium mb-2 truncate flex items-center justify-center" style={{ color: 'var(--ink-dark)' }}>
+        <i className={`${skillIcon} skill-icon mr-1`}></i>
         {skillName}
       </div>
       
@@ -219,11 +219,13 @@ function SingleSkillGauge({ skillCategory, category }: SingleSkillGaugeProps) {
   const categoryInfo = SKILL_CATEGORIES.find(cat => cat.key === category.key);
 
   return (
-    <div className="bg-card rounded-lg p-3 mb-3">
-      <h4 className="text-sm font-semibold text-slate-dark mb-3 flex items-center">
-        <i className={`${categoryInfo?.icon || 'fas fa-cog'} mr-2 text-lg`}></i>
-        {category.label}
-      </h4>
+    <div className="pirate-card rounded-lg p-3 mb-4 relative">
+      <div className="pirate-card-header">
+        <h4 className="text-sm font-bold flex items-center">
+          <i className={`${categoryInfo?.icon || 'fas fa-cog'} category-icon`}></i>
+          {category.label}
+        </h4>
+      </div>
       
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {skillEntries.map(([skillName, skill]) => {
