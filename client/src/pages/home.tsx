@@ -51,6 +51,8 @@ export default function Home() {
     );
   }
 
+
+
   return (
     <div className="space-y-2">
       {/* Reputation Section */}
@@ -60,15 +62,13 @@ export default function Home() {
           <Card className="bg-transparent border-parchment-medium">
             <CardContent className="p-4">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {Object.entries(currentPirate.reputations).map(([category, skills]) => 
-                  Object.entries(skills as any).map(([skillName, skillData]) => (
-                    <ReputationGauge 
-                      key={`${category}-${skillName}`}
-                      skillName={skillName}
-                      skill={skillData}
-                    />
-                  ))
-                )}
+                {Object.entries(currentPirate.reputations).map(([skillName, skillData]) => (
+                  <ReputationGauge 
+                    key={skillName}
+                    skillName={skillName}
+                    skill={skillData}
+                  />
+                ))}
               </div>
             </CardContent>
           </Card>

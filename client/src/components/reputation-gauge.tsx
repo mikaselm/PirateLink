@@ -9,8 +9,8 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
   const radius = (size - strokeWidth) / 2;
   const center = size / 2;
   
-  // Only show gauge if standing exists
-  if (!skill?.standing) {
+  // Only show gauge if skill data exists
+  if (!skill?.level) {
     return (
       <div className="bg-transparent rounded-md p-2 text-center">
         <div className="text-xs" style={{ color: '#4a3728' }}>No data</div>
@@ -18,19 +18,18 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
     );
   }
 
-  // Calculate the angle for the needle (flipped so level 1 is on left, level 12 on right)
-  const angle = (1 - (skill.standing.level - 1) / 11) * 180; // Flip the angle calculation  
+  // Calculate the angle for the needle (flipped so level 1 is on left, level 9 on right for reputation)
+  const angle = (1 - (skill.level - 1) / 8) * 180; // Flip the angle calculation for 9 levels
   const needleAngle = (angle) * (Math.PI / 180); // Convert to radians
   
   const needleLength = radius - 5;
   const needleX = center + needleLength * Math.cos(needleAngle);
   const needleY = center - needleLength * Math.sin(needleAngle);
 
-  // Standing levels with colors for segments
-  const STANDING_COLORS = [
-    "#D16B6B", "#D67F71", "#DA9477", "#DDA87D", "#E0BC83",
-    "#DFE786", "#C5E3A0", "#ACDABC", "#93D4D7", "#7BC8E2", 
-    "#6BB8ED", "#5F9CFB"
+  // Reputation levels with colors for segments (9 levels)
+  const REPUTATION_COLORS = [
+    "#D16B6B", "#D67F71", "#DA9477", "#DDA87D", "#DFE786",
+    "#C6E1A1", "#ACDABC", "#93D4D7", "#5F9CFB"
   ];
 
   return (
@@ -43,11 +42,11 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
       <div className="relative flex justify-center mb-2">
         <svg width={size} height={size/2 + 10} className="overflow-visible">
           {/* Background semicircle segments */}
-          {STANDING_COLORS.map((color, index) => {
+          {REPUTATION_COLORS.map((color, index) => {
             // Reverse the index to flip the colors (red on left, blue on right)
-            const reversedIndex = 11 - index;
-            const startAngle = (reversedIndex / 12) * 180;
-            const endAngle = ((reversedIndex + 1) / 12) * 180;
+            const reversedIndex = 8 - index;
+            const startAngle = (reversedIndex / 9) * 180;
+            const endAngle = ((reversedIndex + 1) / 9) * 180;
             
             // Convert angles to radians (0 degrees = right side, 180 degrees = left side)
             const startAngleRad = startAngle * (Math.PI / 180);
@@ -68,7 +67,7 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
                   className="drop-shadow-sm"
                 />
                 {/* Concave divider line - more pronounced */}
-                {index < 11 && (
+                {index < 8 && (
                   <path
                     d={`M ${center} ${center} Q ${x2} ${y2 + 3} ${x2} ${y2}`}
                     stroke="#ffffff"
@@ -111,8 +110,8 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
         </svg>
       </div>
       
-      <div className="text-xs font-medium" style={{ color: skill.standing.color }}>
-        {skill.standing.name}
+      <div className="text-xs font-medium" style={{ color: skill.color }}>
+        {skill.name}
       </div>
     </div>
   );
