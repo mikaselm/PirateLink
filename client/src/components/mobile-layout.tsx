@@ -71,7 +71,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
       </div>
 
       {/* Pirate Header */}
-      <div className="relative pt-4 pb-2">
+      <div className="relative pt-4 pb-0">
         <div 
           className="w-full h-20 flex items-center justify-center relative max-w-full"
           style={{
