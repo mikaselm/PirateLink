@@ -33,10 +33,8 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   }
 
   // Calculate the angle for the needle (flipped so level 1 is on left, level 9 on right)
-  const fanAngle = 150; // Match the fan angle from the segments
-  const normalizedLevel = (skill.standing.level - 1) / 8; // 0 to 1
-  const angle = (1 - normalizedLevel) * fanAngle + (180 - fanAngle) / 2; // Flip and apply fan range
-  const needleAngle = angle * (Math.PI / 180); // Convert to radians
+  const angle = (1 - (skill.standing.level - 1) / 8) * 180; // Flip the angle calculation
+  const needleAngle = (angle) * (Math.PI / 180); // Convert to radians
   
   const needleLength = radius - 5;
   const needleX = center + needleLength * Math.cos(needleAngle);
@@ -74,16 +72,13 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
       </div>
       
       <div className="relative flex justify-center mb-2">
-        <svg width={size} height={size/2 + 15} className="overflow-visible">
-          {/* Enhanced fan-shaped segments */}
+        <svg width={size} height={size/2 + 10} className="overflow-visible">
+          {/* Background semicircle segments with concave dividers */}
           {STANDING_LEVELS.map((level, index) => {
             // Reverse the index to flip the colors (red on left, blue on right)
             const reversedIndex = STANDING_LEVELS.length - 1 - index;
-            
-            // Create more pronounced fan effect by using 150 degrees instead of 180
-            const fanAngle = 150; // More fan-like shape
-            const startAngle = (reversedIndex / STANDING_LEVELS.length) * fanAngle + (180 - fanAngle) / 2;
-            const endAngle = ((reversedIndex + 1) / STANDING_LEVELS.length) * fanAngle + (180 - fanAngle) / 2;
+            const startAngle = (reversedIndex / STANDING_LEVELS.length) * 180;
+            const endAngle = ((reversedIndex + 1) / STANDING_LEVELS.length) * 180;
             
             // Convert angles to radians (0 degrees = right side, 180 degrees = left side)
             const startAngleRad = startAngle * (Math.PI / 180);
@@ -97,12 +92,23 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             const largeArcFlag = endAngle - startAngle > 180 ? 1 : 0;
             
             return (
-              <path
-                key={level.level}
-                d={`M ${center} ${center} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`}
-                fill={level.color}
-                className="drop-shadow-sm"
-              />
+              <g key={level.level}>
+                <path
+                  d={`M ${center} ${center} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`}
+                  fill={level.color}
+                  className="drop-shadow-sm"
+                />
+                {/* Concave divider line - more pronounced */}
+                {index < STANDING_LEVELS.length - 1 && (
+                  <path
+                    d={`M ${center} ${center} Q ${x2} ${y2 + 3} ${x2} ${y2}`}
+                    stroke="#ffffff"
+                    strokeWidth="1.5"
+                    fill="none"
+                    opacity="0.8"
+                  />
+                )}
+              </g>
             );
           })}
           
@@ -177,9 +183,6 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
         >
           {skill.standing.name}
         </div>
-        <div className="text-xs text-slate-medium">
-          Standing: {skill.standing.level}/9
-        </div>
       </div>
     </div>
   );
@@ -200,7 +203,7 @@ function SingleSkillGauge({ skillCategory, category }: SingleSkillGaugeProps) {
         {category.label}
       </h4>
       
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {skillEntries.map(([skillName, skill]) => (
           <IndividualSkillGauge
             key={skillName}
