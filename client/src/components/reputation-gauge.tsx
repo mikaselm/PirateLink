@@ -51,12 +51,23 @@ function SingleReputationGauge({ reputation, category }: SingleReputationGaugePr
             const largeArcFlag = endAngle - startAngle > 180 ? 1 : 0;
             
             return (
-              <path
-                key={level.level}
-                d={`M ${center} ${center} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`}
-                fill={level.color}
-                className="drop-shadow-sm"
-              />
+              <g key={level.level}>
+                <path
+                  d={`M ${center} ${center} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`}
+                  fill={level.color}
+                  className="drop-shadow-sm"
+                />
+                {/* Concave divider line - more pronounced */}
+                {index < REPUTATION_LEVELS.length - 1 && (
+                  <path
+                    d={`M ${center} ${center} Q ${x2} ${y2 + 3} ${x2} ${y2}`}
+                    stroke="#ffffff"
+                    strokeWidth="1.5"
+                    fill="none"
+                    opacity="0.8"
+                  />
+                )}
+              </g>
             );
           })}
           

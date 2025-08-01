@@ -20,8 +20,26 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   const radius = (size - strokeWidth) / 2;
   const center = size / 2;
   
-  // Extract skill name from the "Experience/Standing" format
-  const skillDisplayName = skillName.split('/')[0]; // Get the experience part as the skill name
+  // Map experience names to actual skill names
+  const skillNameMap: { [key: string]: string } = {
+    'Novice': 'Bilging',
+    'Apprentice': 'Sailing', 
+    'Neophyte': 'Rigging',
+    'Narrow': 'Navigation',
+    'Solid': 'Battle Nav',
+    'Broad': 'Gunnery',
+    'Skilled': 'Carpentry',
+    'Adept': 'Poker',
+    'Expert': 'Rumble',
+    'Sublime': 'Swordfighting',
+    'Prodigious': 'Treasure Haul',
+    'Incredible': 'Sea Monster Hunt', 
+    'Ultimate': 'Drinking',
+    'Legendary': 'Foraging'
+  };
+  
+  const experienceName = skillName.split('/')[0];
+  const skillDisplayName = skillNameMap[experienceName] || experienceName;
   
   // Only show gauge if standing exists
   if (!skill?.standing) {
@@ -171,7 +189,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             className="text-xs font-medium mt-1"
             style={{ color: getExperienceColor(experienceProgress) }}
           >
-            Experience: {skill.experience.name}
+{skill.experience.name}
           </div>
         </div>
       )}
