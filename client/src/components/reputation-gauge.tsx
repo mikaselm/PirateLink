@@ -5,9 +5,6 @@ interface ReputationGaugeProps {
 
 export default function ReputationGauge({ skillName, skill }: ReputationGaugeProps) {
   const size = 80;
-  const strokeWidth = 8;
-  const radius = (size - strokeWidth) / 2;
-  const center = size / 2;
   
   // Only show gauge if skill data exists
   if (!skill?.level) {
@@ -18,19 +15,8 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
     );
   }
 
-  // Calculate the angle for the needle (flipped so level 1 is on left, level 9 on right for reputation)
+  // Calculate the angle for the sword indicator (flipped so level 1 is on left, level 9 on right for reputation)
   const angle = (1 - (skill.level - 1) / 8) * 180; // Flip the angle calculation for 9 levels
-  const needleAngle = (angle) * (Math.PI / 180); // Convert to radians
-  
-  const needleLength = radius - 5;
-  const needleX = center + needleLength * Math.cos(needleAngle);
-  const needleY = center - needleLength * Math.sin(needleAngle);
-
-  // Reputation levels with colors for segments (9 levels)
-  const REPUTATION_COLORS = [
-    "#D16B6B", "#D67F71", "#DA9477", "#DDA87D", "#DFE786",
-    "#C6E1A1", "#ACDABC", "#93D4D7", "#5F9CFB"
-  ];
 
   return (
     <div className="bg-transparent rounded-md p-3 text-center">
@@ -40,74 +26,35 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
       </div>
       
       <div className="relative flex justify-center mb-2">
-        <svg width={size} height={size/2 + 10} className="overflow-visible">
-          {/* Background semicircle segments */}
-          {REPUTATION_COLORS.map((color, index) => {
-            // Reverse the index to flip the colors (red on left, blue on right)
-            const reversedIndex = 8 - index;
-            const startAngle = (reversedIndex / 9) * 180;
-            const endAngle = ((reversedIndex + 1) / 9) * 180;
-            
-            // Convert angles to radians (0 degrees = right side, 180 degrees = left side)
-            const startAngleRad = startAngle * (Math.PI / 180);
-            const endAngleRad = endAngle * (Math.PI / 180);
-            
-            const x1 = center + radius * Math.cos(startAngleRad);
-            const y1 = center - radius * Math.sin(startAngleRad);
-            const x2 = center + radius * Math.cos(endAngleRad);
-            const y2 = center - radius * Math.sin(endAngleRad);
-            
-            const largeArcFlag = endAngle - startAngle > 180 ? 1 : 0;
-            
-            return (
-              <g key={index}>
-                <path
-                  d={`M ${center} ${center} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`}
-                  fill={color}
-                  className="drop-shadow-sm"
-                />
-                {/* Concave divider line - more pronounced */}
-                {index < 8 && (
-                  <path
-                    d={`M ${center} ${center} Q ${x2} ${y2 + 3} ${x2} ${y2}`}
-                    stroke="#ffffff"
-                    strokeWidth="1.5"
-                    fill="none"
-                    opacity="0.8"
-                  />
-                )}
-              </g>
-            );
-          })}
-          
-          {/* Center dot */}
-          <circle
-            cx={center}
-            cy={center}
-            r="3"
-            fill="#2c1810"
+        <div 
+          className="relative"
+          style={{
+            width: `${size}px`,
+            height: `${size/2 + 10}px`,
+            backgroundImage: `url('/attached_assets/gauge 2_1754086131672.png')`,
+            backgroundSize: 'contain',
+            backgroundPosition: 'center bottom',
+            backgroundRepeat: 'no-repeat'
+          }}
+        >
+          {/* Sword indicator */}
+          <div
+            className="absolute"
+            style={{
+              left: '50%',
+              bottom: '5px',
+              width: '20px',
+              height: '30px',
+              backgroundImage: `url('/attached_assets/sword indicator_1754086134322.png')`,
+              backgroundSize: 'contain',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+              transformOrigin: '50% 100%', // Pivot at bottom center of sword
+              transform: `translateX(-50%) rotate(${angle - 90}deg)`, // -90 to align with semicircle orientation
+              zIndex: 10
+            }}
           />
-          
-          {/* Needle - adjusted for fan angle */}
-          <line
-            x1={center}
-            y1={center}
-            x2={needleX}
-            y2={needleY}
-            stroke="#2c1810"
-            strokeWidth="2"
-            strokeLinecap="round"
-            className="drop-shadow-sm"
-          />
-          
-          {/* Needle tip circle */}
-          <circle
-            cx={center}
-            cy={center}
-            r="2"
-            fill="#2c1810"
-          />
-        </svg>
+        </div>
       </div>
       
       <div className="text-xs font-medium" style={{ color: skill.color }}>
