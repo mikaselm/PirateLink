@@ -46,8 +46,8 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
   const form = useForm<PirateSearchForm>({
     resolver: zodResolver(pirateSearchFormSchema),
     defaultValues: {
-      pirateName: "",
-      ocean: "",
+      pirateName: "Mikassa",
+      ocean: "emerald",
     },
   });
 
