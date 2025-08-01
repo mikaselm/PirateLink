@@ -73,15 +73,20 @@ export const STANDING_LEVELS = [
 ];
 
 export const EXPERIENCE_LEVELS = [
-  { level: 1, name: "Aspiring", color: "#D16B6B" },
-  { level: 2, name: "Obscure", color: "#D67F71" },
-  { level: 3, name: "Rumored", color: "#DA9477" },
-  { level: 4, name: "Noted", color: "#DDA87D" },
-  { level: 5, name: "Established", color: "#DFE786" },
-  { level: 6, name: "Renowned", color: "#C6E1A1" },
-  { level: 7, name: "Celebrated", color: "#ACDABC" },
-  { level: 8, name: "Eminent", color: "#93D4D7" },
-  { level: 9, name: "Illustrious", color: "#5F9CFB" },
+  { level: 1, name: "Novice", color: "#D16B6B" },
+  { level: 2, name: "Apprentice", color: "#D67F71" },
+  { level: 3, name: "Neophyte", color: "#DA9477" },
+  { level: 4, name: "Narrow", color: "#DDA87D" },
+  { level: 5, name: "Solid", color: "#E0BC83" },
+  { level: 6, name: "Broad", color: "#DFE786" },
+  { level: 7, name: "Skilled", color: "#C5E3A0" },
+  { level: 8, name: "Adept", color: "#ACDABC" },
+  { level: 9, name: "Expert", color: "#93D4D7" },
+  { level: 10, name: "Sublime", color: "#7BC6E0" },
+  { level: 11, name: "Prodigious", color: "#6BB8EA" },
+  { level: 12, name: "Incredible", color: "#5AAAF3" },
+  { level: 13, name: "Ultimate", color: "#5F9CFB" },
+  { level: 14, name: "Legendary", color: "#4A8CEB" },
 ];
 
 export interface PirateReputation {
