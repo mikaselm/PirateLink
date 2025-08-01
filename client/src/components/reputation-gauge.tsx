@@ -15,8 +15,8 @@ function SingleReputationGauge({ reputation, category }: SingleReputationGaugePr
   const radius = (size - strokeWidth) / 2;
   const center = size / 2;
   
-  // Calculate the angle for the needle (starting from right side, going counter-clockwise)
-  const angle = ((reputation.level - 1) / 8) * 180;
+  // Calculate the angle for the needle (flipped so level 1 is on left, level 9 on right)
+  const angle = (1 - (reputation.level - 1) / 8) * 180; // Flip the angle calculation
   const needleAngle = (angle) * (Math.PI / 180); // Convert to radians
   
   const needleLength = radius - 5;
@@ -32,10 +32,12 @@ function SingleReputationGauge({ reputation, category }: SingleReputationGaugePr
       
       <div className="relative flex justify-center">
         <svg width={size} height={size/2 + 10} className="overflow-visible">
-          {/* Background semicircle segments - starting from right side going counter-clockwise */}
+          {/* Background semicircle segments - red on left, blue on right */}
           {REPUTATION_LEVELS.map((level, index) => {
-            const startAngle = (index / REPUTATION_LEVELS.length) * 180;
-            const endAngle = ((index + 1) / REPUTATION_LEVELS.length) * 180;
+            // Reverse the index to flip the colors (red on left, blue on right)
+            const reversedIndex = REPUTATION_LEVELS.length - 1 - index;
+            const startAngle = (reversedIndex / REPUTATION_LEVELS.length) * 180;
+            const endAngle = ((reversedIndex + 1) / REPUTATION_LEVELS.length) * 180;
             
             // Convert angles to radians (0 degrees = right side, 180 degrees = left side)
             const startAngleRad = startAngle * (Math.PI / 180);
