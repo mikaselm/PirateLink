@@ -97,7 +97,7 @@ export default function TrophiesPage() {
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-2">
             <Trophy className="text-ocean-teal text-xl" />
-            <h1 className="text-2xl font-bold text-slate-dark">Pirate Trophies</h1>
+            <h1 className="text-2xl font-fell-sc font-bold text-slate-dark tracking-wide">PIRATE TROPHIES</h1>
           </div>
           
           <Button 
@@ -135,9 +135,9 @@ export default function TrophiesPage() {
       {/* Trophies Display */}
       {trophies.length > 0 && (
         <div className="content-overlay rounded-xl shadow-lg p-6">
-          <h2 className="text-xl font-semibold text-slate-dark mb-4 flex items-center">
+          <h2 className="text-xl font-fell-sc font-semibold text-slate-dark mb-4 flex items-center tracking-wide">
             <Award className="text-ocean-teal mr-2" />
-            Achievements & Trophies
+            ACHIEVEMENTS & TROPHIES
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

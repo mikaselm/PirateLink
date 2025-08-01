@@ -1,17 +1,21 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Home, Trophy, Settings, Type } from "lucide-react";
+import { Home, Trophy, Settings } from "lucide-react";
+import { usePirate } from "@/context/pirate-context";
 import SettingsContent from "./settings-content";
 
 interface MobileLayoutProps {
   children: React.ReactNode;
-  activeTab: 'home' | 'trophies' | 'fonts';
-  onTabChange: (tab: 'home' | 'trophies' | 'fonts') => void;
+  activeTab: 'home' | 'trophies';
+  onTabChange: (tab: 'home' | 'trophies') => void;
 }
 
 export default function MobileLayout({ children, activeTab, onTabChange }: MobileLayoutProps) {
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const { currentPirate, defaultPirateName } = usePirate();
+  
+  const displayName = currentPirate?.pirateName || defaultPirateName || "No Pirate Selected";
 
   return (
     <div className="min-h-screen relative" style={{
@@ -66,8 +70,25 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
         </Sheet>
       </div>
 
+      {/* Pirate Header */}
+      <div className="relative pt-4 pb-2">
+        <div 
+          className="w-full h-20 flex items-center justify-center relative"
+          style={{
+            backgroundImage: `url('/attached_assets/Full Width Header_1754082223445.png')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat'
+          }}
+        >
+          <h1 className="font-fell-sc text-2xl text-amber-900 font-bold tracking-wider">
+            {displayName.toUpperCase()}
+          </h1>
+        </div>
+      </div>
+
       {/* Main Content */}
-      <main className="container mx-auto px-4 py-4 pb-20">
+      <main className="container mx-auto px-4 py-2 pb-20 font-fell">
         {children}
       </main>
 
@@ -100,20 +121,6 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
           >
             <Trophy size={20} />
             <span className="text-xs font-medium">Trophies</span>
-          </Button>
-
-          <Button
-            variant="ghost"
-            size="lg"
-            onClick={() => onTabChange('fonts')}
-            className={`flex flex-col items-center space-y-1 px-4 py-3 ${
-              activeTab === 'fonts' 
-                ? 'text-sand-gold bg-ocean-teal/20' 
-                : 'text-white hover:bg-ocean-teal/10'
-            }`}
-          >
-            <Type size={20} />
-            <span className="text-xs font-medium">Fonts</span>
           </Button>
         </div>
       </nav>
