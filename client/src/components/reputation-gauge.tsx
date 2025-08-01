@@ -40,29 +40,35 @@ function SingleReputationGauge({ reputation, category }: SingleReputationGaugePr
         {/* Gauge */}
         <div className="relative">
           <svg width={gaugeWidth} height={gaugeHeight}>
-            {/* Gradient definition */}
-            <defs>
-              <linearGradient id={`reputationGradient-${category.key}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                {REPUTATION_LEVELS.map((level, index) => (
-                  <stop 
-                    key={level.level}
-                    offset={`${(index / 8) * 100}%`}
-                    stopColor={level.color}
-                  />
-                ))}
-              </linearGradient>
-            </defs>
+            {/* Discrete color segments */}
+            {REPUTATION_LEVELS.map((level, index) => {
+              const segmentWidth = (gaugeWidth - 20) / REPUTATION_LEVELS.length;
+              const x = 10 + (index * segmentWidth);
+              
+              return (
+                <rect
+                  key={level.level}
+                  x={x}
+                  y="5"
+                  width={segmentWidth}
+                  height="15"
+                  fill={level.color}
+                  className="drop-shadow-sm"
+                />
+              );
+            })}
 
-            {/* Background gauge bar */}
+            {/* Rounded corners overlay */}
             <rect
               x="10"
               y="5"
               width={gaugeWidth - 20}
               height="15"
-              fill={`url(#reputationGradient-${category.key})`}
+              fill="none"
+              stroke="#e2e8f0"
+              strokeWidth="1"
               rx="7"
               ry="7"
-              className="drop-shadow-sm"
             />
 
             {/* Marker */}
