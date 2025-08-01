@@ -181,7 +181,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
       
       <div>
         <div 
-          className="text-xs font-bold"
+          className={`text-xs ${skill.standing.level >= 5 ? 'font-bold' : 'font-medium'}`}
           style={{ color: skill.standing.color }}
         >
           {skill.standing.name}
@@ -200,7 +200,7 @@ function SingleSkillGauge({ skillCategory, category }: SingleSkillGaugeProps) {
   }
 
   return (
-    <div className="bg-white rounded-lg p-3 mb-3">
+    <div className="bg-card rounded-lg p-3 mb-3">
       <h4 className="text-sm font-semibold text-slate-dark mb-3 flex items-center">
         <span className="mr-2 text-lg">{category.icon}</span>
         {category.label}
@@ -208,10 +208,10 @@ function SingleSkillGauge({ skillCategory, category }: SingleSkillGaugeProps) {
       
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {skillEntries.map(([skillName, skill], index) => {
-          // Define skill names based on the expected skill sets
+          // Define skill names based on the data order (matching the experience/standing data)
           const skillDisplayNames = {
             piracy: ['Sailing', 'Rigging', 'Carpentry', 'Patching', 'Bilging', 'Gunning', 'Treasure Haul', 'Duty Nav', 'Battle Nav', 'Sword Fighting', 'Rumble'],
-            carousing: ['Drinking', 'Spades', 'Hearts', 'Treasure Drop', 'Poker'],
+            carousing: ['Drinking', 'Hearts', 'Spades', 'Poker', 'Treasure Drop'],
             crafting: ['Distilling', 'Alchemistry', 'Shipwrightery', 'Black Smithing', 'Foraging', 'Weaving']
           };
           

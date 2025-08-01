@@ -128,7 +128,7 @@ export default function ReputationGauges({ reputations }: ReputationGaugesProps)
   }
 
   return (
-    <div className="bg-white rounded-lg p-3 mb-3">
+    <div className="bg-card rounded-lg p-3 mb-3">
       <h3 className="text-sm font-semibold text-slate-dark mb-3 flex items-center">
         <span className="text-ocean-teal mr-1 text-lg">⭐</span>
         Reputation

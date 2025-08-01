@@ -72,7 +72,7 @@ export default function PirateProfileDisplay({ profileData, onClose }: PiratePro
   };
 
   return (
-    <div id="pirateProfileDisplay" className="bg-white rounded-xl shadow-lg overflow-hidden mb-8">
+    <div id="pirateProfileDisplay" className="bg-card rounded-xl shadow-lg overflow-hidden mb-8">
       <div className="bg-ocean-deep text-white px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
