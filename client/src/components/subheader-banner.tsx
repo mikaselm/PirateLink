@@ -5,7 +5,7 @@ interface SubHeaderBannerProps {
 export default function SubHeaderBanner({ title }: SubHeaderBannerProps) {
   return (
     <div 
-      className="w-full h-16 flex items-center justify-center relative my-4"
+      className="w-full h-16 flex items-center justify-center relative my-2"
       style={{
         backgroundImage: `url('/attached_assets/SubHeader_1754082223445.png')`,
         backgroundSize: 'contain',
@@ -13,7 +13,7 @@ export default function SubHeaderBanner({ title }: SubHeaderBannerProps) {
         backgroundRepeat: 'no-repeat'
       }}
     >
-      <h2 className="font-fell-sc text-xl font-bold tracking-wider absolute inset-0 flex items-center justify-center" style={{ color: '#2c1810', transform: 'translateY(10px)' }}>
+      <h2 className="font-fell-sc text-xl font-bold tracking-wider absolute inset-0 flex items-center justify-center" style={{ color: '#2c1810', transform: 'translateY(7px)' }}>
         {title.toUpperCase()}
       </h2>
     </div>

@@ -81,7 +81,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             backgroundRepeat: 'no-repeat'
           }}
         >
-          <h1 className="font-fell-sc text-3xl font-bold tracking-wider absolute inset-0 flex items-center justify-center" style={{ color: '#2c1810', transform: 'translateY(-8px)' }}>
+          <h1 className="font-fell-sc text-3xl font-bold tracking-wider absolute inset-0 flex items-center justify-center" style={{ color: '#2c1810', transform: 'translateY(-3px)' }}>
             {displayName.toUpperCase()}
           </h1>
         </div>
