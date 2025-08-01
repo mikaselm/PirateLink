@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Home, Trophy, Settings } from "lucide-react";
+import { Home, Trophy, Settings, Type } from "lucide-react";
 import SettingsContent from "./settings-content";
 
 interface MobileLayoutProps {
   children: React.ReactNode;
-  activeTab: 'home' | 'trophies';
-  onTabChange: (tab: 'home' | 'trophies') => void;
+  activeTab: 'home' | 'trophies' | 'fonts';
+  onTabChange: (tab: 'home' | 'trophies' | 'fonts') => void;
 }
 
 export default function MobileLayout({ children, activeTab, onTabChange }: MobileLayoutProps) {
@@ -78,13 +78,13 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             variant="ghost"
             size="lg"
             onClick={() => onTabChange('home')}
-            className={`flex flex-col items-center space-y-1 px-6 py-3 ${
+            className={`flex flex-col items-center space-y-1 px-4 py-3 ${
               activeTab === 'home' 
                 ? 'text-sand-gold bg-ocean-teal/20' 
                 : 'text-white hover:bg-ocean-teal/10'
             }`}
           >
-            <Home size={24} />
+            <Home size={20} />
             <span className="text-xs font-medium">Home</span>
           </Button>
           
@@ -92,14 +92,28 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             variant="ghost"
             size="lg"
             onClick={() => onTabChange('trophies')}
-            className={`flex flex-col items-center space-y-1 px-6 py-3 ${
+            className={`flex flex-col items-center space-y-1 px-4 py-3 ${
               activeTab === 'trophies' 
                 ? 'text-sand-gold bg-ocean-teal/20' 
                 : 'text-white hover:bg-ocean-teal/10'
             }`}
           >
-            <Trophy size={24} />
+            <Trophy size={20} />
             <span className="text-xs font-medium">Trophies</span>
+          </Button>
+
+          <Button
+            variant="ghost"
+            size="lg"
+            onClick={() => onTabChange('fonts')}
+            className={`flex flex-col items-center space-y-1 px-4 py-3 ${
+              activeTab === 'fonts' 
+                ? 'text-sand-gold bg-ocean-teal/20' 
+                : 'text-white hover:bg-ocean-teal/10'
+            }`}
+          >
+            <Type size={20} />
+            <span className="text-xs font-medium">Fonts</span>
           </Button>
         </div>
       </nav>

@@ -7,9 +7,10 @@ import { PirateProvider } from "@/context/pirate-context";
 import MobileLayout from "@/components/mobile-layout";
 import Home from "@/pages/home";
 import TrophiesPage from "@/pages/trophies";
+import FontShowcase from "@/components/font-showcase";
 
 function App() {
-  const [activeTab, setActiveTab] = useState<'home' | 'trophies'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'trophies' | 'fonts'>('home');
 
   const renderCurrentTab = () => {
     switch (activeTab) {
@@ -17,6 +18,8 @@ function App() {
         return <Home />;
       case 'trophies':
         return <TrophiesPage />;
+      case 'fonts':
+        return <FontShowcase />;
       default:
         return <Home />;
     }
