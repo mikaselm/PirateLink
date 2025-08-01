@@ -11,6 +11,8 @@ export default {
         'jolly': ['Jolly Lodger', 'cursive'],
         'ancient': ['Uncial Antiqua', 'serif'],
         'elegant': ['Cinzel', 'serif'],
+        'fell': ['IM Fell English', 'serif'],
+        'fell-sc': ['IM Fell English SC', 'serif'],
       },
       borderRadius: {
         lg: "var(--radius)",

@@ -33,6 +33,18 @@ export default function FontShowcase() {
       sample: "Captain's Quarters ⚔️"
     },
     {
+      name: "IM Fell English",
+      className: "font-fell",
+      description: "Historical English manuscript font",
+      sample: "Ye Olde Treasure Map 🗺️"
+    },
+    {
+      name: "IM Fell English SC",
+      className: "font-fell-sc", 
+      description: "Small caps version of IM Fell English",
+      sample: "ANCIENT MARINER'S LOG ⚓"
+    },
+    {
       name: "Default Sans",
       className: "font-sans",
       description: "System default (clean & readable)",
