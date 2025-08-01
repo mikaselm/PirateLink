@@ -5,20 +5,20 @@
 :root {
   --background: hsl(60, 100%, 98.8%);
   --foreground: hsl(218, 15%, 21%);
-  --muted: hsl(215, 20%, 96%);
-  --muted-foreground: hsl(210, 10%, 45%);
+  --muted: hsl(60, 20%, 95%);
+  --muted-foreground: hsl(60, 10%, 45%);
   --popover: hsl(0, 0%, 100%);
   --popover-foreground: hsl(218, 15%, 21%);
-  --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(218, 15%, 21%);
-  --border: hsl(214, 20%, 90%);
-  --input: hsl(214, 20%, 90%);
+  --card: hsl(60, 20%, 98%);
+  --card-foreground: hsl(60, 15%, 21%);
+  --border: hsl(60, 20%, 90%);
+  --input: hsl(60, 20%, 90%);
   --primary: hsl(175, 89%, 29%);
   --primary-foreground: hsl(210, 100%, 99%);
-  --secondary: hsl(215, 20%, 96%);
-  --secondary-foreground: hsl(218, 20%, 10%);
-  --accent: hsl(215, 20%, 96%);
-  --accent-foreground: hsl(218, 20%, 10%);
+  --secondary: hsl(60, 20%, 95%);
+  --secondary-foreground: hsl(60, 20%, 10%);
+  --accent: hsl(60, 20%, 95%);
+  --accent-foreground: hsl(60, 20%, 10%);
   --destructive: hsl(0, 84%, 60%);
   --destructive-foreground: hsl(60, 9%, 98%);
   --ring: hsl(218, 15%, 21%);
@@ -31,7 +31,7 @@
   --cream: hsl(48, 88%, 88%);
   --slate-dark: hsl(218, 15%, 21%);
   --slate-medium: hsl(210, 10%, 45%);
-  --slate-light: hsl(215, 20%, 96%);
+  --slate-light: hsl(60, 20%, 95%);
 }
 
 .dark {

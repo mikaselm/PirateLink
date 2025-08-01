@@ -20,26 +20,8 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   const radius = (size - strokeWidth) / 2;
   const center = size / 2;
   
-  // Map experience names to actual skill names
-  const skillNameMap: { [key: string]: string } = {
-    'Novice': 'Bilging',
-    'Apprentice': 'Sailing', 
-    'Neophyte': 'Rigging',
-    'Narrow': 'Navigation',
-    'Solid': 'Battle Nav',
-    'Broad': 'Gunnery',
-    'Skilled': 'Carpentry',
-    'Adept': 'Poker',
-    'Expert': 'Rumble',
-    'Sublime': 'Swordfighting',
-    'Prodigious': 'Treasure Haul',
-    'Incredible': 'Sea Monster Hunt', 
-    'Ultimate': 'Drinking',
-    'Legendary': 'Foraging'
-  };
-  
-  const experienceName = skillName.split('/')[0];
-  const skillDisplayName = skillNameMap[experienceName] || experienceName;
+  // Use the skillName passed from parent component
+  const skillDisplayName = skillName;
   
   // Only show gauge if standing exists
   if (!skill?.standing) {
@@ -181,8 +163,11 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             />
             {/* Arrow indicator */}
             <div 
-              className="absolute top-0 w-0.5 h-full bg-gray-800"
-              style={{ left: `${experienceProgress * 100}%` }}
+              className="absolute top-0 w-0.5 h-full"
+              style={{ 
+                left: `${experienceProgress * 100}%`,
+                backgroundColor: '#8B8B7A'
+              }}
             />
           </div>
           <div 
@@ -222,13 +207,25 @@ function SingleSkillGauge({ skillCategory, category }: SingleSkillGaugeProps) {
       </h4>
       
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {skillEntries.map(([skillName, skill]) => (
-          <IndividualSkillGauge
-            key={skillName}
-            skillName={skillName}
-            skill={skill}
-          />
-        ))}
+        {skillEntries.map(([skillName, skill], index) => {
+          // Define skill names based on category and position
+          const getSkillDisplayName = (category: string, index: number) => {
+            const skillNames = {
+              piracy: ['Sailing', 'Rigging', 'Carpentry', 'Patching', 'Bilging', 'Gunning', 'Treasure Haul', 'Duty Nav', 'Battle Nav', 'Sword Fighting', 'Rumble'],
+              carousing: ['Drinking', 'Spades', 'Hearts', 'Treasure Drop', 'Poker'],
+              crafting: ['Distilling', 'Alchemistry', 'Shipwrightery', 'Black Smithing', 'Foraging', 'Weaving']
+            };
+            return skillNames[category as keyof typeof skillNames]?.[index] || skillName.split('/')[0];
+          };
+          
+          return (
+            <IndividualSkillGauge
+              key={skillName}
+              skillName={getSkillDisplayName(category.key, index)}
+              skill={skill}
+            />
+          );
+        })}
       </div>
     </div>
   );
