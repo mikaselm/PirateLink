@@ -15,12 +15,12 @@ function SingleReputationGauge({ reputation, category }: SingleReputationGaugePr
   const radius = (size - strokeWidth) / 2;
   const center = size / 2;
   
-  // Calculate the angle for the needle (180 degrees on bottom to 0 degrees on top)
+  // Calculate the angle for the needle (starting from right side, going counter-clockwise)
   const angle = ((reputation.level - 1) / 8) * 180;
-  const needleAngle = angle * (Math.PI / 180); // Convert to radians
+  const needleAngle = (angle) * (Math.PI / 180); // Convert to radians
   
   const needleLength = radius - 5;
-  const needleX = center - needleLength * Math.cos(needleAngle);
+  const needleX = center + needleLength * Math.cos(needleAngle);
   const needleY = center - needleLength * Math.sin(needleAngle);
 
   return (
@@ -32,26 +32,26 @@ function SingleReputationGauge({ reputation, category }: SingleReputationGaugePr
       
       <div className="relative flex justify-center">
         <svg width={size} height={size/2 + 10} className="overflow-visible">
-          {/* Background semicircle segments - rotated to start from bottom */}
+          {/* Background semicircle segments - starting from right side going counter-clockwise */}
           {REPUTATION_LEVELS.map((level, index) => {
             const startAngle = (index / REPUTATION_LEVELS.length) * 180;
             const endAngle = ((index + 1) / REPUTATION_LEVELS.length) * 180;
             
-            // Rotate angles so they start from bottom (180 degrees) and go to top (0 degrees)
-            const startAngleRad = (180 - startAngle) * (Math.PI / 180);
-            const endAngleRad = (180 - endAngle) * (Math.PI / 180);
+            // Convert angles to radians (0 degrees = right side, 180 degrees = left side)
+            const startAngleRad = startAngle * (Math.PI / 180);
+            const endAngleRad = endAngle * (Math.PI / 180);
             
             const x1 = center + radius * Math.cos(startAngleRad);
-            const y1 = center + radius * Math.sin(startAngleRad);
+            const y1 = center - radius * Math.sin(startAngleRad);
             const x2 = center + radius * Math.cos(endAngleRad);
-            const y2 = center + radius * Math.sin(endAngleRad);
+            const y2 = center - radius * Math.sin(endAngleRad);
             
             const largeArcFlag = endAngle - startAngle > 180 ? 1 : 0;
             
             return (
               <path
                 key={level.level}
-                d={`M ${center} ${center} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 0 ${x2} ${y2} Z`}
+                d={`M ${center} ${center} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`}
                 fill={level.color}
                 className="drop-shadow-sm"
               />
