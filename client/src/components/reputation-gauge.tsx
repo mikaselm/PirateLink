@@ -1,8 +1,6 @@
-import { STANDING_LEVELS, type PirateReputation } from "@shared/schema";
-
 interface ReputationGaugeProps {
   skillName: string;
-  skill: { standing: PirateReputation | null; experience: PirateReputation | null };
+  skill: any;
 }
 
 export default function ReputationGauge({ skillName, skill }: ReputationGaugeProps) {
@@ -20,13 +18,20 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
     );
   }
 
-  // Calculate the angle for the needle (flipped so level 1 is on left, level 9 on right)
-  const angle = (1 - (skill.standing.level - 1) / 8) * 180; // Flip the angle calculation
+  // Calculate the angle for the needle (flipped so level 1 is on left, level 12 on right)
+  const angle = (1 - (skill.standing.level - 1) / 11) * 180; // Flip the angle calculation  
   const needleAngle = (angle) * (Math.PI / 180); // Convert to radians
   
   const needleLength = radius - 5;
   const needleX = center + needleLength * Math.cos(needleAngle);
   const needleY = center - needleLength * Math.sin(needleAngle);
+
+  // Standing levels with colors for segments
+  const STANDING_COLORS = [
+    "#D16B6B", "#D67F71", "#DA9477", "#DDA87D", "#E0BC83",
+    "#DFE786", "#C5E3A0", "#ACDABC", "#93D4D7", "#7BC8E2", 
+    "#6BB8ED", "#5F9CFB"
+  ];
 
   return (
     <div className="bg-transparent rounded-md p-3 text-center">
@@ -37,12 +42,12 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
       
       <div className="relative flex justify-center mb-2">
         <svg width={size} height={size/2 + 10} className="overflow-visible">
-          {/* Background semicircle segments with concave dividers */}
-          {STANDING_LEVELS.map((level, index) => {
+          {/* Background semicircle segments */}
+          {STANDING_COLORS.map((color, index) => {
             // Reverse the index to flip the colors (red on left, blue on right)
-            const reversedIndex = STANDING_LEVELS.length - 1 - index;
-            const startAngle = (reversedIndex / STANDING_LEVELS.length) * 180;
-            const endAngle = ((reversedIndex + 1) / STANDING_LEVELS.length) * 180;
+            const reversedIndex = 11 - index;
+            const startAngle = (reversedIndex / 12) * 180;
+            const endAngle = ((reversedIndex + 1) / 12) * 180;
             
             // Convert angles to radians (0 degrees = right side, 180 degrees = left side)
             const startAngleRad = startAngle * (Math.PI / 180);
@@ -56,14 +61,14 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
             const largeArcFlag = endAngle - startAngle > 180 ? 1 : 0;
             
             return (
-              <g key={level.level}>
+              <g key={index}>
                 <path
                   d={`M ${center} ${center} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`}
-                  fill={level.color}
+                  fill={color}
                   className="drop-shadow-sm"
                 />
                 {/* Concave divider line - more pronounced */}
-                {index < STANDING_LEVELS.length - 1 && (
+                {index < 11 && (
                   <path
                     d={`M ${center} ${center} Q ${x2} ${y2 + 3} ${x2} ${y2}`}
                     stroke="#ffffff"
