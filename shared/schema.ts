@@ -123,3 +123,49 @@ export const REPUTATION_CATEGORIES = [
   { key: 'patron', label: 'Patron', icon: '🎨' },
   { key: 'magnate', label: 'Magnate', icon: '💰' },
 ] as const;
+
+export const SKILL_CATEGORIES = [
+  { 
+    key: 'piracy', 
+    label: 'Piracy Skills', 
+    icon: 'fas fa-skull-crossbones',
+    skills: {
+      'Sailing': 'fas fa-wind',
+      'Rigging': 'fas fa-rope',
+      'Carpentry': 'fas fa-hammer',
+      'Patching': 'fas fa-tools',
+      'Bilging': 'fas fa-tint',
+      'Gunning': 'fas fa-bullseye',
+      'Treasure Haul': 'fas fa-gem',
+      'Duty Nav': 'fas fa-compass',
+      'Battle Nav': 'fas fa-map-marked-alt',
+      'Sword Fighting': 'fas fa-sword',
+      'Rumble': 'fas fa-fist-raised'
+    }
+  },
+  { 
+    key: 'carousing', 
+    label: 'Carousing Skills', 
+    icon: 'fas fa-glass-cheers',
+    skills: {
+      'Drinking': 'fas fa-wine-bottle',
+      'Hearts': 'fas fa-heart',
+      'Spades': 'fas fa-spade',
+      'Poker': 'fas fa-poker-chip',
+      'Treasure Drop': 'fas fa-coins'
+    }
+  },
+  { 
+    key: 'crafting', 
+    label: 'Crafting Skills', 
+    icon: 'fas fa-cogs',
+    skills: {
+      'Distilling': 'fas fa-flask',
+      'Alchemistry': 'fas fa-vial',
+      'Shipwrightery': 'fas fa-ship',
+      'Black Smithing': 'fas fa-fire',
+      'Foraging': 'fas fa-leaf',
+      'Weaving': 'fas fa-cut'
+    }
+  }
+] as const;

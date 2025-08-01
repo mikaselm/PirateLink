@@ -1,4 +1,4 @@
-import { STANDING_LEVELS, EXPERIENCE_LEVELS, type PirateSkills, type PirateReputation } from "@shared/schema";
+import { STANDING_LEVELS, EXPERIENCE_LEVELS, SKILL_CATEGORIES, type PirateSkills, type PirateReputation } from "@shared/schema";
 
 interface SkillsGaugeProps {
   skills: PirateSkills;
@@ -20,8 +20,17 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   const radius = (size - strokeWidth) / 2;
   const center = size / 2;
   
-  // Use the skillName passed from parent component
-  const skillDisplayName = skillName;
+  // Find the skill icon from SKILL_CATEGORIES
+  const getSkillIcon = (skillName: string): string => {
+    for (const category of SKILL_CATEGORIES) {
+      if (category.skills[skillName as keyof typeof category.skills]) {
+        return category.skills[skillName as keyof typeof category.skills];
+      }
+    }
+    return 'fas fa-cog'; // Default icon
+  };
+  
+  const skillIcon = getSkillIcon(skillName);
   
   // Only show gauge if standing exists
   if (!skill?.standing) {
@@ -67,8 +76,9 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   return (
     <div className="bg-slate-light rounded-md p-2 text-center">
       {/* Skill name label */}
-      <div className="text-xs font-medium text-slate-dark mb-2 truncate">
-        {skillDisplayName}
+      <div className="text-xs font-medium text-slate-dark mb-2 truncate flex items-center justify-center">
+        <i className={`${skillIcon} mr-1`}></i>
+        {skillName}
       </div>
       
       <div className="relative flex justify-center mb-2">
@@ -205,50 +215,33 @@ function SingleSkillGauge({ skillCategory, category }: SingleSkillGaugeProps) {
     return null;
   }
 
+  // Find the matching category with icon info
+  const categoryInfo = SKILL_CATEGORIES.find(cat => cat.key === category.key);
+
   return (
     <div className="bg-card rounded-lg p-3 mb-3">
       <h4 className="text-sm font-semibold text-slate-dark mb-3 flex items-center">
-        <span className="mr-2 text-lg">{category.icon}</span>
+        <i className={`${categoryInfo?.icon || 'fas fa-cog'} mr-2 text-lg`}></i>
         {category.label}
       </h4>
       
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {skillEntries.map(([skillName, skill], index) => {
-          // Define skill names based on the data order (matching the experience/standing data)
-          const skillDisplayNames = {
-            piracy: ['Sailing', 'Rigging', 'Carpentry', 'Patching', 'Bilging', 'Gunning', 'Treasure Haul', 'Duty Nav', 'Battle Nav', 'Sword Fighting', 'Rumble'],
-            carousing: ['Drinking', 'Hearts', 'Spades', 'Poker', 'Treasure Drop'],
-            crafting: ['Distilling', 'Alchemistry', 'Shipwrightery', 'Black Smithing', 'Foraging', 'Weaving']
-          };
-          
-          const categorySkills = skillDisplayNames[category.key as keyof typeof skillDisplayNames] || [];
-          
-          // Only show skills up to the expected count for each category
-          if (index >= categorySkills.length) {
-            return null;
-          }
-          
-          const skillDisplayName = categorySkills[index];
-          
+        {skillEntries.map(([skillName, skill]) => {
           return (
             <IndividualSkillGauge
               key={skillName}
-              skillName={skillDisplayName}
+              skillName={skillName}
               skill={skill}
             />
           );
-        }).filter(Boolean)}
+        })}
       </div>
     </div>
   );
 }
 
 export default function SkillsGauge({ skills }: SkillsGaugeProps) {
-  const availableSkills = [
-    { key: "piracy", label: "Piracy", icon: "⚔️" },
-    { key: "carousing", label: "Carousing", icon: "🍺" },
-    { key: "crafting", label: "Crafting", icon: "🔨" },
-  ].filter(category => {
+  const availableSkills = SKILL_CATEGORIES.filter(category => {
     const key = category.key as keyof PirateSkills;
     return Object.keys(skills[key] || {}).length > 0;
   });
