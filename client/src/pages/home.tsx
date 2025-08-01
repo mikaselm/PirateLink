@@ -27,7 +27,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen relative" style={{
-      backgroundImage: `url('/attached_assets/image_1754018951960.png')`,
+      backgroundImage: `url('/attached_assets/image_1754021380019.png')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
       backgroundRepeat: 'no-repeat',
