@@ -13,16 +13,15 @@ function SingleReputationGauge({ reputation, category }: SingleReputationGaugePr
   const size = 80;
   const strokeWidth = 8;
   const radius = (size - strokeWidth) / 2;
-  const circumference = radius * Math.PI; // Half circle
   const center = size / 2;
   
-  // Calculate the angle for the needle (0 to 180 degrees)
+  // Calculate the angle for the needle (180 degrees on bottom to 0 degrees on top)
   const angle = ((reputation.level - 1) / 8) * 180;
-  const needleAngle = (angle - 90) * (Math.PI / 180); // Convert to radians and adjust for SVG coordinates
+  const needleAngle = angle * (Math.PI / 180); // Convert to radians
   
   const needleLength = radius - 5;
-  const needleX = center + needleLength * Math.cos(needleAngle);
-  const needleY = center + needleLength * Math.sin(needleAngle);
+  const needleX = center - needleLength * Math.cos(needleAngle);
+  const needleY = center - needleLength * Math.sin(needleAngle);
 
   return (
     <div className="bg-slate-light rounded-md p-2 text-center">
@@ -33,13 +32,14 @@ function SingleReputationGauge({ reputation, category }: SingleReputationGaugePr
       
       <div className="relative flex justify-center">
         <svg width={size} height={size/2 + 10} className="overflow-visible">
-          {/* Background semicircle segments */}
+          {/* Background semicircle segments - rotated to start from bottom */}
           {REPUTATION_LEVELS.map((level, index) => {
             const startAngle = (index / REPUTATION_LEVELS.length) * 180;
             const endAngle = ((index + 1) / REPUTATION_LEVELS.length) * 180;
             
-            const startAngleRad = (startAngle - 90) * (Math.PI / 180);
-            const endAngleRad = (endAngle - 90) * (Math.PI / 180);
+            // Rotate angles so they start from bottom (180 degrees) and go to top (0 degrees)
+            const startAngleRad = (180 - startAngle) * (Math.PI / 180);
+            const endAngleRad = (180 - endAngle) * (Math.PI / 180);
             
             const x1 = center + radius * Math.cos(startAngleRad);
             const y1 = center + radius * Math.sin(startAngleRad);
@@ -51,7 +51,7 @@ function SingleReputationGauge({ reputation, category }: SingleReputationGaugePr
             return (
               <path
                 key={level.level}
-                d={`M ${center} ${center} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`}
+                d={`M ${center} ${center} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 0 ${x2} ${y2} Z`}
                 fill={level.color}
                 className="drop-shadow-sm"
               />
