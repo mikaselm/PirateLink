@@ -65,3 +65,17 @@ export interface PirateReputation {
   name: string;
   color: string;
 }
+
+export interface PirateReputations {
+  conqueror: PirateReputation | null;
+  explorer: PirateReputation | null;
+  patron: PirateReputation | null;
+  magnate: PirateReputation | null;
+}
+
+export const REPUTATION_CATEGORIES = [
+  { key: 'conqueror', label: 'Conqueror', icon: '⚔️' },
+  { key: 'explorer', label: 'Explorer', icon: '🗺️' },
+  { key: 'patron', label: 'Patron', icon: '🎨' },
+  { key: 'magnate', label: 'Magnate', icon: '💰' },
+] as const;

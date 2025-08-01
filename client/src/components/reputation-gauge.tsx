@@ -1,32 +1,39 @@
-import { REPUTATION_LEVELS, type PirateReputation } from "@shared/schema";
+import { REPUTATION_LEVELS, REPUTATION_CATEGORIES, type PirateReputation, type PirateReputations } from "@shared/schema";
 
-interface ReputationGaugeProps {
-  reputation: PirateReputation;
+interface ReputationGaugesProps {
+  reputations: PirateReputations;
 }
 
-export default function ReputationGauge({ reputation }: ReputationGaugeProps) {
-  const gaugeWidth = 300;
-  const gaugeHeight = 40;
+interface SingleReputationGaugeProps {
+  reputation: PirateReputation;
+  category: { key: string; label: string; icon: string };
+}
+
+function SingleReputationGauge({ reputation, category }: SingleReputationGaugeProps) {
+  const gaugeWidth = 250;
+  const gaugeHeight = 30;
   const markerPosition = ((reputation.level - 1) / 8) * (gaugeWidth - 20) + 10;
 
   return (
-    <div className="bg-white rounded-lg p-4 mb-4">
-      <h3 className="text-lg font-semibold text-slate-dark mb-3 flex items-center">
-        <span className="text-ocean-teal mr-2">⭐</span>
-        Reputation
-      </h3>
+    <div className="bg-slate-light rounded-lg p-3 mb-3">
+      <div className="flex items-center justify-between mb-2">
+        <h4 className="text-sm font-semibold text-slate-dark flex items-center">
+          <span className="mr-2">{category.icon}</span>
+          {category.label}
+        </h4>
+        <div className="text-xs text-slate-medium">
+          Level {reputation.level}/9
+        </div>
+      </div>
       
-      <div className="flex flex-col items-center space-y-3">
+      <div className="flex flex-col space-y-2">
         {/* Reputation Level Text */}
-        <div className="text-center">
+        <div className="flex justify-between items-center">
           <div 
-            className="text-2xl font-bold mb-1"
+            className="text-sm font-bold"
             style={{ color: reputation.color }}
           >
             {reputation.name}
-          </div>
-          <div className="text-sm text-slate-medium">
-            Level {reputation.level} of 9
           </div>
         </div>
 
@@ -35,7 +42,7 @@ export default function ReputationGauge({ reputation }: ReputationGaugeProps) {
           <svg width={gaugeWidth} height={gaugeHeight}>
             {/* Gradient definition */}
             <defs>
-              <linearGradient id="reputationGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <linearGradient id={`reputationGradient-${category.key}`} x1="0%" y1="0%" x2="100%" y2="0%">
                 {REPUTATION_LEVELS.map((level, index) => (
                   <stop 
                     key={level.level}
@@ -49,12 +56,12 @@ export default function ReputationGauge({ reputation }: ReputationGaugeProps) {
             {/* Background gauge bar */}
             <rect
               x="10"
-              y="10"
+              y="5"
               width={gaugeWidth - 20}
-              height="20"
-              fill="url(#reputationGradient)"
-              rx="10"
-              ry="10"
+              height="15"
+              fill={`url(#reputationGradient-${category.key})`}
+              rx="7"
+              ry="7"
               className="drop-shadow-sm"
             />
 
@@ -63,25 +70,64 @@ export default function ReputationGauge({ reputation }: ReputationGaugeProps) {
               {/* Marker line */}
               <line
                 x1={markerPosition}
-                y1="5"
+                y1="2"
                 x2={markerPosition}
-                y2="35"
+                y2="23"
                 stroke="#000000"
-                strokeWidth="3"
+                strokeWidth="2"
                 className="drop-shadow-sm"
               />
               {/* Marker triangle */}
               <polygon
-                points={`${markerPosition - 4},5 ${markerPosition + 4},5 ${markerPosition},0`}
+                points={`${markerPosition - 3},2 ${markerPosition + 3},2 ${markerPosition},0`}
                 fill="#000000"
                 className="drop-shadow-sm"
               />
             </g>
           </svg>
         </div>
+      </div>
+    </div>
+  );
+}
 
-        {/* Scale labels */}
-        <div className="flex justify-between w-full max-w-xs text-xs text-slate-medium">
+export default function ReputationGauges({ reputations }: ReputationGaugesProps) {
+  // Filter out null reputations and show only those that exist
+  const availableReputations = REPUTATION_CATEGORIES.filter(category => {
+    const key = category.key as keyof PirateReputations;
+    return reputations[key] !== null;
+  });
+
+  if (availableReputations.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="bg-white rounded-lg p-4 mb-4">
+      <h3 className="text-lg font-semibold text-slate-dark mb-4 flex items-center">
+        <span className="text-ocean-teal mr-2">⭐</span>
+        Reputation Levels
+      </h3>
+      
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {availableReputations.map(category => {
+          const key = category.key as keyof PirateReputations;
+          const reputation = reputations[key];
+          
+          if (!reputation) return null;
+          
+          return (
+            <SingleReputationGauge
+              key={category.key}
+              reputation={reputation}
+              category={category}
+            />
+          );
+        })}
+      </div>
+      
+      <div className="mt-4 pt-3 border-t border-gray-200">
+        <div className="flex justify-between text-xs text-slate-medium">
           <span>Aspiring</span>
           <span>Established</span>
           <span>Illustrious</span>

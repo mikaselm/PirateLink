@@ -1,24 +1,39 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertPirateSearchSchema, pirateSearchFormSchema, REPUTATION_LEVELS, type PirateReputation } from "@shared/schema";
+import { insertPirateSearchSchema, pirateSearchFormSchema, REPUTATION_LEVELS, type PirateReputation, type PirateReputations } from "@shared/schema";
 import { z } from "zod";
 import * as cheerio from "cheerio";
 
-function extractReputationFromHtml(html: string): PirateReputation | null {
+function extractAllReputationsFromHtml(html: string): PirateReputations {
   const $ = cheerio.load(html);
   
-  // Look for reputation text in the HTML
-  const reputationText = $('body').text().toLowerCase();
-  
-  // Find which reputation level matches
-  for (const rep of REPUTATION_LEVELS) {
-    if (reputationText.includes(rep.name.toLowerCase())) {
-      return rep;
+  const reputations: PirateReputations = {
+    conqueror: null,
+    explorer: null,
+    patron: null,
+    magnate: null
+  };
+
+  // Find the reputation section
+  $('img[alt="Conqueror"], img[alt="Explorer"], img[alt="Patron"], img[alt="Magnate"]').each((_, element) => {
+    const alt = $(element).attr('alt')?.toLowerCase();
+    const reputationText = $(element).parent().parent().find('font').text().trim();
+    
+    // Find matching reputation level
+    const matchingLevel = REPUTATION_LEVELS.find(level => 
+      level.name.toLowerCase() === reputationText.toLowerCase()
+    );
+
+    if (matchingLevel && alt) {
+      if (alt === 'conqueror') reputations.conqueror = matchingLevel;
+      else if (alt === 'explorer') reputations.explorer = matchingLevel;
+      else if (alt === 'patron') reputations.patron = matchingLevel;
+      else if (alt === 'magnate') reputations.magnate = matchingLevel;
     }
-  }
-  
-  return null;
+  });
+
+  return reputations;
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -73,7 +88,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const html = await response.text();
       
       // Extract reputation data
-      const reputation = extractReputationFromHtml(html);
+      const reputations = extractAllReputationsFromHtml(html);
       
       // Return both the HTML content and the profile URL
       res.json({
@@ -81,7 +96,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         profileUrl: url,
         pirateName,
         ocean,
-        reputation
+        reputations
       });
     } catch (error) {
       console.error("Error fetching pirate profile:", error);

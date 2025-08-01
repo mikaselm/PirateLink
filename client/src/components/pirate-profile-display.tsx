@@ -2,15 +2,15 @@ import { useState, useEffect } from "react";
 import { UserCircle, X, RefreshCw, Share, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { PUZZLE_PIRATES_OCEANS, type PirateReputation } from "@shared/schema";
-import ReputationGauge from "@/components/reputation-gauge";
+import { PUZZLE_PIRATES_OCEANS, type PirateReputations } from "@shared/schema";
+import ReputationGauges from "@/components/reputation-gauge";
 
 interface PirateProfileData {
   html: string;
   profileUrl: string;
   pirateName: string;
   ocean: string;
-  reputation: PirateReputation | null;
+  reputations: PirateReputations | null;
 }
 
 interface PirateProfileDisplayProps {
@@ -93,9 +93,9 @@ export default function PirateProfileDisplay({ profileData, onClose }: PiratePro
 
       {/* Profile Content Area */}
       <div className="p-6">
-        {/* Reputation Gauge */}
-        {profileData.reputation && (
-          <ReputationGauge reputation={profileData.reputation} />
+        {/* Reputation Gauges */}
+        {profileData.reputations && (
+          <ReputationGauges reputations={profileData.reputations} />
         )}
 
         <div className="mb-4">
