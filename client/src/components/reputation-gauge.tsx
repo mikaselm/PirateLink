@@ -10,87 +10,93 @@ interface SingleReputationGaugeProps {
 }
 
 function SingleReputationGauge({ reputation, category }: SingleReputationGaugeProps) {
-  const gaugeWidth = 160;
-  const gaugeHeight = 20;
-  const markerPosition = ((reputation.level - 1) / 8) * (gaugeWidth - 12) + 6;
+  const size = 80;
+  const strokeWidth = 8;
+  const radius = (size - strokeWidth) / 2;
+  const circumference = radius * Math.PI; // Half circle
+  const center = size / 2;
+  
+  // Calculate the angle for the needle (0 to 180 degrees)
+  const angle = ((reputation.level - 1) / 8) * 180;
+  const needleAngle = (angle - 90) * (Math.PI / 180); // Convert to radians and adjust for SVG coordinates
+  
+  const needleLength = radius - 5;
+  const needleX = center + needleLength * Math.cos(needleAngle);
+  const needleY = center + needleLength * Math.sin(needleAngle);
 
   return (
-    <div className="bg-slate-light rounded-md p-2 mb-2">
-      <div className="flex items-center justify-between mb-1">
-        <h4 className="text-xs font-medium text-slate-dark flex items-center">
-          <span className="mr-1 text-sm">{category.icon}</span>
-          {category.label}
-        </h4>
-        <div className="text-xs text-slate-medium">
-          {reputation.level}/9
-        </div>
+    <div className="bg-slate-light rounded-md p-2 text-center">
+      <div className="flex items-center justify-center mb-1">
+        <span className="mr-1 text-sm">{category.icon}</span>
+        <h4 className="text-xs font-medium text-slate-dark">{category.label}</h4>
       </div>
       
-      <div className="flex flex-col space-y-1">
-        {/* Reputation Level Text */}
-        <div className="flex justify-between items-center">
-          <div 
-            className="text-xs font-bold"
-            style={{ color: reputation.color }}
-          >
-            {reputation.name}
-          </div>
+      <div className="relative flex justify-center">
+        <svg width={size} height={size/2 + 10} className="overflow-visible">
+          {/* Background semicircle segments */}
+          {REPUTATION_LEVELS.map((level, index) => {
+            const startAngle = (index / REPUTATION_LEVELS.length) * 180;
+            const endAngle = ((index + 1) / REPUTATION_LEVELS.length) * 180;
+            
+            const startAngleRad = (startAngle - 90) * (Math.PI / 180);
+            const endAngleRad = (endAngle - 90) * (Math.PI / 180);
+            
+            const x1 = center + radius * Math.cos(startAngleRad);
+            const y1 = center + radius * Math.sin(startAngleRad);
+            const x2 = center + radius * Math.cos(endAngleRad);
+            const y2 = center + radius * Math.sin(endAngleRad);
+            
+            const largeArcFlag = endAngle - startAngle > 180 ? 1 : 0;
+            
+            return (
+              <path
+                key={level.level}
+                d={`M ${center} ${center} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`}
+                fill={level.color}
+                className="drop-shadow-sm"
+              />
+            );
+          })}
+          
+          {/* Center dot */}
+          <circle
+            cx={center}
+            cy={center}
+            r="3"
+            fill="#1f2937"
+          />
+          
+          {/* Needle */}
+          <line
+            x1={center}
+            y1={center}
+            x2={needleX}
+            y2={needleY}
+            stroke="#1f2937"
+            strokeWidth="2"
+            strokeLinecap="round"
+            className="drop-shadow-sm"
+          />
+          
+          {/* Needle tip circle */}
+          <circle
+            cx={center}
+            cy={center}
+            r="2"
+            fill="#1f2937"
+          />
+        </svg>
+      </div>
+      
+      <div className="mt-1">
+        <div 
+          className="text-xs font-bold"
+          style={{ color: reputation.color }}
+        >
+          {reputation.name}
         </div>
-
-        {/* Gauge */}
-        <div className="relative">
-          <svg width={gaugeWidth} height={gaugeHeight}>
-            {/* Discrete color segments */}
-            {REPUTATION_LEVELS.map((level, index) => {
-              const segmentWidth = (gaugeWidth - 12) / REPUTATION_LEVELS.length;
-              const x = 6 + (index * segmentWidth);
-              
-              return (
-                <rect
-                  key={level.level}
-                  x={x}
-                  y="3"
-                  width={segmentWidth}
-                  height="10"
-                  fill={level.color}
-                  className="drop-shadow-sm"
-                />
-              );
-            })}
-
-            {/* Rounded corners overlay */}
-            <rect
-              x="6"
-              y="3"
-              width={gaugeWidth - 12}
-              height="10"
-              fill="none"
-              stroke="#e2e8f0"
-              strokeWidth="0.5"
-              rx="5"
-              ry="5"
-            />
-
-            {/* Marker */}
-            <g>
-              {/* Marker line */}
-              <line
-                x1={markerPosition}
-                y1="1"
-                x2={markerPosition}
-                y2="16"
-                stroke="#000000"
-                strokeWidth="1.5"
-                className="drop-shadow-sm"
-              />
-              {/* Marker triangle */}
-              <polygon
-                points={`${markerPosition - 2},1 ${markerPosition + 2},1 ${markerPosition},0`}
-                fill="#000000"
-                className="drop-shadow-sm"
-              />
-            </g>
-          </svg>
+        <div className="text-xs text-slate-medium">
+          {reputation.level}/9
         </div>
       </div>
     </div>
@@ -110,12 +116,12 @@ export default function ReputationGauges({ reputations }: ReputationGaugesProps)
 
   return (
     <div className="bg-white rounded-lg p-3 mb-3">
-      <h3 className="text-sm font-semibold text-slate-dark mb-2 flex items-center">
+      <h3 className="text-sm font-semibold text-slate-dark mb-3 flex items-center">
         <span className="text-ocean-teal mr-1 text-lg">⭐</span>
         Reputation
       </h3>
       
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-3">
         {availableReputations.map(category => {
           const key = category.key as keyof PirateReputations;
           const reputation = reputations[key];
@@ -130,14 +136,6 @@ export default function ReputationGauges({ reputations }: ReputationGaugesProps)
             />
           );
         })}
-      </div>
-      
-      <div className="mt-2 pt-2 border-t border-gray-200">
-        <div className="flex justify-between text-xs text-slate-medium">
-          <span>Aspiring</span>
-          <span>Established</span>
-          <span>Illustrious</span>
-        </div>
       </div>
     </div>
   );

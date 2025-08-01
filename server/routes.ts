@@ -15,16 +15,12 @@ function extractAllReputationsFromHtml(html: string): PirateReputations {
     magnate: null
   };
 
-  console.log("Searching for reputation images...");
-
   // Find the reputation section
   $('img[alt="Conqueror"], img[alt="Explorer"], img[alt="Patron"], img[alt="Magnate"]').each((_, element) => {
     const alt = $(element).attr('alt')?.toLowerCase();
-    console.log(`Found reputation image with alt: ${alt}`);
     
     // Get the reputation text from the adjacent cell
     const reputationText = $(element).closest('tr').find('font').last().text().trim();
-    console.log(`Reputation text for ${alt}: "${reputationText}"`);
     
     // Find matching reputation level
     const matchingLevel = REPUTATION_LEVELS.find(level => 
@@ -32,15 +28,12 @@ function extractAllReputationsFromHtml(html: string): PirateReputations {
     );
 
     if (matchingLevel && alt) {
-      console.log(`Matched ${alt}: ${matchingLevel.name}`);
       if (alt === 'conqueror') reputations.conqueror = matchingLevel;
       else if (alt === 'explorer') reputations.explorer = matchingLevel;
       else if (alt === 'patron') reputations.patron = matchingLevel;
       else if (alt === 'magnate') reputations.magnate = matchingLevel;
     }
   });
-
-  console.log("Final reputations:", reputations);
   return reputations;
 }
 
