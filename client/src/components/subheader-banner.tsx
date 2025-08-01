@@ -13,7 +13,7 @@ export default function SubHeaderBanner({ title }: SubHeaderBannerProps) {
         backgroundRepeat: 'no-repeat'
       }}
     >
-      <h2 className="font-fell-sc text-xl font-bold tracking-wider absolute inset-0 flex items-center justify-center" style={{ color: '#2c1810' }}>
+      <h2 className="font-fell-sc text-xl font-bold tracking-wider absolute inset-0 flex items-center justify-center" style={{ color: '#2c1810', transform: 'translateY(10px)' }}>
         {title.toUpperCase()}
       </h2>
     </div>
