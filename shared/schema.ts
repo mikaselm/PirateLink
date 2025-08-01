@@ -74,20 +74,19 @@ export const STANDING_LEVELS = [
 
 export const EXPERIENCE_LEVELS = [
   { level: 1, name: "Novice", color: "#D16B6B" },
-  { level: 2, name: "Apprentice", color: "#D67F71" },
-  { level: 3, name: "Neophyte", color: "#DA9477" },
+  { level: 2, name: "Neophyte", color: "#D67F71" },
+  { level: 3, name: "Apprentice", color: "#DA9477" },
   { level: 4, name: "Narrow", color: "#DDA87D" },
-  { level: 5, name: "Solid", color: "#E0BC83" },
-  { level: 6, name: "Broad", color: "#DFE786" },
-  { level: 7, name: "Skilled", color: "#C5E3A0" },
-  { level: 8, name: "Adept", color: "#ACDABC" },
-  { level: 9, name: "Expert", color: "#93D4D7" },
-  { level: 10, name: "Sublime", color: "#7BC6E0" },
-  { level: 11, name: "Prodigious", color: "#6BB8EA" },
-  { level: 12, name: "Incredible", color: "#5AAAF3" },
-  { level: 13, name: "Ultimate", color: "#5F9CFB" },
-  { level: 14, name: "Legendary", color: "#4A8CEB" },
-  { level: 15, name: "Weighty", color: "#3A7BD5" },
+  { level: 5, name: "Broad", color: "#E0BC83" },
+  { level: 6, name: "Solid", color: "#DFE786" },
+  { level: 7, name: "Weighty", color: "#C5E3A0" },
+  { level: 8, name: "Expert", color: "#ACDABC" },
+  { level: 9, name: "Paragon", color: "#93D4D7" },
+  { level: 10, name: "Illustrious", color: "#7BC6E0" },
+  { level: 11, name: "Sublime", color: "#6BB8EA" },
+  { level: 12, name: "Revered", color: "#5AAAF3" },
+  { level: 13, name: "Exalted", color: "#5F9CFB" },
+  { level: 14, name: "Transcendent", color: "#3A7BD5" },
 ];
 
 export interface PirateReputation {
