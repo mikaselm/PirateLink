@@ -102,10 +102,14 @@ export interface PirateSkill {
   experience: PirateReputation | null;
 }
 
+export interface PirateSkillCategory {
+  [skillName: string]: PirateSkill;
+}
+
 export interface PirateSkills {
-  piracy: PirateSkill | null;
-  carousing: PirateSkill | null;
-  crafting: PirateSkill | null;
+  piracy: PirateSkillCategory;
+  carousing: PirateSkillCategory;
+  crafting: PirateSkillCategory;
 }
 
 export const REPUTATION_CATEGORIES = [

@@ -41,9 +41,9 @@ function extractAllSkillsFromHtml(html: string): PirateSkills {
   const $ = cheerio.load(html);
   
   const skills: PirateSkills = {
-    piracy: null,
-    carousing: null,
-    crafting: null
+    piracy: {},
+    carousing: {},
+    crafting: {}
   };
 
   // Look for skill headers
@@ -57,7 +57,7 @@ function extractAllSkillsFromHtml(html: string): PirateSkills {
       else if (text.match(/carousing/i)) skillCategory = 'carousing';
       else if (text.match(/crafting/i)) skillCategory = 'crafting';
       
-      if (skillCategory && !skills[skillCategory as keyof PirateSkills]) {
+      if (skillCategory && Object.keys(skills[skillCategory as keyof PirateSkills]).length === 0) {
         console.log(`Processing ${skillCategory} skills...`);
         
         // Look for skill data in the same row or nearby rows
@@ -65,17 +65,19 @@ function extractAllSkillsFromHtml(html: string): PirateSkills {
         const nextRows = parentRow.nextAll('tr').slice(0, 15);
         const allRows = parentRow.add(nextRows);
         
-        let bestStanding: PirateReputation | null = null;
-        let bestExperience: PirateReputation | null = null;
-        
         allRows.each((_, row) => {
           const rowText = $(row).text();
           
-          // Look for Experience/Standing format like "Solid/Ultimate"
-          const experienceStandingMatch = rowText.match(/(\w+)\/(\w+(?:-\w+)?)/g);
-          if (experienceStandingMatch) {
-            experienceStandingMatch.forEach(match => {
-              const [experienceName, standingName] = match.split('/');
+          // Look for individual skill lines with Experience/Standing format
+          const skillLines = rowText.split('\n').filter(line => line.trim());
+          
+          skillLines.forEach(line => {
+            const trimmedLine = line.trim();
+            
+            // Look for Experience/Standing format like "Solid/Ultimate"
+            const experienceStandingMatch = trimmedLine.match(/(\w+)\/(\w+(?:-\w+)?)/);
+            if (experienceStandingMatch) {
+              const [, experienceName, standingName] = experienceStandingMatch;
               
               // Find matching experience level
               const matchingExperience = EXPERIENCE_LEVELS.find(level => 
@@ -87,32 +89,30 @@ function extractAllSkillsFromHtml(html: string): PirateSkills {
                 level.name.toLowerCase() === standingName.toLowerCase()
               );
               
-              // Keep the highest level found
-              if (matchingStanding && (!bestStanding || matchingStanding.level > bestStanding.level)) {
-                bestStanding = matchingStanding;
-                console.log(`Found ${skillCategory} standing: ${standingName} (level ${matchingStanding.level})`);
+              if (matchingExperience || matchingStanding) {
+                // Generate a skill name based on the experience/standing combination
+                const skillName = `${experienceName}/${standingName}`;
+                
+                skills[skillCategory as keyof PirateSkills][skillName] = {
+                  standing: matchingStanding || null,
+                  experience: matchingExperience || null
+                };
+                
+                console.log(`Found ${skillCategory} skill: ${skillName}`, {
+                  experience: matchingExperience?.name,
+                  standing: matchingStanding?.name
+                });
               }
-              
-              if (matchingExperience && (!bestExperience || matchingExperience.level > bestExperience.level)) {
-                bestExperience = matchingExperience;
-                console.log(`Found ${skillCategory} experience: ${experienceName} (level ${matchingExperience.level})`);
-              }
-            });
-          }
+            }
+          });
         });
         
-        if (bestStanding || bestExperience) {
-          skills[skillCategory as keyof PirateSkills] = { 
-            standing: bestStanding, 
-            experience: bestExperience 
-          };
-          console.log(`Set ${skillCategory} skills:`, { standing: bestStanding, experience: bestExperience });
-        }
+        console.log(`Total ${skillCategory} skills found:`, Object.keys(skills[skillCategory as keyof PirateSkills]).length);
       }
     }
   });
 
-  console.log("Final extracted skills:", skills);
+  console.log("Final extracted skills:", JSON.stringify(skills, null, 2));
   return skills;
 }
 
