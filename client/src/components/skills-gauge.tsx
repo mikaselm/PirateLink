@@ -208,24 +208,30 @@ function SingleSkillGauge({ skillCategory, category }: SingleSkillGaugeProps) {
       
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {skillEntries.map(([skillName, skill], index) => {
-          // Define skill names based on category and position
-          const getSkillDisplayName = (category: string, index: number) => {
-            const skillNames = {
-              piracy: ['Sailing', 'Rigging', 'Carpentry', 'Patching', 'Bilging', 'Gunning', 'Treasure Haul', 'Duty Nav', 'Battle Nav', 'Sword Fighting', 'Rumble'],
-              carousing: ['Drinking', 'Spades', 'Hearts', 'Treasure Drop', 'Poker'],
-              crafting: ['Distilling', 'Alchemistry', 'Shipwrightery', 'Black Smithing', 'Foraging', 'Weaving']
-            };
-            return skillNames[category as keyof typeof skillNames]?.[index] || skillName.split('/')[0];
+          // Define skill names based on the expected skill sets
+          const skillDisplayNames = {
+            piracy: ['Sailing', 'Rigging', 'Carpentry', 'Patching', 'Bilging', 'Gunning', 'Treasure Haul', 'Duty Nav', 'Battle Nav', 'Sword Fighting', 'Rumble'],
+            carousing: ['Drinking', 'Spades', 'Hearts', 'Treasure Drop', 'Poker'],
+            crafting: ['Distilling', 'Alchemistry', 'Shipwrightery', 'Black Smithing', 'Foraging', 'Weaving']
           };
+          
+          const categorySkills = skillDisplayNames[category.key as keyof typeof skillDisplayNames] || [];
+          
+          // Only show skills up to the expected count for each category
+          if (index >= categorySkills.length) {
+            return null;
+          }
+          
+          const skillDisplayName = categorySkills[index];
           
           return (
             <IndividualSkillGauge
               key={skillName}
-              skillName={getSkillDisplayName(category.key, index)}
+              skillName={skillDisplayName}
               skill={skill}
             />
           );
-        })}
+        }).filter(Boolean)}
       </div>
     </div>
   );
