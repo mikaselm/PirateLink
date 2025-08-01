@@ -46,69 +46,62 @@ function extractAllSkillsFromHtml(html: string): PirateSkills {
     crafting: {}
   };
 
-  // Look for skill headers
-  $('td, th, font').each((_, element) => {
-    const text = $(element).text().trim();
+  // Define the exact skill names in their expected order based on Puzzle Pirates structure
+  const skillNamesByCategory = {
+    piracy: ['Sailing', 'Rigging', 'Carpentry', 'Patching', 'Bilging', 'Gunning', 'Treasure Haul', 'Duty Nav', 'Battle Nav', 'Sword Fighting', 'Rumble'],
+    carousing: ['Drinking', 'Hearts', 'Spades', 'Poker', 'Treasure Drop'],
+    crafting: ['Distilling', 'Alchemistry', 'Shipwrightery', 'Black Smithing', 'Foraging', 'Weaving']
+  };
+
+  // Look for the complete text content and extract all experience/standing combinations
+  const bodyText = $('body').text();
+  
+  // Find all Experience/Standing format matches like "Weighty/Ultimate", "Solid/Ultimate", etc.
+  const experienceStandingMatches = bodyText.match(/(\w+(?:-\w+)?)\/(\w+(?:-\w+)?)/g) || [];
+  
+  console.log("Found Experience/Standing combinations:", experienceStandingMatches);
+
+  // Process each match
+  let skillIndex = 0;
+  experienceStandingMatches.forEach((match) => {
+    const [experienceName, standingName] = match.split('/');
     
-    // Check for skill category headers
-    if (text.match(/piracy skills/i) || text.match(/carousing skills/i) || text.match(/crafting skills/i)) {
-      let skillCategory: string | null = null;
-      if (text.match(/piracy/i)) skillCategory = 'piracy';
-      else if (text.match(/carousing/i)) skillCategory = 'carousing';
-      else if (text.match(/crafting/i)) skillCategory = 'crafting';
+    // Find matching experience level
+    const matchingExperience = EXPERIENCE_LEVELS.find(level => 
+      level.name.toLowerCase().replace(/[\s-]/g, '') === experienceName.toLowerCase().replace(/[\s-]/g, '')
+    );
+    
+    // Find matching standing level
+    const matchingStanding = STANDING_LEVELS.find(level => 
+      level.name.toLowerCase().replace(/[\s-]/g, '') === standingName.toLowerCase().replace(/[\s-]/g, '')
+    );
+    
+    if (matchingExperience && matchingStanding) {
+      console.log(`Processing valid match ${skillIndex + 1}: ${match} -> Experience: ${matchingExperience.name}, Standing: ${matchingStanding.name}`);
       
-      if (skillCategory && Object.keys(skills[skillCategory as keyof PirateSkills]).length === 0) {
-        console.log(`Processing ${skillCategory} skills...`);
-        
-        // Look for skill data in the same row or nearby rows
-        const parentRow = $(element).closest('tr');
-        const nextRows = parentRow.nextAll('tr').slice(0, 15);
-        const allRows = parentRow.add(nextRows);
-        
-        allRows.each((_, row) => {
-          const rowText = $(row).text();
-          
-          // Look for individual skill lines with Experience/Standing format
-          const skillLines = rowText.split('\n').filter(line => line.trim());
-          
-          skillLines.forEach(line => {
-            const trimmedLine = line.trim();
-            
-            // Look for Experience/Standing format like "Solid/Ultimate"
-            const experienceStandingMatch = trimmedLine.match(/(\w+)\/(\w+(?:-\w+)?)/);
-            if (experienceStandingMatch) {
-              const [, experienceName, standingName] = experienceStandingMatch;
-              
-              // Find matching experience level
-              const matchingExperience = EXPERIENCE_LEVELS.find(level => 
-                level.name.toLowerCase() === experienceName.toLowerCase()
-              );
-              
-              // Find matching standing level
-              const matchingStanding = STANDING_LEVELS.find(level => 
-                level.name.toLowerCase() === standingName.toLowerCase()
-              );
-              
-              if (matchingExperience || matchingStanding) {
-                // Generate a skill name based on the experience/standing combination
-                const skillName = `${experienceName}/${standingName}`;
-                
-                skills[skillCategory as keyof PirateSkills][skillName] = {
-                  standing: matchingStanding || null,
-                  experience: matchingExperience || null
-                };
-                
-                console.log(`Found ${skillCategory} skill: ${skillName}`, {
-                  experience: matchingExperience?.name,
-                  standing: matchingStanding?.name
-                });
-              }
-            }
-          });
-        });
-        
-        console.log(`Total ${skillCategory} skills found:`, Object.keys(skills[skillCategory as keyof PirateSkills]).length);
+      // Determine which category this skill belongs to based on its position
+      let skillCategory: keyof PirateSkills;
+      let skillName: string;
+      
+      if (skillIndex < skillNamesByCategory.piracy.length) {
+        skillCategory = 'piracy';
+        skillName = skillNamesByCategory.piracy[skillIndex];
+      } else if (skillIndex < skillNamesByCategory.piracy.length + skillNamesByCategory.carousing.length) {
+        skillCategory = 'carousing';
+        skillName = skillNamesByCategory.carousing[skillIndex - skillNamesByCategory.piracy.length];
+      } else {
+        skillCategory = 'crafting';
+        skillName = skillNamesByCategory.crafting[skillIndex - skillNamesByCategory.piracy.length - skillNamesByCategory.carousing.length];
       }
+      
+      // Use the skill name as the key
+      skills[skillCategory][skillName] = {
+        standing: matchingStanding,
+        experience: matchingExperience
+      };
+      
+      console.log(`✓ Added ${skillCategory} skill: ${skillName} (${match})`);
+      skillIndex++;
     }
   });
 

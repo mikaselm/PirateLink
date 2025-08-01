@@ -87,6 +87,7 @@ export const EXPERIENCE_LEVELS = [
   { level: 12, name: "Incredible", color: "#5AAAF3" },
   { level: 13, name: "Ultimate", color: "#5F9CFB" },
   { level: 14, name: "Legendary", color: "#4A8CEB" },
+  { level: 15, name: "Weighty", color: "#3A7BD5" },
 ];
 
 export interface PirateReputation {
