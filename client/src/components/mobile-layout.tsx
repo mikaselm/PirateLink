@@ -21,47 +21,53 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
       backgroundRepeat: 'no-repeat',
       backgroundAttachment: 'fixed'
     }}>
-      {/* Top Header with Settings */}
-      <header className="bg-ocean-deep text-white shadow-lg relative">
-        <div className="max-w-6xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <span className="text-2xl">⚓</span>
-              <h1 className="text-xl font-bold">Puzzle Pirates Companion</h1>
+      {/* Floating Settings Button */}
+      <div className="fixed top-4 right-4 z-50">
+        <Sheet open={settingsOpen} onOpenChange={setSettingsOpen}>
+          <SheetTrigger asChild>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="bg-transparent hover:bg-black/10 p-2 rounded-full"
+              style={{ 
+                backgroundImage: `url('/attached_assets/settings Gear_1754081683034.png')`,
+                backgroundSize: '32px 32px',
+                backgroundRepeat: 'no-repeat',
+                backgroundPosition: 'center',
+                width: '48px',
+                height: '48px'
+              }}
+            >
+              <span className="sr-only">Settings</span>
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="right" className="content-overlay">
+            <SheetHeader>
+              <SheetTitle className="flex items-center space-x-2">
+                <div 
+                  className="w-5 h-5"
+                  style={{ 
+                    backgroundImage: `url('/attached_assets/settings Gear_1754081683034.png')`,
+                    backgroundSize: 'contain',
+                    backgroundRepeat: 'no-repeat',
+                    backgroundPosition: 'center'
+                  }}
+                />
+                <span>Settings</span>
+              </SheetTitle>
+              <SheetDescription>
+                Configure your default pirate settings
+              </SheetDescription>
+            </SheetHeader>
+            <div className="mt-6">
+              <SettingsContent onClose={() => setSettingsOpen(false)} />
             </div>
-            
-            {/* Settings Button */}
-            <Sheet open={settingsOpen} onOpenChange={setSettingsOpen}>
-              <SheetTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="text-white hover:bg-ocean-teal"
-                >
-                  <Settings size={20} />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="content-overlay">
-                <SheetHeader>
-                  <SheetTitle className="flex items-center space-x-2">
-                    <Settings className="text-ocean-teal" size={20} />
-                    <span>Settings</span>
-                  </SheetTitle>
-                  <SheetDescription>
-                    Configure your default pirate settings
-                  </SheetDescription>
-                </SheetHeader>
-                <div className="mt-6">
-                  <SettingsContent onClose={() => setSettingsOpen(false)} />
-                </div>
-              </SheetContent>
-            </Sheet>
-          </div>
-        </div>
-      </header>
+          </SheetContent>
+        </Sheet>
+      </div>
 
       {/* Main Content */}
-      <main className="container mx-auto px-4 py-6 pb-20">
+      <main className="container mx-auto px-4 py-4 pb-20">
         {children}
       </main>
 

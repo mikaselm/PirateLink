@@ -5,6 +5,13 @@ export default {
   content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      fontFamily: {
+        'pirate': ['Pirata One', 'cursive'],
+        'creepy': ['Creepster', 'cursive'],
+        'jolly': ['Jolly Lodger', 'cursive'],
+        'ancient': ['Uncial Antiqua', 'serif'],
+        'elegant': ['Cinzel', 'serif'],
+      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
