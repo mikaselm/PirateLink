@@ -108,9 +108,7 @@ function SingleReputationGauge({ reputation, category }: SingleReputationGaugePr
         >
           {reputation.name}
         </div>
-        <div className="text-xs text-slate-medium">
-          {reputation.level}/9
-        </div>
+
       </div>
     </div>
   );

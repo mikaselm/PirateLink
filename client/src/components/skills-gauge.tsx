@@ -143,7 +143,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
       </div>
       
       {/* Experience bar - matching gauge width */}
-      {skill.experience && (
+      {skill.experience ? (
         <div className="mt-1 mb-2" style={{ width: `${size}px`, margin: '0 auto' }}>
           <div className="relative h-2 bg-gray-200 rounded-full overflow-hidden">
             {/* Gradient background */}
@@ -166,7 +166,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
               className="absolute top-0 w-0.5 h-full"
               style={{ 
                 left: `${experienceProgress * 100}%`,
-                backgroundColor: '#8B8B7A'
+                backgroundColor: '#1f2937'
               }}
             />
           </div>
@@ -174,7 +174,13 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             className="text-xs font-medium mt-1"
             style={{ color: getExperienceColor(experienceProgress) }}
           >
-{skill.experience.name}
+            {skill.experience.name}
+          </div>
+        </div>
+      ) : (
+        <div className="mt-1 mb-2 text-center">
+          <div className="text-xs text-slate-medium">
+            No experience data
           </div>
         </div>
       )}
