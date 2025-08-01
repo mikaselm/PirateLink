@@ -1,40 +1,26 @@
 import PirateSearchForm from "@/components/pirate-search-form";
 import PirateProfileDisplay from "@/components/pirate-profile-display";
 import RecentSearches from "@/components/recent-searches";
-import { useState } from "react";
-import { type PirateReputations, type PirateSkills } from "@shared/schema";
-
-interface PirateProfileData {
-  html: string;
-  profileUrl: string;
-  pirateName: string;
-  ocean: string;
-  reputations: PirateReputations | null;
-  skills: PirateSkills | null;
-}
+import { usePirate } from "@/context/pirate-context";
 
 export default function Home() {
-  const [profileData, setProfileData] = useState<PirateProfileData | null>(null);
-
-  const handleProfileFound = (data: PirateProfileData) => {
-    setProfileData(data);
-  };
+  const { currentPirate, setCurrentPirate } = usePirate();
 
   const handleSearchSelect = (pirateName: string, ocean: string) => {
     console.log("Recent search selected:", pirateName, ocean);
   };
 
   const handleCloseProfile = () => {
-    setProfileData(null);
+    setCurrentPirate(null);
   };
 
   return (
     <div className="space-y-6">
-      <PirateSearchForm onProfileFound={handleProfileFound} />
+      <PirateSearchForm onProfileFound={setCurrentPirate} />
       
-      {profileData && (
+      {currentPirate && (
         <PirateProfileDisplay 
-          profileData={profileData}
+          profileData={currentPirate}
           onClose={handleCloseProfile}
         />
       )}

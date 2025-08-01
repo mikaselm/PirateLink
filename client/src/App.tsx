@@ -1,42 +1,36 @@
-import { Switch, Route } from "wouter";
+import { useState } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { PirateProvider } from "@/context/pirate-context";
+import MobileLayout from "@/components/mobile-layout";
 import Home from "@/pages/home";
-import SettingsPage from "@/pages/settings";
 import TrophiesPage from "@/pages/trophies";
-import NotFound from "@/pages/not-found";
-import Navigation from "./components/navigation";
-
-function Router() {
-  return (
-    <div className="min-h-screen relative" style={{
-      backgroundImage: `url('/attached_assets/image_1754021380019.png')`,
-      backgroundSize: 'cover',
-      backgroundPosition: 'center',
-      backgroundRepeat: 'no-repeat',
-      backgroundAttachment: 'fixed'
-    }}>
-      <Navigation />
-      <main className="container mx-auto px-4 py-8">
-        <Switch>
-          <Route path="/" component={Home} />
-          <Route path="/settings" component={SettingsPage} />
-          <Route path="/trophies" component={TrophiesPage} />
-          <Route component={NotFound} />
-        </Switch>
-      </main>
-    </div>
-  );
-}
 
 function App() {
+  const [activeTab, setActiveTab] = useState<'home' | 'trophies'>('home');
+
+  const renderCurrentTab = () => {
+    switch (activeTab) {
+      case 'home':
+        return <Home />;
+      case 'trophies':
+        return <TrophiesPage />;
+      default:
+        return <Home />;
+    }
+  };
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <Router />
+        <PirateProvider>
+          <Toaster />
+          <MobileLayout activeTab={activeTab} onTabChange={setActiveTab}>
+            {renderCurrentTab()}
+          </MobileLayout>
+        </PirateProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );

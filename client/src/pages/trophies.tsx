@@ -1,24 +1,25 @@
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Trophy, Search, User, Anchor, Award, Medal, Crown } from "lucide-react";
+import { Trophy, Search, Award, Medal, Crown, RefreshCw } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { PUZZLE_PIRATES_OCEANS } from "@shared/schema";
+import { usePirate } from "@/context/pirate-context";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function TrophiesPage() {
   const { toast } = useToast();
-  const [pirateName, setPirateName] = useState("");
-  const [ocean, setOcean] = useState("emerald");
+  const { currentPirate, defaultPirateName, defaultOcean } = usePirate();
   const [isLoading, setIsLoading] = useState(false);
   const [trophies, setTrophies] = useState<any[]>([]);
 
   const searchTrophies = async () => {
+    const pirateName = currentPirate?.pirateName || defaultPirateName;
+    const ocean = currentPirate?.ocean || defaultOcean;
+
     if (!pirateName.trim()) {
       toast({
         title: "Error",
-        description: "Please enter a pirate name",
+        description: "No pirate selected. Please search for a pirate first or set a default in settings.",
         variant: "destructive",
       });
       return;
@@ -33,7 +34,7 @@ export default function TrophiesPage() {
         description: "Trophy parsing functionality will be added soon!",
       });
       
-      // Placeholder trophy data
+      // Placeholder trophy data based on current pirate
       setTrophies([
         {
           name: "Bilge Rat",
@@ -86,59 +87,49 @@ export default function TrophiesPage() {
     }
   };
 
+  const displayPirateName = currentPirate?.pirateName || defaultPirateName;
+  const displayOcean = currentPirate?.ocean || defaultOcean;
+
   return (
     <div className="space-y-6">
-      {/* Search Section */}
+      {/* Current Pirate Info */}
       <div className="content-overlay rounded-xl shadow-lg p-6">
-        <div className="flex items-center space-x-2 mb-6">
-          <Trophy className="text-ocean-teal text-xl" />
-          <h1 className="text-2xl font-bold text-slate-dark">Pirate Trophies</h1>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-          <div>
-            <label className="block text-sm font-medium text-slate-dark mb-2">
-              <User className="inline text-ocean-teal mr-1" size={16} />
-              Pirate Name
-            </label>
-            <Input
-              placeholder="Enter pirate name"
-              value={pirateName}
-              onChange={(e) => setPirateName(e.target.value)}
-              className="focus:ring-ocean-teal focus:border-ocean-teal"
-            />
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center space-x-2">
+            <Trophy className="text-ocean-teal text-xl" />
+            <h1 className="text-2xl font-bold text-slate-dark">Pirate Trophies</h1>
           </div>
           
-          <div>
-            <label className="block text-sm font-medium text-slate-dark mb-2">
-              <Anchor className="inline text-ocean-teal mr-1" size={16} />
-              Ocean
-            </label>
-            <Select value={ocean} onValueChange={setOcean}>
-              <SelectTrigger className="focus:ring-ocean-teal focus:border-ocean-teal">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {PUZZLE_PIRATES_OCEANS.map((oceanOption) => (
-                  <SelectItem key={oceanOption.value} value={oceanOption.value}>
-                    {oceanOption.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="flex items-end">
-            <Button 
-              onClick={searchTrophies}
-              disabled={isLoading}
-              className="w-full bg-ocean-teal hover:bg-ocean-deep text-white"
-            >
+          <Button 
+            onClick={searchTrophies}
+            disabled={isLoading || !displayPirateName}
+            className="bg-ocean-teal hover:bg-ocean-deep text-white"
+          >
+            {isLoading ? (
+              <RefreshCw className="mr-2 animate-spin" size={16} />
+            ) : (
               <Search className="mr-2" size={16} />
-              {isLoading ? "Searching..." : "Search Trophies"}
-            </Button>
-          </div>
+            )}
+            {isLoading ? "Loading..." : "Load Trophies"}
+          </Button>
         </div>
+
+        {displayPirateName ? (
+          <div className="bg-slate-light/50 rounded-lg p-4">
+            <p className="text-slate-dark">
+              <span className="font-semibold">Current Pirate:</span> {displayPirateName}
+            </p>
+            <p className="text-slate-medium text-sm">
+              Ocean: {displayOcean.charAt(0).toUpperCase() + displayOcean.slice(1)}
+            </p>
+          </div>
+        ) : (
+          <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
+            <p className="text-amber-800 text-sm">
+              No pirate selected. Go to Home to search for a pirate or set a default in Settings.
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Trophies Display */}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { usePirate } from "@/context/pirate-context";
 import { type PirateSearchForm, pirateSearchFormSchema, PUZZLE_PIRATES_OCEANS, type PirateReputations, type PirateSkills } from "@shared/schema";
 
 interface PirateProfileData {
@@ -43,14 +44,23 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
   const [showUrl, setShowUrl] = useState(false);
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const { defaultPirateName, defaultOcean } = usePirate();
 
   const form = useForm<PirateSearchForm>({
     resolver: zodResolver(pirateSearchFormSchema),
     defaultValues: {
-      pirateName: localStorage.getItem("defaultPirateName") || "Mikassa",
-      ocean: localStorage.getItem("defaultOcean") || "emerald",
+      pirateName: defaultPirateName,
+      ocean: defaultOcean,
     },
   });
+
+  // Update form when defaults change
+  useEffect(() => {
+    form.reset({
+      pirateName: defaultPirateName,
+      ocean: defaultOcean,
+    });
+  }, [defaultPirateName, defaultOcean, form]);
 
   const generateUrlMutation = useMutation({
     mutationFn: async (data: PirateSearchForm) => {
