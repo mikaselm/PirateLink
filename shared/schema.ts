@@ -49,15 +49,15 @@ export const PUZZLE_PIRATES_OCEANS = [
 ];
 
 export const REPUTATION_LEVELS = [
-  { level: 1, name: "Aspiring", color: "#cc0000" },
-  { level: 2, name: "Obscure", color: "#cc3300" },
-  { level: 3, name: "Rumored", color: "#cc6600" },
-  { level: 4, name: "Noted", color: "#cc9900" },
-  { level: 5, name: "Established", color: "#cccc00" },
-  { level: 6, name: "Renowned", color: "#66cc00" },
-  { level: 7, name: "Celebrated", color: "#33cc00" },
-  { level: 8, name: "Eminent", color: "#00cc66" },
-  { level: 9, name: "Illustrious", color: "#0066cc" },
+  { level: 1, name: "Aspiring", color: "#d16b6b" },
+  { level: 2, name: "Obscure", color: "#de7f66" },
+  { level: 3, name: "Rumored", color: "#e69664" },
+  { level: 4, name: "Noted", color: "#e9ae67" },
+  { level: 5, name: "Established", color: "#e8c66f" },
+  { level: 6, name: "Renowned", color: "#cad273" },
+  { level: 7, name: "Celebrated", color: "#a7dc85" },
+  { level: 8, name: "Eminent", color: "#7ce4a1" },
+  { level: 9, name: "Illustrious", color: "#00dbc7" },
 ];
 
 export interface PirateReputation {
