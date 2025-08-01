@@ -41,7 +41,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return;
       }
 
-      const url = `https://puzzlepirates.com/community/pirate.jhtml?name=${encodeURIComponent(pirateName as string)}&ocean=${ocean}`;
+      const url = `https://${ocean}.puzzlepirates.com/yoweb/pirate.wm?target=${encodeURIComponent(pirateName as string)}`;
       
       const response = await fetch(url);
       
@@ -72,7 +72,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/generate-pirate-url", async (req, res) => {
     try {
       const validatedData = pirateSearchFormSchema.parse(req.body);
-      const url = `https://puzzlepirates.com/community/pirate.jhtml?name=${encodeURIComponent(validatedData.pirateName)}&ocean=${validatedData.ocean}`;
+      const url = `https://${validatedData.ocean}.puzzlepirates.com/yoweb/pirate.wm?target=${encodeURIComponent(validatedData.pirateName)}`;
       
       res.json({
         url,
