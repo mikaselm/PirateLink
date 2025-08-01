@@ -20,6 +20,9 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   const radius = (size - strokeWidth) / 2;
   const center = size / 2;
   
+  // Extract skill name from the "Experience/Standing" format
+  const skillDisplayName = skillName.split('/')[0]; // Get the experience part as the skill name
+  
   // Only show gauge if standing exists
   if (!skill?.standing) {
     return (
@@ -30,8 +33,10 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   }
 
   // Calculate the angle for the needle (flipped so level 1 is on left, level 9 on right)
-  const angle = (1 - (skill.standing.level - 1) / 8) * 180; // Flip the angle calculation
-  const needleAngle = (angle) * (Math.PI / 180); // Convert to radians
+  const fanAngle = 150; // Match the fan angle from the segments
+  const normalizedLevel = (skill.standing.level - 1) / 8; // 0 to 1
+  const angle = (1 - normalizedLevel) * fanAngle + (180 - fanAngle) / 2; // Flip and apply fan range
+  const needleAngle = angle * (Math.PI / 180); // Convert to radians
   
   const needleLength = radius - 5;
   const needleX = center + needleLength * Math.cos(needleAngle);
@@ -63,14 +68,22 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
 
   return (
     <div className="bg-slate-light rounded-md p-2 text-center">
+      {/* Skill name label */}
+      <div className="text-xs font-medium text-slate-dark mb-2 truncate">
+        {skillDisplayName}
+      </div>
+      
       <div className="relative flex justify-center mb-2">
-        <svg width={size} height={size/2 + 10} className="overflow-visible">
-          {/* Background semicircle segments */}
+        <svg width={size} height={size/2 + 15} className="overflow-visible">
+          {/* Enhanced fan-shaped segments */}
           {STANDING_LEVELS.map((level, index) => {
             // Reverse the index to flip the colors (red on left, blue on right)
             const reversedIndex = STANDING_LEVELS.length - 1 - index;
-            const startAngle = (reversedIndex / STANDING_LEVELS.length) * 180;
-            const endAngle = ((reversedIndex + 1) / STANDING_LEVELS.length) * 180;
+            
+            // Create more pronounced fan effect by using 150 degrees instead of 180
+            const fanAngle = 150; // More fan-like shape
+            const startAngle = (reversedIndex / STANDING_LEVELS.length) * fanAngle + (180 - fanAngle) / 2;
+            const endAngle = ((reversedIndex + 1) / STANDING_LEVELS.length) * fanAngle + (180 - fanAngle) / 2;
             
             // Convert angles to radians (0 degrees = right side, 180 degrees = left side)
             const startAngleRad = startAngle * (Math.PI / 180);
@@ -101,7 +114,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             fill="#1f2937"
           />
           
-          {/* Needle */}
+          {/* Needle - adjusted for fan angle */}
           <line
             x1={center}
             y1={center}
@@ -123,9 +136,9 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
         </svg>
       </div>
       
-      {/* Experience bar */}
+      {/* Experience bar - matching gauge width */}
       {skill.experience && (
-        <div className="mt-1 mb-2">
+        <div className="mt-1 mb-2" style={{ width: `${size}px`, margin: '0 auto' }}>
           <div className="relative h-2 bg-gray-200 rounded-full overflow-hidden">
             {/* Gradient background */}
             <div 
@@ -152,7 +165,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             className="text-xs font-medium mt-1"
             style={{ color: getExperienceColor(experienceProgress) }}
           >
-            {skill.experience.name}
+            Experience: {skill.experience.name}
           </div>
         </div>
       )}
