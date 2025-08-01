@@ -2,8 +2,9 @@ import { useState, useEffect } from "react";
 import { UserCircle, X, RefreshCw, Share, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { PUZZLE_PIRATES_OCEANS, type PirateReputations } from "@shared/schema";
+import { PUZZLE_PIRATES_OCEANS, type PirateReputations, type PirateSkills } from "@shared/schema";
 import ReputationGauges from "@/components/reputation-gauge";
+import SkillsGauge from "@/components/skills-gauge";
 
 interface PirateProfileData {
   html: string;
@@ -11,6 +12,7 @@ interface PirateProfileData {
   pirateName: string;
   ocean: string;
   reputations: PirateReputations | null;
+  skills: PirateSkills | null;
 }
 
 interface PirateProfileDisplayProps {
@@ -93,10 +95,21 @@ export default function PirateProfileDisplay({ profileData, onClose }: PiratePro
 
       {/* Profile Content Area */}
       <div className="p-6">
-        {/* Reputation Gauges */}
-        {profileData.reputations && (
-          <ReputationGauges reputations={profileData.reputations} />
-        )}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          {/* Reputation Gauges */}
+          <div>
+            {profileData.reputations && (
+              <ReputationGauges reputations={profileData.reputations} />
+            )}
+          </div>
+          
+          {/* Skills Gauges */}
+          <div>
+            {profileData.skills && (
+              <SkillsGauge skills={profileData.skills} />
+            )}
+          </div>
+        </div>
 
         <div className="mb-4">
           <h4 className="font-medium text-slate-dark mb-2">Profile Information</h4>

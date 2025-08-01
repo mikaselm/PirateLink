@@ -23,7 +23,7 @@ import {
 } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { type PirateSearchForm, pirateSearchFormSchema, PUZZLE_PIRATES_OCEANS, type PirateReputations } from "@shared/schema";
+import { type PirateSearchForm, pirateSearchFormSchema, PUZZLE_PIRATES_OCEANS, type PirateReputations, type PirateSkills } from "@shared/schema";
 
 interface PirateProfileData {
   html: string;
@@ -31,6 +31,7 @@ interface PirateProfileData {
   pirateName: string;
   ocean: string;
   reputations: PirateReputations | null;
+  skills: PirateSkills | null;
 }
 
 interface PirateSearchFormProps {

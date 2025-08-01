@@ -60,6 +60,30 @@ export const REPUTATION_LEVELS = [
   { level: 9, name: "Illustrious", color: "#5F9CFB" },
 ];
 
+export const STANDING_LEVELS = [
+  { level: 1, name: "Able", color: "#D16B6B" },
+  { level: 2, name: "Proficient", color: "#D67F71" },
+  { level: 3, name: "Distinguished", color: "#DA9477" },
+  { level: 4, name: "Respected", color: "#DDA87D" },
+  { level: 5, name: "Master", color: "#DFE786" },
+  { level: 6, name: "Renowned", color: "#C6E1A1" },
+  { level: 7, name: "Grand-Master", color: "#ACDABC" },
+  { level: 8, name: "Legendary", color: "#93D4D7" },
+  { level: 9, name: "Ultimate", color: "#5F9CFB" },
+];
+
+export const EXPERIENCE_LEVELS = [
+  { level: 1, name: "Aspiring", color: "#D16B6B" },
+  { level: 2, name: "Obscure", color: "#D67F71" },
+  { level: 3, name: "Rumored", color: "#DA9477" },
+  { level: 4, name: "Noted", color: "#DDA87D" },
+  { level: 5, name: "Established", color: "#DFE786" },
+  { level: 6, name: "Renowned", color: "#C6E1A1" },
+  { level: 7, name: "Celebrated", color: "#ACDABC" },
+  { level: 8, name: "Eminent", color: "#93D4D7" },
+  { level: 9, name: "Illustrious", color: "#5F9CFB" },
+];
+
 export interface PirateReputation {
   level: number;
   name: string;
@@ -71,6 +95,17 @@ export interface PirateReputations {
   explorer: PirateReputation | null;
   patron: PirateReputation | null;
   magnate: PirateReputation | null;
+}
+
+export interface PirateSkill {
+  standing: PirateReputation | null;
+  experience: PirateReputation | null;
+}
+
+export interface PirateSkills {
+  piracy: PirateSkill | null;
+  carousing: PirateSkill | null;
+  crafting: PirateSkill | null;
 }
 
 export const REPUTATION_CATEGORIES = [

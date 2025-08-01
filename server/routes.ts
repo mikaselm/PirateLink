@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertPirateSearchSchema, pirateSearchFormSchema, REPUTATION_LEVELS, type PirateReputation, type PirateReputations } from "@shared/schema";
+import { insertPirateSearchSchema, pirateSearchFormSchema, REPUTATION_LEVELS, STANDING_LEVELS, EXPERIENCE_LEVELS, type PirateReputation, type PirateReputations, type PirateSkills } from "@shared/schema";
 import { z } from "zod";
 import * as cheerio from "cheerio";
 
@@ -35,6 +35,61 @@ function extractAllReputationsFromHtml(html: string): PirateReputations {
     }
   });
   return reputations;
+}
+
+function extractAllSkillsFromHtml(html: string): PirateSkills {
+  const $ = cheerio.load(html);
+  
+  const skills: PirateSkills = {
+    piracy: null,
+    carousing: null,
+    crafting: null
+  };
+
+  // Find skill sections by looking for skill category headers
+  $('td').each((_, element) => {
+    const text = $(element).text().trim().toLowerCase();
+    
+    if (text.includes('piracy skills') || text.includes('carousing skills') || text.includes('crafting skills')) {
+      const skillCategory = text.includes('piracy') ? 'piracy' : 
+                           text.includes('carousing') ? 'carousing' : 'crafting';
+      
+      // Look for standing and experience in the next rows
+      const parentTable = $(element).closest('table');
+      const rows = parentTable.find('tr');
+      
+      let standing: PirateReputation | null = null;
+      let experience: PirateReputation | null = null;
+      
+      rows.each((_, row) => {
+        const rowText = $(row).text();
+        
+        // Look for Standing
+        if (rowText.toLowerCase().includes('standing')) {
+          const standingText = $(row).find('font').last().text().trim();
+          const matchingStanding = STANDING_LEVELS.find(level => 
+            level.name.toLowerCase() === standingText.toLowerCase()
+          );
+          if (matchingStanding) standing = matchingStanding;
+        }
+        
+        // Look for Experience
+        if (rowText.toLowerCase().includes('experience')) {
+          const experienceText = $(row).find('font').last().text().trim();
+          const matchingExperience = EXPERIENCE_LEVELS.find(level => 
+            level.name.toLowerCase() === experienceText.toLowerCase()
+          );
+          if (matchingExperience) experience = matchingExperience;
+        }
+      });
+      
+      if (standing || experience) {
+        skills[skillCategory as keyof PirateSkills] = { standing, experience };
+      }
+    }
+  });
+
+  return skills;
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -90,6 +145,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Extract reputation data
       const reputations = extractAllReputationsFromHtml(html);
+      const skills = extractAllSkillsFromHtml(html);
+      
+      console.log("Extracted skills:", JSON.stringify(skills, null, 2));
       
       // Return both the HTML content and the profile URL
       res.json({
@@ -97,7 +155,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         profileUrl: url,
         pirateName,
         ocean,
-        reputations
+        reputations,
+        skills
       });
     } catch (error) {
       console.error("Error fetching pirate profile:", error);
