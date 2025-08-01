@@ -35,8 +35,8 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   // Only show gauge if standing exists
   if (!skill?.standing) {
     return (
-      <div className="bg-slate-light rounded-md p-2 text-center">
-        <div className="text-xs text-slate-medium">No data</div>
+      <div className="bg-transparent rounded-md p-2 text-center">
+        <div className="text-xs" style={{ color: '#4a3728' }}>No data</div>
       </div>
     );
   }
@@ -74,9 +74,9 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   };
 
   return (
-    <div className="bg-slate-light rounded-md p-3 text-center">
+    <div className="bg-transparent rounded-md p-3 text-center">
       {/* Skill name label */}
-      <div className="text-xs font-medium text-slate-dark mb-2 truncate flex items-center justify-center">
+      <div className="text-xs font-medium mb-2 truncate flex items-center justify-center" style={{ color: '#2c1810' }}>
         <i className={`${skillIcon} mr-1`}></i>
         {skillName}
       </div>
@@ -127,7 +127,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             cx={center}
             cy={center}
             r="3"
-            fill="#1f2937"
+            fill="#2c1810"
           />
           
           {/* Needle - adjusted for fan angle */}
@@ -136,7 +136,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             y1={center}
             x2={needleX}
             y2={needleY}
-            stroke="#1f2937"
+            stroke="#2c1810"
             strokeWidth="2"
             strokeLinecap="round"
             className="drop-shadow-sm"
@@ -147,7 +147,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             cx={center}
             cy={center}
             r="2"
-            fill="#1f2937"
+            fill="#2c1810"
           />
         </svg>
       </div>
@@ -176,7 +176,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
               className="absolute top-0 w-0.5 h-full"
               style={{ 
                 left: `${experienceProgress * 100}%`,
-                backgroundColor: '#1f2937'
+                backgroundColor: '#2c1810'
               }}
             />
           </div>
@@ -189,7 +189,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
         </div>
       ) : (
         <div className="mt-1 mb-2 text-center">
-          <div className="text-xs text-slate-medium">
+          <div className="text-xs" style={{ color: '#4a3728' }}>
             No experience data
           </div>
         </div>
@@ -219,10 +219,10 @@ function SingleSkillGauge({ skillCategory, category }: SingleSkillGaugeProps) {
   const categoryInfo = SKILL_CATEGORIES.find(cat => cat.key === category.key);
 
   return (
-    <div className="bg-card rounded-lg p-3 mb-3">
-      <h4 className="text-sm font-semibold text-slate-dark mb-3 flex items-center">
+    <div className="bg-transparent rounded-lg p-3 mb-3">
+      <h4 className="text-sm font-semibold mb-3 flex items-center font-fell-sc tracking-wide" style={{ color: '#2c1810' }}>
         <i className={`${categoryInfo?.icon || 'fas fa-cog'} mr-2 text-lg`}></i>
-        {category.label}
+        {category.label.toUpperCase()}
       </h4>
       
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
