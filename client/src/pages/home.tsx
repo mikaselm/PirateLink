@@ -26,18 +26,13 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen" style={{ background: 'linear-gradient(135deg, var(--parchment-light) 0%, var(--parchment-dark) 100%)' }}>
+    <div className="bg-slate-light min-h-screen">
       {/* Header */}
-      <header className="pirate-card-header" style={{ 
-        margin: '0', 
-        clipPath: 'none', 
-        background: 'linear-gradient(135deg, var(--ocean-blue) 0%, #1A2A47 100%)',
-        borderRadius: '0'
-      }}>
+      <header className="bg-ocean-deep text-white shadow-lg">
         <div className="max-w-6xl mx-auto px-4 py-6">
           <div className="flex items-center space-x-3">
-            <i className="fas fa-skull-crossbones text-2xl" style={{ color: 'var(--compass-gold)' }}></i>
-            <h1 className="text-2xl font-bold text-white">Puzzle Pirates Companion</h1>
+            <Anchor className="text-sand-gold text-2xl" />
+            <h1 className="text-2xl font-bold">Puzzle Pirates Companion</h1>
           </div>
           <p className="text-blue-200 mt-2">Find and view pirate profiles across the seven seas</p>
         </div>

@@ -24,10 +24,10 @@ function SingleReputationGauge({ reputation, category }: SingleReputationGaugePr
   const needleY = center - needleLength * Math.sin(needleAngle);
 
   return (
-    <div className="skill-card p-2 text-center">
+    <div className="bg-slate-light rounded-md p-2 text-center">
       <div className="flex items-center justify-center mb-1">
-        <i className={`fas fa-star skill-icon mr-1 text-xs`}></i>
-        <h4 className="text-xs font-medium" style={{ color: 'var(--ink-dark)' }}>{category.label}</h4>
+        <span className="mr-1 text-sm">{category.icon}</span>
+        <h4 className="text-xs font-medium text-slate-dark">{category.label}</h4>
       </div>
       
       <div className="relative flex justify-center">
@@ -126,13 +126,11 @@ export default function ReputationGauges({ reputations }: ReputationGaugesProps)
   }
 
   return (
-    <div className="pirate-card rounded-lg p-3 mb-4 relative">
-      <div className="pirate-card-header">
-        <h3 className="text-sm font-bold flex items-center">
-          <i className="fas fa-medal category-icon"></i>
-          Reputation
-        </h3>
-      </div>
+    <div className="bg-card rounded-lg p-3 mb-3">
+      <h3 className="text-sm font-semibold text-slate-dark mb-3 flex items-center">
+        <span className="text-ocean-teal mr-1 text-lg">⭐</span>
+        Reputation
+      </h3>
       
       <div className="grid grid-cols-2 gap-3">
         {availableReputations.map(category => {
