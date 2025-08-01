@@ -26,14 +26,12 @@
   --ring: hsl(218, 15%, 21%);
   --radius: 0.5rem;
   
-  /* Custom Puzzle Pirates colors */
-  --ocean-deep: hsl(222, 76%, 34%);
-  --ocean-teal: hsl(175, 89%, 29%);
-  --sand-gold: hsl(38, 92%, 50%);
-  --cream: hsl(48, 88%, 88%);
-  --slate-dark: hsl(218, 15%, 21%);
-  --slate-medium: hsl(210, 10%, 45%);
-  --slate-light: hsl(60, 20%, 95%);
+  /* Custom Parchment Pirate colors */
+  --parchment-dark: hsl(30, 40%, 15%);
+  --parchment-medium: hsl(30, 30%, 35%);
+  --parchment-light: hsl(35, 25%, 55%);
+  --weathered-brown: hsl(30, 40%, 30%);
+  --aged-paper: hsl(40, 35%, 85%);
 }
 
 .dark {
@@ -69,20 +67,36 @@
 }
 
 /* Custom utility classes */
-.bg-ocean-deep {
-  background-color: var(--ocean-deep);
+.bg-parchment-dark {
+  background-color: var(--parchment-dark);
 }
 
-.bg-ocean-teal {
-  background-color: var(--ocean-teal);
+.bg-parchment-medium {
+  background-color: var(--parchment-medium);
 }
 
-.bg-sand-gold {
-  background-color: var(--sand-gold);
+.bg-parchment-light {
+  background-color: var(--parchment-light);
 }
 
-.bg-cream {
-  background-color: var(--cream);
+.text-parchment-dark {
+  color: var(--parchment-dark);
+}
+
+.text-parchment-medium {
+  color: var(--parchment-medium);
+}
+
+.text-parchment-light {
+  color: var(--parchment-light);
+}
+
+.text-aged-paper {
+  color: var(--aged-paper);
+}
+
+.bg-aged-paper {
+  background-color: var(--aged-paper);
 }
 
 .bg-slate-light {

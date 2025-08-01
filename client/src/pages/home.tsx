@@ -1,7 +1,8 @@
 import { useEffect } from "react";
-import PirateProfileDisplay from "@/components/pirate-profile-display";
 import { usePirate } from "@/context/pirate-context";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import SubHeaderBanner from "@/components/subheader-banner";
+import MapStainCard from "@/components/map-stain-card";
+import SimpleSkillGauge from "@/components/simple-skill-gauge";
 
 export default function Home() {
   const { currentPirate, setCurrentPirate, defaultPirateName, defaultOcean } = usePirate();
@@ -30,28 +31,103 @@ export default function Home() {
     loadDefaultPirate();
   }, [defaultPirateName, defaultOcean, currentPirate, setCurrentPirate]);
 
-  const handleCloseProfile = () => {
-    setCurrentPirate(null);
+  if (!currentPirate) {
+    return (
+      <div className="space-y-6">
+        <MapStainCard>
+          <h3 className="font-fell-sc text-lg tracking-wide mb-2">NO PIRATE PROFILE</h3>
+          <p className="font-fell text-parchment-medium">
+            Configure your default pirate in Settings to get started
+          </p>
+        </MapStainCard>
+      </div>
+    );
+  }
+
+  // Helper function to render skill cards
+  const renderSkillCard = (skillName: string, skillData: any) => {
+    const level = skillData?.standing?.level;
+    const color = skillData?.standing?.color;
+    const name = skillData?.standing?.name;
+
+    if (!level || !color || !name) {
+      return null; // Skip invalid skill data
+    }
+
+    return (
+      <MapStainCard key={skillName} className="mb-3">
+        <div className="text-center">
+          <h4 className="font-fell-sc text-sm tracking-wide mb-2 text-parchment-dark">
+            {skillName.toUpperCase()}
+          </h4>
+          <div className="flex justify-center mb-2">
+            <SimpleSkillGauge
+              level={level}
+              maxLevel={12}
+              color={color}
+              size={60}
+            />
+          </div>
+          <p className="font-fell text-xs text-parchment-medium">
+            {name}
+          </p>
+        </div>
+      </MapStainCard>
+    );
   };
 
   return (
-    <div className="space-y-6">
-      {currentPirate ? (
-        <PirateProfileDisplay 
-          profileData={currentPirate}
-          onClose={handleCloseProfile}
-        />
-      ) : (
-        <Card className="content-overlay">
-          <CardHeader>
-            <CardTitle className="font-fell-sc text-lg tracking-wide">
-              No Pirate Profile
-            </CardTitle>
-            <CardDescription className="font-fell">
-              Configure your default pirate in Settings to get started
-            </CardDescription>
-          </CardHeader>
-        </Card>
+    <div className="space-y-2">
+      {/* Reputation Section */}
+      {currentPirate.reputations && Object.keys(currentPirate.reputations).length > 0 && (
+        <>
+          <SubHeaderBanner title="Reputation" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {Object.entries(currentPirate.reputations).map(([category, skills]) => (
+              <div key={category}>
+                {Object.entries(skills as any)
+                  .map(([skillName, skillData]) => renderSkillCard(skillName, skillData))
+                  .filter(Boolean)}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      {/* Piracy Skills Section */}
+      {currentPirate.skills?.piracy && Object.keys(currentPirate.skills.piracy).length > 0 && (
+        <>
+          <SubHeaderBanner title="Piracy Skills" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {Object.entries(currentPirate.skills.piracy)
+              .map(([skillName, skillData]) => renderSkillCard(skillName, skillData))
+              .filter(Boolean)}
+          </div>
+        </>
+      )}
+
+      {/* Carousing Skills Section */} 
+      {currentPirate.skills?.carousing && Object.keys(currentPirate.skills.carousing).length > 0 && (
+        <>
+          <SubHeaderBanner title="Carousing Skills" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {Object.entries(currentPirate.skills.carousing)
+              .map(([skillName, skillData]) => renderSkillCard(skillName, skillData))
+              .filter(Boolean)}
+          </div>
+        </>
+      )}
+
+      {/* Crafting Skills Section */}
+      {currentPirate.skills?.crafting && Object.keys(currentPirate.skills.crafting).length > 0 && (
+        <>
+          <SubHeaderBanner title="Crafting Skills" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {Object.entries(currentPirate.skills.crafting)
+              .map(([skillName, skillData]) => renderSkillCard(skillName, skillData))
+              .filter(Boolean)}
+          </div>
+        </>
       )}
     </div>
   );

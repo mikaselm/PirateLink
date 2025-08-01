@@ -73,15 +73,15 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
       {/* Pirate Header */}
       <div className="relative pt-4 pb-2">
         <div 
-          className="w-full h-20 flex items-center justify-center relative"
+          className="w-full h-20 flex items-center justify-center relative max-w-full"
           style={{
             backgroundImage: `url('/attached_assets/Full Width Header_1754082223445.png')`,
-            backgroundSize: 'cover',
+            backgroundSize: 'contain',
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat'
           }}
         >
-          <h1 className="font-fell-sc text-2xl text-amber-900 font-bold tracking-wider">
+          <h1 className="font-fell-sc text-3xl text-parchment-dark font-bold tracking-wider">
             {displayName.toUpperCase()}
           </h1>
         </div>
@@ -93,7 +93,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
       </main>
 
       {/* Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-ocean-deep border-t border-ocean-teal shadow-lg">
+      <nav className="fixed bottom-0 left-0 right-0 bg-parchment-dark border-t border-parchment-medium shadow-lg">
         <div className="flex justify-around items-center py-2">
           <Button
             variant="ghost"
@@ -101,8 +101,8 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             onClick={() => onTabChange('home')}
             className={`flex flex-col items-center space-y-1 px-4 py-3 ${
               activeTab === 'home' 
-                ? 'text-sand-gold bg-ocean-teal/20' 
-                : 'text-white hover:bg-ocean-teal/10'
+                ? 'text-aged-paper bg-parchment-medium/20' 
+                : 'text-aged-paper hover:bg-parchment-medium/10'
             }`}
           >
             <Home size={20} />
@@ -115,8 +115,8 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             onClick={() => onTabChange('trophies')}
             className={`flex flex-col items-center space-y-1 px-4 py-3 ${
               activeTab === 'trophies' 
-                ? 'text-sand-gold bg-ocean-teal/20' 
-                : 'text-white hover:bg-ocean-teal/10'
+                ? 'text-aged-paper bg-parchment-medium/20' 
+                : 'text-aged-paper hover:bg-parchment-medium/10'
             }`}
           >
             <Trophy size={20} />
