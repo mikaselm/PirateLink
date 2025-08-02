@@ -33,7 +33,7 @@
 
 /* Hand-drawn main container borders */
 .doodle-border {
-  border: 3px solid #76360C;
+  border: 6px solid #76360C;
   border-radius: 8px;
   background: rgba(118, 54, 12, 0.02);
   position: relative;
