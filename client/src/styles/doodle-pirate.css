@@ -41,8 +41,8 @@
   background: rgba(118, 54, 12, 0.02);
   position: relative;
   transform: rotate(-0.1deg);
-  /* Restore hand-drawn bumpy effect */
-  filter: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg'%3e%3cfilter id='roughen'%3e%3cfeTurbulence baseFrequency='0.04' numOctaves='3' result='noise'/%3e%3cfeDisplacementMap in='SourceGraphic' in2='noise' scale='1'/%3e%3c/filter%3e%3c/svg%3e#roughen");
+  /* Intense bumpy effect with blur */
+  filter: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg'%3e%3cfilter id='roughen-intense'%3e%3cfeTurbulence baseFrequency='0.08' numOctaves='4' result='noise'/%3e%3cfeDisplacementMap in='SourceGraphic' in2='noise' scale='2.5'/%3e%3cfeGaussianBlur stdDeviation='0.4'/%3e%3c/filter%3e%3c/svg%3e#roughen-intense") blur(0.3px);
 }
 
 .doodle-border::after {
@@ -135,9 +135,9 @@
   border-radius: 6px;
   background: transparent;
   position: relative;
-  /* Hand-drawn rotation and slight bump */
+  /* Hand-drawn rotation and enhanced bump */
   transform: rotate(0.05deg);
-  filter: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg'%3e%3cfilter id='roughen-light'%3e%3cfeTurbulence baseFrequency='0.02' numOctaves='2' result='noise'/%3e%3cfeDisplacementMap in='SourceGraphic' in2='noise' scale='0.5'/%3e%3c/filter%3e%3c/svg%3e#roughen-light");
+  filter: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg'%3e%3cfilter id='roughen-light'%3e%3cfeTurbulence baseFrequency='0.04' numOctaves='3' result='noise'/%3e%3cfeDisplacementMap in='SourceGraphic' in2='noise' scale='1'/%3e%3cfeGaussianBlur stdDeviation='0.2'/%3e%3c/filter%3e%3c/svg%3e#roughen-light") blur(0.1px);
 }
 
 .doodle-gauge::before {
