@@ -4,7 +4,7 @@ interface ReputationGaugeProps {
 }
 
 export default function ReputationGauge({ skillName, skill }: ReputationGaugeProps) {
-  const size = 120; // Slightly smaller for better proportions
+  const size = 100; // Size for 3-in-a-row layout
   
   // Only show gauge if skill data exists
   if (!skill?.level) {
@@ -16,7 +16,8 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
   }
 
   // Calculate the angle for the sword indicator (level 1 = left, level 9 = right)
-  const angle = ((skill.level - 1) / 8) * 180; // Direct angle calculation for 9 levels (0-180 degrees)
+  // Subtract from 180 to flip: level 1 = 180°, level 9 = 0°
+  const angle = 180 - ((skill.level - 1) / 8) * 180;
 
   return (
     <div className="bg-transparent rounded-md p-3 text-center">
@@ -43,13 +44,13 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
             style={{
               left: '50%',
               bottom: '5px',
-              width: '30px',
-              height: '56px',
+              width: '25px',
+              height: '46px',
               backgroundImage: `url('/attached_assets/sword indicator_1754094297086.png')`,
               backgroundSize: 'contain',
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat',
-              transformOrigin: '15px 56px', // Half the pivot coordinates since we halved the size
+              transformOrigin: '12.5px 46px', // Adjusted pivot coordinates for new size
               transform: `translateX(-50%) rotate(${angle}deg)`, // Direct angle pointing to gauge position
               zIndex: 10
             }}

@@ -59,8 +59,16 @@ export default function Home() {
       {currentPirate.reputations && Object.keys(currentPirate.reputations).length > 0 && (
         <>
           <SubHeaderBanner title="Reputation" />
-          <Card className="bg-transparent border-parchment-medium">
-            <CardContent className="p-4">
+          <div 
+            className="rounded-lg p-4 relative"
+            style={{
+              backgroundImage: `url('/attached_assets/mapstain_1754082223444.png')`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat'
+            }}
+          >
+            <div className="relative z-10">
               <div className="grid grid-cols-2 gap-4">
                 {Object.entries(currentPirate.reputations).map(([skillName, skillData]) => (
                   <ReputationGauge 
@@ -70,8 +78,8 @@ export default function Home() {
                   />
                 ))}
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </>
       )}
 
