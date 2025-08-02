@@ -15,9 +15,9 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
     );
   }
 
-  // Calculate rotation for semicircle: level 1 = 180° (left), level 9 = 0° (right)
-  // Map levels 1-9 to angles 180°-0° for semicircle gauge
-  const angle = 180 - ((skill.level - 1) / 8) * 180;
+  // Calculate rotation for semicircle: level 1 = 0° (left), level 9 = 180° (right)
+  // Map levels 1-9 to angles 0°-180° for semicircle gauge
+  const angle = ((skill.level - 1) / 8) * 180;
 
   return (
     <div className="bg-transparent rounded-md p-3 text-center">
