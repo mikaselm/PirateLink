@@ -50,7 +50,7 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
               backgroundSize: 'contain',
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat',
-              transformOrigin: '50% 80%', // Pivot at sword handle (80% down the sword image)
+              transformOrigin: '12.5px 36.9px', // Scaled pivot: 30px->12.5px, 111px->36.9px (25px/30px = 0.833 scale factor)
               transform: `translateX(-50%) rotate(${angle - 90}deg)`, // -90 to align with semicircle orientation
               zIndex: 10
             }}
