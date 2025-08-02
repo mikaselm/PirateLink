@@ -42,15 +42,15 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
             className="absolute"
             style={{
               left: '50%',
-              bottom: '10px',
-              width: '60px',
-              height: '112px',
+              bottom: '5px',
+              width: '30px',
+              height: '56px',
               backgroundImage: `url('/attached_assets/sword indicator_1754094297086.png')`,
               backgroundSize: 'contain',
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat',
-              transformOrigin: '30px 112px', // Pivot at exact coordinates you provided
-              transform: `translateX(-50%) rotate(${angle - 90}deg)`, // -90 to align with semicircle orientation
+              transformOrigin: '15px 56px', // Half the pivot coordinates since we halved the size
+              transform: `translateX(-50%) rotate(${angle + 90}deg)`, // +90 instead of -90 to flip direction
               zIndex: 10
             }}
           />
