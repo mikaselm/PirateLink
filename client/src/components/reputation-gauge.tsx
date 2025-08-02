@@ -42,8 +42,8 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
           <div
             className="absolute"
             style={{
-              left: 'calc(50% - 3px)', // Move left by 3 pixels
-              bottom: '0px', // Lower by 10 pixels (was 10px, now 0px)
+              left: 'calc(50% - 2px)', // Move right by 1px (was -3px, now -2px)
+              bottom: '3px', // Move up by 3px (was 0px, now 3px)
               width: '25px',
               height: '46px',
               backgroundImage: `url('/attached_assets/sword indicator_1754094297086.png')`,
