@@ -151,9 +151,9 @@
   transform: rotate(-0.5deg) skew(0.2deg);
 }
 
-/* Clean subtle gauge containers */
+/* Clean gauge containers without borders */
 .doodle-gauge {
-  border: 1px solid rgba(156, 107, 52, 0.2);
+  border: none;
   border-radius: 6px;
   background: transparent;
   position: relative;
