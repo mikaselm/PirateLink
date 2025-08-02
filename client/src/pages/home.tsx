@@ -61,7 +61,7 @@ export default function Home() {
           <SubHeaderBanner title="Reputation" />
           <Card className="bg-transparent border-parchment-medium">
             <CardContent className="p-4">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="grid grid-cols-2 gap-4">
                 {Object.entries(currentPirate.reputations).map(([skillName, skillData]) => (
                   <ReputationGauge 
                     key={skillName}

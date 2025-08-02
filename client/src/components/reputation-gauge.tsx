@@ -4,7 +4,7 @@ interface ReputationGaugeProps {
 }
 
 export default function ReputationGauge({ skillName, skill }: ReputationGaugeProps) {
-  const size = 80;
+  const size = 160; // Double the size for better visibility
   
   // Only show gauge if skill data exists
   if (!skill?.level) {
@@ -31,7 +31,7 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
           style={{
             width: `${size}px`,
             height: `${size/2 + 10}px`,
-            backgroundImage: `url('/attached_assets/gauge 2_1754086131672.png')`,
+            backgroundImage: `url('/attached_assets/gauge 2_1754094232112.png')`,
             backgroundSize: 'contain',
             backgroundPosition: 'center bottom',
             backgroundRepeat: 'no-repeat'
@@ -42,14 +42,14 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
             className="absolute"
             style={{
               left: '50%',
-              bottom: '5px',
-              width: '20px',
-              height: '30px',
-              backgroundImage: `url('/attached_assets/sword indicator_1754086134322.png')`,
+              bottom: '10px',
+              width: '60px',
+              height: '112px',
+              backgroundImage: `url('/attached_assets/sword indicator_1754094297086.png')`,
               backgroundSize: 'contain',
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat',
-              transformOrigin: '50% 100%', // Pivot at bottom center of sword
+              transformOrigin: '30px 112px', // Pivot at exact coordinates you provided
               transform: `translateX(-50%) rotate(${angle - 90}deg)`, // -90 to align with semicircle orientation
               zIndex: 10
             }}
