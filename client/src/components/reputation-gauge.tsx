@@ -20,7 +20,7 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
   const angle = ((skill.level - 1) / 8) * 180;
 
   return (
-    <div className="doodle-gauge doodle-shadow p-3 text-center doodle-wiggle">
+    <div className="doodle-gauge p-3 text-center">
       {/* Skill name label */}
       <div className="text-sm font-medium mb-2 truncate flex items-center justify-center" style={{ color: '#76360C' }}>
         {skillName}
