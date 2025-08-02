@@ -22,7 +22,7 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
   return (
     <div className="doodle-gauge p-3 text-center">
       {/* Skill name label */}
-      <div className="text-sm font-medium mb-2 truncate flex items-center justify-center" style={{ color: '#76360C' }}>
+      <div className="text-base font-medium mb-2 truncate flex items-center justify-center" style={{ color: '#76360C' }}>
         {skillName}
       </div>
       
@@ -58,7 +58,7 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
         </div>
       </div>
       
-      <div className="text-sm font-bold" style={{ color: '#76360C' }}>
+      <div className="text-base font-bold" style={{ color: '#76360C' }}>
         {skill.name}
       </div>
     </div>

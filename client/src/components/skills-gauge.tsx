@@ -76,7 +76,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   return (
     <div className="bg-transparent rounded-md p-3 text-center">
       {/* Skill name label */}
-      <div className="text-xs font-medium mb-2 truncate flex items-center justify-center" style={{ color: '#2c1810' }}>
+      <div className="text-sm font-medium mb-2 truncate flex items-center justify-center" style={{ color: '#2c1810' }}>
         <i className={`${skillIcon} mr-1`}></i>
         {skillName}
       </div>
@@ -122,13 +122,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             );
           })}
           
-          {/* Center dot */}
-          <circle
-            cx={center}
-            cy={center}
-            r="3"
-            fill="#76360C"
-          />
+          {/* Removed center dot */}
           
           {/* Needle - adjusted for fan angle */}
           <line
@@ -142,13 +136,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             className="drop-shadow-sm"
           />
           
-          {/* Needle tip circle */}
-          <circle
-            cx={center}
-            cy={center}
-            r="2"
-            fill="#76360C"
-          />
+          {/* Removed needle tip circle */}
         </svg>
       </div>
       
@@ -197,7 +185,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
       
       <div>
         <div 
-          className="text-sm font-bold"
+          className="text-base font-bold"
           style={{ color: '#76360C' }}
         >
           {skill.standing.name}
