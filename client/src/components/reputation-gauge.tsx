@@ -43,15 +43,15 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
             className="absolute"
             style={{
               left: '50%',
-              bottom: '5px',
+              top: '50%',
               width: '25px',
               height: '46px',
               backgroundImage: `url('/attached_assets/sword indicator_1754094297086.png')`,
               backgroundSize: 'contain',
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat',
-              transformOrigin: '12.5px 46px', // Adjusted pivot coordinates for new size
-              transform: `translateX(-50%) rotate(${angle}deg)`, // Direct angle pointing to gauge position
+              transformOrigin: '12.5px 35px', // Position handle at gauge center
+              transform: `translate(-50%, -70%) rotate(${angle}deg)`, // Center handle on gauge pivot
               zIndex: 10
             }}
           />
