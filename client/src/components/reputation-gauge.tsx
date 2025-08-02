@@ -15,8 +15,8 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
     );
   }
 
-  // Calculate the angle for the sword indicator (level 1 = left, level 9 = right)
-  // Subtract from 180 to flip: level 1 = 180°, level 9 = 0°
+  // Calculate rotation for semicircle: level 1 = 180° (left), level 9 = 0° (right)
+  // Map levels 1-9 to angles 180°-0° for semicircle gauge
   const angle = 180 - ((skill.level - 1) / 8) * 180;
 
   return (
@@ -43,15 +43,15 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
             className="absolute"
             style={{
               left: '50%',
-              top: '50%',
+              bottom: '10px', // Position at gauge center height
               width: '25px',
               height: '46px',
               backgroundImage: `url('/attached_assets/sword indicator_1754094297086.png')`,
               backgroundSize: 'contain',
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat',
-              transformOrigin: '12.5px 35px', // Position handle at gauge center
-              transform: `translate(-50%, -70%) rotate(${angle}deg)`, // Center handle on gauge pivot
+              transformOrigin: '50% 80%', // Pivot at sword handle (80% down the sword image)
+              transform: `translateX(-50%) rotate(${angle - 90}deg)`, // -90 to align with semicircle orientation
               zIndex: 10
             }}
           />
