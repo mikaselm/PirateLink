@@ -129,15 +129,14 @@
   transform: rotate(-0.5deg) skew(0.2deg);
 }
 
-/* Subtle hand-drawn gauge containers */
+/* Clean subtle gauge containers */
 .doodle-gauge {
   border: 1px solid rgba(118, 54, 12, 0.3);
   border-radius: 6px;
   background: transparent;
   position: relative;
-  /* Hand-drawn rotation and enhanced bump */
+  /* Very subtle hand-drawn rotation only */
   transform: rotate(0.05deg);
-  filter: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg'%3e%3cfilter id='roughen-light'%3e%3cfeTurbulence baseFrequency='0.04' numOctaves='3' result='noise'/%3e%3cfeDisplacementMap in='SourceGraphic' in2='noise' scale='1'/%3e%3cfeGaussianBlur stdDeviation='0.2'/%3e%3c/filter%3e%3c/svg%3e#roughen-light") blur(0.1px);
 }
 
 .doodle-gauge::before {
