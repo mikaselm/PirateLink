@@ -33,12 +33,12 @@
 
 /* Hand-drawn main container borders - CLEAN CONTENT */
 .doodle-border {
-  border: 4px solid #76360C !important;
+  border: 4px solid #845829 !important;
   border-width: 4px !important;
   border-style: solid !important;
-  border-color: #76360C !important;
+  border-color: #845829 !important;
   border-radius: 6px;
-  background: rgba(118, 54, 12, 0.02);
+  background: rgba(132, 88, 41, 0.02);
   position: relative;
   transform: rotate(-0.1deg);
   /* No filter on main element to keep content clear */
@@ -52,7 +52,7 @@
   left: -4px;
   right: -4px;
   bottom: -4px;
-  border: 4px solid #76360C;
+  border: 4px solid #845829;
   border-radius: 6px;
   pointer-events: none;
   z-index: -1;
@@ -67,7 +67,7 @@
   left: 2px;
   right: 2px;
   bottom: 2px;
-  border: 1px dashed rgba(118, 54, 12, 0.3);
+  border: 1px dashed rgba(132, 88, 41, 0.3);
   border-radius: 5px;
   pointer-events: none;
   /* Keep inner dashed line clean */
@@ -147,7 +147,7 @@
 
 /* Clean subtle gauge containers */
 .doodle-gauge {
-  border: 1px solid rgba(118, 54, 12, 0.3);
+  border: 1px solid rgba(132, 88, 41, 0.3);
   border-radius: 6px;
   background: transparent;
   position: relative;
