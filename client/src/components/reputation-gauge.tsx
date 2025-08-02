@@ -10,7 +10,7 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
   if (!skill?.level) {
     return (
       <div className="bg-transparent rounded-md p-2 text-center">
-        <div className="text-xs" style={{ color: '#4a3728' }}>No data</div>
+        <div className="text-sm" style={{ color: '#76360C' }}>No data</div>
       </div>
     );
   }
@@ -20,9 +20,14 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
   const angle = ((skill.level - 1) / 8) * 180;
 
   return (
-    <div className="bg-transparent rounded-md p-3 text-center">
+    <div className="bg-transparent rounded-md p-3 text-center border-2 border-amber-800/30 shadow-inner bg-gradient-to-b from-amber-50/20 to-amber-100/30"
+         style={{ 
+           borderColor: '#76360C40',
+           background: 'linear-gradient(to bottom, rgba(118, 54, 12, 0.05), rgba(118, 54, 12, 0.12))',
+           boxShadow: 'inset 0 2px 4px rgba(118, 54, 12, 0.15)'
+         }}>
       {/* Skill name label */}
-      <div className="text-xs font-medium mb-2 truncate flex items-center justify-center" style={{ color: '#2c1810' }}>
+      <div className="text-sm font-medium mb-2 truncate flex items-center justify-center" style={{ color: '#76360C' }}>
         {skillName}
       </div>
       
@@ -42,8 +47,8 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
           <div
             className="absolute"
             style={{
-              left: 'calc(50% - 2px)', // Move right by 1px (was -3px, now -2px)
-              bottom: '3px', // Move up by 3px (was 0px, now 3px)
+              left: 'calc(50% - 1px)', // Move right by 1px (was -2px, now -1px)
+              bottom: '1px', // Move down by 2px (was 3px, now 1px)
               width: '25px',
               height: '46px',
               backgroundImage: `url('/attached_assets/sword indicator_1754094297086.png')`,
@@ -58,7 +63,7 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
         </div>
       </div>
       
-      <div className="text-xs font-medium" style={{ color: skill.color }}>
+      <div className="text-sm font-medium" style={{ color: '#76360C' }}>
         {skill.name}
       </div>
     </div>
