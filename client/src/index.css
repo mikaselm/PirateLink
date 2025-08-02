@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Pirata+One&family=Creepster&family=Jolly+Lodger&family=Uncial+Antiqua:wght@400;700&family=IM+Fell+English:ital,wght@0,400;1,400&family=IM+Fell+English+SC&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Pirata+One&family=Creepster&family=Jolly+Lodger&family=Uncial+Antiqua:wght@400;700&family=IM+Fell+English:ital,wght@0,400;1,400&family=IM+Fell+English+SC&family=Short+Stack&display=swap');
+@import './styles/doodle-pirate.css';
 
 @tailwind base;
 @tailwind components;

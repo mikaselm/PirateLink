@@ -1,0 +1,212 @@
+/* Doodle CSS - Pirate Theme Adaptation */
+
+.doodle-pirate * {
+  box-sizing: border-box;
+}
+
+.doodle-pirate {
+  color: #76360C;
+}
+
+.doodle-pirate input, 
+.doodle-pirate textarea, 
+.doodle-pirate table, 
+.doodle-pirate img {
+  max-width: 100%;
+}
+
+.doodle-pirate a {
+  color: #76360C;
+  font-weight: bold;
+  text-decoration: underline;
+  text-decoration-style: wavy;
+}
+
+.doodle-pirate ul li {
+  list-style-type: "⚓ ";
+}
+
+.doodle-pirate label {
+  padding: 0.25em 0px;
+  display: inline-block;
+}
+
+/* Hand-drawn borders for cards and containers */
+.doodle-border {
+  border-style: solid;
+  border-width: 8px 8px 8px 8px;
+  border-image: url('/attached_assets/border.svg') 8 8 8 8 stretch stretch;
+  background: rgba(118, 54, 12, 0.02);
+  border-radius: 0 !important;
+  position: relative;
+}
+
+.doodle-border::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: transparent;
+  border: 1px dashed rgba(118, 54, 12, 0.2);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Hand-drawn buttons */
+.doodle-button {
+  border-style: solid;
+  border-width: 8px 8px 8px 8px;
+  border-image: url('/attached_assets/button.svg') 8 8 8 8 stretch stretch;
+  background: rgba(118, 54, 12, 0.05);
+  color: #76360C;
+  font-family: 'IM Fell English', serif;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 0 !important;
+}
+
+.doodle-button:hover {
+  background: rgba(118, 54, 12, 0.1);
+  transform: translate(-1px, -1px);
+  filter: drop-shadow(2px 2px 4px rgba(118, 54, 12, 0.3));
+}
+
+.doodle-button:active {
+  transform: translate(0px, 0px);
+  filter: drop-shadow(1px 1px 2px rgba(118, 54, 12, 0.3));
+}
+
+/* Hand-drawn horizontal rules */
+.doodle-hr {
+  border-style: solid;
+  border-width: 0px 3px 6px 3px;
+  border-image: url('/attached_assets/hr.svg') 0 3 6 3 stretch stretch;
+  background: transparent;
+  height: 6px;
+  margin: 1rem 0;
+}
+
+/* Sketchy input fields */
+.doodle-input {
+  border-style: solid;
+  border-width: 6px 6px 6px 6px;
+  border-image: url('/attached_assets/button.svg') 6 6 6 6 stretch stretch;
+  background: rgba(253, 247, 241, 0.8);
+  color: #76360C;
+  font-family: 'IM Fell English', serif;
+  padding: 0.5rem;
+  border-radius: 0 !important;
+}
+
+.doodle-input:focus {
+  outline: 2px dashed #76360C;
+  outline-offset: -4px;
+  background: rgba(253, 247, 241, 1);
+}
+
+/* Wobbly text effects */
+.doodle-text {
+  position: relative;
+}
+
+.doodle-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  color: rgba(118, 54, 12, 0.1);
+  z-index: -1;
+  transform: rotate(-0.5deg) skew(0.2deg);
+}
+
+/* Hand-drawn gauge containers */
+.doodle-gauge {
+  border-style: solid;
+  border-width: 6px 6px 6px 6px;
+  border-image: url('/attached_assets/border.svg') 6 6 6 6 stretch stretch;
+  background: linear-gradient(135deg, 
+    rgba(253, 247, 241, 0.9) 0%, 
+    rgba(118, 54, 12, 0.05) 50%, 
+    rgba(253, 247, 241, 0.8) 100%);
+  position: relative;
+  border-radius: 0 !important;
+}
+
+.doodle-gauge::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  background: transparent;
+  border: 1px dotted rgba(118, 54, 12, 0.15);
+  pointer-events: none;
+}
+
+/* Sketchy shadows */
+.doodle-shadow {
+  filter: drop-shadow(2px 3px 0px rgba(118, 54, 12, 0.2))
+           drop-shadow(1px 1px 0px rgba(118, 54, 12, 0.1));
+}
+
+/* Hand-drawn tab styling */
+.doodle-tab {
+  border-style: solid;
+  border-width: 6px 6px 0px 6px;
+  border-image: url('/attached_assets/button.svg') 6 6 0 6 stretch stretch;
+  background: rgba(118, 54, 12, 0.05);
+  position: relative;
+  border-radius: 0 !important;
+}
+
+.doodle-tab.active {
+  background: rgba(118, 54, 12, 0.1);
+  border-bottom: 2px solid rgba(118, 54, 12, 0.3);
+}
+
+/* Wiggly underlines */
+.doodle-underline {
+  text-decoration: none;
+  position: relative;
+}
+
+.doodle-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    #76360C 0px,
+    transparent 2px,
+    transparent 4px,
+    #76360C 4px,
+    #76360C 6px
+  );
+  transform: scaleY(0.5) translateY(1px);
+}
+
+/* Rough sketch animations */
+@keyframes doodle-wiggle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(0.5deg) scale(1.01); }
+  50% { transform: rotate(0deg) scale(1); }
+  75% { transform: rotate(-0.5deg) scale(1.01); }
+}
+
+.doodle-wiggle:hover {
+  animation: doodle-wiggle 0.8s ease-in-out infinite;
+}
+
+/* Hand-drawn focus styles */
+.doodle-focus:focus-visible {
+  outline: 2px dashed #76360C;
+  outline-offset: 3px;
+}

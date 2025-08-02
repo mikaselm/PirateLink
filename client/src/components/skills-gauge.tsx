@@ -197,7 +197,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
       
       <div>
         <div 
-          className={`text-sm ${skill.standing.level >= 5 ? 'font-bold' : 'font-medium'}`}
+          className="text-sm font-bold"
           style={{ color: '#76360C' }}
         >
           {skill.standing.name}

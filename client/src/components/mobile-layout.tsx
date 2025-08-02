@@ -81,7 +81,9 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             backgroundRepeat: 'no-repeat'
           }}
         >
-          <h1 className="font-fell-sc text-3xl font-bold tracking-wider absolute inset-0 flex items-center justify-center" style={{ color: '#2c1810', transform: 'translateY(-3px)' }}>
+          <h1 className="font-fell-sc text-3xl font-bold tracking-wider absolute inset-0 flex items-center justify-center doodle-text" 
+              style={{ color: '#76360C', transform: 'translateY(-3px)' }}
+              data-text={displayName.toUpperCase()}>
             {displayName.toUpperCase()}
           </h1>
         </div>
@@ -99,9 +101,9 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             variant="ghost"
             size="lg"
             onClick={() => onTabChange('home')}
-            className={`flex flex-col items-center space-y-1 px-4 py-3 ${
+            className={`doodle-tab flex flex-col items-center space-y-1 px-4 py-3 ${
               activeTab === 'home' 
-                ? 'text-aged-paper bg-parchment-medium/20' 
+                ? 'active text-aged-paper bg-parchment-medium/20' 
                 : 'text-aged-paper hover:bg-parchment-medium/10'
             }`}
           >
@@ -113,9 +115,9 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             variant="ghost"
             size="lg"
             onClick={() => onTabChange('trophies')}
-            className={`flex flex-col items-center space-y-1 px-4 py-3 ${
+            className={`doodle-tab flex flex-col items-center space-y-1 px-4 py-3 ${
               activeTab === 'trophies' 
-                ? 'text-aged-paper bg-parchment-medium/20' 
+                ? 'active text-aged-paper bg-parchment-medium/20' 
                 : 'text-aged-paper hover:bg-parchment-medium/10'
             }`}
           >

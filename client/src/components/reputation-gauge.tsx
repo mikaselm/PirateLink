@@ -20,12 +20,7 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
   const angle = ((skill.level - 1) / 8) * 180;
 
   return (
-    <div className="bg-transparent rounded-md p-3 text-center border-2 border-amber-800/30 shadow-inner bg-gradient-to-b from-amber-50/20 to-amber-100/30"
-         style={{ 
-           borderColor: '#76360C40',
-           background: 'linear-gradient(to bottom, rgba(118, 54, 12, 0.05), rgba(118, 54, 12, 0.12))',
-           boxShadow: 'inset 0 2px 4px rgba(118, 54, 12, 0.15)'
-         }}>
+    <div className="doodle-gauge doodle-shadow p-3 text-center doodle-wiggle">
       {/* Skill name label */}
       <div className="text-sm font-medium mb-2 truncate flex items-center justify-center" style={{ color: '#76360C' }}>
         {skillName}
@@ -63,7 +58,7 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
         </div>
       </div>
       
-      <div className="text-sm font-medium" style={{ color: '#76360C' }}>
+      <div className="text-sm font-bold" style={{ color: '#76360C' }}>
         {skill.name}
       </div>
     </div>

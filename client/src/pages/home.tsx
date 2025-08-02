@@ -35,9 +35,10 @@ export default function Home() {
   if (!currentPirate) {
     return (
       <div className="space-y-6">
-        <Card className="bg-transparent border-parchment-medium">
+        <Card className="bg-transparent border-parchment-medium doodle-border doodle-shadow">
           <CardHeader>
-            <CardTitle className="font-fell-sc text-lg tracking-wide" style={{ color: '#76360C' }}>
+            <CardTitle className="font-fell-sc text-lg tracking-wide doodle-text" style={{ color: '#76360C' }}
+                       data-text="NO PIRATE PROFILE">
               NO PIRATE PROFILE
             </CardTitle>
           </CardHeader>
@@ -59,7 +60,7 @@ export default function Home() {
       {currentPirate.reputations && Object.keys(currentPirate.reputations).length > 0 && (
         <>
           <SubHeaderBanner title="Reputation" />
-          <Card className="bg-transparent border-parchment-medium">
+          <Card className="bg-transparent border-parchment-medium doodle-border">
             <CardContent className="p-4">
               <div className="grid grid-cols-2 gap-4">
                 {Object.entries(currentPirate.reputations).map(([skillName, skillData]) => (
@@ -79,7 +80,7 @@ export default function Home() {
       {currentPirate.skills && (
         <>
           <SubHeaderBanner title="Skills" />
-          <Card className="bg-transparent border-parchment-medium">
+          <Card className="bg-transparent border-parchment-medium doodle-border">
             <CardContent className="p-4">
               <SkillsGauge skills={currentPirate.skills} />
             </CardContent>
