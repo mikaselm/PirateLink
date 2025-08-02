@@ -31,34 +31,34 @@
   display: inline-block;
 }
 
-/* Hand-drawn borders for cards and containers */
+/* Simple hand-drawn borders for cards and containers */
 .doodle-border {
-  border-style: solid;
-  border-width: 8px 8px 8px 8px;
-  border-image: url('/attached_assets/border.svg') 8 8 8 8 stretch stretch;
+  border: 2px solid #76360C;
+  border-radius: 8px;
   background: rgba(118, 54, 12, 0.02);
-  border-radius: 0 !important;
   position: relative;
+  /* Hand-drawn effect with slight irregularity */
+  border-style: solid;
+  border-color: #76360C;
+  filter: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg'%3e%3cfilter id='roughen'%3e%3cfeTurbulence baseFrequency='0.04' numOctaves='3' result='noise'/%3e%3cfeDisplacementMap in='SourceGraphic' in2='noise' scale='1'/%3e%3c/filter%3e%3c/svg%3e#roughen");
 }
 
-.doodle-border::before {
+.doodle-border::after {
   content: '';
   position: absolute;
-  top: -3px;
-  left: -3px;
-  right: -3px;
-  bottom: -3px;
-  background: transparent;
-  border: 1px dashed rgba(118, 54, 12, 0.2);
+  top: 1px;
+  left: 1px;
+  right: 1px;
+  bottom: 1px;
+  border: 1px dashed rgba(118, 54, 12, 0.3);
+  border-radius: 6px;
   pointer-events: none;
-  z-index: -1;
 }
 
 /* Hand-drawn buttons */
 .doodle-button {
-  border-style: solid;
-  border-width: 8px 8px 8px 8px;
-  border-image: url('/attached_assets/button.svg') 8 8 8 8 stretch stretch;
+  border: 2px solid #76360C;
+  border-radius: 6px;
   background: rgba(118, 54, 12, 0.05);
   color: #76360C;
   font-family: 'IM Fell English', serif;
@@ -66,7 +66,8 @@
   text-align: center;
   cursor: pointer;
   transition: all 0.2s ease;
-  border-radius: 0 !important;
+  /* Slight hand-drawn irregularity */
+  transform: rotate(-0.3deg);
 }
 
 .doodle-button:hover {
@@ -82,24 +83,27 @@
 
 /* Hand-drawn horizontal rules */
 .doodle-hr {
-  border-style: solid;
-  border-width: 0px 3px 6px 3px;
-  border-image: url('/attached_assets/hr.svg') 0 3 6 3 stretch stretch;
-  background: transparent;
-  height: 6px;
+  border: none;
+  height: 3px;
+  background: linear-gradient(to right, 
+    transparent 0%, 
+    #76360C 10%, 
+    #76360C 90%, 
+    transparent 100%);
   margin: 1rem 0;
+  transform: rotate(-0.2deg);
+  opacity: 0.7;
 }
 
 /* Sketchy input fields */
 .doodle-input {
-  border-style: solid;
-  border-width: 6px 6px 6px 6px;
-  border-image: url('/attached_assets/button.svg') 6 6 6 6 stretch stretch;
+  border: 2px solid #76360C;
+  border-radius: 4px;
   background: rgba(253, 247, 241, 0.8);
   color: #76360C;
   font-family: 'IM Fell English', serif;
   padding: 0.5rem;
-  border-radius: 0 !important;
+  transform: rotate(0.1deg);
 }
 
 .doodle-input:focus {
@@ -125,26 +129,26 @@
 
 /* Hand-drawn gauge containers */
 .doodle-gauge {
-  border-style: solid;
-  border-width: 6px 6px 6px 6px;
-  border-image: url('/attached_assets/border.svg') 6 6 6 6 stretch stretch;
+  border: 2px solid #76360C;
+  border-radius: 8px;
   background: linear-gradient(135deg, 
     rgba(253, 247, 241, 0.9) 0%, 
     rgba(118, 54, 12, 0.05) 50%, 
     rgba(253, 247, 241, 0.8) 100%);
   position: relative;
-  border-radius: 0 !important;
+  /* Slight hand-drawn rotation */
+  transform: rotate(-0.1deg);
 }
 
 .doodle-gauge::before {
   content: '';
   position: absolute;
-  top: 2px;
-  left: 2px;
-  right: 2px;
-  bottom: 2px;
-  background: transparent;
-  border: 1px dotted rgba(118, 54, 12, 0.15);
+  top: 3px;
+  left: 3px;
+  right: 3px;
+  bottom: 3px;
+  border: 1px dotted rgba(118, 54, 12, 0.2);
+  border-radius: 5px;
   pointer-events: none;
 }
 
@@ -156,12 +160,12 @@
 
 /* Hand-drawn tab styling */
 .doodle-tab {
-  border-style: solid;
-  border-width: 6px 6px 0px 6px;
-  border-image: url('/attached_assets/button.svg') 6 6 0 6 stretch stretch;
+  border: 2px solid transparent;
+  border-bottom: none;
   background: rgba(118, 54, 12, 0.05);
   position: relative;
-  border-radius: 0 !important;
+  border-radius: 6px 6px 0 0;
+  transform: rotate(0.1deg);
 }
 
 .doodle-tab.active {
