@@ -41,8 +41,12 @@
   background: rgba(156, 107, 52, 0.02);
   position: relative;
   transform: rotate(-0.1deg);
-  /* Dark blue shadow for testing visibility */
-  box-shadow: inset 4px 4px 12px rgba(0, 0, 139, 1.0), inset -2px -2px 8px rgba(0, 0, 139, 1.0), inset 8px 8px 20px rgba(0, 0, 139, 1.0);
+  /* Deep carved effect like second image */
+  box-shadow: 
+    inset 6px 6px 25px rgba(101, 67, 33, 0.8),
+    inset -6px -6px 25px rgba(210, 180, 140, 0.3),
+    inset 12px 12px 40px rgba(101, 67, 33, 0.6),
+    inset 0px 0px 50px rgba(101, 67, 33, 0.4);
   /* No filter on main element to keep content clear */
 }
 
