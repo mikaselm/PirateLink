@@ -41,8 +41,8 @@
   background: rgba(156, 107, 52, 0.02);
   position: relative;
   transform: rotate(-0.1deg);
-  /* Intense inner shadow for dramatic depth */
-  box-shadow: inset 4px 4px 12px rgba(156, 107, 52, 0.4), inset -2px -2px 8px rgba(156, 107, 52, 0.3), inset 8px 8px 20px rgba(118, 54, 12, 0.2);
+  /* Dark blue shadow for testing visibility */
+  box-shadow: inset 4px 4px 12px rgba(0, 0, 139, 1.0), inset -2px -2px 8px rgba(0, 0, 139, 1.0), inset 8px 8px 20px rgba(0, 0, 139, 1.0);
   /* No filter on main element to keep content clear */
 }
 
