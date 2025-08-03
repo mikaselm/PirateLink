@@ -72,13 +72,15 @@
 .doodle-button {
   border: 2px solid #76360C;
   border-radius: 6px;
-  background: rgba(118, 54, 12, 0.05);
+  background: rgba(118, 54, 12, 0.1);
   color: #76360C;
   font-family: 'IM Fell English', serif;
   font-weight: bold;
   text-align: center;
   cursor: pointer;
   transition: all 0.2s ease;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
   /* Slight hand-drawn irregularity */
   transform: rotate(-0.3deg);
 }
@@ -112,11 +114,12 @@
 .doodle-input {
   border: 2px solid #76360C;
   border-radius: 4px;
-  background: rgba(253, 247, 241, 0.8);
+  background: rgba(253, 247, 241, 0.9);
   color: #76360C;
   font-family: 'IM Fell English', serif;
   padding: 0.5rem;
   transform: rotate(0.1deg);
+  font-size: 0.95rem;
 }
 
 .doodle-input:focus {

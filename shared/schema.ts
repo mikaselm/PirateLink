@@ -48,6 +48,65 @@ export const PUZZLE_PIRATES_OCEANS = [
   { value: "opal", label: "Opal Ocean" },
 ];
 
+// Ship types and their specifications
+export const SHIP_TYPES = [
+  { name: 'Sloop', pirates: 7, sails: 3, carp: 2, bilge: 2, guns: 1, gunSize: 'small', shots: 4, mass: 13500, volume: 20250, maxMercs: 6, minSpeed: 5, maxSpeed: 1.0 },
+  { name: 'Cutter', pirates: 12, sails: 5, carp: 3, bilge: 2, guns: 2, gunSize: 'small', shots: 8, mass: 40500, volume: 60750, maxMercs: 10, minSpeed: 5, maxSpeed: 1.0 },
+  { name: 'Dhow', pirates: 12, sails: 5, carp: 3, bilge: 2, guns: 1, gunSize: 'medium', shots: 4, mass: 13500, volume: 20250, maxMercs: 10, minSpeed: 5, maxSpeed: 1.0 },
+  { name: 'Fanchuan', pirates: 12, sails: 5, carp: 3, bilge: 2, guns: 1, gunSize: 'large', shots: 4, mass: 13500, volume: 20250, maxMercs: 10, minSpeed: 5, maxSpeed: 1.0 },
+  { name: 'Longship', pirates: 15, sails: 5, carp: 3, bilge: 3, guns: 3, gunSize: 'small', shots: 12, mass: 13500, volume: 20250, maxMercs: 13, minSpeed: 5, maxSpeed: 1.25 },
+  { name: 'Baghlah', pirates: 18, sails: 6, carp: 4, bilge: 4, guns: 3, gunSize: 'medium', shots: 12, mass: 18000, volume: 27000, maxMercs: 16, minSpeed: 5, maxSpeed: 1.25 },
+  { name: 'Merchant Brig', pirates: 20, sails: 6, carp: 9, bilge: 6, guns: 2, gunSize: 'medium', shots: 8, mass: 90000, volume: 135000, maxMercs: 18, minSpeed: 5, maxSpeed: 1.25 },
+  { name: 'Junk', pirates: 18, sails: 6, carp: 4, bilge: 4, guns: 3, gunSize: 'large', shots: 12, mass: 18000, volume: 27000, maxMercs: 16, minSpeed: 5, maxSpeed: 1.42 },
+  { name: 'War Brig', pirates: 30, sails: 9, carp: 6, bilge: 4, guns: 4, gunSize: 'medium', shots: 16, mass: 54000, volume: 81000, maxMercs: 23, minSpeed: 5, maxSpeed: 1.25 },
+  { name: 'Merchant Galleon', pirates: 30, sails: 9, carp: 14, bilge: 14, guns: 3, gunSize: 'large', shots: 12, mass: 270000, volume: 405000, maxMercs: 28, minSpeed: 5, maxSpeed: 1.67 },
+  { name: 'War Galleon', pirates: 40, sails: 12, carp: 8, bilge: 7, guns: 6, gunSize: 'large', shots: 24, mass: 90000, volume: 135000, maxMercs: 32, minSpeed: 5, maxSpeed: 1.67 },
+  { name: 'Xebec', pirates: 45, sails: 14, carp: 9, bilge: 8, guns: 6, gunSize: 'medium', shots: 24, mass: 121500, volume: 182250, maxMercs: 36, minSpeed: 5, maxSpeed: 1.67 },
+  { name: 'War Frigate', pirates: 75, sails: 18, carp: 18, bilge: 12, guns: 6, gunSize: 'large', shots: 24, mass: 216000, volume: 324000, maxMercs: 54, minSpeed: 5, maxSpeed: 1.67 },
+  { name: 'Grand Frigate', pirates: 159, sails: 30, carp: 24, bilge: 16, guns: 6, gunSize: 'large', shots: 24, mass: 540000, volume: 810000, maxMercs: 75, minSpeed: 5, maxSpeed: 1.67 }
+] as const;
+
+// Sample islands for each ocean
+export const OCEAN_ISLANDS = {
+  'emerald': [
+    'Admiral Island', 'Alkaid Island', 'Barbary Island', 'Chachapoya Island', 'Descartes Isle', 'Emperor Island', 'Fintan Island', 'Greenwich Island', 'Harmattan Island', 'Iris Island'
+  ],
+  'cerulean': [
+    'Admiral Island', 'Barbary Island', 'Chachapoya Island', 'Descartes Isle', 'Emperor Island', 'Fintan Island', 'Greenwich Island', 'Harmattan Island', 'Iris Island', 'Jubilee Island'
+  ],
+  'meridian': [
+    'Admiral Island', 'Barbary Island', 'Chachapoya Island', 'Descartes Isle', 'Emperor Island', 'Fintan Island', 'Greenwich Island', 'Harmattan Island', 'Iris Island', 'Jubilee Island'
+  ],
+  'ice': [
+    'Admiral Island', 'Barbary Island', 'Chachapoya Island', 'Descartes Isle', 'Emperor Island', 'Fintan Island', 'Greenwich Island', 'Harmattan Island', 'Iris Island', 'Jubilee Island'
+  ],
+  'sage': [
+    'Admiral Island', 'Barbary Island', 'Chachapoya Island', 'Descartes Isle', 'Emperor Island', 'Fintan Island', 'Greenwich Island', 'Harmattan Island', 'Iris Island', 'Jubilee Island'
+  ],
+  'cobalt': [
+    'Admiral Island', 'Barbary Island', 'Chachapoya Island', 'Descartes Isle', 'Emperor Island', 'Fintan Island', 'Greenwich Island', 'Harmattan Island', 'Iris Island', 'Jubilee Island'
+  ],
+  'jade': [
+    'Admiral Island', 'Barbary Island', 'Chachapoya Island', 'Descartes Isle', 'Emperor Island', 'Fintan Island', 'Greenwich Island', 'Harmattan Island', 'Iris Island', 'Jubilee Island'
+  ],
+  'opal': [
+    'Admiral Island', 'Barbary Island', 'Chachapoya Island', 'Descartes Isle', 'Emperor Island', 'Fintan Island', 'Greenwich Island', 'Harmattan Island', 'Iris Island', 'Jubilee Island'
+  ]
+} as const;
+
+// Pillaging calculations
+export interface PillageCalculation {
+  shipType: string;
+  startIsland: string;
+  endIsland: string;
+  leaguePoints: number;
+  travelTimeMinutes: number;
+  mercenariesHired: number;
+  rumCost: number;
+  rumSpiceCost: number;
+  totalCost: number;
+}
+
 export const REPUTATION_LEVELS = [
   { level: 1, name: "Aspiring", color: "#D16B6B" },
   { level: 2, name: "Obscure", color: "#D67F71" },
