@@ -176,6 +176,192 @@ export interface PirateSkills {
   crafting: PirateSkillCategory;
 }
 
+// Trophy data structure based on YPPedia categorization
+export const TROPHY_CATEGORIES = {
+  blockade: {
+    name: "Blockade Trophies",
+    trophies: [
+      "Battered Hat",
+      "Weathered Helm", 
+      "Flag Bearer",
+      "Color Guard",
+      "Old Glory", 
+      "Victory Banner"
+    ]
+  },
+  maneuverTokens: {
+    name: "Maneuver Tokens",
+    trophies: [
+      "Bilge Token",
+      "Carp Token", 
+      "Patch Token",
+      "Rig Token",
+      "Sail Token"
+    ]
+  },
+  flotillas: {
+    name: "Flotillas",
+    trophies: [
+      "Flotilla Token"
+    ]
+  },
+  frays: {
+    name: "Frays", 
+    trophies: [
+      "Fray Token"
+    ]
+  },
+  pillaging: {
+    name: "Pillaging",
+    trophies: [
+      "Expeditions",
+      "Brigand King Hunter",
+      "Greedy Brigand Hunter",
+      "Skeletal Amulet",
+      "PVP Champion",
+      "Pillaging Master"
+    ]
+  },
+  sinking: {
+    name: "Sinking",
+    trophies: [
+      "Ship Sinker"
+    ]
+  },
+  seaMonsterHunts: {
+    name: "Sea Monster Hunts",
+    trophies: [
+      "Atlantis Explorer",
+      "Cursed Isles Explorer", 
+      "Haunted Seas Explorer",
+      "Kraken Hunter"
+    ]
+  },
+  jollyRoger: {
+    name: "Order of the Jolly Roger",
+    trophies: [
+      "Jolly Roger"
+    ]
+  },
+  missions: {
+    name: "Missions",
+    trophies: [
+      "Mission Master"
+    ]
+  },
+  reputation: {
+    name: "Reputation",
+    trophies: [
+      "Ultimate Conqueror",
+      "Ultimate Explorer", 
+      "Ultimate Patron",
+      "Ultimate Magnate"
+    ]
+  },
+  standardizedPuzzles: {
+    name: "Standardized Puzzle Trophies",
+    trophies: [
+      "Ultimate Sailor",
+      "Ultimate Rigger",
+      "Ultimate Carpenter", 
+      "Ultimate Bilger",
+      "Ultimate Gunner",
+      "Ultimate Treasure Hauler",
+      "Ultimate Navigator",
+      "Ultimate Battle Navigator",
+      "Ultimate Swordfighter",
+      "Ultimate Rumbler",
+      "Ultimate Drinker",
+      "Ultimate Hearts Player",
+      "Ultimate Spades Player", 
+      "Ultimate Poker Player",
+      "Ultimate Treasure Dropper",
+      "Ultimate Distiller",
+      "Ultimate Alchemist",
+      "Ultimate Shipwright",
+      "Ultimate Blacksmith",
+      "Ultimate Forager",
+      "Ultimate Weaver",
+      "Ultimate Crafter"
+    ]
+  },
+  otherPuzzles: {
+    name: "Other Puzzle Trophies", 
+    trophies: [
+      "Incredible Sailor",
+      "Incredible Rigger",
+      "Incredible Carpenter",
+      "Incredible Bilger", 
+      "Incredible Gunner",
+      "Incredible Treasure Hauler",
+      "Incredible Navigator",
+      "Incredible Battle Navigator",
+      "Incredible Swordfighter",
+      "Incredible Rumbler"
+    ]
+  },
+  gameDesign: {
+    name: "Game Design",
+    trophies: [
+      "Game Designer"
+    ]
+  },
+  miscellaneous: {
+    name: "Miscellaneous",
+    trophies: [
+      "Forum Moderator",
+      "Ocean Master",
+      "Ye Olde Skull",
+      "Beta Tester"
+    ]
+  },
+  trinketTrading: {
+    name: "Trinket Trading",
+    trophies: [
+      "Trinket Trader"
+    ]
+  },
+  historical: {
+    name: "Historical",
+    trophies: [
+      "Halloween 2007",
+      "Holiday 2007", 
+      "Olympic 2008",
+      "Halloween 2008",
+      "Holiday 2008",
+      "Halloween 2009",
+      "Holiday 2009", 
+      "Olympic 2010",
+      "Halloween 2010",
+      "Holiday 2010",
+      "Summer 2011",
+      "Halloween 2011",
+      "Holiday 2011",
+      "Olympic 2012", 
+      "Holiday 2012",
+      "Holiday 2014",
+      "Holiday 2015",
+      "Olympic 2016",
+      "Holiday 2016",
+      "Halloween 2017",
+      "Holiday 2017",
+      "Halloween 2018", 
+      "Holiday 2018",
+      "Halloween 2019",
+      "Holiday 2019",
+      "Halloween 2020",
+      "Holiday 2020",
+      "Halloween 2021",
+      "Holiday 2021",
+      "Halloween 2022",
+      "Holiday 2022",
+      "Halloween 2023", 
+      "Holiday 2023",
+      "Holiday 2024"
+    ]
+  }
+} as const;
+
 export const REPUTATION_CATEGORIES = [
   { key: 'conqueror', label: 'Conqueror', icon: '⚔️' },
   { key: 'explorer', label: 'Explorer', icon: '🗺️' },

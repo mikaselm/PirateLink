@@ -5,6 +5,39 @@ import { insertPirateSearchSchema, pirateSearchFormSchema, REPUTATION_LEVELS, ST
 import { z } from "zod";
 import * as cheerio from "cheerio";
 
+function extractEarnedTrophies(html: string): string[] {
+  const $ = cheerio.load(html);
+  const earnedTrophies: string[] = [];
+  
+  // Extract trophy names from the trophy page
+  // Look for images with trophy in the src
+  $('img').each((_, img) => {
+    const src = $(img).attr('src') || '';
+    const alt = $(img).attr('alt') || '';
+    
+    // Check for trophy images in various formats
+    if (src.includes('/trophy/') || src.includes('trophy') || alt.includes('Trophy')) {
+      let trophyName = '';
+      
+      if (src.includes('/trophy/')) {
+        // Extract from src path like /yoweb/trophy/Trophy-Forager.png
+        const parts = src.split('/');
+        const filename = parts[parts.length - 1];
+        trophyName = filename.replace('.png', '').replace('.gif', '').replace('Trophy-', '');
+      } else if (alt.includes('Trophy')) {
+        // Extract from alt text
+        trophyName = alt.replace('Trophy-', '').replace('.png', '').replace('.gif', '');
+      }
+      
+      if (trophyName && !earnedTrophies.includes(trophyName)) {
+        earnedTrophies.push(trophyName);
+      }
+    }
+  });
+
+  return earnedTrophies;
+}
+
 function extractAllReputationsFromHtml(html: string): PirateReputations {
   const $ = cheerio.load(html);
   
@@ -198,6 +231,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return;
       }
       res.status(500).json({ message: "Failed to generate URL" });
+    }
+  });
+
+  // API route to get pirate trophies from trophy page
+  app.get("/api/pirate-trophies", async (req, res) => {
+    try {
+      const { pirateName, ocean } = req.query;
+
+      if (!pirateName || !ocean) {
+        return res.status(400).json({ error: "Pirate name and ocean are required" });
+      }
+
+      const url = `https://${ocean}.puzzlepirates.com/yoweb/trophy/?pirate=${encodeURIComponent(pirateName as string)}&classic=false`;
+      console.log(`Fetching trophies from: ${url}`);
+      
+      const response = await fetch(url);
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
+      const html = await response.text();
+      
+      // Extract trophy data from the dedicated trophy page
+      const earnedTrophies = extractEarnedTrophies(html);
+      
+      res.json({ 
+        earnedTrophies,
+        pirateName,
+        ocean
+      });
+    } catch (error) {
+      console.error("Error fetching pirate trophies:", error);
+      res.status(500).json({ error: "Failed to fetch pirate trophies" });
     }
   });
 
