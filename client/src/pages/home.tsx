@@ -3,7 +3,6 @@ import { usePirate } from "@/context/pirate-context";
 import SubHeaderBanner from "@/components/subheader-banner";
 import SkillsGauge from "@/components/skills-gauge";
 import ReputationGauge from "@/components/reputation-gauge";
-import PillageCalculator from "@/components/pillage-calculator";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function Home() {
@@ -89,9 +88,7 @@ export default function Home() {
         </>
       )}
 
-      {/* Pillaging Section */}
-      <SubHeaderBanner title="Pillaging" />
-      <PillageCalculator ocean={currentPirate?.ocean || defaultOcean || 'emerald'} />
+
     </div>
   );
 }
