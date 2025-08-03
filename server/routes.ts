@@ -19,25 +19,31 @@ function extractEarnedTrophies(html: string): TrophyData[] {
   $('img').each((_, img) => {
     const src = $(img).attr('src') || '';
     const alt = $(img).attr('alt') || '';
+    const title = $(img).attr('title') || ''; // This is the hover-over text with official name
     
     // Check for trophy images in various formats
     if (src.includes('/trophy/') || src.includes('trophy') || alt.includes('Trophy')) {
       let trophyName = '';
       let imageUrl = src;
       
-      if (src.includes('/trophy/')) {
+      // Prefer the hover-over title as it contains the official trophy name
+      if (title) {
+        trophyName = title.trim();
+      } else if (src.includes('/trophy/')) {
         // Extract from src path like /yoweb/trophy/Trophy-Forager.png
         const parts = src.split('/');
         const filename = parts[parts.length - 1];
         trophyName = filename.replace('.png', '').replace('.gif', '').replace('Trophy-', '');
-        
-        // Create full URL for the image
-        if (src.startsWith('/')) {
-          imageUrl = `https://emerald.puzzlepirates.com${src}`;
-        }
       } else if (alt.includes('Trophy')) {
         // Extract from alt text
         trophyName = alt.replace('Trophy-', '').replace('.png', '').replace('.gif', '');
+      }
+      
+      // Create full URL for the image
+      if (src.startsWith('/')) {
+        const urlParts = src.split('/');
+        const ocean = 'emerald'; // Could be dynamic based on request
+        imageUrl = `https://${ocean}.puzzlepirates.com${src}`;
       }
       
       if (trophyName && !earnedTrophies.some(t => t.name === trophyName)) {
@@ -271,6 +277,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Extract trophy data from the dedicated trophy page
       const earnedTrophies = extractEarnedTrophies(html);
+      
+      console.log(`Found ${earnedTrophies.length} trophies for ${pirateName}:`, earnedTrophies.map(t => t.name));
       
       res.json({ 
         earnedTrophies,
