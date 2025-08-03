@@ -11,42 +11,93 @@ interface TrophyData {
   isEarned: boolean;
 }
 
-function extractEarnedTrophies(html: string): TrophyData[] {
+function extractEarnedTrophies(html: string, ocean: string = 'emerald'): TrophyData[] {
   const $ = cheerio.load(html);
   const earnedTrophies: TrophyData[] = [];
   
-  // Extract trophy names and images from the trophy page
+  console.log('Starting trophy extraction...');
+  
+  // Look for trophy names in bold text - this seems to be how they're displayed
+  $('b').each((_, element) => {
+    const trophyText = $(element).text().trim();
+    
+    // Check if this is a trophy name (contains typical trophy keywords)
+    if (trophyText.includes('Ultimate') || trophyText.includes('Incredible') || 
+        trophyText.includes('Forager') || trophyText.includes('Sailor') ||
+        trophyText.includes('Rigger') || trophyText.includes('Carpenter') ||
+        trophyText.includes('Bilger') || trophyText.includes('Gunner') ||
+        trophyText.includes('Navigator') || trophyText.includes('Swordfighter') ||
+        trophyText.includes('Rumbler') || trophyText.includes('Drinker') ||
+        trophyText.includes('Hearts') || trophyText.includes('Spades') ||
+        trophyText.includes('Poker') || trophyText.includes('Treasure') ||
+        trophyText.includes('Distiller') || trophyText.includes('Alchemist') ||
+        trophyText.includes('Shipwright') || trophyText.includes('Blacksmith') ||
+        trophyText.includes('Weaver') || trophyText.includes('Conqueror') ||
+        trophyText.includes('Explorer') || trophyText.includes('Patron') ||
+        trophyText.includes('Magnate') || trophyText.includes('Crafter')) {
+      
+      console.log('Found trophy text:', trophyText);
+      
+      // Try to find associated image in the same cell
+      let imageUrl = '';
+      const parentCell = $(element).closest('td');
+      const trophyImage = parentCell.find('img').first();
+      
+      if (trophyImage.length > 0) {
+        const src = trophyImage.attr('src') || '';
+        if (src.startsWith('/')) {
+          imageUrl = `https://${ocean}.puzzlepirates.com${src}`;
+        } else if (src.startsWith('http')) {
+          imageUrl = src;
+        } else {
+          imageUrl = `https://${ocean}.puzzlepirates.com/${src}`;
+        }
+
+      }
+      
+      // If no image found, try to construct YPPedia URL
+      if (!imageUrl) {
+        const safeName = trophyText.replace(/\s+/g, '_');
+        imageUrl = `https://yppedia.puzzlepirates.com/images/f/f4/Trophy-${safeName}.png`;
+
+      }
+      
+      if (!earnedTrophies.some(t => t.name === trophyText)) {
+
+        earnedTrophies.push({
+          name: trophyText,
+          imageUrl,
+          isEarned: true
+        });
+      }
+    }
+  });
+
+  // Also check for img tags with trophy in src/alt as backup
   $('img').each((_, img) => {
     const src = $(img).attr('src') || '';
     const alt = $(img).attr('alt') || '';
-    const title = $(img).attr('title') || ''; // This is the hover-over text with official name
+    const title = $(img).attr('title') || '';
     
-    // Check for trophy images in various formats
-    if (src.includes('/trophy/') || src.includes('trophy') || alt.includes('Trophy')) {
-      let trophyName = '';
-      let imageUrl = src;
+    if (src.includes('/trophy/') || alt.toLowerCase().includes('trophy') || title.toLowerCase().includes('trophy')) {
+
       
-      // Prefer the hover-over title as it contains the official trophy name
-      if (title) {
-        trophyName = title.trim();
-      } else if (src.includes('/trophy/')) {
-        // Extract from src path like /yoweb/trophy/Trophy-Forager.png
+      let trophyName = '';
+      if (title) trophyName = title.trim();
+      else if (alt) trophyName = alt.trim();
+      else if (src.includes('/trophy/')) {
         const parts = src.split('/');
         const filename = parts[parts.length - 1];
         trophyName = filename.replace('.png', '').replace('.gif', '').replace('Trophy-', '');
-      } else if (alt.includes('Trophy')) {
-        // Extract from alt text
-        trophyName = alt.replace('Trophy-', '').replace('.png', '').replace('.gif', '');
       }
       
-      // Create full URL for the image
+      let imageUrl = src;
       if (src.startsWith('/')) {
-        const urlParts = src.split('/');
-        const ocean = 'emerald'; // Could be dynamic based on request
         imageUrl = `https://${ocean}.puzzlepirates.com${src}`;
       }
       
       if (trophyName && !earnedTrophies.some(t => t.name === trophyName)) {
+
         earnedTrophies.push({
           name: trophyName,
           imageUrl,
@@ -56,6 +107,7 @@ function extractEarnedTrophies(html: string): TrophyData[] {
     }
   });
 
+  console.log(`Total trophies found: ${earnedTrophies.length}`);
   return earnedTrophies;
 }
 
@@ -258,13 +310,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // API route to get pirate trophies from trophy page
   app.get("/api/pirate-trophies", async (req, res) => {
     try {
-      const { pirateName, ocean } = req.query;
+      const { pirate, ocean } = req.query;
+      console.log('Trophy API called with:', { pirate, ocean, query: req.query });
 
-      if (!pirateName || !ocean) {
+      if (!pirate || !ocean) {
         return res.status(400).json({ error: "Pirate name and ocean are required" });
       }
 
-      const url = `https://${ocean}.puzzlepirates.com/yoweb/trophy/?pirate=${encodeURIComponent(pirateName as string)}&classic=false`;
+      const url = `https://${ocean}.puzzlepirates.com/yoweb/trophy/?pirate=${encodeURIComponent(pirate as string)}&classic=false`;
       console.log(`Fetching trophies from: ${url}`);
       
       const response = await fetch(url);
@@ -276,13 +329,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const html = await response.text();
       
       // Extract trophy data from the dedicated trophy page
-      const earnedTrophies = extractEarnedTrophies(html);
+      const earnedTrophies = extractEarnedTrophies(html, ocean as string);
       
-      console.log(`Found ${earnedTrophies.length} trophies for ${pirateName}:`, earnedTrophies.map(t => t.name));
+      console.log(`Found ${earnedTrophies.length} trophies for ${pirate}:`, earnedTrophies.map(t => t.name));
       
       res.json({ 
         earnedTrophies,
-        pirateName,
+        pirateName: pirate,
         ocean
       });
     } catch (error) {
