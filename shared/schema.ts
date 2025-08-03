@@ -176,188 +176,201 @@ export interface PirateSkills {
   crafting: PirateSkillCategory;
 }
 
-// Trophy data structure based on YPPedia categorization
-export const TROPHY_CATEGORIES = {
-  blockade: {
-    name: "Blockade Trophies",
-    trophies: [
-      "Battered Hat",
-      "Weathered Helm", 
-      "Flag Bearer",
-      "Color Guard",
-      "Old Glory", 
-      "Victory Banner"
-    ]
-  },
-  maneuverTokens: {
-    name: "Maneuver Tokens",
-    trophies: [
-      "Bilge Token",
-      "Carp Token", 
-      "Patch Token",
-      "Rig Token",
-      "Sail Token"
-    ]
-  },
-  flotillas: {
-    name: "Flotillas",
-    trophies: [
-      "Flotilla Token"
-    ]
-  },
-  frays: {
-    name: "Frays", 
-    trophies: [
-      "Fray Token"
-    ]
-  },
-  pillaging: {
-    name: "Pillaging",
-    trophies: [
-      "Expeditions",
-      "Brigand King Hunter",
-      "Greedy Brigand Hunter",
-      "Skeletal Amulet",
-      "PVP Champion",
-      "Pillaging Master"
-    ]
-  },
-  sinking: {
-    name: "Sinking",
-    trophies: [
-      "Ship Sinker"
-    ]
-  },
-  seaMonsterHunts: {
-    name: "Sea Monster Hunts",
-    trophies: [
-      "Atlantis Explorer",
-      "Cursed Isles Explorer", 
-      "Haunted Seas Explorer",
-      "Kraken Hunter"
-    ]
-  },
-  jollyRoger: {
-    name: "Order of the Jolly Roger",
-    trophies: [
-      "Jolly Roger"
-    ]
-  },
-  missions: {
-    name: "Missions",
-    trophies: [
-      "Mission Master"
-    ]
-  },
+// Skills-based trophy categories for focused trophy system
+export const SKILLS_TROPHY_CATEGORIES = {
   reputation: {
-    name: "Reputation",
+    name: "Reputation Trophies",
     trophies: [
-      "Ultimate Conqueror",
-      "Ultimate Explorer", 
-      "Ultimate Patron",
-      "Ultimate Magnate"
+      {
+        name: "Ultimate Conqueror",
+        requirement: "Achieve Legendary standing in all Piracy puzzles",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/5/55/Trophy-Ultimate_Conqueror.png"
+      },
+      {
+        name: "Ultimate Explorer", 
+        requirement: "Achieve Legendary standing in all Exploration puzzles",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/4/4c/Trophy-Ultimate_Explorer.png"
+      },
+      {
+        name: "Ultimate Patron",
+        requirement: "Achieve Legendary standing in all Carousing puzzles", 
+        imageUrl: "https://yppedia.puzzlepirates.com/images/8/8f/Trophy-Ultimate_Patron.png"
+      },
+      {
+        name: "Ultimate Magnate",
+        requirement: "Achieve Legendary standing in all Crafting puzzles",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/2/26/Trophy-Ultimate_Magnate.png"
+      }
     ]
   },
-  standardizedPuzzles: {
-    name: "Standardized Puzzle Trophies",
+  ultimatePuzzles: {
+    name: "Ultimate Puzzle Trophies",
     trophies: [
-      "Ultimate Sailor",
-      "Ultimate Rigger",
-      "Ultimate Carpenter", 
-      "Ultimate Bilger",
-      "Ultimate Gunner",
-      "Ultimate Treasure Hauler",
-      "Ultimate Navigator",
-      "Ultimate Battle Navigator",
-      "Ultimate Swordfighter",
-      "Ultimate Rumbler",
-      "Ultimate Drinker",
-      "Ultimate Hearts Player",
-      "Ultimate Spades Player", 
-      "Ultimate Poker Player",
-      "Ultimate Treasure Dropper",
-      "Ultimate Distiller",
-      "Ultimate Alchemist",
-      "Ultimate Shipwright",
-      "Ultimate Blacksmith",
-      "Ultimate Forager",
-      "Ultimate Weaver",
-      "Ultimate Crafter"
+      {
+        name: "Ultimate Sailor",
+        requirement: "Achieve Ultimate standing in Sailing",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/5/5a/Trophy-Ultimate_Sailor.png"
+      },
+      {
+        name: "Ultimate Rigger",
+        requirement: "Achieve Ultimate standing in Rigging",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/8/87/Trophy-Ultimate_Rigger.png"
+      },
+      {
+        name: "Ultimate Carpenter", 
+        requirement: "Achieve Ultimate standing in Carpentry",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/c/c6/Trophy-Ultimate_Carpenter.png"
+      },
+      {
+        name: "Ultimate Bilger",
+        requirement: "Achieve Ultimate standing in Bilging",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/9/9a/Trophy-Ultimate_Bilger.png"
+      },
+      {
+        name: "Ultimate Gunner",
+        requirement: "Achieve Ultimate standing in Gunnery",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/a/a0/Trophy-Ultimate_Gunner.png"
+      },
+      {
+        name: "Ultimate Treasure Hauler",
+        requirement: "Achieve Ultimate standing in Treasure Haul",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/f/fc/Trophy-Ultimate_Treasure_Hauler.png"
+      },
+      {
+        name: "Ultimate Navigator",
+        requirement: "Achieve Ultimate standing in Navigation",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/4/43/Trophy-Ultimate_Navigator.png"
+      },
+      {
+        name: "Ultimate Battle Navigator",
+        requirement: "Achieve Ultimate standing in Battle Navigation",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/6/6a/Trophy-Ultimate_Battle_Navigator.png"
+      },
+      {
+        name: "Ultimate Swordfighter",
+        requirement: "Achieve Ultimate standing in Sword Fighting",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/1/10/Trophy-Ultimate_Swordfighter.png"
+      },
+      {
+        name: "Ultimate Rumbler",
+        requirement: "Achieve Ultimate standing in Rumble",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/7/7f/Trophy-Ultimate_Rumbler.png"
+      },
+      {
+        name: "Ultimate Drinker",
+        requirement: "Achieve Ultimate standing in Drinking",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/a/ab/Trophy-Ultimate_Drinker.png"
+      },
+      {
+        name: "Ultimate Hearts Player",
+        requirement: "Achieve Ultimate standing in Hearts",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/5/50/Trophy-Ultimate_Hearts_Player.png"
+      },
+      {
+        name: "Ultimate Spades Player", 
+        requirement: "Achieve Ultimate standing in Spades",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/8/85/Trophy-Ultimate_Spades_Player.png"
+      },
+      {
+        name: "Ultimate Poker Player",
+        requirement: "Achieve Ultimate standing in Poker",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/e/ea/Trophy-Ultimate_Poker_Player.png"
+      },
+      {
+        name: "Ultimate Treasure Dropper",
+        requirement: "Achieve Ultimate standing in Treasure Drop",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/d/d1/Trophy-Ultimate_Treasure_Dropper.png"
+      },
+      {
+        name: "Ultimate Distiller",
+        requirement: "Achieve Ultimate standing in Distilling",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/3/3e/Trophy-Ultimate_Distiller.png"
+      },
+      {
+        name: "Ultimate Alchemist",
+        requirement: "Achieve Ultimate standing in Alchemistry",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/4/4e/Trophy-Ultimate_Alchemist.png"
+      },
+      {
+        name: "Ultimate Shipwright",
+        requirement: "Achieve Ultimate standing in Shipwrightery",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/6/64/Trophy-Ultimate_Shipwright.png"
+      },
+      {
+        name: "Ultimate Blacksmith",
+        requirement: "Achieve Ultimate standing in Blacksmithing",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/7/79/Trophy-Ultimate_Blacksmith.png"
+      },
+      {
+        name: "Ultimate Forager",
+        requirement: "Achieve Ultimate standing in Foraging",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/f/f4/Trophy-Ultimate_Forager.png"
+      },
+      {
+        name: "Ultimate Weaver",
+        requirement: "Achieve Ultimate standing in Weaving",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/1/1e/Trophy-Ultimate_Weaver.png"
+      },
+      {
+        name: "Ultimate Crafter",
+        requirement: "Achieve Ultimate standing in all Crafting puzzles",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/b/b8/Trophy-Ultimate_Crafter.png"
+      }
     ]
   },
-  otherPuzzles: {
-    name: "Other Puzzle Trophies", 
+  incrediblePuzzles: {
+    name: "Incredible Puzzle Trophies", 
     trophies: [
-      "Incredible Sailor",
-      "Incredible Rigger",
-      "Incredible Carpenter",
-      "Incredible Bilger", 
-      "Incredible Gunner",
-      "Incredible Treasure Hauler",
-      "Incredible Navigator",
-      "Incredible Battle Navigator",
-      "Incredible Swordfighter",
-      "Incredible Rumbler"
-    ]
-  },
-  gameDesign: {
-    name: "Game Design",
-    trophies: [
-      "Game Designer"
-    ]
-  },
-  miscellaneous: {
-    name: "Miscellaneous",
-    trophies: [
-      "Forum Moderator",
-      "Ocean Master",
-      "Ye Olde Skull",
-      "Beta Tester"
-    ]
-  },
-  trinketTrading: {
-    name: "Trinket Trading",
-    trophies: [
-      "Trinket Trader"
-    ]
-  },
-  historical: {
-    name: "Historical",
-    trophies: [
-      "Halloween 2007",
-      "Holiday 2007", 
-      "Olympic 2008",
-      "Halloween 2008",
-      "Holiday 2008",
-      "Halloween 2009",
-      "Holiday 2009", 
-      "Olympic 2010",
-      "Halloween 2010",
-      "Holiday 2010",
-      "Summer 2011",
-      "Halloween 2011",
-      "Holiday 2011",
-      "Olympic 2012", 
-      "Holiday 2012",
-      "Holiday 2014",
-      "Holiday 2015",
-      "Olympic 2016",
-      "Holiday 2016",
-      "Halloween 2017",
-      "Holiday 2017",
-      "Halloween 2018", 
-      "Holiday 2018",
-      "Halloween 2019",
-      "Holiday 2019",
-      "Halloween 2020",
-      "Holiday 2020",
-      "Halloween 2021",
-      "Holiday 2021",
-      "Halloween 2022",
-      "Holiday 2022",
-      "Halloween 2023", 
-      "Holiday 2023",
-      "Holiday 2024"
+      {
+        name: "Incredible Sailor",
+        requirement: "Achieve Incredible standing in Sailing",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/1/1c/Trophy-Incredible_Sailor.png"
+      },
+      {
+        name: "Incredible Rigger",
+        requirement: "Achieve Incredible standing in Rigging",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/5/50/Trophy-Incredible_Rigger.png"
+      },
+      {
+        name: "Incredible Carpenter",
+        requirement: "Achieve Incredible standing in Carpentry",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/a/a8/Trophy-Incredible_Carpenter.png"
+      },
+      {
+        name: "Incredible Bilger", 
+        requirement: "Achieve Incredible standing in Bilging",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/3/39/Trophy-Incredible_Bilger.png"
+      },
+      {
+        name: "Incredible Gunner",
+        requirement: "Achieve Incredible standing in Gunnery",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/7/7c/Trophy-Incredible_Gunner.png"
+      },
+      {
+        name: "Incredible Treasure Hauler",
+        requirement: "Achieve Incredible standing in Treasure Haul",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/d/d6/Trophy-Incredible_Treasure_Hauler.png"
+      },
+      {
+        name: "Incredible Navigator",
+        requirement: "Achieve Incredible standing in Navigation",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/c/c0/Trophy-Incredible_Navigator.png"
+      },
+      {
+        name: "Incredible Battle Navigator",
+        requirement: "Achieve Incredible standing in Battle Navigation",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/0/0a/Trophy-Incredible_Battle_Navigator.png"
+      },
+      {
+        name: "Incredible Swordfighter",
+        requirement: "Achieve Incredible standing in Sword Fighting",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/8/82/Trophy-Incredible_Swordfighter.png"
+      },
+      {
+        name: "Incredible Rumbler",
+        requirement: "Achieve Incredible standing in Rumble",
+        imageUrl: "https://yppedia.puzzlepirates.com/images/f/f6/Trophy-Incredible_Rumbler.png"
+      }
     ]
   }
 } as const;
@@ -366,6 +379,12 @@ export interface TrophyData {
   name: string;
   imageUrl: string;
   isEarned: boolean;
+}
+
+export interface Trophy {
+  name: string;
+  requirement: string;
+  imageUrl: string;
 }
 
 // YPPedia trophy image URLs - these are the standard trophy images

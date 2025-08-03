@@ -1,11 +1,14 @@
+import { useState } from "react";
 import { usePirate } from "@/context/pirate-context";
 import { useQuery } from "@tanstack/react-query";
 import SubHeaderBanner from "@/components/subheader-banner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { TROPHY_CATEGORIES, YPPEDIA_TROPHY_IMAGES, type TrophyData } from "@shared/schema";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { SKILLS_TROPHY_CATEGORIES, type TrophyData, type Trophy } from "@shared/schema";
 
 export default function TrophiesPage() {
   const { currentPirate } = usePirate();
+  const [selectedTrophy, setSelectedTrophy] = useState<Trophy | null>(null);
 
   const { data: trophyData, isLoading } = useQuery({
     queryKey: ['pirate-trophies', currentPirate?.pirateName, currentPirate?.ocean],
@@ -22,6 +25,17 @@ export default function TrophiesPage() {
     },
     enabled: !!currentPirate?.pirateName && !!currentPirate?.ocean,
   });
+
+  // Check if a trophy is earned based on the pirate's current skills
+  const isTrophyEarned = (trophy: Trophy): boolean => {
+    const earnedTrophies = trophyData?.earnedTrophies || [];
+    
+    // Check if trophy name appears in earned trophies (from actual trophy page)
+    return earnedTrophies.some((earned: TrophyData) => 
+      earned.name.toLowerCase().includes(trophy.name.toLowerCase().replace(/\s+/g, '').replace(/'/g, '')) ||
+      trophy.name.toLowerCase().includes(earned.name.toLowerCase().replace(/\s+/g, '').replace(/'/g, ''))
+    );
+  };
 
   if (!currentPirate) {
     return (
@@ -59,7 +73,7 @@ export default function TrophiesPage() {
     <div className="container mx-auto px-4 py-6 space-y-6">
       <SubHeaderBanner title="Trophies" />
       
-      {Object.entries(TROPHY_CATEGORIES).map(([categoryKey, category]) => (
+      {Object.entries(SKILLS_TROPHY_CATEGORIES).map(([categoryKey, category]) => (
         <Card key={categoryKey} className="bg-transparent doodle-border">
           <CardHeader>
             <CardTitle className="font-fell-sc text-lg" style={{ color: '#76360C' }}>
@@ -67,49 +81,46 @@ export default function TrophiesPage() {
             </CardTitle>
           </CardHeader>
           <CardContent className="p-6">
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {category.trophies.map((trophy) => {
-                const isEarned = earnedTrophies.some((earned: TrophyData) => 
-                  earned.name.toLowerCase().includes(trophy.toLowerCase().replace(/\s+/g, '').replace(/'/g, ''))
-                );
-                
-                const trophyImageUrl = YPPEDIA_TROPHY_IMAGES[trophy] || 
-                  earnedTrophies.find((earned: TrophyData) => 
-                    earned.name.toLowerCase().includes(trophy.toLowerCase().replace(/\s+/g, '').replace(/'/g, ''))
-                  )?.imageUrl;
+                const isEarned = isTrophyEarned(trophy);
                 
                 return (
                   <div 
-                    key={trophy}
-                    className="text-center p-3 rounded-lg transition-colors flex flex-col items-center"
+                    key={trophy.name}
+                    className="text-center p-4 rounded-lg transition-all cursor-pointer hover:scale-105 flex flex-col items-center"
                     style={{ 
                       backgroundColor: 'rgba(118, 54, 12, 0.05)',
-                      border: `1px solid ${isEarned ? '#76360C' : '#ccc'}`
+                      border: `2px solid ${isEarned ? '#76360C' : '#ccc'}`
                     }}
+                    onClick={() => setSelectedTrophy(trophy)}
+                    data-testid={`trophy-${trophy.name.toLowerCase().replace(/\s+/g, '-')}`}
                   >
-                    {trophyImageUrl && (
-                      <img
-                        src={trophyImageUrl}
-                        alt={trophy}
-                        className="w-12 h-12 mb-2 object-contain"
-                        style={{ 
-                          opacity: isEarned ? 1 : 0.4,
-                          filter: isEarned ? 'none' : 'grayscale(100%)'
-                        }}
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
-                    )}
-                    <div 
-                      className="text-sm font-fell"
+                    <img
+                      src={trophy.imageUrl}
+                      alt={trophy.name}
+                      className="w-16 h-16 mb-3 object-contain transition-all"
                       style={{ 
-                        color: isEarned ? '#76360C' : '#999',
-                        fontWeight: isEarned ? 'bold' : 'normal'
+                        opacity: isEarned ? 1 : 0.4,
+                        filter: isEarned ? 'none' : 'grayscale(100%)'
+                      }}
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                    <div 
+                      className="text-sm font-fell font-bold text-center"
+                      style={{ 
+                        color: isEarned ? '#76360C' : '#999'
                       }}
                     >
-                      {trophy}
+                      {trophy.name}
                     </div>
+                    {isEarned && (
+                      <div className="text-xs font-fell mt-1" style={{ color: '#76360C' }}>
+                        ✓ Earned
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -148,6 +159,50 @@ export default function TrophiesPage() {
           </CardContent>
         </Card>
       )}
+
+      {/* Trophy Requirements Dialog */}
+      <Dialog open={!!selectedTrophy} onOpenChange={() => setSelectedTrophy(null)}>
+        <DialogContent className="bg-[#F5E6D3] border-2 border-[#76360C] max-w-md">
+          <DialogHeader>
+            <DialogTitle className="font-fell-sc text-xl text-center" style={{ color: '#76360C' }}>
+              {selectedTrophy?.name}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="flex flex-col items-center p-6">
+            {selectedTrophy && (
+              <>
+                <img
+                  src={selectedTrophy.imageUrl}
+                  alt={selectedTrophy.name}
+                  className="w-24 h-24 mb-4 object-contain"
+                  style={{ 
+                    opacity: isTrophyEarned(selectedTrophy) ? 1 : 0.4,
+                    filter: isTrophyEarned(selectedTrophy) ? 'none' : 'grayscale(100%)'
+                  }}
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+                <div className="text-center">
+                  <h3 className="font-fell-sc text-lg mb-2" style={{ color: '#76360C' }}>
+                    Requirements:
+                  </h3>
+                  <p className="font-fell text-sm" style={{ color: '#76360C' }}>
+                    {selectedTrophy.requirement}
+                  </p>
+                  {isTrophyEarned(selectedTrophy) && (
+                    <div className="mt-4 p-2 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.1)' }}>
+                      <p className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
+                        ✓ Trophy Earned!
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

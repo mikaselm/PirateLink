@@ -44,9 +44,12 @@ Preferred communication style: Simple, everyday language.
 
 ### Key Features
 - **Pirate Profile Search**: Search for player profiles by pirate name and ocean selection
+- **Skills Visualization**: Semi-circular gauges showing pirate reputation and skill standings with color-coded levels
+- **Trophy System**: Comprehensive skills-based trophy display with YPPedia images, showing earned trophies in full color and unearned ones grayed out
+- **Trophy Requirements**: Interactive trophy popups showing requirements when tapped
+- **Pillaging Calculator**: Voyage planning tool with ship specifications, island routes, and mercenary hiring
 - **Recent Search History**: Display and interact with recently performed searches
-- **Profile Display**: Embedded view of pirate profiles fetched from official Puzzle Pirates website
-- **Responsive Design**: Mobile-first responsive design with modern UI components
+- **Responsive Design**: Mobile-first responsive design with pirate-themed weathered parchment background
 - **Real-time Feedback**: Toast notifications and loading states for better user experience
 
 ### Development Tools
