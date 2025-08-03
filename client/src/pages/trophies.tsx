@@ -2,7 +2,7 @@ import { usePirate } from "@/context/pirate-context";
 import { useQuery } from "@tanstack/react-query";
 import SubHeaderBanner from "@/components/subheader-banner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { TROPHY_CATEGORIES } from "@shared/schema";
+import { TROPHY_CATEGORIES, YPPEDIA_TROPHY_IMAGES, type TrophyData } from "@shared/schema";
 
 export default function TrophiesPage() {
   const { currentPirate } = usePirate();
@@ -69,19 +69,38 @@ export default function TrophiesPage() {
           <CardContent className="p-6">
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
               {category.trophies.map((trophy) => {
-                const isEarned = earnedTrophies.some((earned: string) => 
-                  earned.toLowerCase().includes(trophy.toLowerCase().replace(/\s+/g, '').replace(/'/g, ''))
+                const isEarned = earnedTrophies.some((earned: TrophyData) => 
+                  earned.name.toLowerCase().includes(trophy.toLowerCase().replace(/\s+/g, '').replace(/'/g, ''))
                 );
+                
+                const trophyImageUrl = YPPEDIA_TROPHY_IMAGES[trophy] || 
+                  earnedTrophies.find((earned: TrophyData) => 
+                    earned.name.toLowerCase().includes(trophy.toLowerCase().replace(/\s+/g, '').replace(/'/g, ''))
+                  )?.imageUrl;
                 
                 return (
                   <div 
                     key={trophy}
-                    className="text-center p-3 rounded-lg transition-colors"
+                    className="text-center p-3 rounded-lg transition-colors flex flex-col items-center"
                     style={{ 
                       backgroundColor: 'rgba(118, 54, 12, 0.05)',
                       border: `1px solid ${isEarned ? '#76360C' : '#ccc'}`
                     }}
                   >
+                    {trophyImageUrl && (
+                      <img
+                        src={trophyImageUrl}
+                        alt={trophy}
+                        className="w-12 h-12 mb-2 object-contain"
+                        style={{ 
+                          opacity: isEarned ? 1 : 0.4,
+                          filter: isEarned ? 'none' : 'grayscale(100%)'
+                        }}
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
+                    )}
                     <div 
                       className="text-sm font-fell"
                       style={{ 
@@ -107,8 +126,24 @@ export default function TrophiesPage() {
             </CardTitle>
           </CardHeader>
           <CardContent className="p-6">
-            <div className="text-sm font-fell" style={{ color: '#76360C' }}>
-              Raw trophy names found: {earnedTrophies.join(', ')}
+            <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+              {earnedTrophies.map((trophy: TrophyData, index: number) => (
+                <div key={index} className="text-center p-2 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.1)' }}>
+                  {trophy.imageUrl && (
+                    <img
+                      src={trophy.imageUrl}
+                      alt={trophy.name}
+                      className="w-16 h-16 mx-auto mb-2 object-contain"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                  )}
+                  <div className="text-xs font-fell font-bold" style={{ color: '#76360C' }}>
+                    {trophy.name}
+                  </div>
+                </div>
+              ))}
             </div>
           </CardContent>
         </Card>

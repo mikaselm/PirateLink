@@ -5,12 +5,17 @@ import { insertPirateSearchSchema, pirateSearchFormSchema, REPUTATION_LEVELS, ST
 import { z } from "zod";
 import * as cheerio from "cheerio";
 
-function extractEarnedTrophies(html: string): string[] {
+interface TrophyData {
+  name: string;
+  imageUrl: string;
+  isEarned: boolean;
+}
+
+function extractEarnedTrophies(html: string): TrophyData[] {
   const $ = cheerio.load(html);
-  const earnedTrophies: string[] = [];
+  const earnedTrophies: TrophyData[] = [];
   
-  // Extract trophy names from the trophy page
-  // Look for images with trophy in the src
+  // Extract trophy names and images from the trophy page
   $('img').each((_, img) => {
     const src = $(img).attr('src') || '';
     const alt = $(img).attr('alt') || '';
@@ -18,19 +23,29 @@ function extractEarnedTrophies(html: string): string[] {
     // Check for trophy images in various formats
     if (src.includes('/trophy/') || src.includes('trophy') || alt.includes('Trophy')) {
       let trophyName = '';
+      let imageUrl = src;
       
       if (src.includes('/trophy/')) {
         // Extract from src path like /yoweb/trophy/Trophy-Forager.png
         const parts = src.split('/');
         const filename = parts[parts.length - 1];
         trophyName = filename.replace('.png', '').replace('.gif', '').replace('Trophy-', '');
+        
+        // Create full URL for the image
+        if (src.startsWith('/')) {
+          imageUrl = `https://emerald.puzzlepirates.com${src}`;
+        }
       } else if (alt.includes('Trophy')) {
         // Extract from alt text
         trophyName = alt.replace('Trophy-', '').replace('.png', '').replace('.gif', '');
       }
       
-      if (trophyName && !earnedTrophies.includes(trophyName)) {
-        earnedTrophies.push(trophyName);
+      if (trophyName && !earnedTrophies.some(t => t.name === trophyName)) {
+        earnedTrophies.push({
+          name: trophyName,
+          imageUrl,
+          isEarned: true
+        });
       }
     }
   });

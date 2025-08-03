@@ -362,6 +362,44 @@ export const TROPHY_CATEGORIES = {
   }
 } as const;
 
+export interface TrophyData {
+  name: string;
+  imageUrl: string;
+  isEarned: boolean;
+}
+
+// YPPedia trophy image URLs - these are the standard trophy images
+export const YPPEDIA_TROPHY_IMAGES: Record<string, string> = {
+  "Battered Hat": "https://yppedia.puzzlepirates.com/images/2/25/Trophy-Battered_Hat.png",
+  "Weathered Helm": "https://yppedia.puzzlepirates.com/images/e/e2/Trophy-Weathered_Helm.png",
+  "Flag Bearer": "https://yppedia.puzzlepirates.com/images/a/a7/Trophy-Flag_Bearer.png",
+  "Color Guard": "https://yppedia.puzzlepirates.com/images/1/18/Trophy-Color_Guard.png",
+  "Old Glory": "https://yppedia.puzzlepirates.com/images/6/6b/Trophy-Old_Glory.png",
+  "Victory Banner": "https://yppedia.puzzlepirates.com/images/4/4f/Trophy-Victory_Banner.png",
+  "Ultimate Forager": "https://yppedia.puzzlepirates.com/images/f/f4/Trophy-Ultimate_Forager.png",
+  "Ultimate Sailor": "https://yppedia.puzzlepirates.com/images/5/5a/Trophy-Ultimate_Sailor.png",
+  "Ultimate Rigger": "https://yppedia.puzzlepirates.com/images/8/87/Trophy-Ultimate_Rigger.png",
+  "Ultimate Carpenter": "https://yppedia.puzzlepirates.com/images/c/c6/Trophy-Ultimate_Carpenter.png",
+  "Ultimate Bilger": "https://yppedia.puzzlepirates.com/images/9/9a/Trophy-Ultimate_Bilger.png",
+  "Ultimate Gunner": "https://yppedia.puzzlepirates.com/images/a/a0/Trophy-Ultimate_Gunner.png",
+  "Ultimate Treasure Hauler": "https://yppedia.puzzlepirates.com/images/f/fc/Trophy-Ultimate_Treasure_Hauler.png",
+  "Ultimate Navigator": "https://yppedia.puzzlepirates.com/images/4/43/Trophy-Ultimate_Navigator.png",
+  "Ultimate Battle Navigator": "https://yppedia.puzzlepirates.com/images/6/6a/Trophy-Ultimate_Battle_Navigator.png",
+  "Ultimate Swordfighter": "https://yppedia.puzzlepirates.com/images/1/10/Trophy-Ultimate_Swordfighter.png",
+  "Ultimate Rumbler": "https://yppedia.puzzlepirates.com/images/7/7f/Trophy-Ultimate_Rumbler.png",
+  "Ultimate Drinker": "https://yppedia.puzzlepirates.com/images/a/ab/Trophy-Ultimate_Drinker.png",
+  "Ultimate Hearts Player": "https://yppedia.puzzlepirates.com/images/5/50/Trophy-Ultimate_Hearts_Player.png",
+  "Ultimate Spades Player": "https://yppedia.puzzlepirates.com/images/8/85/Trophy-Ultimate_Spades_Player.png",
+  "Ultimate Poker Player": "https://yppedia.puzzlepirates.com/images/e/ea/Trophy-Ultimate_Poker_Player.png",
+  "Ultimate Treasure Dropper": "https://yppedia.puzzlepirates.com/images/d/d1/Trophy-Ultimate_Treasure_Dropper.png",
+  "Ultimate Distiller": "https://yppedia.puzzlepirates.com/images/3/3e/Trophy-Ultimate_Distiller.png",
+  "Ultimate Alchemist": "https://yppedia.puzzlepirates.com/images/4/4e/Trophy-Ultimate_Alchemist.png",
+  "Ultimate Shipwright": "https://yppedia.puzzlepirates.com/images/6/64/Trophy-Ultimate_Shipwright.png",
+  "Ultimate Blacksmith": "https://yppedia.puzzlepirates.com/images/7/79/Trophy-Ultimate_Blacksmith.png",
+  "Ultimate Weaver": "https://yppedia.puzzlepirates.com/images/1/1e/Trophy-Ultimate_Weaver.png",
+  "Ultimate Crafter": "https://yppedia.puzzlepirates.com/images/b/b8/Trophy-Ultimate_Crafter.png"
+};
+
 export const REPUTATION_CATEGORIES = [
   { key: 'conqueror', label: 'Conqueror', icon: '⚔️' },
   { key: 'explorer', label: 'Explorer', icon: '🗺️' },
