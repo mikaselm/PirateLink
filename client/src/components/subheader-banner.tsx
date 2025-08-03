@@ -5,7 +5,7 @@ interface SubHeaderBannerProps {
 export default function SubHeaderBanner({ title }: SubHeaderBannerProps) {
   return (
     <div 
-      className="w-full h-16 flex items-center justify-center relative -mb-4 z-10"
+      className="w-full h-16 flex items-center justify-center relative -mb-8 z-10"
       style={{
         backgroundImage: `url('/attached_assets/SubHeader_1754082223445.png')`,
         backgroundSize: 'contain',
