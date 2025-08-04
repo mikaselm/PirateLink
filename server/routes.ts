@@ -302,63 +302,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       });
       
-      // Download trophy images from YPPedia instead of game servers
-      let downloadCount = 0;
-      for (const trophy of results.slice(0, 20)) { // Increase limit since YPPedia is more reliable
-        try {
-          const ypediaImageName = trophy.name.replace(/\s+/g, '_');
-          
-          // Try different YPPedia URL patterns
-          const possibleUrls = [
-            `https://yppedia.puzzlepirates.com/images/Trophy-${ypediaImageName}.png`,
-            `https://yppedia.puzzlepirates.com/images/thumbs/Trophy-${ypediaImageName}.png`,
-            `https://yppedia.puzzlepirates.com/images/thumb/Trophy-${ypediaImageName}.png/60px-Trophy-${ypediaImageName}.png`
-          ];
-          
-          let downloadUrl = '';
-          let downloadResponse: Response | null = null;
-          
-          // Try each URL pattern until one works
-          for (const url of possibleUrls) {
-            const testResponse = await fetch(url);
-            if (testResponse.ok) {
-              downloadUrl = url;
-              downloadResponse = testResponse;
-              break;
-            }
-          }
-          
-          if (downloadResponse && downloadResponse.ok) {
-            const fileName = `Trophy-${ypediaImageName}.png`;
-            const localUrl = await objectStorageService.uploadImageFromUrl(downloadUrl, fileName);
-            trophy.localUrl = localUrl;
-            trophy.downloaded = 'success';
-            trophy.sourceUrl = downloadUrl; // Update to show YPPedia source
-            downloadCount++;
-            console.log(`✓ Downloaded trophy from YPPedia: ${trophy.name}`);
-          } else {
-            // Fall back to original game server image if YPPedia fails
-            const fileName = `Trophy-${ypediaImageName}.png`;
-            const localUrl = await objectStorageService.uploadImageFromUrl(trophy.sourceUrl, fileName);
-            trophy.localUrl = localUrl;
-            trophy.downloaded = 'success (game server)';
-            downloadCount++;
-            console.log(`✓ Downloaded trophy from game server: ${trophy.name}`);
-          }
-        } catch (error) {
-          const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-          trophy.downloaded = `failed: ${errorMessage}`;
-          console.error(`✗ Failed to download ${trophy.name}:`, errorMessage);
-        }
-      }
+      // NO TROPHY IMAGE DOWNLOADING - per user request to not use any placeholder/fallback images
+      console.log(`Found ${results.length} trophies but not downloading images as requested - only authentic images from mantid.org or YPPedia will be used`);
+      
+      const downloadCount = 0; // No downloads
       
       res.json({
-        message: `Found ${results.length} trophy images, downloaded ${downloadCount}`,
+        message: `Found ${results.length} trophies - no images downloaded as per your request to only use authentic mantid.org images`,
         pirate,
         ocean,
-        results: results.slice(0, 10), // Return first 10 for display
+        results: [],
         totalFound: results.length,
-        downloaded: downloadCount
+        downloaded: downloadCount,
+        note: "Image extraction disabled - only showing earned trophies with authentic images when available"
       });
     } catch (error) {
       console.error("Error extracting trophy images:", error);
