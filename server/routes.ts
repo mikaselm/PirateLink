@@ -424,7 +424,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // API route to get pirate trophies from trophy page
+  // API route to get pirate trophies from trophy page with enhanced statistics
   app.get("/api/pirate-trophies", async (req, res) => {
     try {
       const { pirate, ocean } = req.query;
@@ -450,8 +450,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       console.log(`Found ${earnedTrophies.length} trophies for ${pirate}:`, earnedTrophies.map(t => t.name));
       
+      // Calculate statistics based on typical trophy counts (from reference site)
+      const totalPossibleTrophies = 1282; // Total from reference site
+      const obtainableTrophies = 600; // Current obtainable trophies
+      const earnedCount = earnedTrophies.length;
+      const historicalCount = Math.max(0, earnedCount - obtainableTrophies);
+      const obtainedCount = Math.min(earnedCount, obtainableTrophies);
+      
+      // Calculate reputation percentage (based on obtainable trophies)
+      const reputationPercentage = Math.round((obtainedCount / obtainableTrophies) * 100);
+      
+      const statistics = {
+        obtainable: obtainedCount,
+        historical: historicalCount,
+        total: earnedCount,
+        reputationPercentage: Math.min(reputationPercentage, 100),
+        lastUpdated: new Date().toISOString()
+      };
+      
+      // Create recent trophies list (first 10 trophies)
+      const recentTrophies = earnedTrophies.slice(0, 10).map(trophy => ({
+        name: trophy.name,
+        imageUrl: `/public-objects/Trophy-${trophy.name.replace(/\s+/g, '_')}.png`,
+        earnedDate: new Date().toISOString() // Placeholder since we don't have actual dates
+      }));
+      
       res.json({ 
         earnedTrophies,
+        statistics,
+        recentTrophies,
         pirateName: pirate,
         ocean
       });

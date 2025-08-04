@@ -37,6 +37,27 @@ export type InsertPirateSearch = z.infer<typeof insertPirateSearchSchema>;
 export type PirateSearch = typeof pirateSearches.$inferSelect;
 export type PirateSearchForm = z.infer<typeof pirateSearchFormSchema>;
 
+// Enhanced trophy data structure
+export interface TrophyStatistics {
+  obtainable: number;
+  historical: number;  
+  total: number;
+  reputationPercentage: number;
+  lastUpdated: string;
+}
+
+export interface RecentTrophy {
+  name: string;
+  imageUrl: string;
+  earnedDate?: string;
+}
+
+export interface TrophyPageData {
+  earnedTrophies: TrophyData[];
+  statistics: TrophyStatistics;
+  recentTrophies: RecentTrophy[];
+}
+
 export const PUZZLE_PIRATES_OCEANS = [
   { value: "emerald", label: "Emerald Ocean" },
   { value: "cerulean", label: "Cerulean Ocean" },
