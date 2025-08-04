@@ -3,8 +3,10 @@ import { usePirate } from "@/context/pirate-context";
 import { useQuery } from "@tanstack/react-query";
 import SubHeaderBanner from "@/components/subheader-banner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { type TrophyData } from "@shared/schema";
+import { Download, RefreshCw } from "lucide-react";
 
 // Define piracy skills trophy structure based on the table
 const PIRACY_SKILLS = [
@@ -61,6 +63,7 @@ const TROPHY_INFO: Record<string, { requirement: string; localImage: string }> =
 export default function TrophiesPage() {
   const { currentPirate } = usePirate();
   const [selectedTrophy, setSelectedTrophy] = useState<{ name: string; skill: string; level: string } | null>(null);
+  const [isExtracting, setIsExtracting] = useState(false);
 
   const { data: trophyData, isLoading } = useQuery({
     queryKey: ['pirate-trophies', currentPirate?.pirateName, currentPirate?.ocean],
@@ -78,6 +81,31 @@ export default function TrophiesPage() {
     enabled: !!currentPirate?.pirateName && !!currentPirate?.ocean,
   });
 
+  const handleExtractTrophies = async () => {
+    if (!currentPirate?.pirateName || !currentPirate?.ocean) return;
+    
+    setIsExtracting(true);
+    try {
+      const response = await fetch('/api/extract-trophy-images', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          pirate: currentPirate.pirateName,
+          ocean: currentPirate.ocean
+        })
+      });
+      
+      if (response.ok) {
+        // Refresh trophy data after extraction
+        refetch();
+      }
+    } catch (error) {
+      console.error('Failed to extract trophies:', error);
+    } finally {
+      setIsExtracting(false);
+    }
+  };
+
   // Check if a specific trophy level is earned for a skill
   const isTrophyEarned = (skillName: string, level: string): boolean => {
     const earnedTrophies = trophyData?.earnedTrophies || [];
@@ -89,15 +117,16 @@ export default function TrophiesPage() {
     );
   };
 
-  // Get trophy image URL - use simple SVG placeholders for now
+  // Get trophy image URL - use real extracted images when available
   const getTrophyImageUrl = (skillName: string, level: string): string => {
-    // Return a simple colored trophy SVG for now since external images aren't accessible
-    return createTrophySVG(level, false);
+    const trophyName = `${level} ${skillName}`;
+    // Try to use real extracted trophy image first
+    return `/public-objects/Trophy-${trophyName.replace(/\s+/g, '_')}.png`;
   };
 
   // Get generic trophy image URL for trophy types
   const getGenericTrophyImageUrl = (level: string): string => {
-    return createTrophySVG(level, true);
+    return `/public-objects/Trophy-${level}.png`;
   };
 
   // Create a simple SVG trophy representation
@@ -201,6 +230,35 @@ export default function TrophiesPage() {
     <div className="container mx-auto px-4 py-6 space-y-6">
       <SubHeaderBanner title="Piracy Trophies" />
       
+      {/* Controls */}
+      <div className="flex justify-between items-center">
+        <div className="text-sm text-gray-600 font-fell">
+          Showing trophies for <span className="font-semibold">{currentPirate.pirateName}</span> on {currentPirate.ocean}
+        </div>
+        <div className="flex gap-2">
+          <Button 
+            variant="outline" 
+            size="sm" 
+            onClick={() => refetch()}
+            disabled={isLoading}
+            className="bg-blue-50 border-blue-200 hover:bg-blue-100"
+          >
+            <RefreshCw className={`w-4 h-4 mr-1 ${isLoading ? 'animate-spin' : ''}`} />
+            Refresh
+          </Button>
+          <Button 
+            variant="outline" 
+            size="sm" 
+            onClick={handleExtractTrophies}
+            disabled={isExtracting}
+            className="bg-yellow-50 border-yellow-200 hover:bg-yellow-100"
+          >
+            <Download className={`w-4 h-4 mr-1 ${isExtracting ? 'animate-bounce' : ''}`} />
+            {isExtracting ? 'Extracting...' : 'Extract Images'}
+          </Button>
+        </div>
+      </div>
+      
       <Card className="bg-transparent doodle-border overflow-hidden">
         <CardContent className="p-0">
           {/* Table Header */}
@@ -238,6 +296,10 @@ export default function TrophiesPage() {
                         alt={`Ultimate ${skill.name}`}
                         className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform"
                         onClick={() => setSelectedTrophy({ name: `Ultimate ${skill.name}`, skill: skill.skill, level: 'Ultimate' })}
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.src = createTrophySVG('Ultimate', false);
+                        }}
                       />
                     ) : (
                       <div 
@@ -248,6 +310,10 @@ export default function TrophiesPage() {
                           src={getGenericTrophyImageUrl('Ultimate')}
                           alt={`Ultimate ${skill.name}`}
                           className="w-10 h-10 object-contain opacity-30"
+                          onError={(e) => {
+                            const target = e.target as HTMLImageElement;
+                            target.src = createTrophySVG('Ultimate', true);
+                          }}
                         />
                       </div>
                     )}
@@ -263,6 +329,10 @@ export default function TrophiesPage() {
                           alt={`${standingTrophy.level} ${skill.name}`}
                           className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform"
                           onClick={() => setSelectedTrophy({ name: `${standingTrophy.level} ${skill.name}`, skill: skill.skill, level: standingTrophy.level })}
+                          onError={(e) => {
+                            const target = e.target as HTMLImageElement;
+                            target.src = createTrophySVG(standingTrophy.level, false);
+                          }}
                         />
                       ) : (
                         <div 
@@ -287,6 +357,10 @@ export default function TrophiesPage() {
                         alt={`Incredible ${skill.name}`}
                         className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform"
                         onClick={() => setSelectedTrophy({ name: `Incredible ${skill.name}`, skill: skill.skill, level: 'Incredible' })}
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.src = createTrophySVG('Incredible', false);
+                        }}
                       />
                     ) : (
                       <div 
