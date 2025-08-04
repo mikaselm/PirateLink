@@ -77,19 +77,19 @@ export default function TrophiesPage() {
     return earnedTrophy?.imageUrl || `https://yppedia.puzzlepirates.com/images/f/f4/Trophy-${level}_${skillName.replace(/\s+/g, '_')}.png`;
   };
 
-  // Get the highest experience trophy earned for this skill (for the "Incredible" column)
-  const getHighestExperienceTrophy = (skillName: string): string | null => {
+  // Get the highest standing trophy earned for this skill (for the "Experience" column)
+  const getHighestStandingTrophy = (skillName: string): { imageUrl: string; level: string } | null => {
     const earnedTrophies = trophyData?.earnedTrophies || [];
     
-    // Experience trophy keywords in order of preference
-    const experienceLevels = ['Frenetic', 'Cursed', 'Greedy', 'Atlantean', 'Spectral'];
+    // Standing trophy levels in order of preference (highest to lowest)
+    const standingLevels = ['Transcendent', 'Exalted', 'Revered', 'Sublime', 'Expert', 'Broad'];
     
-    for (const level of experienceLevels) {
+    for (const level of standingLevels) {
       const found = earnedTrophies.find((earned: TrophyData) => 
         earned.name.toLowerCase().includes(level.toLowerCase()) && 
         earned.name.toLowerCase().includes(skillName.toLowerCase())
       );
-      if (found) return found.imageUrl;
+      if (found) return { imageUrl: found.imageUrl, level };
     }
     
     return null;
@@ -137,7 +137,7 @@ export default function TrophiesPage() {
           <div className="overflow-x-auto">
             <div className="min-w-full">
               {/* Header Row */}
-              <div className="grid grid-cols-11 bg-[#E8D5B7] border-b-2 border-[#76360C]">
+              <div className="grid grid-cols-4 bg-[#E8D5B7] border-b-2 border-[#76360C]">
                 <div className="p-2 font-fell-sc text-xs text-center border-r border-[#76360C]" style={{ color: '#76360C' }}>
                   Skill
                 </div>
@@ -145,25 +145,7 @@ export default function TrophiesPage() {
                   Ultimate
                 </div>
                 <div className="p-2 font-fell-sc text-xs text-center border-r border-[#76360C]" style={{ color: '#76360C' }}>
-                  #1
-                </div>
-                <div className="p-2 font-fell-sc text-xs text-center border-r border-[#76360C]" style={{ color: '#76360C' }}>
-                  Broad
-                </div>
-                <div className="p-2 font-fell-sc text-xs text-center border-r border-[#76360C]" style={{ color: '#76360C' }}>
-                  Expert
-                </div>
-                <div className="p-2 font-fell-sc text-xs text-center border-r border-[#76360C]" style={{ color: '#76360C' }}>
-                  Sublime
-                </div>
-                <div className="p-2 font-fell-sc text-xs text-center border-r border-[#76360C]" style={{ color: '#76360C' }}>
-                  Revered
-                </div>
-                <div className="p-2 font-fell-sc text-xs text-center border-r border-[#76360C]" style={{ color: '#76360C' }}>
-                  Exalted
-                </div>
-                <div className="p-2 font-fell-sc text-xs text-center border-r border-[#76360C]" style={{ color: '#76360C' }}>
-                  Transcendent
+                  Experience
                 </div>
                 <div className="p-2 font-fell-sc text-xs text-center" style={{ color: '#76360C' }}>
                   Incredible
@@ -172,7 +154,7 @@ export default function TrophiesPage() {
 
               {/* Skill Rows */}
               {PIRACY_SKILLS.map((skill) => (
-                <div key={skill.name} className="grid grid-cols-11 border-b border-[#76360C] hover:bg-[#F5E6D3]">
+                <div key={skill.name} className="grid grid-cols-4 border-b border-[#76360C] hover:bg-[#F5E6D3]">
                   {/* Skill Name */}
                   <div className="p-3 font-fell text-sm text-center border-r border-[#76360C] flex items-center justify-center" style={{ color: '#76360C' }}>
                     {skill.name}
@@ -194,15 +176,16 @@ export default function TrophiesPage() {
                     )}
                   </div>
 
-                  {/* #1 Experience Trophy */}
+                  {/* Highest Standing Trophy (Experience) */}
                   <div className="p-2 border-r border-[#76360C] flex items-center justify-center">
                     {(() => {
-                      const expImageUrl = getHighestExperienceTrophy(skill.name);
-                      return expImageUrl ? (
+                      const standingTrophy = getHighestStandingTrophy(skill.name);
+                      return standingTrophy ? (
                         <img
-                          src={expImageUrl}
-                          alt={`Experience ${skill.name}`}
+                          src={standingTrophy.imageUrl}
+                          alt={`${standingTrophy.level} ${skill.name}`}
                           className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform"
+                          onClick={() => setSelectedTrophy({ name: `${standingTrophy.level} ${skill.name}`, skill: skill.skill, level: standingTrophy.level })}
                         />
                       ) : (
                         <div className="w-12 h-12 bg-gray-200 opacity-40 rounded border-2 border-dashed border-gray-400 flex items-center justify-center">
@@ -211,24 +194,6 @@ export default function TrophiesPage() {
                       );
                     })()}
                   </div>
-
-                  {/* Other Standing Trophies */}
-                  {['Broad', 'Expert', 'Sublime', 'Revered', 'Exalted', 'Transcendent'].map((level) => (
-                    <div key={level} className="p-2 border-r border-[#76360C] flex items-center justify-center">
-                      {isTrophyEarned(skill.name, level) ? (
-                        <img
-                          src={getTrophyImageUrl(skill.name, level)}
-                          alt={`${level} ${skill.name}`}
-                          className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform"
-                          onClick={() => setSelectedTrophy({ name: `${level} ${skill.name}`, skill: skill.skill, level })}
-                        />
-                      ) : (
-                        <div className="w-12 h-12 bg-gray-200 opacity-40 rounded border-2 border-dashed border-gray-400 flex items-center justify-center">
-                          <span className="text-xs text-gray-500">✗</span>
-                        </div>
-                      )}
-                    </div>
-                  ))}
 
                   {/* Incredible Trophy */}
                   <div className="p-2 flex items-center justify-center">
