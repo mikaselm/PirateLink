@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { insertPirateSearchSchema, pirateSearchFormSchema, REPUTATION_LEVELS, STANDING_LEVELS, EXPERIENCE_LEVELS, type PirateReputation, type PirateReputations, type PirateSkills } from "@shared/schema";
 import { z } from "zod";
 import * as cheerio from "cheerio";
+import { ObjectStorageService } from "./objectStorage";
 
 interface TrophyData {
   name: string;
@@ -216,6 +217,80 @@ function extractAllSkillsFromHtml(html: string): PirateSkills {
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Serve public assets from object storage
+  app.get("/public-objects/:filePath(*)", async (req, res) => {
+    const filePath = req.params.filePath;
+    const objectStorageService = new ObjectStorageService();
+    try {
+      const file = await objectStorageService.searchPublicObject(filePath);
+      if (!file) {
+        return res.status(404).json({ error: "File not found" });
+      }
+      objectStorageService.downloadObject(file, res);
+    } catch (error) {
+      console.error("Error searching for public object:", error);
+      return res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
+  // Initialize trophy images (download and store them locally)
+  app.post("/api/initialize-trophy-images", async (req, res) => {
+    try {
+      const objectStorageService = new ObjectStorageService();
+      
+      // Define all trophy levels and some sample skills for testing
+      const trophyLevels = ['Ultimate', 'Incredible', 'Transcendent', 'Exalted', 'Revered', 'Sublime', 'Expert', 'Broad'];
+      const skills = [
+        'Forager', 'Sailor', 'Rigger', 'Carpenter', 'Bilger', 'Gunner', 
+        'Navigator', 'Battle_Navigator', 'Swordfighter', 'Treasure_Hauler'
+      ];
+      
+      const results = [];
+      
+      // Download generic trophy type images first
+      for (const level of trophyLevels) {
+        try {
+          const genericUrl = `https://yppedia.puzzlepirates.com/images/f/f4/Trophy-${level}.png`;
+          const fileName = `Trophy-${level}.png`;
+          const localUrl = await objectStorageService.uploadImageFromUrl(genericUrl, fileName);
+          results.push({ level, fileName, localUrl, status: 'success' });
+          console.log(`✓ Downloaded generic ${level} trophy`);
+        } catch (error) {
+          const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+          results.push({ level, status: 'failed', error: errorMessage });
+          console.error(`✗ Failed to download ${level} trophy:`, errorMessage);
+        }
+      }
+      
+      // Download specific skill trophy images (sample set for testing)
+      for (const skill of skills.slice(0, 3)) { // Test with first 3 skills
+        for (const level of ['Ultimate', 'Incredible', 'Expert']) {
+          try {
+            const skillUrl = `https://yppedia.puzzlepirates.com/images/f/f4/Trophy-${level}_${skill}.png`;
+            const fileName = `Trophy-${level}_${skill}.png`;
+            const localUrl = await objectStorageService.uploadImageFromUrl(skillUrl, fileName);
+            results.push({ skill, level, fileName, localUrl, status: 'success' });
+            console.log(`✓ Downloaded ${level} ${skill} trophy`);
+          } catch (error) {
+            const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+            results.push({ skill, level, status: 'failed', error: errorMessage });
+            console.error(`✗ Failed to download ${level} ${skill} trophy:`, errorMessage);
+          }
+        }
+      }
+      
+      res.json({ 
+        message: 'Trophy image initialization completed',
+        results,
+        successCount: results.filter(r => r.status === 'success').length,
+        failedCount: results.filter(r => r.status === 'failed').length
+      });
+    } catch (error) {
+      console.error("Error initializing trophy images:", error);
+      res.status(500).json({ error: "Failed to initialize trophy images" });
+    }
+  });
+
   // Save pirate search
   app.post("/api/pirate-searches", async (req, res) => {
     try {

@@ -19,42 +19,42 @@ const PIRACY_SKILLS = [
   { name: 'Treasure Hauler', skill: 'Treasure Haul' },
 ];
 
-// Trophy requirements and YPPedia images from https://yppedia.puzzlepirates.com/Trophy
-const TROPHY_INFO: Record<string, { requirement: string; ypediaImage: string }> = {
+// Trophy requirements and local image URLs 
+const TROPHY_INFO: Record<string, { requirement: string; localImage: string }> = {
   // Ultimate trophies
   'Ultimate': {
     requirement: 'Achieve Ultimate standing in the skill.',
-    ypediaImage: 'https://yppedia.puzzlepirates.com/images/f/f4/Trophy-Ultimate_Forager.png'
+    localImage: '/public-objects/Trophy-Ultimate.png'
   },
   // Incredible trophies  
   'Incredible': {
     requirement: 'Achieve Incredible standing in the skill.',
-    ypediaImage: 'https://yppedia.puzzlepirates.com/images/1/1a/Trophy-Incredible.png'
+    localImage: '/public-objects/Trophy-Incredible.png'
   },
   // Standing trophies
   'Transcendent': {
     requirement: 'Achieve Transcendent standing in the skill.',
-    ypediaImage: 'https://yppedia.puzzlepirates.com/images/c/c5/Trophy-Transcendent.png'
+    localImage: '/public-objects/Trophy-Transcendent.png'
   },
   'Exalted': {
     requirement: 'Achieve Exalted standing in the skill.',
-    ypediaImage: 'https://yppedia.puzzlepirates.com/images/0/07/Trophy-Exalted.png'
+    localImage: '/public-objects/Trophy-Exalted.png'
   },
   'Revered': {
     requirement: 'Achieve Revered standing in the skill.',
-    ypediaImage: 'https://yppedia.puzzlepirates.com/images/4/4b/Trophy-Revered.png'
+    localImage: '/public-objects/Trophy-Revered.png'
   },
   'Sublime': {
     requirement: 'Achieve Sublime standing in the skill.',
-    ypediaImage: 'https://yppedia.puzzlepirates.com/images/9/9e/Trophy-Sublime.png'
+    localImage: '/public-objects/Trophy-Sublime.png'
   },
   'Expert': {
     requirement: 'Achieve Expert standing in the skill.',
-    ypediaImage: 'https://yppedia.puzzlepirates.com/images/8/8f/Trophy-Expert.png'
+    localImage: '/public-objects/Trophy-Expert.png'
   },
   'Broad': {
     requirement: 'Achieve Broad standing in the skill.',
-    ypediaImage: 'https://yppedia.puzzlepirates.com/images/4/4a/Trophy-Broad.png'
+    localImage: '/public-objects/Trophy-Broad.png'
   }
 };
 
@@ -89,23 +89,41 @@ export default function TrophiesPage() {
     );
   };
 
-  // Get trophy image URL from YPPedia - prioritize authentic sources
+  // Get trophy image URL - use simple SVG placeholders for now
   const getTrophyImageUrl = (skillName: string, level: string): string => {
-    // Map skill names to their YPPedia equivalents
-    const skillMapping: Record<string, string> = {
-      'Battle Navigator': 'Battle_Navigator',
-      'Bilger': 'Bilger', 
-      'Carpenter': 'Carpenter',
-      'Gunner': 'Gunner',
-      'Navigator': 'Navigator',
-      'Rigger': 'Rigger',
-      'Sailor': 'Sailor',
-      'Swordfighter': 'Swordfighter',
-      'Treasure Hauler': 'Treasure_Hauler'
+    // Return a simple colored trophy SVG for now since external images aren't accessible
+    return createTrophySVG(level, false);
+  };
+
+  // Get generic trophy image URL for trophy types
+  const getGenericTrophyImageUrl = (level: string): string => {
+    return createTrophySVG(level, true);
+  };
+
+  // Create a simple SVG trophy representation
+  const createTrophySVG = (level: string, isGeneric: boolean = false): string => {
+    const colors: Record<string, string> = {
+      'Ultimate': '#5F9CFB',      // Blue
+      'Incredible': '#93D4D7',    // Light Blue  
+      'Transcendent': '#ACDABC',  // Light Green
+      'Exalted': '#C5E3A0',       // Green
+      'Revered': '#DFE786',       // Yellow-Green
+      'Sublime': '#E0BC83',       // Yellow
+      'Expert': '#DDA87D',        // Orange
+      'Broad': '#DA9477'          // Light Orange
     };
     
-    const mappedSkill = skillMapping[skillName] || skillName.replace(/\s+/g, '_');
-    return `https://yppedia.puzzlepirates.com/images/f/f4/Trophy-${level}_${mappedSkill}.png`;
+    const color = colors[level] || '#888';
+    const opacity = isGeneric ? '0.6' : '1';
+    
+    return `data:image/svg+xml,${encodeURIComponent(`
+      <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="20" r="12" fill="${color}" opacity="${opacity}" stroke="#333" stroke-width="2"/>
+        <rect x="20" y="30" width="8" height="12" fill="${color}" opacity="${opacity}" stroke="#333" stroke-width="2"/>
+        <rect x="16" y="40" width="16" height="4" fill="${color}" opacity="${opacity}" stroke="#333" stroke-width="2"/>
+        <text x="24" y="25" text-anchor="middle" font-size="8" fill="#333">${level.charAt(0)}</text>
+      </svg>
+    `)}`;
   };
 
   // Get the highest standing trophy earned for this skill (for the "Experience" column)
@@ -226,13 +244,11 @@ export default function TrophiesPage() {
                         className="w-12 h-12 bg-gray-200 opacity-40 rounded border-2 border-dashed border-gray-400 flex items-center justify-center cursor-pointer hover:opacity-60 transition-opacity"
                         onClick={() => setSelectedTrophy({ name: `Ultimate ${skill.name}`, skill: skill.skill, level: 'Ultimate' })}
                       >
-                        {TROPHY_INFO['Ultimate'] && (
-                          <img
-                            src={TROPHY_INFO['Ultimate'].ypediaImage}
-                            alt={`Ultimate ${skill.name}`}
-                            className="w-10 h-10 object-contain opacity-30"
-                          />
-                        )}
+                        <img
+                          src={getGenericTrophyImageUrl('Ultimate')}
+                          alt={`Ultimate ${skill.name}`}
+                          className="w-10 h-10 object-contain opacity-30"
+                        />
                       </div>
                     )}
                   </div>
@@ -253,13 +269,11 @@ export default function TrophiesPage() {
                           className="w-12 h-12 bg-gray-200 opacity-40 rounded border-2 border-dashed border-gray-400 flex items-center justify-center cursor-pointer hover:opacity-60 transition-opacity"
                           onClick={() => setSelectedTrophy({ name: `Broad ${skill.name}`, skill: skill.skill, level: 'Broad' })}
                         >
-                          {TROPHY_INFO['Broad'] && (
-                            <img
-                              src={TROPHY_INFO['Broad'].ypediaImage}
-                              alt={`Standing ${skill.name}`}
-                              className="w-10 h-10 object-contain opacity-30"
-                            />
-                          )}
+                          <img
+                            src={getGenericTrophyImageUrl('Broad')}
+                            alt={`Standing ${skill.name}`}
+                            className="w-10 h-10 object-contain opacity-30"
+                          />
                         </div>
                       );
                     })()}
@@ -279,13 +293,11 @@ export default function TrophiesPage() {
                         className="w-12 h-12 bg-gray-200 opacity-40 rounded border-2 border-dashed border-gray-400 flex items-center justify-center cursor-pointer hover:opacity-60 transition-opacity"
                         onClick={() => setSelectedTrophy({ name: `Incredible ${skill.name}`, skill: skill.skill, level: 'Incredible' })}
                       >
-                        {TROPHY_INFO['Incredible'] && (
-                          <img
-                            src={TROPHY_INFO['Incredible'].ypediaImage}
-                            alt={`Incredible ${skill.name}`}
-                            className="w-10 h-10 object-contain opacity-30"
-                          />
-                        )}
+                        <img
+                          src={getGenericTrophyImageUrl('Incredible')}
+                          alt={`Incredible ${skill.name}`}
+                          className="w-10 h-10 object-contain opacity-30"
+                        />
                       </div>
                     )}
                   </div>
@@ -316,13 +328,13 @@ export default function TrophiesPage() {
                         alt={selectedTrophy.name}
                         className="w-20 h-20 mb-2 object-contain"
                         onError={(e) => {
-                          // Fallback to YPPedia generic trophy image
-                          e.currentTarget.src = TROPHY_INFO[selectedTrophy.level]?.ypediaImage || '';
+                          // Fallback to generic trophy image
+                          e.currentTarget.src = getGenericTrophyImageUrl(selectedTrophy.level);
                         }}
                       />
                     ) : (
                       <img
-                        src={TROPHY_INFO[selectedTrophy.level]?.ypediaImage || ''}
+                        src={getGenericTrophyImageUrl(selectedTrophy.level)}
                         alt={selectedTrophy.name}
                         className="w-20 h-20 mb-2 object-contain opacity-40 grayscale"
                       />
