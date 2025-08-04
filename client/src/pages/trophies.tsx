@@ -24,7 +24,7 @@ const TROPHY_INFO: Record<string, { requirement: string; ypediaImage: string }> 
   // Ultimate trophies
   'Ultimate': {
     requirement: 'Achieve Ultimate standing in the skill.',
-    ypediaImage: 'https://yppedia.puzzlepirates.com/images/f/f4/Trophy-Ultimate.png'
+    ypediaImage: 'https://yppedia.puzzlepirates.com/images/f/f4/Trophy-Ultimate_Forager.png'
   },
   // Incredible trophies  
   'Incredible': {
@@ -89,19 +89,23 @@ export default function TrophiesPage() {
     );
   };
 
-  // Get the real image URL from earned trophies if available
+  // Get trophy image URL from YPPedia - prioritize authentic sources
   const getTrophyImageUrl = (skillName: string, level: string): string => {
-    const earnedTrophies = trophyData?.earnedTrophies || [];
-    const trophyName = `${level} ${skillName}`;
+    // Map skill names to their YPPedia equivalents
+    const skillMapping: Record<string, string> = {
+      'Battle Navigator': 'Battle_Navigator',
+      'Bilger': 'Bilger', 
+      'Carpenter': 'Carpenter',
+      'Gunner': 'Gunner',
+      'Navigator': 'Navigator',
+      'Rigger': 'Rigger',
+      'Sailor': 'Sailor',
+      'Swordfighter': 'Swordfighter',
+      'Treasure Hauler': 'Treasure_Hauler'
+    };
     
-    // Find matching earned trophy with real image URL
-    const earnedTrophy = earnedTrophies.find((earned: TrophyData) => 
-      earned.name.toLowerCase().includes(trophyName.toLowerCase()) ||
-      trophyName.toLowerCase().includes(earned.name.toLowerCase())
-    );
-    
-    // Use real image URL if found, otherwise use YPPedia fallback
-    return earnedTrophy?.imageUrl || `https://yppedia.puzzlepirates.com/images/f/f4/Trophy-${level}_${skillName.replace(/\s+/g, '_')}.png`;
+    const mappedSkill = skillMapping[skillName] || skillName.replace(/\s+/g, '_');
+    return `https://yppedia.puzzlepirates.com/images/f/f4/Trophy-${level}_${mappedSkill}.png`;
   };
 
   // Get the highest standing trophy earned for this skill (for the "Experience" column)
@@ -116,7 +120,10 @@ export default function TrophiesPage() {
         earned.name.toLowerCase().includes(level.toLowerCase()) && 
         earned.name.toLowerCase().includes(skillName.toLowerCase())
       );
-      if (found) return { imageUrl: found.imageUrl, level };
+      if (found) return { 
+        imageUrl: getTrophyImageUrl(skillName, level), 
+        level 
+      };
     }
     
     return null;
@@ -133,11 +140,10 @@ export default function TrophiesPage() {
     }
     
     const nextLevel = progressionOrder[currentIndex + 1];
-    const fallbackImageUrl = `https://yppedia.puzzlepirates.com/images/f/f4/Trophy-${nextLevel}_${skillName.replace(/\s+/g, '_')}.png`;
     
     return {
       level: nextLevel,
-      imageUrl: TROPHY_INFO[nextLevel]?.ypediaImage || fallbackImageUrl
+      imageUrl: getTrophyImageUrl(skillName, nextLevel)
     };
   };
 
