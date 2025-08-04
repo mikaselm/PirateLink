@@ -19,17 +19,44 @@ const PIRACY_SKILLS = [
   { name: 'Treasure Hauler', skill: 'Treasure Haul' },
 ];
 
-// Trophy levels in order
-const TROPHY_LEVELS = [
-  { name: 'Ultimate', color: '#5F9CFB' },
-  { name: 'Incredible', color: '#C877E8' },
-  { name: 'Broad', color: '#DFE786' },
-  { name: 'Expert', color: '#ACDABC' },
-  { name: 'Sublime', color: '#F0C674' },
-  { name: 'Revered', color: '#E06C75' },
-  { name: 'Exalted', color: '#7FB3D3' },
-  { name: 'Transcendent', color: '#C5A3E8' }
-];
+// Trophy requirements and YPPedia images from https://yppedia.puzzlepirates.com/Trophy
+const TROPHY_INFO: Record<string, { requirement: string; ypediaImage: string }> = {
+  // Ultimate trophies
+  'Ultimate': {
+    requirement: 'Achieve Ultimate standing in the skill.',
+    ypediaImage: 'https://yppedia.puzzlepirates.com/images/f/f4/Trophy-Ultimate.png'
+  },
+  // Incredible trophies  
+  'Incredible': {
+    requirement: 'Achieve Incredible standing in the skill.',
+    ypediaImage: 'https://yppedia.puzzlepirates.com/images/1/1a/Trophy-Incredible.png'
+  },
+  // Standing trophies
+  'Transcendent': {
+    requirement: 'Achieve Transcendent standing in the skill.',
+    ypediaImage: 'https://yppedia.puzzlepirates.com/images/c/c5/Trophy-Transcendent.png'
+  },
+  'Exalted': {
+    requirement: 'Achieve Exalted standing in the skill.',
+    ypediaImage: 'https://yppedia.puzzlepirates.com/images/0/07/Trophy-Exalted.png'
+  },
+  'Revered': {
+    requirement: 'Achieve Revered standing in the skill.',
+    ypediaImage: 'https://yppedia.puzzlepirates.com/images/4/4b/Trophy-Revered.png'
+  },
+  'Sublime': {
+    requirement: 'Achieve Sublime standing in the skill.',
+    ypediaImage: 'https://yppedia.puzzlepirates.com/images/9/9e/Trophy-Sublime.png'
+  },
+  'Expert': {
+    requirement: 'Achieve Expert standing in the skill.',
+    ypediaImage: 'https://yppedia.puzzlepirates.com/images/8/8f/Trophy-Expert.png'
+  },
+  'Broad': {
+    requirement: 'Achieve Broad standing in the skill.',
+    ypediaImage: 'https://yppedia.puzzlepirates.com/images/4/4a/Trophy-Broad.png'
+  }
+};
 
 export default function TrophiesPage() {
   const { currentPirate } = usePirate();
@@ -170,8 +197,17 @@ export default function TrophiesPage() {
                         onClick={() => setSelectedTrophy({ name: `Ultimate ${skill.name}`, skill: skill.skill, level: 'Ultimate' })}
                       />
                     ) : (
-                      <div className="w-12 h-12 bg-gray-200 opacity-40 rounded border-2 border-dashed border-gray-400 flex items-center justify-center">
-                        <span className="text-xs text-gray-500">✗</span>
+                      <div 
+                        className="w-12 h-12 bg-gray-200 opacity-40 rounded border-2 border-dashed border-gray-400 flex items-center justify-center cursor-pointer hover:opacity-60 transition-opacity"
+                        onClick={() => setSelectedTrophy({ name: `Ultimate ${skill.name}`, skill: skill.skill, level: 'Ultimate' })}
+                      >
+                        {TROPHY_INFO['Ultimate'] && (
+                          <img
+                            src={TROPHY_INFO['Ultimate'].ypediaImage}
+                            alt={`Ultimate ${skill.name}`}
+                            className="w-10 h-10 object-contain opacity-30"
+                          />
+                        )}
                       </div>
                     )}
                   </div>
@@ -188,8 +224,17 @@ export default function TrophiesPage() {
                           onClick={() => setSelectedTrophy({ name: `${standingTrophy.level} ${skill.name}`, skill: skill.skill, level: standingTrophy.level })}
                         />
                       ) : (
-                        <div className="w-12 h-12 bg-gray-200 opacity-40 rounded border-2 border-dashed border-gray-400 flex items-center justify-center">
-                          <span className="text-xs text-gray-500">✗</span>
+                        <div 
+                          className="w-12 h-12 bg-gray-200 opacity-40 rounded border-2 border-dashed border-gray-400 flex items-center justify-center cursor-pointer hover:opacity-60 transition-opacity"
+                          onClick={() => setSelectedTrophy({ name: `Broad ${skill.name}`, skill: skill.skill, level: 'Broad' })}
+                        >
+                          {TROPHY_INFO['Broad'] && (
+                            <img
+                              src={TROPHY_INFO['Broad'].ypediaImage}
+                              alt={`Standing ${skill.name}`}
+                              className="w-10 h-10 object-contain opacity-30"
+                            />
+                          )}
                         </div>
                       );
                     })()}
@@ -205,8 +250,17 @@ export default function TrophiesPage() {
                         onClick={() => setSelectedTrophy({ name: `Incredible ${skill.name}`, skill: skill.skill, level: 'Incredible' })}
                       />
                     ) : (
-                      <div className="w-12 h-12 bg-gray-200 opacity-40 rounded border-2 border-dashed border-gray-400 flex items-center justify-center">
-                        <span className="text-xs text-gray-500">✗</span>
+                      <div 
+                        className="w-12 h-12 bg-gray-200 opacity-40 rounded border-2 border-dashed border-gray-400 flex items-center justify-center cursor-pointer hover:opacity-60 transition-opacity"
+                        onClick={() => setSelectedTrophy({ name: `Incredible ${skill.name}`, skill: skill.skill, level: 'Incredible' })}
+                      >
+                        {TROPHY_INFO['Incredible'] && (
+                          <img
+                            src={TROPHY_INFO['Incredible'].ypediaImage}
+                            alt={`Incredible ${skill.name}`}
+                            className="w-10 h-10 object-contain opacity-30"
+                          />
+                        )}
                       </div>
                     )}
                   </div>
@@ -219,7 +273,7 @@ export default function TrophiesPage() {
 
       {/* Trophy Requirements Dialog */}
       <Dialog open={!!selectedTrophy} onOpenChange={() => setSelectedTrophy(null)}>
-        <DialogContent className="bg-[#F5E6D3] border-2 border-[#76360C] max-w-md">
+        <DialogContent className="bg-[#F5E6D3] border-2 border-[#76360C] max-w-lg">
           <DialogHeader>
             <DialogTitle className="font-fell-sc text-xl text-center" style={{ color: '#76360C' }}>
               {selectedTrophy?.name}
@@ -228,23 +282,65 @@ export default function TrophiesPage() {
           <div className="flex flex-col items-center p-6">
             {selectedTrophy && (
               <>
-                <img
-                  src={getTrophyImageUrl(selectedTrophy.name.replace(`${selectedTrophy.level} `, ''), selectedTrophy.level)}
-                  alt={selectedTrophy.name}
-                  className="w-24 h-24 mb-4 object-contain"
-                />
-                <div className="text-center">
-                  <h3 className="font-fell-sc text-lg mb-2" style={{ color: '#76360C' }}>
+                <div className="flex gap-4 items-center mb-6">
+                  {/* Actual earned trophy image */}
+                  <div className="text-center">
+                    <img
+                      src={getTrophyImageUrl(selectedTrophy.name.replace(`${selectedTrophy.level} `, ''), selectedTrophy.level)}
+                      alt={selectedTrophy.name}
+                      className="w-20 h-20 mb-2 object-contain"
+                      onError={(e) => {
+                        // Fallback to YPPedia generic trophy image
+                        e.currentTarget.src = TROPHY_INFO[selectedTrophy.level]?.ypediaImage || '';
+                      }}
+                    />
+                    <p className="text-xs font-fell" style={{ color: '#76360C' }}>Earned Trophy</p>
+                  </div>
+                  
+                  {/* Generic trophy type image from YPPedia */}
+                  {TROPHY_INFO[selectedTrophy.level] && (
+                    <div className="text-center">
+                      <img
+                        src={TROPHY_INFO[selectedTrophy.level].ypediaImage}
+                        alt={`${selectedTrophy.level} Trophy`}
+                        className="w-20 h-20 mb-2 object-contain"
+                      />
+                      <p className="text-xs font-fell" style={{ color: '#76360C' }}>Trophy Type</p>
+                    </div>
+                  )}
+                </div>
+
+                <div className="text-center max-w-md">
+                  <h3 className="font-fell-sc text-lg mb-3" style={{ color: '#76360C' }}>
                     Requirements:
                   </h3>
-                  <p className="font-fell text-sm" style={{ color: '#76360C' }}>
-                    Achieve {selectedTrophy.level} standing in {selectedTrophy.skill}
+                  <p className="font-fell text-sm mb-4" style={{ color: '#76360C' }}>
+                    {TROPHY_INFO[selectedTrophy.level]?.requirement || `Achieve ${selectedTrophy.level} standing in ${selectedTrophy.skill}`}
                   </p>
-                  <div className="mt-4 p-2 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.1)' }}>
-                    <p className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
-                      ✓ Trophy Earned!
+                  
+                  <div className="bg-[#E8D5B7] border border-[#76360C] rounded-lg p-3 mb-4">
+                    <p className="font-fell text-sm" style={{ color: '#76360C' }}>
+                      <strong>Skill:</strong> {selectedTrophy.skill}<br/>
+                      <strong>Level:</strong> {selectedTrophy.level}
                     </p>
                   </div>
+
+                  {isTrophyEarned(selectedTrophy.name.replace(`${selectedTrophy.level} `, ''), selectedTrophy.level) ? (
+                    <div className="mt-4 p-3 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.1)' }}>
+                      <p className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
+                        ✓ Trophy Earned!
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="mt-4 p-3 rounded-lg border-2 border-dashed border-[#76360C]" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+                      <p className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
+                        Trophy Not Yet Earned
+                      </p>
+                      <p className="font-fell text-xs mt-1" style={{ color: '#666' }}>
+                        Work on improving your {selectedTrophy.skill} skills to earn this trophy!
+                      </p>
+                    </div>
+                  )}
                 </div>
               </>
             )}
