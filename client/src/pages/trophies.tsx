@@ -37,6 +37,20 @@ export default function TrophiesPage() {
     );
   };
 
+  // Get the real image URL from earned trophies if available
+  const getTrophyImageUrl = (trophy: Trophy): string => {
+    const earnedTrophies = trophyData?.earnedTrophies || [];
+    
+    // Find matching earned trophy with real image URL
+    const earnedTrophy = earnedTrophies.find((earned: TrophyData) => 
+      earned.name.toLowerCase().includes(trophy.name.toLowerCase().replace(/\s+/g, '').replace(/'/g, '')) ||
+      trophy.name.toLowerCase().includes(earned.name.toLowerCase().replace(/\s+/g, '').replace(/'/g, ''))
+    );
+    
+    // Use real image URL if found, otherwise use placeholder
+    return earnedTrophy?.imageUrl || trophy.imageUrl;
+  };
+
   if (!currentPirate) {
     return (
       <div className="container mx-auto px-4 py-6 space-y-6">
@@ -97,7 +111,7 @@ export default function TrophiesPage() {
                     data-testid={`trophy-${trophy.name.toLowerCase().replace(/\s+/g, '-')}`}
                   >
                     <img
-                      src={trophy.imageUrl}
+                      src={getTrophyImageUrl(trophy)}
                       alt={trophy.name}
                       className="w-16 h-16 mb-3 object-contain transition-all"
                       style={{ 
@@ -105,6 +119,7 @@ export default function TrophiesPage() {
                         filter: isEarned ? 'none' : 'grayscale(100%)'
                       }}
                       onError={(e) => {
+                        console.log('Failed to load trophy image:', getTrophyImageUrl(trophy));
                         e.currentTarget.style.display = 'none';
                       }}
                     />
@@ -172,7 +187,7 @@ export default function TrophiesPage() {
             {selectedTrophy && (
               <>
                 <img
-                  src={selectedTrophy.imageUrl}
+                  src={getTrophyImageUrl(selectedTrophy)}
                   alt={selectedTrophy.name}
                   className="w-24 h-24 mb-4 object-contain"
                   style={{ 
@@ -180,6 +195,7 @@ export default function TrophiesPage() {
                     filter: isTrophyEarned(selectedTrophy) ? 'none' : 'grayscale(100%)'
                   }}
                   onError={(e) => {
+                    console.log('Failed to load dialog trophy image:', getTrophyImageUrl(selectedTrophy));
                     e.currentTarget.style.display = 'none';
                   }}
                 />
