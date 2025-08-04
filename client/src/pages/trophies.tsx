@@ -65,7 +65,7 @@ export default function TrophiesPage() {
   const [selectedTrophy, setSelectedTrophy] = useState<{ name: string; skill: string; level: string } | null>(null);
   const [isExtracting, setIsExtracting] = useState(false);
 
-  const { data: trophyData, isLoading } = useQuery({
+  const { data: trophyData, isLoading, refetch } = useQuery({
     queryKey: ['pirate-trophies', currentPirate?.pirateName, currentPirate?.ocean],
     queryFn: async () => {
       if (!currentPirate?.pirateName || !currentPirate?.ocean) {
@@ -117,16 +117,16 @@ export default function TrophiesPage() {
     );
   };
 
-  // Get trophy image URL - use real extracted images when available
+  // Get trophy image URL - only return real images, no placeholders
   const getTrophyImageUrl = (skillName: string, level: string): string => {
     const trophyName = `${level} ${skillName}`;
-    // Try to use real extracted trophy image first
+    // Only return real extracted trophy image path, no fallbacks
     return `/public-objects/Trophy-${trophyName.replace(/\s+/g, '_')}.png`;
   };
 
-  // Get generic trophy image URL for trophy types
-  const getGenericTrophyImageUrl = (level: string): string => {
-    return `/public-objects/Trophy-${level}.png`;
+  // Check if we have a real trophy image for this trophy
+  const hasRealTrophyImage = (trophyName: string): boolean => {
+    return earnedTrophies.some((trophy: any) => trophy.name === trophyName);
   };
 
   // Create a simple SVG trophy representation
@@ -290,31 +290,19 @@ export default function TrophiesPage() {
 
                   {/* Ultimate Trophy */}
                   <div className="p-2 border-r border-[#76360C] flex items-center justify-center">
-                    {isTrophyEarned(skill.name, 'Ultimate') ? (
+                    {isTrophyEarned(skill.name, 'Ultimate') && hasRealTrophyImage(`Ultimate ${skill.name}`) ? (
                       <img
                         src={getTrophyImageUrl(skill.name, 'Ultimate')}
                         alt={`Ultimate ${skill.name}`}
                         className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform"
                         onClick={() => setSelectedTrophy({ name: `Ultimate ${skill.name}`, skill: skill.skill, level: 'Ultimate' })}
-                        onError={(e) => {
-                          const target = e.target as HTMLImageElement;
-                          target.src = createTrophySVG('Ultimate', false);
-                        }}
                       />
                     ) : (
                       <div 
-                        className="w-12 h-12 bg-gray-200 opacity-40 rounded border-2 border-dashed border-gray-400 flex items-center justify-center cursor-pointer hover:opacity-60 transition-opacity"
+                        className="w-12 h-12 flex items-center justify-center cursor-pointer"
                         onClick={() => setSelectedTrophy({ name: `Ultimate ${skill.name}`, skill: skill.skill, level: 'Ultimate' })}
                       >
-                        <img
-                          src={getGenericTrophyImageUrl('Ultimate')}
-                          alt={`Ultimate ${skill.name}`}
-                          className="w-10 h-10 object-contain opacity-30"
-                          onError={(e) => {
-                            const target = e.target as HTMLImageElement;
-                            target.src = createTrophySVG('Ultimate', true);
-                          }}
-                        />
+                        <span className="text-gray-400 text-xs">No Image</span>
                       </div>
                     )}
                   </div>
@@ -323,27 +311,19 @@ export default function TrophiesPage() {
                   <div className="p-2 border-r border-[#76360C] flex items-center justify-center">
                     {(() => {
                       const standingTrophy = getHighestStandingTrophy(skill.name);
-                      return standingTrophy ? (
+                      return standingTrophy && hasRealTrophyImage(`${standingTrophy.level} ${skill.name}`) ? (
                         <img
                           src={standingTrophy.imageUrl}
                           alt={`${standingTrophy.level} ${skill.name}`}
                           className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform"
                           onClick={() => setSelectedTrophy({ name: `${standingTrophy.level} ${skill.name}`, skill: skill.skill, level: standingTrophy.level })}
-                          onError={(e) => {
-                            const target = e.target as HTMLImageElement;
-                            target.src = createTrophySVG(standingTrophy.level, false);
-                          }}
                         />
                       ) : (
                         <div 
-                          className="w-12 h-12 bg-gray-200 opacity-40 rounded border-2 border-dashed border-gray-400 flex items-center justify-center cursor-pointer hover:opacity-60 transition-opacity"
+                          className="w-12 h-12 flex items-center justify-center cursor-pointer"
                           onClick={() => setSelectedTrophy({ name: `Broad ${skill.name}`, skill: skill.skill, level: 'Broad' })}
                         >
-                          <img
-                            src={getGenericTrophyImageUrl('Broad')}
-                            alt={`Standing ${skill.name}`}
-                            className="w-10 h-10 object-contain opacity-30"
-                          />
+                          <span className="text-gray-400 text-xs">No Image</span>
                         </div>
                       );
                     })()}
@@ -351,27 +331,19 @@ export default function TrophiesPage() {
 
                   {/* Incredible Trophy */}
                   <div className="p-2 flex items-center justify-center">
-                    {isTrophyEarned(skill.name, 'Incredible') ? (
+                    {isTrophyEarned(skill.name, 'Incredible') && hasRealTrophyImage(`Incredible ${skill.name}`) ? (
                       <img
                         src={getTrophyImageUrl(skill.name, 'Incredible')}
                         alt={`Incredible ${skill.name}`}
                         className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform"
                         onClick={() => setSelectedTrophy({ name: `Incredible ${skill.name}`, skill: skill.skill, level: 'Incredible' })}
-                        onError={(e) => {
-                          const target = e.target as HTMLImageElement;
-                          target.src = createTrophySVG('Incredible', false);
-                        }}
                       />
                     ) : (
                       <div 
-                        className="w-12 h-12 bg-gray-200 opacity-40 rounded border-2 border-dashed border-gray-400 flex items-center justify-center cursor-pointer hover:opacity-60 transition-opacity"
+                        className="w-12 h-12 flex items-center justify-center cursor-pointer"
                         onClick={() => setSelectedTrophy({ name: `Incredible ${skill.name}`, skill: skill.skill, level: 'Incredible' })}
                       >
-                        <img
-                          src={getGenericTrophyImageUrl('Incredible')}
-                          alt={`Incredible ${skill.name}`}
-                          className="w-10 h-10 object-contain opacity-30"
-                        />
+                        <span className="text-gray-400 text-xs">No Image</span>
                       </div>
                     )}
                   </div>
@@ -401,17 +373,11 @@ export default function TrophiesPage() {
                         src={getTrophyImageUrl(selectedTrophy.name.replace(`${selectedTrophy.level} `, ''), selectedTrophy.level)}
                         alt={selectedTrophy.name}
                         className="w-20 h-20 mb-2 object-contain"
-                        onError={(e) => {
-                          // Fallback to generic trophy image
-                          e.currentTarget.src = getGenericTrophyImageUrl(selectedTrophy.level);
-                        }}
                       />
                     ) : (
-                      <img
-                        src={getGenericTrophyImageUrl(selectedTrophy.level)}
-                        alt={selectedTrophy.name}
-                        className="w-20 h-20 mb-2 object-contain opacity-40 grayscale"
-                      />
+                      <div className="w-20 h-20 mb-2 flex items-center justify-center bg-gray-100 border border-gray-300 rounded">
+                        <span className="text-gray-400 text-xs">No Image</span>
+                      </div>
                     )}
                     <p className="text-xs font-fell" style={{ color: '#76360C' }}>
                       {isTrophyEarned(selectedTrophy.name.replace(`${selectedTrophy.level} `, ''), selectedTrophy.level) ? 'Earned Trophy' : 'Target Trophy'}

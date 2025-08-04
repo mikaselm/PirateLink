@@ -302,16 +302,49 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       });
       
-      // Try to download the found images
+      // Download trophy images from YPPedia instead of game servers
       let downloadCount = 0;
-      for (const trophy of results.slice(0, 10)) { // Limit to first 10 for testing
+      for (const trophy of results.slice(0, 20)) { // Increase limit since YPPedia is more reliable
         try {
-          const fileName = `Trophy-${trophy.name.replace(/\s+/g, '_')}.png`;
-          const localUrl = await objectStorageService.uploadImageFromUrl(trophy.sourceUrl, fileName);
-          trophy.localUrl = localUrl;
-          trophy.downloaded = 'success';
-          downloadCount++;
-          console.log(`✓ Downloaded trophy: ${trophy.name}`);
+          const ypediaImageName = trophy.name.replace(/\s+/g, '_');
+          
+          // Try different YPPedia URL patterns
+          const possibleUrls = [
+            `https://yppedia.puzzlepirates.com/images/Trophy-${ypediaImageName}.png`,
+            `https://yppedia.puzzlepirates.com/images/thumbs/Trophy-${ypediaImageName}.png`,
+            `https://yppedia.puzzlepirates.com/images/thumb/Trophy-${ypediaImageName}.png/60px-Trophy-${ypediaImageName}.png`
+          ];
+          
+          let downloadUrl = '';
+          let downloadResponse: Response | null = null;
+          
+          // Try each URL pattern until one works
+          for (const url of possibleUrls) {
+            const testResponse = await fetch(url);
+            if (testResponse.ok) {
+              downloadUrl = url;
+              downloadResponse = testResponse;
+              break;
+            }
+          }
+          
+          if (downloadResponse && downloadResponse.ok) {
+            const fileName = `Trophy-${ypediaImageName}.png`;
+            const localUrl = await objectStorageService.uploadImageFromUrl(downloadUrl, fileName);
+            trophy.localUrl = localUrl;
+            trophy.downloaded = 'success';
+            trophy.sourceUrl = downloadUrl; // Update to show YPPedia source
+            downloadCount++;
+            console.log(`✓ Downloaded trophy from YPPedia: ${trophy.name}`);
+          } else {
+            // Fall back to original game server image if YPPedia fails
+            const fileName = `Trophy-${ypediaImageName}.png`;
+            const localUrl = await objectStorageService.uploadImageFromUrl(trophy.sourceUrl, fileName);
+            trophy.localUrl = localUrl;
+            trophy.downloaded = 'success (game server)';
+            downloadCount++;
+            console.log(`✓ Downloaded trophy from game server: ${trophy.name}`);
+          }
         } catch (error) {
           const errorMessage = error instanceof Error ? error.message : 'Unknown error';
           trophy.downloaded = `failed: ${errorMessage}`;
