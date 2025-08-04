@@ -122,6 +122,25 @@ export default function TrophiesPage() {
     return null;
   };
 
+  // Get the next trophy level to work towards for a given skill and current level
+  const getNextTrophyLevel = (skillName: string, currentLevel: string): { level: string; imageUrl: string } | null => {
+    // Trophy progression order (from lowest to highest)
+    const progressionOrder = ['Broad', 'Expert', 'Sublime', 'Revered', 'Exalted', 'Transcendent', 'Ultimate', 'Incredible'];
+    
+    const currentIndex = progressionOrder.indexOf(currentLevel);
+    if (currentIndex === -1 || currentIndex === progressionOrder.length - 1) {
+      return null; // Already at highest level or invalid level
+    }
+    
+    const nextLevel = progressionOrder[currentIndex + 1];
+    const fallbackImageUrl = `https://yppedia.puzzlepirates.com/images/f/f4/Trophy-${nextLevel}_${skillName.replace(/\s+/g, '_')}.png`;
+    
+    return {
+      level: nextLevel,
+      imageUrl: TROPHY_INFO[nextLevel]?.ypediaImage || fallbackImageUrl
+    };
+  };
+
   if (!currentPirate) {
     return (
       <div className="container mx-auto px-4 py-6 space-y-6">
@@ -283,31 +302,46 @@ export default function TrophiesPage() {
             {selectedTrophy && (
               <>
                 <div className="flex gap-4 items-center mb-6">
-                  {/* Actual earned trophy image */}
+                  {/* Current trophy (earned or target) */}
                   <div className="text-center">
-                    <img
-                      src={getTrophyImageUrl(selectedTrophy.name.replace(`${selectedTrophy.level} `, ''), selectedTrophy.level)}
-                      alt={selectedTrophy.name}
-                      className="w-20 h-20 mb-2 object-contain"
-                      onError={(e) => {
-                        // Fallback to YPPedia generic trophy image
-                        e.currentTarget.src = TROPHY_INFO[selectedTrophy.level]?.ypediaImage || '';
-                      }}
-                    />
-                    <p className="text-xs font-fell" style={{ color: '#76360C' }}>Earned Trophy</p>
+                    {isTrophyEarned(selectedTrophy.name.replace(`${selectedTrophy.level} `, ''), selectedTrophy.level) ? (
+                      <img
+                        src={getTrophyImageUrl(selectedTrophy.name.replace(`${selectedTrophy.level} `, ''), selectedTrophy.level)}
+                        alt={selectedTrophy.name}
+                        className="w-20 h-20 mb-2 object-contain"
+                        onError={(e) => {
+                          // Fallback to YPPedia generic trophy image
+                          e.currentTarget.src = TROPHY_INFO[selectedTrophy.level]?.ypediaImage || '';
+                        }}
+                      />
+                    ) : (
+                      <img
+                        src={TROPHY_INFO[selectedTrophy.level]?.ypediaImage || ''}
+                        alt={selectedTrophy.name}
+                        className="w-20 h-20 mb-2 object-contain opacity-40 grayscale"
+                      />
+                    )}
+                    <p className="text-xs font-fell" style={{ color: '#76360C' }}>
+                      {isTrophyEarned(selectedTrophy.name.replace(`${selectedTrophy.level} `, ''), selectedTrophy.level) ? 'Earned Trophy' : 'Target Trophy'}
+                    </p>
                   </div>
                   
-                  {/* Generic trophy type image from YPPedia */}
-                  {TROPHY_INFO[selectedTrophy.level] && (
-                    <div className="text-center">
-                      <img
-                        src={TROPHY_INFO[selectedTrophy.level].ypediaImage}
-                        alt={`${selectedTrophy.level} Trophy`}
-                        className="w-20 h-20 mb-2 object-contain"
-                      />
-                      <p className="text-xs font-fell" style={{ color: '#76360C' }}>Trophy Type</p>
-                    </div>
-                  )}
+                  {/* Next trophy to work towards */}
+                  {(() => {
+                    const skillName = selectedTrophy.name.replace(`${selectedTrophy.level} `, '');
+                    const nextTrophy = getNextTrophyLevel(skillName, selectedTrophy.level);
+                    
+                    return nextTrophy ? (
+                      <div className="text-center">
+                        <img
+                          src={nextTrophy.imageUrl}
+                          alt={`${nextTrophy.level} ${skillName}`}
+                          className="w-20 h-20 mb-2 object-contain opacity-40 grayscale"
+                        />
+                        <p className="text-xs font-fell" style={{ color: '#76360C' }}>Next: {nextTrophy.level}</p>
+                      </div>
+                    ) : null;
+                  })()}
                 </div>
 
                 <div className="text-center max-w-md">
