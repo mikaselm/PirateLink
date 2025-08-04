@@ -233,61 +233,86 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Initialize trophy images (download and store them locally)
-  app.post("/api/initialize-trophy-images", async (req, res) => {
+  // Extract and download trophy images from actual pirate trophy pages
+  app.post("/api/extract-trophy-images", async (req, res) => {
     try {
       const objectStorageService = new ObjectStorageService();
+      const { pirate = 'Mikassa', ocean = 'emerald' } = req.body;
       
-      // Define all trophy levels and some sample skills for testing
-      const trophyLevels = ['Ultimate', 'Incredible', 'Transcendent', 'Exalted', 'Revered', 'Sublime', 'Expert', 'Broad'];
-      const skills = [
-        'Forager', 'Sailor', 'Rigger', 'Carpenter', 'Bilger', 'Gunner', 
-        'Navigator', 'Battle_Navigator', 'Swordfighter', 'Treasure_Hauler'
-      ];
+      // Fetch the trophy page HTML
+      const url = `https://${ocean}.puzzlepirates.com/yoweb/trophy/?pirate=${encodeURIComponent(pirate)}&classic=false`;
+      const response = await fetch(url);
+      
+      if (!response.ok) {
+        throw new Error(`Failed to fetch trophy page: ${response.status}`);
+      }
+      
+      const html = await response.text();
+      const $ = cheerio.load(html);
       
       const results = [];
       
-      // Download generic trophy type images first
-      for (const level of trophyLevels) {
-        try {
-          const genericUrl = `https://yppedia.puzzlepirates.com/images/f/f4/Trophy-${level}.png`;
-          const fileName = `Trophy-${level}.png`;
-          const localUrl = await objectStorageService.uploadImageFromUrl(genericUrl, fileName);
-          results.push({ level, fileName, localUrl, status: 'success' });
-          console.log(`✓ Downloaded generic ${level} trophy`);
-        } catch (error) {
-          const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-          results.push({ level, status: 'failed', error: errorMessage });
-          console.error(`✗ Failed to download ${level} trophy:`, errorMessage);
-        }
-      }
-      
-      // Download specific skill trophy images (sample set for testing)
-      for (const skill of skills.slice(0, 3)) { // Test with first 3 skills
-        for (const level of ['Ultimate', 'Incredible', 'Expert']) {
-          try {
-            const skillUrl = `https://yppedia.puzzlepirates.com/images/f/f4/Trophy-${level}_${skill}.png`;
-            const fileName = `Trophy-${level}_${skill}.png`;
-            const localUrl = await objectStorageService.uploadImageFromUrl(skillUrl, fileName);
-            results.push({ skill, level, fileName, localUrl, status: 'success' });
-            console.log(`✓ Downloaded ${level} ${skill} trophy`);
-          } catch (error) {
-            const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-            results.push({ skill, level, status: 'failed', error: errorMessage });
-            console.error(`✗ Failed to download ${level} ${skill} trophy:`, errorMessage);
+      // Extract all trophy images from the page
+      $('img').each((_, img) => {
+        const src = $(img).attr('src') || '';
+        const alt = $(img).attr('alt') || '';
+        const title = $(img).attr('title') || '';
+        
+        // Look for trophy images
+        if (src.includes('/trophy/') || alt.toLowerCase().includes('trophy') || title.toLowerCase().includes('trophy')) {
+          let imageUrl = src;
+          if (src.startsWith('/')) {
+            imageUrl = `https://${ocean}.puzzlepirates.com${src}`;
+          }
+          
+          // Extract trophy name from image filename or alt text
+          let trophyName = '';
+          if (title) trophyName = title.trim();
+          else if (alt) trophyName = alt.trim();
+          else if (src.includes('/trophy/')) {
+            const parts = src.split('/');
+            const filename = parts[parts.length - 1];
+            trophyName = filename.replace('.png', '').replace('.gif', '').replace('Trophy-', '');
+          }
+          
+          if (trophyName && imageUrl) {
+            results.push({
+              name: trophyName,
+              sourceUrl: imageUrl,
+              found: 'success'
+            });
           }
         }
+      });
+      
+      // Try to download the found images
+      let downloadCount = 0;
+      for (const trophy of results.slice(0, 10)) { // Limit to first 10 for testing
+        try {
+          const fileName = `Trophy-${trophy.name.replace(/\s+/g, '_')}.png`;
+          const localUrl = await objectStorageService.uploadImageFromUrl(trophy.sourceUrl, fileName);
+          trophy.localUrl = localUrl;
+          trophy.downloaded = 'success';
+          downloadCount++;
+          console.log(`✓ Downloaded trophy: ${trophy.name}`);
+        } catch (error) {
+          const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+          trophy.downloaded = `failed: ${errorMessage}`;
+          console.error(`✗ Failed to download ${trophy.name}:`, errorMessage);
+        }
       }
       
-      res.json({ 
-        message: 'Trophy image initialization completed',
-        results,
-        successCount: results.filter(r => r.status === 'success').length,
-        failedCount: results.filter(r => r.status === 'failed').length
+      res.json({
+        message: `Found ${results.length} trophy images, downloaded ${downloadCount}`,
+        pirate,
+        ocean,
+        results: results.slice(0, 10), // Return first 10 for display
+        totalFound: results.length,
+        downloaded: downloadCount
       });
     } catch (error) {
-      console.error("Error initializing trophy images:", error);
-      res.status(500).json({ error: "Failed to initialize trophy images" });
+      console.error("Error extracting trophy images:", error);
+      res.status(500).json({ error: "Failed to extract trophy images" });
     }
   });
 
