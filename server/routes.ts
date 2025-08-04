@@ -250,38 +250,55 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const html = await response.text();
       const $ = cheerio.load(html);
       
-      const results = [];
+      const results: Array<{
+        name: string;
+        sourceUrl: string;
+        found: string;
+        localUrl?: string;
+        downloaded?: string;
+      }> = [];
       
-      // Extract all trophy images from the page
-      $('img').each((_, img) => {
+      // Log total number of images found
+      const totalImages = $('img').length;
+      const sixtyByImages = $('img[width="60"][height="60"]').length;
+      const trophyPathImages = $('img').filter((_, img) => {
         const src = $(img).attr('src') || '';
-        const alt = $(img).attr('alt') || '';
-        const title = $(img).attr('title') || '';
+        return src.includes('/rsrc/trophies/');
+      }).length;
+      
+      console.log(`Total images: ${totalImages}, 60x60 images: ${sixtyByImages}, trophy path images: ${trophyPathImages}`);
+      
+      // Extract trophy images from the page - focus on 60x60 trophy images in /rsrc/trophies/
+      $('img[width="60"][height="60"]').each((_, img) => {
+        const src = $(img).attr('src') || '';
         
-        // Look for trophy images
-        if (src.includes('/trophy/') || alt.toLowerCase().includes('trophy') || title.toLowerCase().includes('trophy')) {
-          let imageUrl = src;
-          if (src.startsWith('/')) {
-            imageUrl = `https://${ocean}.puzzlepirates.com${src}`;
-          }
-          
-          // Extract trophy name from image filename or alt text
-          let trophyName = '';
-          if (title) trophyName = title.trim();
-          else if (alt) trophyName = alt.trim();
-          else if (src.includes('/trophy/')) {
-            const parts = src.split('/');
-            const filename = parts[parts.length - 1];
-            trophyName = filename.replace('.png', '').replace('.gif', '').replace('Trophy-', '');
-          }
-          
-          if (trophyName && imageUrl) {
-            results.push({
-              name: trophyName,
-              sourceUrl: imageUrl,
-              found: 'success'
-            });
-          }
+        // Only process trophy images from /rsrc/trophies/ path
+        if (!src.includes('/rsrc/trophies/')) {
+          return;
+        }
+        
+        let imageUrl = src;
+        if (src.startsWith('/')) {
+          imageUrl = `https://${ocean}.puzzlepirates.com${src}`;
+        }
+        
+        // Extract trophy name from the <b> tag that follows the image
+        let trophyName = '';
+        
+        // Look for the next <b> tag in the same cell
+        const parentTd = $(img).closest('td');
+        const boldElement = parentTd.find('b').first();
+        
+        if (boldElement.length > 0) {
+          trophyName = boldElement.text().trim();
+        }
+        
+        if (trophyName && imageUrl && src) {
+          results.push({
+            name: trophyName,
+            sourceUrl: imageUrl,
+            found: 'success'
+          });
         }
       });
       
