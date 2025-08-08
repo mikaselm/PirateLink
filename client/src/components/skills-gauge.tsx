@@ -15,10 +15,7 @@ interface IndividualSkillGaugeProps {
 }
 
 function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
-  const size = 80;
-  const strokeWidth = 8;
-  const radius = (size - strokeWidth) / 2;
-  const center = size / 2;
+  const size = 100; // Match reputation gauge size
   
   // Find the skill icon from SKILL_CATEGORIES
   const getSkillIcon = (skillName: string): string => {
@@ -41,103 +38,52 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
     );
   }
 
-  // Calculate the angle for the needle (flipped so level 1 is on left, level 9 on right)
-  const angle = (1 - (skill.standing.level - 1) / 8) * 180; // Flip the angle calculation
-  const needleAngle = (angle) * (Math.PI / 180); // Convert to radians
-  
-  const needleLength = radius - 5;
-  const needleX = center + needleLength * Math.cos(needleAngle);
-  const needleY = center - needleLength * Math.sin(needleAngle);
+  // Calculate rotation for semicircle: level 1 = 0° (left), level 9 = 180° (right)
+  // Map levels 1-9 to angles 0°-180° for semicircle gauge
+  const angle = ((skill.standing.level - 1) / 8) * 180;
 
   // Experience bar calculation (14 levels total, smooth gradient)
   const experienceLevel = skill.experience?.level || 1;
   const experienceProgress = (experienceLevel - 1) / 13; // 0 to 1 for 14 levels
-  
-  // Generate smooth gradient for experience bar
-  const getExperienceColor = (progress: number) => {
-    // Red to Blue gradient through yellow-green
-    if (progress <= 0.5) {
-      // Red to Yellow-Green
-      const localProgress = progress * 2;
-      const red = Math.round(209 - (209 - 223) * localProgress);
-      const green = Math.round(107 + (231 - 107) * localProgress);
-      const blue = Math.round(107 + (134 - 107) * localProgress);
-      return `rgb(${red}, ${green}, ${blue})`;
-    } else {
-      // Yellow-Green to Blue  
-      const localProgress = (progress - 0.5) * 2;
-      const red = Math.round(223 - (223 - 95) * localProgress);
-      const green = Math.round(231 - (231 - 156) * localProgress);
-      const blue = Math.round(134 + (251 - 134) * localProgress);
-      return `rgb(${red}, ${green}, ${blue})`;
-    }
-  };
 
   return (
-    <div className="bg-transparent rounded-md p-3 text-center">
-      {/* Skill name label */}
-      <div className="text-sm font-medium mb-2 truncate flex items-center justify-center" style={{ color: '#2c1810' }}>
-        <i className={`${skillIcon} mr-1`}></i>
+    <div className="doodle-gauge p-6 text-center min-h-[160px] flex flex-col justify-center">
+      {/* Skill name label with icon */}
+      <div className="text-base font-medium mb-2 truncate flex items-center justify-center" style={{ color: '#76360C' }}>
+        <i className={`${skillIcon} mr-2`}></i>
         {skillName}
       </div>
       
       <div className="relative flex justify-center mb-2">
-        <svg width={size} height={size/2 + 10} className="overflow-visible">
-          {/* Background semicircle segments with concave dividers */}
-          {STANDING_LEVELS.map((level, index) => {
-            // Reverse the index to flip the colors (red on left, blue on right)
-            const reversedIndex = STANDING_LEVELS.length - 1 - index;
-            const startAngle = (reversedIndex / STANDING_LEVELS.length) * 180;
-            const endAngle = ((reversedIndex + 1) / STANDING_LEVELS.length) * 180;
-            
-            // Convert angles to radians (0 degrees = right side, 180 degrees = left side)
-            const startAngleRad = startAngle * (Math.PI / 180);
-            const endAngleRad = endAngle * (Math.PI / 180);
-            
-            const x1 = center + radius * Math.cos(startAngleRad);
-            const y1 = center - radius * Math.sin(startAngleRad);
-            const x2 = center + radius * Math.cos(endAngleRad);
-            const y2 = center - radius * Math.sin(endAngleRad);
-            
-            const largeArcFlag = endAngle - startAngle > 180 ? 1 : 0;
-            
-            return (
-              <g key={level.level}>
-                <path
-                  d={`M ${center} ${center} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`}
-                  fill={level.color}
-                  className="drop-shadow-sm"
-                />
-                {/* Concave divider line - more pronounced */}
-                {index < STANDING_LEVELS.length - 1 && (
-                  <path
-                    d={`M ${center} ${center} Q ${x2} ${y2 + 3} ${x2} ${y2}`}
-                    stroke="#ffffff"
-                    strokeWidth="1.5"
-                    fill="none"
-                    opacity="0.8"
-                  />
-                )}
-              </g>
-            );
-          })}
-          
-          {/* Removed center dot */}
-          
-          {/* Needle - adjusted for fan angle */}
-          <line
-            x1={center}
-            y1={center}
-            x2={needleX}
-            y2={needleY}
-            stroke="#76360C"
-            strokeWidth="2"
-            strokeLinecap="round"
-            className="drop-shadow-sm"
+        <div 
+          className="relative"
+          style={{
+            width: `${size}px`,
+            height: `${size/2 + 10}px`,
+            backgroundImage: `url('/attached_assets/gauge 2_1754094232112.png')`,
+            backgroundSize: 'contain',
+            backgroundPosition: 'center bottom',
+            backgroundRepeat: 'no-repeat'
+          }}
+        >
+          {/* Sword indicator */}
+          <div
+            className="absolute"
+            style={{
+              left: 'calc(50% - 1px)', // Move right by 1px (was -2px, now -1px)
+              bottom: '1px', // Move down by 2px (was 3px, now 1px)
+              width: '25px',
+              height: '46px',
+              backgroundImage: `url('/attached_assets/sword indicator_1754094297086.png')`,
+              backgroundSize: 'contain',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+              transformOrigin: '12.5px 36.9px', // Scaled pivot: 30px->12.5px, 111px->36.9px (25px/30px = 0.833 scale factor)
+              transform: `translateX(-50%) rotate(${angle - 90}deg)`, // -90 to align with semicircle orientation
+              zIndex: 10
+            }}
           />
-          
-          {/* Removed needle tip circle */}
-        </svg>
+        </div>
       </div>
       
       {/* Experience bar - matching gauge width */}
@@ -183,13 +129,8 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
         </div>
       )}
       
-      <div>
-        <div 
-          className="text-base font-bold"
-          style={{ color: '#76360C' }}
-        >
-          {skill.standing.name}
-        </div>
+      <div className="text-base font-bold" style={{ color: '#76360C' }}>
+        {skill.standing.name}
       </div>
     </div>
   );
@@ -213,7 +154,7 @@ function SingleSkillGauge({ skillCategory, category }: SingleSkillGaugeProps) {
         {category.label.toUpperCase()}
       </h4>
       
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 gap-6">
         {skillEntries.map(([skillName, skill]) => {
           return (
             <IndividualSkillGauge
