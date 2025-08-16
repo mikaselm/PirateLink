@@ -23,11 +23,85 @@ const pillageFormSchema = z.object({
 
 type PillageForm = z.infer<typeof pillageFormSchema>;
 
+// Placeholder for the PillageCalculator component - assuming it's defined elsewhere
+// For demonstration, we'll just use a simple div. Replace with your actual component.
+const PillageCalculator = ({ calculation }: { calculation: PillageCalculation }) => (
+  <div className="bg-transparent rounded-lg p-6" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+    <h3 className="font-fell-sc text-lg mb-4" style={{ color: '#76360C' }}>
+      VOYAGE CALCULATIONS
+    </h3>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="space-y-3">
+        <div className="flex justify-between">
+          <span className="font-fell" style={{ color: '#76360C' }}>Route:</span>
+          <span className="font-fell font-bold" style={{ color: '#76360C' }}>
+            {calculation.startIsland} → {calculation.endIsland}
+          </span>
+        </div>
+        <div className="flex justify-between">
+          <span className="font-fell" style={{ color: '#76360C' }}>League Points:</span>
+          <span className="font-fell font-bold" style={{ color: '#76360C' }}>
+            {calculation.leaguePoints} LP
+          </span>
+        </div>
+        <div className="flex justify-between">
+          <span className="font-fell" style={{ color: '#76360C' }}>Travel Time:</span>
+          <span className="font-fell font-bold" style={{ color: '#76360C' }}>
+            {Math.floor(calculation.travelTimeMinutes / 60)}h {calculation.travelTimeMinutes % 60}m
+          </span>
+        </div>
+        <div className="flex justify-between">
+          <span className="font-fell" style={{ color: '#76360C' }}>Speed:</span>
+          <span className="font-fell font-bold" style={{ color: '#76360C' }}>
+            {(calculation.travelTimeMinutes / calculation.leaguePoints).toFixed(1)} min/LP
+          </span>
+        </div>
+      </div>
+      <div className="space-y-3">
+        <div className="flex justify-between">
+          <span className="font-fell" style={{ color: '#76360C' }}>Mercenaries:</span>
+          <span className="font-fell font-bold" style={{ color: '#76360C' }}>
+            {calculation.mercenariesHired}
+          </span>
+        </div>
+        <div className="flex justify-between">
+          <span className="font-fell" style={{ color: '#76360C' }}>Rum Needed:</span>
+          <span className="font-fell font-bold" style={{ color: '#76360C' }}>
+            {calculation.rumCost} fine rum
+          </span>
+        </div>
+        <div className="flex justify-between">
+          <span className="font-fell" style={{ color: '#76360C' }}>Rum Spice:</span>
+          <span className="font-fell font-bold" style={{ color: '#76360C' }}>
+            {calculation.rumSpiceCost} units
+          </span>
+        </div>
+        <div className="flex justify-between">
+          <span className="font-fell" style={{ color: '#76360C' }}>Hourly Cost:</span>
+          <span className="font-fell font-bold" style={{ color: '#76360C' }}>
+            {Math.round(calculation.totalCost / (calculation.travelTimeMinutes / 60)).toLocaleString()} PoE/hr
+          </span>
+        </div>
+      </div>
+    </div>
+    <div className="mt-6 pt-4 border-t border-brown-300">
+      <div className="flex justify-between text-xl">
+        <span className="font-fell-sc" style={{ color: '#76360C' }}>TOTAL COST:</span>
+        <span className="font-fell-sc font-bold" style={{ color: '#76360C' }}>
+          {calculation.totalCost.toLocaleString()} PoE
+        </span>
+      </div>
+    </div>
+  </div>
+);
+
+
 export default function PillagePlanner() {
   const { currentPirate } = usePirate();
   const [calculation, setCalculation] = useState<PillageCalculation | null>(null);
   const [yarrgLastUpdated, setYarrgLastUpdated] = useState<string | null>(null);
   const [commodityData, setCommodityData] = useState<any>(null);
+  const [restockingInfo, setRestockingInfo] = useState<any>(null); // State for restocking info
 
   const defaultOcean = currentPirate?.ocean || 'emerald';
 
@@ -66,20 +140,33 @@ export default function PillagePlanner() {
     const ship = SHIP_TYPES.find(s => s.name === data.shipType);
     if (!ship) return;
 
-    // More realistic league point calculation (8-25 league points for typical routes)
+    // Placeholder for restocking data - replace with actual YARRG data fetch
+    const mockRestockingInfo = {
+      canRestockHere: Math.random() > 0.5, // Simulate whether restock is possible
+      cannonballCost: Math.floor(Math.random() * 50) + 10,
+      rumCost: Math.floor(Math.random() * 100) + 20,
+      rumSpiceCost: Math.floor(Math.random() * 150) + 30,
+      totalCost: 0,
+      nearestRestockIsland: "Port Royale",
+      distanceToRestock: 15
+    };
+    mockRestockingInfo.totalCost = mockRestockingInfo.cannonballCost + mockRestockingInfo.rumCost + mockRestockingInfo.rumSpiceCost;
+    setRestockingInfo(mockRestockingInfo);
+
+    // More realistic league point calculation (8-25 league points)
     const baseLeaguePoints = Math.floor(Math.random() * 18) + 8; // 8-25 league points
-    
+
     // Better time calculation: average between min and max speed based on crew efficiency
     // Assume decent crew performance gives ~75% max speed
     const avgSpeedLP = ship.minSpeedLP * 0.25 + ship.maxSpeedLP * 0.75;
     const travelTimeMinutes = baseLeaguePoints * avgSpeedLP;
-    
+
     // Mercenary costs (1 fine rum + 1.6 rum spice per merc per hour)
     const voyageHours = travelTimeMinutes / 60;
     const actualMercsHired = Math.floor((data.mercenaryPercentage / 100) * ship.maxMercs);
     const rumCost = actualMercsHired * voyageHours * 1; // 1 fine rum per hour
     const rumSpiceCost = actualMercsHired * voyageHours * 1.6; // 1.6 rum spice per hour
-    
+
     // More realistic costs (current market prices)
     const rumCostPoE = rumCost * 80; // ~80 PoE per fine rum
     const rumSpiceCostPoE = rumSpiceCost * 120; // ~120 PoE per rum spice
@@ -105,7 +192,7 @@ export default function PillagePlanner() {
   return (
     <div className="container mx-auto px-4 py-6 space-y-6">
       <SubHeaderBanner title="Pillage Planner" />
-      
+
       <Card className="bg-transparent doodle-border">
         <CardContent className="pt-8 p-6 pb-8">
           <Form {...form}>
@@ -233,156 +320,85 @@ export default function PillagePlanner() {
             </form>
           </Form>
 
-          {calculation && (
-            <div className="mt-8 space-y-6">
-              <div className="bg-transparent rounded-lg p-6" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                <h3 className="font-fell-sc text-lg mb-4" style={{ color: '#76360C' }}>
-                  VOYAGE CALCULATIONS
-                </h3>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-3">
-                    <div className="flex justify-between">
-                      <span className="font-fell" style={{ color: '#76360C' }}>Route:</span>
-                      <span className="font-fell font-bold" style={{ color: '#76360C' }}>
-                        {calculation.startIsland} → {calculation.endIsland}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-fell" style={{ color: '#76360C' }}>League Points:</span>
-                      <span className="font-fell font-bold" style={{ color: '#76360C' }}>
-                        {calculation.leaguePoints} LP
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-fell" style={{ color: '#76360C' }}>Travel Time:</span>
-                      <span className="font-fell font-bold" style={{ color: '#76360C' }}>
-                        {Math.floor(calculation.travelTimeMinutes / 60)}h {calculation.travelTimeMinutes % 60}m
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-fell" style={{ color: '#76360C' }}>Speed:</span>
-                      <span className="font-fell font-bold" style={{ color: '#76360C' }}>
-                        {(calculation.travelTimeMinutes / calculation.leaguePoints).toFixed(1)} min/LP
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="space-y-3">
-                    <div className="flex justify-between">
-                      <span className="font-fell" style={{ color: '#76360C' }}>Mercenaries:</span>
-                      <span className="font-fell font-bold" style={{ color: '#76360C' }}>
-                        {calculation.mercenariesHired}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-fell" style={{ color: '#76360C' }}>Rum Needed:</span>
-                      <span className="font-fell font-bold" style={{ color: '#76360C' }}>
-                        {calculation.rumCost} fine rum
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-fell" style={{ color: '#76360C' }}>Rum Spice:</span>
-                      <span className="font-fell font-bold" style={{ color: '#76360C' }}>
-                        {calculation.rumSpiceCost} units
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-fell" style={{ color: '#76360C' }}>Hourly Cost:</span>
-                      <span className="font-fell font-bold" style={{ color: '#76360C' }}>
-                        {Math.round(calculation.totalCost / (calculation.travelTimeMinutes / 60)).toLocaleString()} PoE/hr
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-brown-300">
-                  <div className="flex justify-between text-xl">
-                    <span className="font-fell-sc" style={{ color: '#76360C' }}>TOTAL COST:</span>
-                    <span className="font-fell-sc font-bold" style={{ color: '#76360C' }}>
-                      {calculation.totalCost.toLocaleString()} PoE
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {selectedShip && (
-                <div className="bg-transparent rounded-lg p-6" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                  <h4 className="font-fell-sc text-base mb-3" style={{ color: '#76360C' }}>
-                    {selectedShip.name.toUpperCase()} SPECIFICATIONS
-                  </h4>
-                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 text-sm">
-                    <div className="text-center">
-                      <div className="font-fell text-xs" style={{ color: '#76360C' }}>Pirates</div>
-                      <div className="font-fell font-bold" style={{ color: '#76360C' }}>{selectedShip.pirates}</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="font-fell text-xs" style={{ color: '#76360C' }}>Guns</div>
-                      <div className="font-fell font-bold" style={{ color: '#76360C' }}>{selectedShip.guns}</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="font-fell text-xs" style={{ color: '#76360C' }}>Gun Size</div>
-                      <div className="font-fell font-bold" style={{ color: '#76360C' }}>{selectedShip.gunSize}</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="font-fell text-xs" style={{ color: '#76360C' }}>Max Mercs</div>
-                      <div className="font-fell font-bold" style={{ color: '#76360C' }}>{selectedShip.maxMercs}</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="font-fell text-xs" style={{ color: '#76360C' }}>Speed</div>
-                      <div className="font-fell font-bold text-xs" style={{ color: '#76360C' }}>
-                        {selectedShip.maxSpeedLP}-{selectedShip.minSpeedLP} min/LP
+          {/* Restocking Information Section - Enhanced */}
+          {restockingInfo && (
+            <>
+              <SubHeaderBanner title="Restocking Information" />
+              <Card className="bg-transparent doodle-border">
+                <CardContent className="pt-6">
+                  <div className="space-y-4">
+                    {restockingInfo.canRestockHere ? (
+                      <div className="border-2 border-green-500/30 rounded-lg p-4 bg-green-50/20">
+                        <h4 className="font-fell-sc text-base mb-3" style={{ color: '#76360C' }}>
+                          ⚓ Restocking Available at Starting Island
+                        </h4>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm font-fell">
+                          <div>
+                            <span className="text-gray-600">Cannonballs:</span>
+                            <br />
+                            <span style={{ color: '#76360C' }}>{restockingInfo.cannonballCost} PoE each</span>
+                          </div>
+                          <div>
+                            <span className="text-gray-600">Rum:</span>
+                            <br />
+                            <span style={{ color: '#76360C' }}>{restockingInfo.rumCost} PoE each</span>
+                          </div>
+                          <div>
+                            <span className="text-gray-600">Rum Spice:</span>
+                            <br />
+                            <span style={{ color: '#76360C' }}>{restockingInfo.rumSpiceCost} PoE each</span>
+                          </div>
+                          <div>
+                            <span className="text-gray-600">Total Cost:</span>
+                            <br />
+                            <span className="font-bold" style={{ color: '#76360C' }}>
+                              {restockingInfo.totalCost.toLocaleString()} PoE
+                            </span>
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                    <div className="text-center">
-                      <div className="font-fell text-xs" style={{ color: '#76360C' }}>Volume</div>
-                      <div className="font-fell font-bold text-xs" style={{ color: '#76360C' }}>
-                        {(selectedShip.volume / 1000).toFixed(0)}k
+                    ) : (
+                      <div className="border-2 border-orange-500/30 rounded-lg p-4 bg-orange-50/20">
+                        <h4 className="font-fell-sc text-base mb-3" style={{ color: '#76360C' }}>
+                          ⚠️ No Restocking Available at Starting Island
+                        </h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm font-fell">
+                          <div>
+                            <span className="text-gray-600">Nearest Restock Island:</span>
+                            <br />
+                            <span style={{ color: '#76360C' }}>{restockingInfo.nearestRestockIsland}</span>
+                          </div>
+                          <div>
+                            <span className="text-gray-600">Distance:</span>
+                            <br />
+                            <span style={{ color: '#76360C' }}>{restockingInfo.distanceToRestock} League Points</span>
+                          </div>
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
-                </div>
-              )}
-            </div>
+                </CardContent>
+              </Card>
+            </>
           )}
 
-          {/* Stocking Information Section - Enhanced */}
           {calculation && (
-            <div className="mt-6 space-y-4">
-              <div className="bg-transparent rounded-lg p-6" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                <h3 className="font-fell-sc text-lg mb-4" style={{ color: '#76360C' }}>
-                  RESTOCKING INFORMATION
-                </h3>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-3">
-                    <h4 className="font-fell-sc text-base" style={{ color: '#76360C' }}>Starting Island: {calculation.startIsland}</h4>
-                    <div className="text-sm font-fell" style={{ color: '#76360C' }}>
-                      {/* This is where we'll show commodity prices for the starting island */}
-                      <p>• Cannonballs: Market prices loading...</p>
-                      <p>• Fine Rum: Market prices loading...</p>
-                      <p>• Rum Spice: Market prices loading...</p>
-                    </div>
-                  </div>
-                  
-                  <div className="space-y-3">
-                    <h4 className="font-fell-sc text-base" style={{ color: '#76360C' }}>If Uninhabited/No Market</h4>
-                    <div className="text-sm font-fell" style={{ color: '#76360C' }}>
-                      <p>• Closest inhabited island: [To be determined]</p>
-                      <p>• Cheapest restocking in archipelago: [To be determined]</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Data Attribution Section */}
-              <DataCredits 
-                showYarrg={true} 
-                showMantid={true} 
-                yarrgLastUpdated={yarrgLastUpdated} 
-              />
-            </div>
+            <>
+              <SubHeaderBanner title="Voyage Summary" />
+              <Card className="bg-transparent doodle-border">
+                <CardContent className="pt-6">
+                  <PillageCalculator calculation={calculation} />
+                </CardContent>
+              </Card>
+            </>
           )}
+
+          {/* Data Attribution Section */}
+          <DataCredits
+            showYarrg={true}
+            showMantid={true}
+            yarrgLastUpdated={yarrgLastUpdated}
+          />
         </CardContent>
       </Card>
     </div>

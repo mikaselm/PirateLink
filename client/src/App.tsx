@@ -8,6 +8,10 @@ import MobileLayout from "@/components/mobile-layout";
 import Home from "@/pages/home";
 import TrophiesPage from "@/pages/trophies";
 import PillageCalculatorPage from "@/pages/pillage-calculator";
+import PillagePlanner from "@/pages/pillage-planner";
+import TradeRoutes from "@/pages/trade-routes";
+import Trophies from "@/pages/trophies";
+import Settings from "@/pages/settings";
 
 function App() {
   const [activeTab, setActiveTab] = useState<'home' | 'trophies' | 'pillage'>('home');

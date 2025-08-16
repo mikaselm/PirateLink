@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Home, Settings, Trophy } from "lucide-react";
+import { Home, Swords, Ship, Trophy, Settings } from "lucide-react";
 
 export default function Navigation() {
   const [location] = useLocation();
@@ -8,6 +8,14 @@ export default function Navigation() {
   const isActive = (path: string) => {
     return location === path;
   };
+
+  const navigationItems = [
+    { path: "/", label: "Home", icon: Home },
+    { path: "/pillage-planner", label: "Pillage Planner", icon: Swords },
+    { path: "/trade-routes", label: "Trade Routes", icon: Ship },
+    { path: "/trophies", label: "Trophies", icon: Trophy },
+    { path: "/settings", label: "Settings", icon: Settings },
+  ];
 
   return (
     <header className="bg-ocean-deep text-white shadow-lg">
@@ -17,40 +25,20 @@ export default function Navigation() {
             <span className="text-2xl">⚓</span>
             <h1 className="text-xl font-bold">Puzzle Pirates Companion</h1>
           </div>
-          
+
           <nav className="flex items-center space-x-2">
-            <Link href="/">
-              <Button
-                variant={isActive("/") ? "secondary" : "ghost"}
-                size="sm"
-                className={isActive("/") ? "bg-white text-ocean-deep" : "text-white hover:bg-ocean-teal"}
-              >
-                <Home className="mr-2" size={16} />
-                Home
-              </Button>
-            </Link>
-            
-            <Link href="/trophies">
-              <Button
-                variant={isActive("/trophies") ? "secondary" : "ghost"}
-                size="sm"
-                className={isActive("/trophies") ? "bg-white text-ocean-deep" : "text-white hover:bg-ocean-teal"}
-              >
-                <Trophy className="mr-2" size={16} />
-                Trophies
-              </Button>
-            </Link>
-            
-            <Link href="/settings">
-              <Button
-                variant={isActive("/settings") ? "secondary" : "ghost"}
-                size="sm"
-                className={isActive("/settings") ? "bg-white text-ocean-deep" : "text-white hover:bg-ocean-teal"}
-              >
-                <Settings className="mr-2" size={16} />
-                Settings
-              </Button>
-            </Link>
+            {navigationItems.map((item) => (
+              <Link href={item.path} key={item.path}>
+                <Button
+                  variant={isActive(item.path) ? "secondary" : "ghost"}
+                  size="sm"
+                  className={isActive(item.path) ? "bg-white text-ocean-deep" : "text-white hover:bg-ocean-teal"}
+                >
+                  <item.icon className="mr-2" size={16} />
+                  {item.label}
+                </Button>
+              </Link>
+            ))}
           </nav>
         </div>
       </div>
