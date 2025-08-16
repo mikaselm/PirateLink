@@ -91,9 +91,21 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
   const maxMercenaries = cfg.maxMercenariesByShip[ship];
   const maxCrew = cfg.maxCrewByShip[ship];
   
-  // Calculate current crew numbers (mutually exclusive bots)
-  const currentSwabbies = mercenaryPercent > 0 ? 0 : Math.floor((swabbiePercent / 100) * maxSwabbies);
-  const currentMercenaries = Math.floor((mercenaryPercent / 100) * maxMercenaries);
+  // Calculate current crew numbers - when both are at 100%, prioritize mercenaries
+  const swabbieCount = Math.floor((swabbiePercent / 100) * maxSwabbies);
+  const mercenaryCount = Math.floor((mercenaryPercent / 100) * maxMercenaries);
+  
+  // If both are hired, prioritize mercenaries up to max capacity, then fill with swabbies
+  let currentMercenaries, currentSwabbies;
+  if (swabbiePercent > 0 && mercenaryPercent > 0) {
+    currentMercenaries = mercenaryCount;
+    const remainingBotSlots = Math.max(0, (maxCrew - 1) - currentMercenaries); // -1 for at least one player
+    currentSwabbies = Math.min(swabbieCount, remainingBotSlots);
+  } else {
+    currentMercenaries = mercenaryCount;
+    currentSwabbies = swabbieCount;
+  }
+  
   const totalBots = currentSwabbies + currentMercenaries;
   const availablePlayerSlots = maxCrew - totalBots;
 
@@ -209,18 +221,14 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
                 min="0"
                 max="100"
                 value={swabbiePercent}
-                onChange={(e) => {
-                  setSwabbiePercent(parseInt(e.target.value));
-                  if (parseInt(e.target.value) > 0) setMercenaryPercent(0);
-                }}
-                disabled={mercenaryPercent > 0}
-                className={`w-full h-2 bg-amber-200 rounded-lg appearance-none cursor-pointer ${mercenaryPercent > 0 ? 'opacity-50' : ''}`}
+                onChange={(e) => setSwabbiePercent(parseInt(e.target.value))}
+                className="w-full h-2 bg-amber-200 rounded-lg appearance-none cursor-pointer"
                 style={{
                   background: `linear-gradient(to right, #8B4513 0%, #8B4513 ${swabbiePercent}%, #F5DEB3 ${swabbiePercent}%, #F5DEB3 100%)`
                 }}
               />
               <div className="text-xs mt-1 opacity-60" style={{ color: '#76360C' }}>
-                {mercenaryPercent > 0 ? "Disabled (mercenaries hired)" : "Standard crew, consume rum at lower rate than players"}
+                Standard crew, consume rum at lower rate than players
               </div>
             </div>
 
@@ -239,18 +247,14 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
                 min="0"
                 max="100"
                 value={mercenaryPercent}
-                onChange={(e) => {
-                  setMercenaryPercent(parseInt(e.target.value));
-                  if (parseInt(e.target.value) > 0) setSwabbiePercent(0);
-                }}
-                disabled={swabbiePercent > 0}
-                className={`w-full h-2 bg-red-200 rounded-lg appearance-none cursor-pointer ${swabbiePercent > 0 ? 'opacity-50' : ''}`}
+                onChange={(e) => setMercenaryPercent(parseInt(e.target.value))}
+                className="w-full h-2 bg-red-200 rounded-lg appearance-none cursor-pointer"
                 style={{
                   background: `linear-gradient(to right, #DC143C 0%, #DC143C ${mercenaryPercent}%, #F5DEB3 ${mercenaryPercent}%, #F5DEB3 100%)`
                 }}
               />
               <div className="text-xs mt-1 opacity-60" style={{ color: '#76360C' }}>
-                {swabbiePercent > 0 ? "Disabled (swabbies hired)" : "Requires 5 rum spice minimum + 1 rum + 1.6 rum spice per hour each"}
+                Requires 5 rum spice minimum + 1 rum + 1.6 rum spice per hour each
               </div>
             </div>
             
@@ -265,6 +269,11 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
               {totalBots > maxCrew - 1 && (
                 <div className="text-xs text-red-600 mt-1">
                   ⚠️ Not enough room for player crew!
+                </div>
+              )}
+              {swabbiePercent > 0 && mercenaryPercent > 0 && (
+                <div className="text-xs text-blue-600 mt-1">
+                  ℹ️ Both bot types selected - mercenaries prioritized
                 </div>
               )}
             </div>
