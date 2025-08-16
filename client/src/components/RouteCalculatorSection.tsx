@@ -125,24 +125,38 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
     if (lpData?.graph) {
       const graph: Record<string, string[]> = {};
 
+      // Helper function to properly format island names
+      const formatIslandName = (underscoreName: string): string => {
+        return underscoreName
+          .split('_')
+          .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(' ')
+          .replace(/\bIsle\b/g, 'Isle')
+          .replace(/\bOf\b/g, 'of')
+          .replace(/\bThe\b/g, 'The')
+          .replace(/\bDa\b/g, 'da')
+          .replace(/\bMcguffins\b/g, "McGuffin's")
+          .replace(/\bMessiers\b/g, "Messier's")
+          .replace(/\bHubbles\b/g, "Hubble's")
+          .replace(/\bIlha Da Aguia\b/g, "Ilha da Aguia")
+          .replace(/\bJacks Last Gift\b/g, "Jack's Last Gift")
+          .replace(/\bEdgars Choice\b/g, "Edgar's Choice")
+          .replace(/\bSho-ke\b/g, "Sho-ke");
+      };
+
       // Convert the real graph data to the format we need
-      // Real data uses underscore format, convert to proper display names
       Object.entries(lpData.graph).forEach(([island, connections]: [string, any]) => {
-        // Convert underscore format to proper display name
-        const displayName = island.split('_').map(word => 
-          word.charAt(0).toUpperCase() + word.slice(1)
-        ).join(' ');
+        const displayName = formatIslandName(island);
         
         const connectedIslands = (connections as any[]).map(conn => {
-          // Convert connection target to display name
-          return conn.to.split('_').map(word => 
-            word.charAt(0).toUpperCase() + word.slice(1)
-          ).join(' ');
+          return formatIslandName(conn.to);
         });
         
         graph[displayName] = connectedIslands;
       });
 
+      console.log('Built graph from real data:', Object.keys(graph).length, 'islands');
+      console.log('Sample connections for Admiral Island:', graph['Admiral Island']);
       return graph;
     }
 
@@ -182,6 +196,8 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
   const connected = (from: string) => {
     const connections = islandGraph[from] || [];
+    console.log(`Getting connections for "${from}":`, connections);
+    console.log('Available graph keys sample:', Object.keys(islandGraph).slice(0, 5));
     // Return all connections that exist in the graph, don't filter by islands array
     return connections;
   };
