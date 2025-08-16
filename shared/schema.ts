@@ -69,7 +69,7 @@ export const PUZZLE_PIRATES_OCEANS = [
   { value: "opal", label: "Opal Ocean" },
 ];
 
-// Ship types and their specifications (from YPPedia) - ordered by crew size
+// Ship types and their specifications (from YPPedia) - ordered as specified
 export const SHIP_TYPES = [
   { name: 'Sloop', pirates: 7, sails: 3, carp: 2, bilge: 2, guns: 1, gunSize: 'small', shots: 4, mass: 13500, volume: 20250, maxMercs: 6, minSpeedLP: 1.0, maxSpeedLP: 5.0 },
   { name: 'Cutter', pirates: 12, sails: 5, carp: 3, bilge: 2, guns: 2, gunSize: 'small', shots: 8, mass: 40500, volume: 60750, maxMercs: 10, minSpeedLP: 1.0, maxSpeedLP: 5.0 },
