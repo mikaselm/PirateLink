@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -11,6 +11,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { SHIP_TYPES, OCEAN_ISLANDS, type PillageCalculation } from "@shared/schema";
 import { usePirate } from "@/context/pirate-context";
 import SubHeaderBanner from "@/components/subheader-banner";
+import DataCredits from "@/components/data-credits";
 
 const pillageFormSchema = z.object({
   shipType: z.string().min(1, "Ship type is required"),
@@ -25,6 +26,8 @@ type PillageForm = z.infer<typeof pillageFormSchema>;
 export default function PillagePlanner() {
   const { currentPirate } = usePirate();
   const [calculation, setCalculation] = useState<PillageCalculation | null>(null);
+  const [yarrgLastUpdated, setYarrgLastUpdated] = useState<string | null>(null);
+  const [commodityData, setCommodityData] = useState<any>(null);
 
   const defaultOcean = currentPirate?.ocean || 'emerald';
 
@@ -38,6 +41,21 @@ export default function PillagePlanner() {
       ocean: defaultOcean
     }
   });
+
+  // Fetch YARRG commodity data on page load
+  useEffect(() => {
+    const fetchCommodityData = async () => {
+      try {
+        // This would fetch from YARRG API when implemented
+        // For now, just set a placeholder timestamp
+        setYarrgLastUpdated(new Date().toISOString());
+      } catch (error) {
+        console.error("Failed to fetch YARRG commodity data:", error);
+      }
+    };
+
+    fetchCommodityData();
+  }, []);
 
   const watchedShipType = form.watch("shipType");
   const watchedMercPercentage = form.watch("mercenaryPercentage");
@@ -325,6 +343,44 @@ export default function PillagePlanner() {
                   </div>
                 </div>
               )}
+            </div>
+          )}
+
+          {/* Stocking Information Section - Enhanced */}
+          {calculation && (
+            <div className="mt-6 space-y-4">
+              <div className="bg-transparent rounded-lg p-6" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+                <h3 className="font-fell-sc text-lg mb-4" style={{ color: '#76360C' }}>
+                  RESTOCKING INFORMATION
+                </h3>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <h4 className="font-fell-sc text-base" style={{ color: '#76360C' }}>Starting Island: {calculation.startIsland}</h4>
+                    <div className="text-sm font-fell" style={{ color: '#76360C' }}>
+                      {/* This is where we'll show commodity prices for the starting island */}
+                      <p>• Cannonballs: Market prices loading...</p>
+                      <p>• Fine Rum: Market prices loading...</p>
+                      <p>• Rum Spice: Market prices loading...</p>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-3">
+                    <h4 className="font-fell-sc text-base" style={{ color: '#76360C' }}>If Uninhabited/No Market</h4>
+                    <div className="text-sm font-fell" style={{ color: '#76360C' }}>
+                      <p>• Closest inhabited island: [To be determined]</p>
+                      <p>• Cheapest restocking in archipelago: [To be determined]</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Data Attribution Section */}
+              <DataCredits 
+                showYarrg={true} 
+                showMantid={true} 
+                yarrgLastUpdated={yarrgLastUpdated} 
+              />
             </div>
           )}
         </CardContent>

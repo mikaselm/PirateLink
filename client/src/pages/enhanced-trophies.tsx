@@ -9,6 +9,20 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { type TrophyPageData, type RecentTrophy } from "@shared/schema";
 import { RefreshCw, Trophy, Star, Calendar, TrendingUp } from "lucide-react";
 
+// Assuming DataCredits component is defined elsewhere and imported
+// import DataCredits from "@/components/data-credits"; 
+
+// Placeholder for DataCredits component if not provided externally
+const DataCredits = ({ showMantid, className }: { showMantid?: boolean; className?: string }) => (
+  <div className={`text-center text-sm text-gray-500 ${className || ''}`}>
+    {showMantid && (
+      <p>
+        Data for trophies is sourced from <a href="https://www.mantid.org/" target="_blank" rel="noopener noreferrer" className="underline hover:text-blue-500">mantid.org</a>.
+      </p>
+    )}
+  </div>
+);
+
 export default function EnhancedTrophiesPage() {
   const { currentPirate } = usePirate();
   const [selectedTrophy, setSelectedTrophy] = useState<RecentTrophy | null>(null);
@@ -19,7 +33,7 @@ export default function EnhancedTrophiesPage() {
       if (!currentPirate?.pirateName || !currentPirate?.ocean) {
         throw new Error('No pirate selected');
       }
-      
+
       const response = await fetch(`/api/pirate-trophies?pirate=${encodeURIComponent(currentPirate.pirateName)}&ocean=${currentPirate.ocean}`);
       if (!response.ok) {
         throw new Error('Failed to fetch trophy data');
@@ -31,7 +45,7 @@ export default function EnhancedTrophiesPage() {
 
   const handleExtractTrophies = async () => {
     if (!currentPirate?.pirateName || !currentPirate?.ocean) return;
-    
+
     try {
       const response = await fetch('/api/extract-trophy-images', {
         method: 'POST',
@@ -41,7 +55,7 @@ export default function EnhancedTrophiesPage() {
           ocean: currentPirate.ocean
         })
       });
-      
+
       if (response.ok) {
         // Refresh trophy data after extraction
         refetch();
@@ -55,15 +69,15 @@ export default function EnhancedTrophiesPage() {
     const date = new Date(dateString);
     const now = new Date();
     const diffInMinutes = Math.floor((now.getTime() - date.getTime()) / (1000 * 60));
-    
+
     if (diffInMinutes < 1) return 'Just now';
     if (diffInMinutes === 1) return '1 minute ago';
     if (diffInMinutes < 60) return `${diffInMinutes} minutes ago`;
-    
+
     const diffInHours = Math.floor(diffInMinutes / 60);
     if (diffInHours === 1) return '1 hour ago';
     if (diffInHours < 24) return `${diffInHours} hours ago`;
-    
+
     const diffInDays = Math.floor(diffInHours / 24);
     if (diffInDays === 1) return '1 day ago';
     return `${diffInDays} days ago`;
@@ -83,7 +97,7 @@ export default function EnhancedTrophiesPage() {
   return (
     <div className="min-h-screen bg-parchment text-ink">
       <SubHeaderBanner title="Trophy Collection" />
-      
+
       <div className="p-6 space-y-6">
         {/* Pirate Profile Section */}
         <Card className="bg-weathered-wood border-wood-dark">
@@ -96,7 +110,7 @@ export default function EnhancedTrophiesPage() {
                 {currentPirate.ocean.charAt(0).toUpperCase() + currentPirate.ocean.slice(1)} Ocean
               </Badge>
             </div>
-            
+
             {/* Trophy Statistics */}
             {trophyData?.statistics && (
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
@@ -107,7 +121,7 @@ export default function EnhancedTrophiesPage() {
                   <div className="text-sm text-gray-600">Obtainable</div>
                   <div className="text-xs text-gray-500">/ {600}</div>
                 </div>
-                
+
                 <div className="text-center bg-parchment p-3 rounded border border-wood-dark">
                   <div className="text-2xl font-bold text-ocean">
                     {trophyData.statistics.historical}
@@ -115,7 +129,7 @@ export default function EnhancedTrophiesPage() {
                   <div className="text-sm text-gray-600">Historical</div>
                   <div className="text-xs text-gray-500">/ {682}</div>
                 </div>
-                
+
                 <div className="text-center bg-parchment p-3 rounded border border-wood-dark">
                   <div className="text-2xl font-bold text-ink">
                     {trophyData.statistics.total}
@@ -123,7 +137,7 @@ export default function EnhancedTrophiesPage() {
                   <div className="text-sm text-gray-600">Total</div>
                   <div className="text-xs text-gray-500">/ {1282}</div>
                 </div>
-                
+
                 <div className="text-center bg-parchment p-3 rounded border border-wood-dark">
                   <div className="text-2xl font-bold text-pirate-gold flex items-center justify-center gap-1">
                     {trophyData.statistics.reputationPercentage}%
@@ -134,14 +148,14 @@ export default function EnhancedTrophiesPage() {
                 </div>
               </div>
             )}
-            
+
             {/* Last Updated & Actions */}
             <div className="flex items-center justify-between text-sm text-gray-600">
               <div className="flex items-center gap-1">
                 <Calendar className="w-4 h-4" />
                 Last updated: {trophyData?.statistics?.lastUpdated ? formatLastUpdated(trophyData.statistics.lastUpdated) : 'Never'}
               </div>
-              
+
               <div className="flex gap-2">
                 <Button 
                   variant="outline" 
@@ -153,7 +167,7 @@ export default function EnhancedTrophiesPage() {
                   <RefreshCw className={`w-4 h-4 mr-1 ${isLoading ? 'animate-spin' : ''}`} />
                   Update
                 </Button>
-                
+
                 <Button 
                   variant="outline" 
                   size="sm" 
@@ -246,7 +260,7 @@ export default function EnhancedTrophiesPage() {
           <DialogHeader>
             <DialogTitle className="text-pirate-gold">Trophy Details</DialogTitle>
           </DialogHeader>
-          
+
           {selectedTrophy && (
             <div className="space-y-4">
               <div className="flex items-center gap-4">
@@ -269,7 +283,7 @@ export default function EnhancedTrophiesPage() {
                     }}
                   />
                 </div>
-                
+
                 <div>
                   <h3 className="text-lg font-semibold text-ink">{selectedTrophy.name}</h3>
                   <p className="text-sm text-gray-600">
@@ -277,7 +291,7 @@ export default function EnhancedTrophiesPage() {
                   </p>
                 </div>
               </div>
-              
+
               <div className="bg-parchment p-4 rounded border border-wood-dark">
                 <h4 className="font-medium mb-2">Trophy Information</h4>
                 <p className="text-sm text-gray-600">
@@ -289,6 +303,10 @@ export default function EnhancedTrophiesPage() {
           )}
         </DialogContent>
       </Dialog>
+
+        {/* Data Credits */}
+        <DataCredits showMantid={true} className="mt-6" />
+      </div>
     </div>
   );
 }
