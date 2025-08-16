@@ -263,8 +263,15 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
                 type="range"
                 min="0"
                 max="100"
+                step={100 / maxMercenaries}
                 value={mercenaryPercent}
-                onChange={(e) => setMercenaryPercent(parseInt(e.target.value))}
+                onChange={(e) => {
+                  const rawValue = parseInt(e.target.value);
+                  // Round to nearest step that gives whole mercenaries
+                  const stepSize = 100 / maxMercenaries;
+                  const snappedValue = Math.round(rawValue / stepSize) * stepSize;
+                  setMercenaryPercent(snappedValue);
+                }}
                 className="w-full h-2 bg-red-200 rounded-lg appearance-none cursor-pointer"
                 style={{
                   background: `linear-gradient(to right, #DC143C 0%, #DC143C ${mercenaryPercent}%, #F5DEB3 ${mercenaryPercent}%, #F5DEB3 100%)`
@@ -293,11 +300,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
                   ℹ️ Ship filled entirely with pirates
                 </div>
               )}
-              {swabbiePercent > 0 && mercenaryPercent > 0 && (
-                <div className="text-xs text-orange-600 mt-1">
-                  ⚠️ Both bot types selected - mercenaries prioritized
-                </div>
-              )}
+              
             </div>
           </div>
         </CardContent>
