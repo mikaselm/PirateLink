@@ -126,8 +126,21 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
       const graph: Record<string, string[]> = {};
 
       // Convert the real graph data to the format we need
+      // Real data uses underscore format, convert to proper display names
       Object.entries(lpData.graph).forEach(([island, connections]: [string, any]) => {
-        graph[island] = (connections as any[]).map(conn => conn.to);
+        // Convert underscore format to proper display name
+        const displayName = island.split('_').map(word => 
+          word.charAt(0).toUpperCase() + word.slice(1)
+        ).join(' ');
+        
+        const connectedIslands = (connections as any[]).map(conn => {
+          // Convert connection target to display name
+          return conn.to.split('_').map(word => 
+            word.charAt(0).toUpperCase() + word.slice(1)
+          ).join(' ');
+        });
+        
+        graph[displayName] = connectedIslands;
       });
 
       return graph;
@@ -140,21 +153,25 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
     // Initialize all islands
     islands.forEach(island => {
-      const key = island.toLowerCase().replace(/\s+/g, '_');
-      graph[key] = [];
+      graph[island] = [];
     });
 
     // Add connections from LP data
     lpPairs.forEach(pair => {
-      const from = pair.from.toLowerCase().replace(/\s+/g, '_');
-      const to = pair.to.toLowerCase().replace(/\s+/g, '_');
+      // Convert underscore format to display names
+      const fromDisplay = pair.from.split('_').map(word => 
+        word.charAt(0).toUpperCase() + word.slice(1)
+      ).join(' ');
+      const toDisplay = pair.to.split('_').map(word => 
+        word.charAt(0).toUpperCase() + word.slice(1)
+      ).join(' ');
 
-      if (graph[from] && graph[to]) {
-        if (!graph[from].includes(to)) {
-          graph[from].push(to);
+      if (graph[fromDisplay] && graph[toDisplay]) {
+        if (!graph[fromDisplay].includes(toDisplay)) {
+          graph[fromDisplay].push(toDisplay);
         }
-        if (!graph[to].includes(from)) {
-          graph[to].push(from);
+        if (!graph[toDisplay].includes(fromDisplay)) {
+          graph[toDisplay].push(fromDisplay);
         }
       }
     });
@@ -163,7 +180,10 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
   }, [islands, lpPairs, lpData]);
 
 
-  const connected = (from: string) => islands.filter(n => islandGraph[from]?.includes(n));
+  const connected = (from: string) => {
+    const connections = islandGraph[from] || [];
+    return connections.filter(island => islands.includes(island));
+  };
 
   const validLegs = legs.filter(l => l.from && l.to);
   let result;
