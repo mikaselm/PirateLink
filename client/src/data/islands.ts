@@ -37,6 +37,10 @@ export const graph = {
   "Mirage Island": ["Albatross Island"]
 };
 
+console.log('Graph has connections for islands:', Object.keys(graph));
+console.log('But we have', emeraldIslands.length, 'total islands');
+console.log('Missing connection data for:', emeraldIslands.filter(island => !graph[island]).slice(0, 10));
+
 // Function to get islands for a specific ocean
 export function getIslandsForOcean(ocean: string): string[] {
   console.log('getIslandsForOcean called with:', ocean);
