@@ -18,6 +18,7 @@ import { Ship, TrendingUp, MapPin, Clock } from "lucide-react";
 // Import the route data
 import emeraldGraphData from "@assets/emerald_graph_by_island_1755380717795.json";
 import emeraldRoutesData from "@assets/emerald_routes_1755380717796.json";
+import emeraldColonizedData from "@assets/emerald_archipelagos_colonized_1755381421769.json";
 
 const tradeFormSchema = z.object({
   ocean: z.string().min(1, "Ocean selection is required"),
@@ -57,13 +58,35 @@ export default function TradeRoutes() {
     setYarrgLastUpdated(new Date().toISOString());
   }, []);
 
-  // Get available islands based on selected ocean
+  // Helper function to get all colonized islands for a given ocean
+  const getColonizedIslands = (ocean: string): Set<string> => {
+    if (ocean !== 'emerald') return new Set();
+    
+    const colonizedIslands = new Set<string>();
+    Object.values(emeraldColonizedData).forEach(archipelago => {
+      archipelago.forEach(island => {
+        if (island.colonized) {
+          // Convert island name to the format used in graph data (lowercase with underscores)
+          const graphFormat = island.name.toLowerCase().replace(/[\s']/g, '_').replace(/[^a-z0-9_]/g, '');
+          colonizedIslands.add(graphFormat);
+        }
+      });
+    });
+    return colonizedIslands;
+  };
+
+  // Get available islands based on selected ocean (only colonized islands)
   const getAvailableIslands = (ocean: string) => {
     if (ocean === 'emerald') {
-      return Object.keys(emeraldGraphData).map(island => ({
-        id: island,
-        name: island.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())
-      }));
+      const colonizedIslands = getColonizedIslands(ocean);
+      return Object.keys(emeraldGraphData)
+        .filter(island => colonizedIslands.has(island))
+        .map(island => ({
+          id: island,
+          name: island.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
+          colonized: true
+        }))
+        .sort((a, b) => a.name.localeCompare(b.name));
     }
     return [];
   };
