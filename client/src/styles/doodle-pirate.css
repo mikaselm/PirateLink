@@ -5,7 +5,7 @@
 }
 
 .doodle-pirate {
-  color: #ff00ff !important;
+  color: #rgb(25, 16, 7);
 }
 
 .doodle-pirate input, 
@@ -16,7 +16,7 @@
 }
 
 .doodle-pirate a {
-  color: #00ff00;
+  color: rgba(156, 107, 52, 0.5);
   font-weight: bold;
   text-decoration: underline;
   text-decoration-style: wavy;
@@ -33,12 +33,12 @@
 
 /* Hand-drawn main container borders - CLEAN CONTENT */
 .doodle-border {
-  border: 4px solid #ff8800 !important;
+  border: 4px solid rgb(52, 157, 64, 0.5) !important;
   border-width: 4px !important;
   border-style: solid !important;
-  border-color: #ff8800 !important;
+  border-color: rgba(156, 107, 52, 0.5) !important;
   border-radius: 6px;
-  background: rgba(255, 136, 0, 0.3);
+  background: rgba(156, 107, 52, 0.02);
   position: relative;
   transform: rotate(-0.1deg);
   /* Deep carved effect like second image */
@@ -70,10 +70,10 @@
 
 /* Hand-drawn buttons */
 .doodle-button {
-  border: 2px solid #00ff00;
+  border: 2px solid #76360C;
   border-radius: 6px;
-  background: rgba(0, 255, 0, 0.3);
-  color: #00ff00;
+  background: rgba(118, 54, 12, 0.1);
+  color: #76360C;
   font-family: 'IM Fell English', serif;
   font-weight: bold;
   text-align: center;
