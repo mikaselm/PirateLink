@@ -75,16 +75,15 @@ export default function TradeRoutes() {
     return colonizedIslands;
   };
 
-  // Get available islands based on selected ocean (only colonized islands)
+  // Get available islands based on selected ocean (all islands with colonization status)
   const getAvailableIslands = (ocean: string) => {
     if (ocean === 'emerald') {
       const colonizedIslands = getColonizedIslands(ocean);
       return Object.keys(emeraldGraphData)
-        .filter(island => colonizedIslands.has(island))
         .map(island => ({
           id: island,
           name: island.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
-          colonized: true
+          colonized: colonizedIslands.has(island)
         }))
         .sort((a, b) => a.name.localeCompare(b.name));
     }
@@ -229,7 +228,12 @@ export default function TradeRoutes() {
                         <SelectContent className="max-h-48">
                           {availableIslands.map((island) => (
                             <SelectItem key={island.id} value={island.id}>
-                              {island.name}
+                              <div className="flex items-center justify-between w-full">
+                                <span>{island.name}</span>
+                                {!island.colonized && (
+                                  <span className="text-xs text-red-600 ml-2">(Uninhabited)</span>
+                                )}
+                              </div>
                             </SelectItem>
                           ))}
                         </SelectContent>
@@ -256,7 +260,12 @@ export default function TradeRoutes() {
                         <SelectContent className="max-h-48">
                           {availableIslands.map((island) => (
                             <SelectItem key={island.id} value={island.id}>
-                              {island.name}
+                              <div className="flex items-center justify-between w-full">
+                                <span>{island.name}</span>
+                                {!island.colonized && (
+                                  <span className="text-xs text-red-600 ml-2">(Uninhabited)</span>
+                                )}
+                              </div>
                             </SelectItem>
                           ))}
                         </SelectContent>
