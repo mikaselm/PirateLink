@@ -182,7 +182,8 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
   const connected = (from: string) => {
     const connections = islandGraph[from] || [];
-    return connections.filter(island => islands.includes(island));
+    // Return all connections that exist in the graph, don't filter by islands array
+    return connections;
   };
 
   const validLegs = legs.filter(l => l.from && l.to);
