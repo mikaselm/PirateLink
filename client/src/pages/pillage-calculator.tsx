@@ -1,13 +1,15 @@
 import SubHeaderBanner from "@/components/subheader-banner";
 import RouteCalculatorSection from "@/components/RouteCalculatorSection";
-import { islands, graph } from "@/data/islands";
+import { emeraldIslands, graph } from "@/data/islands";
 
 export default function PillageCalculatorPage() {
+  console.log('Pillage Calculator using emerald islands:', emeraldIslands.length, 'islands');
+  
   return (
     <div className="space-y-2">
       <SubHeaderBanner title="Pillage Calculator" />
       <RouteCalculatorSection 
-        islands={islands}
+        islands={emeraldIslands}
         graph={graph}
         // lpPairs will be added later when we load real data
       />
