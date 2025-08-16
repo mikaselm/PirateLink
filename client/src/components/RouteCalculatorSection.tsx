@@ -208,20 +208,20 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
   const maxCrew = cfg.maxCrewByShip[ship];
 
   // Calculate desired bot numbers based on percentages
-  const desiredSwabbies = Math.floor((swabbiePercent / 100) * maxSwabbies);
-  const desiredMercenaries = Math.floor((mercenaryPercent / 100) * maxMercenaries);
+  const desiredSwabbies = Math.floor((swabbiePercent / 100) * maxSwabbies) || 0;
+  const desiredMercenaries = Math.floor((mercenaryPercent / 100) * maxMercenaries) || 0;
 
   let currentPirates = 0;
   let currentSwabbies = 0;
   let currentMercenaries = 0;
   let totalCrew = 0;
-  let totalDesiredBots = desiredSwabbies + desiredMercenaries;
+  let totalDesiredBots = (desiredSwabbies || 0) + (desiredMercenaries || 0);
 
   // New crew calculation logic
   if (totalDesiredBots >= 1) {
     // Assume 1 pirate and fill the rest with bots up to ship capacity
     currentPirates = 1;
-    const botSlots = maxCrew - currentPirates;
+    const botSlots = Math.max(0, maxCrew - currentPirates);
 
     // Prioritize mercenaries if both are selected
     if (desiredMercenaries > 0 && desiredSwabbies > 0) {
@@ -235,12 +235,12 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
     }
   } else {
     // Assume all remaining spots will be filled with pirates
-    currentPirates = maxCrew;
+    currentPirates = maxCrew || 0;
     currentSwabbies = 0;
     currentMercenaries = 0;
   }
 
-  totalCrew = currentPirates + currentSwabbies + currentMercenaries;
+  totalCrew = (currentPirates || 0) + (currentSwabbies || 0) + (currentMercenaries || 0);
 
   return (
     <div className="space-y-6">
@@ -346,7 +346,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   Swabbies to hire: {swabbiePercent}%
                 </Label>
                 <span className="text-sm opacity-75" style={{ color: '#76360C' }}>
-                  {desiredSwabbies}/{maxSwabbies}
+                  {desiredSwabbies || 0}/{maxSwabbies || 0}
                 </span>
               </div>
               <input
@@ -372,7 +372,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   Mercenaries to hire: {mercenaryPercent}%
                 </Label>
                 <span className="text-sm opacity-75" style={{ color: '#76360C' }}>
-                  {desiredMercenaries}/{maxMercenaries}
+                  {desiredMercenaries || 0}/{maxMercenaries || 0}
                 </span>
               </div>
               <input
@@ -401,10 +401,10 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
             {/* Crew Summary */}
             <div className="p-3 bg-white/10 rounded-lg">
               <div className="text-sm font-medium mb-1" style={{ color: '#76360C' }}>
-                Total Crew: {totalCrew}/{maxCrew} (Full Capacity)
+                Total Crew: {totalCrew || 0}/{maxCrew || 0} (Full Capacity)
               </div>
               <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
-                {currentPirates} pirates + {currentSwabbies} swabbies + {currentMercenaries} mercenaries
+                {currentPirates || 0} pirates + {currentSwabbies || 0} swabbies + {currentMercenaries || 0} mercenaries
               </div>
               {totalDesiredBots > 0 && totalDesiredBots >= 1 && (
                 <div className="text-xs text-blue-600 mt-1">
