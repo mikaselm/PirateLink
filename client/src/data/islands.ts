@@ -39,6 +39,9 @@ export const graph = {
 
 // Function to get islands for a specific ocean
 export function getIslandsForOcean(ocean: string): string[] {
+  console.log('getIslandsForOcean called with:', ocean);
+  console.log('emeraldIslands array has length:', emeraldIslands.length);
+  
   if (ocean === 'emerald') {
     return emeraldIslands;
   }

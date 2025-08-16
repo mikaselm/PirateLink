@@ -13,7 +13,7 @@ import { usePirate } from "@/context/pirate-context";
 import SubHeaderBanner from "@/components/subheader-banner";
 import DataCredits from "@/components/data-credits";
 // Import and use the real island data
-import { getIslandsForOcean } from "@/data/islands";
+import { getIslandsForOcean, emeraldIslands } from "@/data/islands";
 
 const pillageFormSchema = z.object({
   shipType: z.string().min(1, "Ship type is required"),
@@ -102,10 +102,12 @@ export default function PillagePlanner() {
     setCalculation(result);
   };
 
-  // Force emerald islands to be used for now
+  // Debug: Let's see what's happening with the islands
   const islands = getIslandsForOcean('emerald');
+  const emeraldIslandsDirectly = emeraldIslands;
   
-  console.log('Islands being used:', islands.length, islands.slice(0, 5));
+  console.log('getIslandsForOcean result:', islands.length, islands.slice(0, 10));
+  console.log('emeraldIslands directly:', emeraldIslandsDirectly.length, emeraldIslandsDirectly.slice(0, 10));
 
   return (
     <div className="container mx-auto px-4 py-6 space-y-6">
