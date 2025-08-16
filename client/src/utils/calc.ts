@@ -8,14 +8,18 @@ export type Config = {
   battleDurationMin: number;
   cannonballsPerBattle: Record<Ship, number>;
   cannonballsPerLP: number;
-  crewSizeByShip: Record<Ship, number>;
-  mercenariesPerShip: Record<Ship, number>;
+  // YPPedia exact ship capacities
+  maxCrewByShip: Record<Ship, number>;
+  maxSwabbiesByShip: Record<Ship, number>;
+  maxMercenariesByShip: Record<Ship, number>;
   // Rum consumption per hour based on YPPedia - varies by rank
   rumPerHour: {
     cabinPerson: number;
     pirate: number; 
     officer: number;
   };
+  // Swabbie consumption (estimate - they consume less than pirates)
+  swabbieRumPerHour: number;
   // Mercenary consumption per hour (from YPPedia: 1 fine rum + 1.6 rum spice per hour per mercenary)
   mercenaryRumPerHour: number;
   mercenaryRumSpicePerHour: number;
@@ -39,7 +43,7 @@ export function legLP(a: string, b: string, pairs: Map<string,number>, graph: Re
   return 5; // temporary fallback
 }
 
-export function computeTotals(ship: Ship, legs: Leg[], cfg: Config, pairs: Map<string,number>, graph: Record<string,string[]>, mercenaries: number = 0) {
+export function computeTotals(ship: Ship, legs: Leg[], cfg: Config, pairs: Map<string,number>, graph: Record<string,string[]>, swabbiePercent: number = 0, mercenaryPercent: number = 0) {
   const totalLP = legs.reduce((sum, l) => sum + legLP(l.from, l.to, pairs, graph), 0);
   const baseMinutes = totalLP * cfg.minutesPerLP[ship];
   const expectedBattles = totalLP * cfg.battlesPerLP;
@@ -50,17 +54,25 @@ export function computeTotals(ship: Ship, legs: Leg[], cfg: Config, pairs: Map<s
 
   const ammo = Math.ceil(roundedBattles * cfg.cannonballsPerBattle[ship] + totalLP * cfg.cannonballsPerLP);
 
-  // Crew rum consumption (assuming mixed rank crew - using pirate rank as baseline)
-  const crew = cfg.crewSizeByShip[ship];
-  const crewRumConsumption = Math.ceil(crew * cfg.rumPerHour.pirate * totalHours);
+  // Calculate actual crew numbers from percentages
+  const swabbies = Math.floor((swabbiePercent / 100) * cfg.maxSwabbiesByShip[ship]);
+  const mercenaries = Math.floor((mercenaryPercent / 100) * cfg.maxMercenariesByShip[ship]);
   
-  // Mercenary consumption
+  // Estimate player crew (total capacity minus bots)
+  const totalCapacity = cfg.maxCrewByShip[ship];
+  const players = Math.max(1, totalCapacity - swabbies - mercenaries); // At least 1 player (you)
+  
+  // Rum consumption calculations
+  const playerRumConsumption = Math.ceil(players * cfg.rumPerHour.pirate * totalHours);
+  const swabbieRumConsumption = Math.ceil(swabbies * cfg.swabbieRumPerHour * totalHours);
   const mercenaryRumConsumption = Math.ceil(mercenaries * cfg.mercenaryRumPerHour * totalHours);
+  
+  // Mercenary rum spice requirements
   const mercenaryRumSpiceConsumption = Math.ceil(mercenaries * cfg.mercenaryRumSpicePerHour * totalHours);
   const mercenaryRumSpiceMinimum = mercenaries * cfg.mercenaryRumSpiceMinimum;
   
   // Total consumption
-  const totalRumUnits = crewRumConsumption + mercenaryRumConsumption;
+  const totalRumUnits = playerRumConsumption + swabbieRumConsumption + mercenaryRumConsumption;
   const totalRumSpiceUnits = Math.max(mercenaryRumSpiceConsumption, mercenaryRumSpiceMinimum);
 
   return {
@@ -69,18 +81,18 @@ export function computeTotals(ship: Ship, legs: Leg[], cfg: Config, pairs: Map<s
     battles: { expected: +expectedBattles.toFixed(2), rounded: roundedBattles },
     ammo: { cannonballs: ammo },
     crew: {
-      size: crew,
-      rumConsumption: crewRumConsumption
-    },
-    mercenaries: {
-      count: mercenaries,
-      rumConsumption: mercenaryRumConsumption,
-      rumSpiceConsumption: mercenaryRumSpiceConsumption,
-      rumSpiceMinimum: mercenaryRumSpiceMinimum
+      total: players + swabbies + mercenaries,
+      players,
+      swabbies,
+      mercenaries,
+      playerRumConsumption,
+      swabbieRumConsumption,
+      mercenaryRumConsumption
     },
     supplies: { 
       rumUnits: totalRumUnits, 
-      rumSpiceUnits: totalRumSpiceUnits 
+      rumSpiceUnits: totalRumSpiceUnits,
+      mercenaryRumSpiceMinimum
     }
   };
 }

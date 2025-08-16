@@ -20,14 +20,18 @@ const DEFAULTS: Config = {
   battleDurationMin: 8,
   cannonballsPerBattle: { sloop:20, cutter:24, merchant:40, warBrig:80, warFrig:120 },
   cannonballsPerLP: 2,
-  crewSizeByShip: { sloop:4, cutter:6, merchant:8, warBrig:12, warFrig:20 },
-  mercenariesPerShip: { sloop:6, cutter:10, merchant:18, warBrig:23, warFrig:54 },
+  // YPPedia exact ship capacities
+  maxCrewByShip: { sloop:7, cutter:12, merchant:20, warBrig:30, warFrig:75 },
+  maxSwabbiesByShip: { sloop:5, cutter:10, merchant:18, warBrig:22, warFrig:54 },
+  maxMercenariesByShip: { sloop:6, cutter:10, merchant:18, warBrig:23, warFrig:54 },
   // Based on YPPedia: rum consumption varies by rank, using estimated rates per hour
   rumPerHour: {
     cabinPerson: 0.8, // Lower consumption
     pirate: 1.0,      // Baseline consumption  
     officer: 1.2      // Higher consumption
   },
+  // Swabbies consume less rum than pirates
+  swabbieRumPerHour: 0.6,
   // YPPedia exact rates: 1 fine rum + 1.6 rum spice per mercenary per hour
   mercenaryRumPerHour: 1.0,
   mercenaryRumSpicePerHour: 1.6,
@@ -49,7 +53,8 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
   const [ship, setShip] = useState<Ship>("sloop");
   const [legs, setLegs] = useState<Leg[]>([{ from: "", to: "" }]);
   const [prices, setPrices] = useState({ rum: "", grog: "", swill: "" });
-  const [mercenaries, setMercenaries] = useState<number>(0);
+  const [swabbiePercent, setSwabbiePercent] = useState<number>(100);
+  const [mercenaryPercent, setMercenaryPercent] = useState<number>(0);
 
   const addLeg = () => {
     const last = legs[legs.length - 1];
@@ -69,7 +74,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
   const validLegs = legs.filter(l => l.from && l.to);
   let result;
   try {
-    result = computeTotals(ship, validLegs, cfg, pairs, graph, mercenaries);
+    result = computeTotals(ship, validLegs, cfg, pairs, graph, swabbiePercent, mercenaryPercent);
   } catch (e) {
     result = null;
   }
@@ -82,7 +87,14 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
   };
   const drinkAnalysis = bestDrink(numPrices);
   
-  const maxMercenaries = cfg.mercenariesPerShip[ship];
+  // Get current ship capacities
+  const maxSwabbies = cfg.maxSwabbiesByShip[ship];
+  const maxMercenaries = cfg.maxMercenariesByShip[ship];
+  const maxCrew = cfg.maxCrewByShip[ship];
+  
+  // Calculate current crew numbers
+  const currentSwabbies = Math.floor((swabbiePercent / 100) * maxSwabbies);
+  const currentMercenaries = Math.floor((mercenaryPercent / 100) * maxMercenaries);
 
   return (
     <div className="space-y-6">
@@ -172,29 +184,78 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
         </CardContent>
       </Card>
 
-      {/* Mercenaries */}
+      {/* Crew Configuration */}
       <Card className="bg-transparent doodle-border">
         <CardContent className="pt-6">
-          <div className="flex items-center gap-4">
-            <i className="fas fa-user-friends text-2xl" style={{ color: '#76360C' }}></i>
-            <div className="flex-1">
-              <Label htmlFor="mercenaries" className="text-base font-medium" style={{ color: '#76360C' }}>
-                Mercenaries (Max: {maxMercenaries})
-              </Label>
-              <Input
-                id="mercenaries"
-                type="number"
+          <h3 className="text-lg font-semibold mb-4 flex items-center gap-2" style={{ color: '#76360C' }}>
+            <i className="fas fa-users"></i>
+            Configure Crew ({ship.charAt(0).toUpperCase() + ship.slice(1)} - Max {maxCrew})
+          </h3>
+          
+          <div className="space-y-6">
+            {/* Swabbies Slider */}
+            <div>
+              <div className="flex justify-between items-center mb-2">
+                <Label className="text-base font-medium" style={{ color: '#76360C' }}>
+                  Swabbies to hire: {swabbiePercent}%
+                </Label>
+                <span className="text-sm opacity-75" style={{ color: '#76360C' }}>
+                  {currentSwabbies}/{maxSwabbies}
+                </span>
+              </div>
+              <input
+                type="range"
                 min="0"
-                max={maxMercenaries}
-                value={mercenaries}
-                onChange={(e) => setMercenaries(Math.min(maxMercenaries, Math.max(0, parseInt(e.target.value) || 0)))}
-                className="mt-2"
-                placeholder="Number of mercenaries to hire"
+                max="100"
+                value={swabbiePercent}
+                onChange={(e) => setSwabbiePercent(parseInt(e.target.value))}
+                className="w-full h-2 bg-amber-200 rounded-lg appearance-none cursor-pointer"
+                style={{
+                  background: `linear-gradient(to right, #8B4513 0%, #8B4513 ${swabbiePercent}%, #F5DEB3 ${swabbiePercent}%, #F5DEB3 100%)`
+                }}
               />
-              <div className="text-sm mt-1 opacity-75" style={{ color: '#76360C' }}>
+              <div className="text-xs mt-1 opacity-60" style={{ color: '#76360C' }}>
+                Standard crew, consume rum at lower rate than players
+              </div>
+            </div>
+
+            {/* Mercenaries Slider */}
+            <div>
+              <div className="flex justify-between items-center mb-2">
+                <Label className="text-base font-medium" style={{ color: '#76360C' }}>
+                  Mercenaries to hire: {mercenaryPercent}%
+                </Label>
+                <span className="text-sm opacity-75" style={{ color: '#76360C' }}>
+                  {currentMercenaries}/{maxMercenaries}
+                </span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={mercenaryPercent}
+                onChange={(e) => setMercenaryPercent(parseInt(e.target.value))}
+                className="w-full h-2 bg-red-200 rounded-lg appearance-none cursor-pointer"
+                style={{
+                  background: `linear-gradient(to right, #DC143C 0%, #DC143C ${mercenaryPercent}%, #F5DEB3 ${mercenaryPercent}%, #F5DEB3 100%)`
+                }}
+              />
+              <div className="text-xs mt-1 opacity-60" style={{ color: '#76360C' }}>
                 Requires 5 rum spice minimum + 1 rum + 1.6 rum spice per hour each
               </div>
             </div>
+            
+            {/* Crew Summary */}
+            {result && (
+              <div className="p-3 bg-white/10 rounded-lg">
+                <div className="text-sm font-medium mb-1" style={{ color: '#76360C' }}>
+                  Total Crew: {result.crew.total}/{maxCrew}
+                </div>
+                <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                  {result.crew.players} players + {result.crew.swabbies} swabbies + {result.crew.mercenaries} mercenaries
+                </div>
+              </div>
+            )}
           </div>
         </CardContent>
       </Card>
@@ -264,7 +325,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
                     <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Total Rum Needed</div>
                     <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.supplies.rumUnits}</div>
                     <div className="text-xs opacity-60" style={{ color: '#76360C' }}>
-                      {result.crew.size} crew: {result.crew.rumConsumption} + {result.mercenaries.count} mercs: {result.mercenaries.rumConsumption}
+                      Players: {result.crew.playerRumConsumption} + Swabbies: {result.crew.swabbieRumConsumption} + Mercs: {result.crew.mercenaryRumConsumption}
                     </div>
                   </div>
                 </div>
@@ -275,7 +336,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
                     <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Rum Spice Needed</div>
                     <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.supplies.rumSpiceUnits}</div>
                     <div className="text-xs opacity-60" style={{ color: '#76360C' }}>
-                      Min: {result.mercenaries.rumSpiceMinimum} + Consumed: {result.mercenaries.rumSpiceConsumption}
+                      Min: {result.supplies.mercenaryRumSpiceMinimum} (for hiring)
                     </div>
                   </div>
                 </div>
