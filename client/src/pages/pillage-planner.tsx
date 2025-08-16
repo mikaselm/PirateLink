@@ -102,12 +102,11 @@ export default function PillagePlanner() {
     setCalculation(result);
   };
 
-  // Debug: Let's see what's happening with the islands
-  const islands = getIslandsForOcean('emerald');
-  const emeraldIslandsDirectly = emeraldIslands;
+  // Use emerald islands directly to bypass any function issues
+  const islands = emeraldIslands;
   
-  console.log('getIslandsForOcean result:', islands.length, islands.slice(0, 10));
-  console.log('emeraldIslands directly:', emeraldIslandsDirectly.length, emeraldIslandsDirectly.slice(0, 10));
+  console.log('Using emerald islands directly:', islands.length, 'islands');
+  console.log('First 10 islands:', islands.slice(0, 10));
 
   return (
     <div className="container mx-auto px-4 py-6 space-y-6">
