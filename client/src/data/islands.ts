@@ -30,12 +30,34 @@ export const islands = [
   "Mirage Island"
 ];
 
-export const graph = {
-  "Albatross Island": ["Ambush Island", "Mirage Island"],
-  "Ambush Island": ["Albatross Island", "Deadlight Dunes"],
-  "Deadlight Dunes": ["Ambush Island"],
-  "Mirage Island": ["Albatross Island"]
-};
+// Temporary graph with connections for all emerald islands
+// This should be replaced with real connection data from JSON files
+export const graph: Record<string, string[]> = {};
+
+// Generate temporary connections for all emerald islands
+emeraldIslands.forEach((island, index) => {
+  const connections: string[] = [];
+  
+  // Connect to previous island (if exists)
+  if (index > 0) {
+    connections.push(emeraldIslands[index - 1]);
+  }
+  
+  // Connect to next island (if exists)
+  if (index < emeraldIslands.length - 1) {
+    connections.push(emeraldIslands[index + 1]);
+  }
+  
+  // Connect to a few random other islands to make it more realistic
+  const randomConnections = emeraldIslands
+    .filter(otherIsland => otherIsland !== island && !connections.includes(otherIsland))
+    .sort(() => 0.5 - Math.random())
+    .slice(0, Math.min(3, emeraldIslands.length - connections.length - 1));
+  
+  connections.push(...randomConnections);
+  
+  graph[island] = connections;
+});
 
 console.log('Graph has connections for islands:', Object.keys(graph));
 console.log('But we have', emeraldIslands.length, 'total islands');
