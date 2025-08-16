@@ -44,10 +44,10 @@ Preferred communication style: Simple, everyday language.
 
 ### Key Features
 - **Pirate Profile Search**: Search for player profiles by pirate name and ocean selection
-- **Skills Visualization**: Semi-circular gauges showing pirate reputation and skill standings with color-coded levels
-- **Trophy System**: Comprehensive skills-based trophy display with YPPedia images, showing earned trophies in full color and unearned ones grayed out
-- **Trophy Requirements**: Interactive trophy popups showing requirements when tapped
-- **Pillaging Calculator**: Voyage planning tool with ship specifications, island routes, and mercenary hiring
+- **Skills Visualization**: Semi-circular gauges showing pirate reputation and skill standings with color-coded levels using authentic game-style background images
+- **Trophy System**: Text-based trophy display showing earned trophy names only (image functionality disabled per authenticity requirements)
+- **Route Calculator**: Advanced voyage planning tool with ship specifications, League Point calculations, battle estimates, and supply requirements
+- **Drink Value Helper**: Economic tool for comparing rum/grog/swill prices to find best value purchases
 - **Recent Search History**: Display and interact with recently performed searches
 - **Responsive Design**: Mobile-first responsive design with pirate-themed weathered parchment background
 - **Real-time Feedback**: Toast notifications and loading states for better user experience

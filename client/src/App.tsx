@@ -7,7 +7,7 @@ import { PirateProvider } from "@/context/pirate-context";
 import MobileLayout from "@/components/mobile-layout";
 import Home from "@/pages/home";
 import TrophiesPage from "@/pages/trophies";
-import PillagePlanner from "@/pages/pillage-planner";
+import PillageCalculatorPage from "@/pages/pillage-calculator";
 
 function App() {
   const [activeTab, setActiveTab] = useState<'home' | 'trophies' | 'pillage'>('home');
@@ -19,7 +19,7 @@ function App() {
       case 'trophies':
         return <TrophiesPage />;
       case 'pillage':
-        return <PillagePlanner />;
+        return <PillageCalculatorPage />;
       default:
         return <Home />;
     }
