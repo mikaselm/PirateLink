@@ -358,13 +358,13 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 type="range"
                 min="0"
                 max="100"
-                step={100 / maxMercenaries}
+                step={1}
                 value={mercenaryPercent}
                 onChange={(e) => {
                   const rawValue = parseInt(e.target.value);
-                  // Round to nearest step that gives whole mercenaries
-                  const stepSize = 100 / maxMercenaries;
-                  const snappedValue = Math.round(rawValue / stepSize) * stepSize;
+                  // Snap to values that give whole mercenaries
+                  const mercenaryCount = Math.round((rawValue / 100) * maxMercenaries);
+                  const snappedValue = Math.round((mercenaryCount / maxMercenaries) * 100);
                   setMercenaryPercent(snappedValue);
                 }}
                 className="w-full h-2 bg-red-200 rounded-lg appearance-none cursor-pointer"
