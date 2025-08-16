@@ -97,7 +97,7 @@ export default function PillageCalculator({ ocean }: PillageCalculatorProps) {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <ScrollArea className="h-60">
+                        <ScrollArea className="h-30">
                           {SHIP_TYPES.map((ship) => (
                             <SelectItem key={ship.name} value={ship.name}>
                               {ship.name} ({ship.pirates} pirates)

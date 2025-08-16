@@ -130,7 +130,7 @@ export default function PillagePlanner() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <ScrollArea className="h-60">
+                          <ScrollArea className="h-30">
                             {SHIP_TYPES.map((ship) => (
                               <SelectItem key={ship.name} value={ship.name}>
                                 {ship.name} ({ship.pirates} pirates, {ship.maxMercs} mercs)

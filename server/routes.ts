@@ -6,6 +6,15 @@ import { z } from "zod";
 import * as cheerio from "cheerio";
 import { ObjectStorageService } from "./objectStorage";
 
+// Middleware to disable caching
+const noCacheMiddleware = (req: any, res: any, next: any) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
+  res.setHeader('Surrogate-Control', 'no-store');
+  next();
+};
+
 interface TrophyData {
   name: string;
   imageUrl: string;
@@ -15,13 +24,13 @@ interface TrophyData {
 function extractEarnedTrophies(html: string, ocean: string = 'emerald'): TrophyData[] {
   const $ = cheerio.load(html);
   const earnedTrophies: TrophyData[] = [];
-  
+
   console.log('Starting trophy extraction...');
-  
+
   // Look for trophy names in bold text - this seems to be how they're displayed
   $('b').each((_, element) => {
     const trophyText = $(element).text().trim();
-    
+
     // Check if this is a trophy name (contains typical trophy keywords)
     if (trophyText.includes('Ultimate') || trophyText.includes('Incredible') || 
         trophyText.includes('Forager') || trophyText.includes('Sailor') ||
@@ -36,14 +45,14 @@ function extractEarnedTrophies(html: string, ocean: string = 'emerald'): TrophyD
         trophyText.includes('Weaver') || trophyText.includes('Conqueror') ||
         trophyText.includes('Explorer') || trophyText.includes('Patron') ||
         trophyText.includes('Magnate') || trophyText.includes('Crafter')) {
-      
+
       console.log('Found trophy text:', trophyText);
-      
+
       // Try to find associated image in the same cell
       let imageUrl = '';
       const parentCell = $(element).closest('td');
       const trophyImage = parentCell.find('img').first();
-      
+
       if (trophyImage.length > 0) {
         const src = trophyImage.attr('src') || '';
         if (src.startsWith('/')) {
@@ -55,14 +64,14 @@ function extractEarnedTrophies(html: string, ocean: string = 'emerald'): TrophyD
         }
 
       }
-      
+
       // If no image found, try to construct YPPedia URL
       if (!imageUrl) {
         const safeName = trophyText.replace(/\s+/g, '_');
         imageUrl = `https://yppedia.puzzlepirates.com/images/f/f4/Trophy-${safeName}.png`;
 
       }
-      
+
       if (!earnedTrophies.some(t => t.name === trophyText)) {
 
         earnedTrophies.push({
@@ -79,10 +88,10 @@ function extractEarnedTrophies(html: string, ocean: string = 'emerald'): TrophyD
     const src = $(img).attr('src') || '';
     const alt = $(img).attr('alt') || '';
     const title = $(img).attr('title') || '';
-    
+
     if (src.includes('/trophy/') || alt.toLowerCase().includes('trophy') || title.toLowerCase().includes('trophy')) {
 
-      
+
       let trophyName = '';
       if (title) trophyName = title.trim();
       else if (alt) trophyName = alt.trim();
@@ -91,12 +100,12 @@ function extractEarnedTrophies(html: string, ocean: string = 'emerald'): TrophyD
         const filename = parts[parts.length - 1];
         trophyName = filename.replace('.png', '').replace('.gif', '').replace('Trophy-', '');
       }
-      
+
       let imageUrl = src;
       if (src.startsWith('/')) {
         imageUrl = `https://${ocean}.puzzlepirates.com${src}`;
       }
-      
+
       if (trophyName && !earnedTrophies.some(t => t.name === trophyName)) {
 
         earnedTrophies.push({
@@ -114,7 +123,7 @@ function extractEarnedTrophies(html: string, ocean: string = 'emerald'): TrophyD
 
 function extractAllReputationsFromHtml(html: string): PirateReputations {
   const $ = cheerio.load(html);
-  
+
   const reputations: PirateReputations = {
     conqueror: null,
     explorer: null,
@@ -125,10 +134,10 @@ function extractAllReputationsFromHtml(html: string): PirateReputations {
   // Find the reputation section
   $('img[alt="Conqueror"], img[alt="Explorer"], img[alt="Patron"], img[alt="Magnate"]').each((_, element) => {
     const alt = $(element).attr('alt')?.toLowerCase();
-    
+
     // Get the reputation text from the adjacent cell
     const reputationText = $(element).closest('tr').find('font').last().text().trim();
-    
+
     // Find matching reputation level
     const matchingLevel = REPUTATION_LEVELS.find(level => 
       level.name.toLowerCase() === reputationText.toLowerCase()
@@ -146,7 +155,7 @@ function extractAllReputationsFromHtml(html: string): PirateReputations {
 
 function extractAllSkillsFromHtml(html: string): PirateSkills {
   const $ = cheerio.load(html);
-  
+
   const skills: PirateSkills = {
     piracy: {},
     carousing: {},
@@ -162,34 +171,34 @@ function extractAllSkillsFromHtml(html: string): PirateSkills {
 
   // Look for the complete text content and extract all experience/standing combinations
   const bodyText = $('body').text();
-  
+
   // Find all Experience/Standing format matches like "Weighty/Ultimate", "Solid/Ultimate", etc.
   const experienceStandingMatches = bodyText.match(/(\w+(?:-\w+)?)\/(\w+(?:-\w+)?)/g) || [];
-  
+
   console.log("Found Experience/Standing combinations:", experienceStandingMatches);
 
   // Process each match
   let skillIndex = 0;
   experienceStandingMatches.forEach((match) => {
     const [experienceName, standingName] = match.split('/');
-    
+
     // Find matching experience level
     const matchingExperience = EXPERIENCE_LEVELS.find(level => 
       level.name.toLowerCase().replace(/[\s-]/g, '') === experienceName.toLowerCase().replace(/[\s-]/g, '')
     );
-    
+
     // Find matching standing level
     const matchingStanding = STANDING_LEVELS.find(level => 
       level.name.toLowerCase().replace(/[\s-]/g, '') === standingName.toLowerCase().replace(/[\s-]/g, '')
     );
-    
+
     if (matchingExperience && matchingStanding) {
       console.log(`Processing valid match ${skillIndex + 1}: ${match} -> Experience: ${matchingExperience.name}, Standing: ${matchingStanding.name}`);
-      
+
       // Determine which category this skill belongs to based on its position
       let skillCategory: keyof PirateSkills;
       let skillName: string;
-      
+
       if (skillIndex < skillNamesByCategory.piracy.length) {
         skillCategory = 'piracy';
         skillName = skillNamesByCategory.piracy[skillIndex];
@@ -200,13 +209,13 @@ function extractAllSkillsFromHtml(html: string): PirateSkills {
         skillCategory = 'crafting';
         skillName = skillNamesByCategory.crafting[skillIndex - skillNamesByCategory.piracy.length - skillNamesByCategory.carousing.length];
       }
-      
+
       // Use the skill name as the key
       skills[skillCategory][skillName] = {
         standing: matchingStanding,
         experience: matchingExperience
       };
-      
+
       console.log(`✓ Added ${skillCategory} skill: ${skillName} (${match})`);
       skillIndex++;
     }
@@ -217,6 +226,9 @@ function extractAllSkillsFromHtml(html: string): PirateSkills {
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Apply no-cache middleware to all routes
+  app.use(noCacheMiddleware);
+
   // Serve public assets from object storage
   app.get("/public-objects/:filePath(*)", async (req, res) => {
     const filePath = req.params.filePath;
@@ -238,18 +250,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const objectStorageService = new ObjectStorageService();
       const { pirate = 'Mikassa', ocean = 'emerald' } = req.body;
-      
+
       // Fetch the trophy page HTML
       const url = `https://${ocean}.puzzlepirates.com/yoweb/trophy/?pirate=${encodeURIComponent(pirate)}&classic=false`;
       const response = await fetch(url);
-      
+
       if (!response.ok) {
         throw new Error(`Failed to fetch trophy page: ${response.status}`);
       }
-      
+
       const html = await response.text();
       const $ = cheerio.load(html);
-      
+
       const results: Array<{
         name: string;
         sourceUrl: string;
@@ -257,7 +269,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         localUrl?: string;
         downloaded?: string;
       }> = [];
-      
+
       // Log total number of images found
       const totalImages = $('img').length;
       const sixtyByImages = $('img[width="60"][height="60"]').length;
@@ -265,34 +277,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
         const src = $(img).attr('src') || '';
         return src.includes('/rsrc/trophies/');
       }).length;
-      
+
       console.log(`Total images: ${totalImages}, 60x60 images: ${sixtyByImages}, trophy path images: ${trophyPathImages}`);
-      
+
       // Extract trophy images from the page - focus on 60x60 trophy images in /rsrc/trophies/
       $('img[width="60"][height="60"]').each((_, img) => {
         const src = $(img).attr('src') || '';
-        
+
         // Only process trophy images from /rsrc/trophies/ path
         if (!src.includes('/rsrc/trophies/')) {
           return;
         }
-        
+
         let imageUrl = src;
         if (src.startsWith('/')) {
           imageUrl = `https://${ocean}.puzzlepirates.com${src}`;
         }
-        
+
         // Extract trophy name from the <b> tag that follows the image
         let trophyName = '';
-        
+
         // Look for the next <b> tag in the same cell
         const parentTd = $(img).closest('td');
         const boldElement = parentTd.find('b').first();
-        
+
         if (boldElement.length > 0) {
           trophyName = boldElement.text().trim();
         }
-        
+
         if (trophyName && imageUrl && src) {
           results.push({
             name: trophyName,
@@ -301,14 +313,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
           });
         }
       });
-      
+
       // NO TROPHY IMAGE DOWNLOADING - per user request to not use any placeholder/fallback images
       console.log(`Found ${results.length} trophies but not downloading images as requested - only authentic images from mantid.org or YPPedia will be used`);
-      
+
       const downloadCount = 0; // No downloads
-      
+
       res.json({
-        message: `Found ${results.length} trophies - no images downloaded as per your request to only use authentic mantid.org images`,
+        message: `Found ${results.length} trophies but not downloading images as per your request to only use authentic mantid.org images`,
         pirate,
         ocean,
         results: [],
@@ -352,16 +364,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/pirate-profile", async (req, res) => {
     try {
       const { pirateName, ocean } = req.query;
-      
+
       if (!pirateName || !ocean) {
         res.status(400).json({ message: "Pirate name and ocean are required" });
         return;
       }
 
       const url = `https://${ocean}.puzzlepirates.com/yoweb/pirate.wm?target=${encodeURIComponent(pirateName as string)}`;
-      
+
       const response = await fetch(url);
-      
+
       if (!response.ok) {
         res.status(response.status).json({ 
           message: "Failed to fetch pirate profile",
@@ -371,13 +383,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const html = await response.text();
-      
+
       // Extract reputation data
       const reputations = extractAllReputationsFromHtml(html);
       const skills = extractAllSkillsFromHtml(html);
-      
+
       console.log("Extracted skills:", JSON.stringify(skills, null, 2));
-      
+
       // Return both the HTML content and the profile URL
       res.json({
         html,
@@ -398,7 +410,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validatedData = pirateSearchFormSchema.parse(req.body);
       const url = `https://${validatedData.ocean}.puzzlepirates.com/yoweb/pirate.wm?target=${encodeURIComponent(validatedData.pirateName)}`;
-      
+
       res.json({
         url,
         pirateName: validatedData.pirateName,
@@ -425,30 +437,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const url = `https://${ocean}.puzzlepirates.com/yoweb/trophy/?pirate=${encodeURIComponent(pirate as string)}&classic=false`;
       console.log(`Fetching trophies from: ${url}`);
-      
+
       const response = await fetch(url);
-      
+
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
-      
+
       const html = await response.text();
-      
+
       // Extract trophy data from the dedicated trophy page
       const earnedTrophies = extractEarnedTrophies(html, ocean as string);
-      
+
       console.log(`Found ${earnedTrophies.length} trophies for ${pirate}:`, earnedTrophies.map(t => t.name));
-      
+
       // Calculate statistics based on typical trophy counts (from reference site)
       const totalPossibleTrophies = 1282; // Total from reference site
       const obtainableTrophies = 600; // Current obtainable trophies
       const earnedCount = earnedTrophies.length;
       const historicalCount = Math.max(0, earnedCount - obtainableTrophies);
       const obtainedCount = Math.min(earnedCount, obtainableTrophies);
-      
+
       // Calculate reputation percentage (based on obtainable trophies)
       const reputationPercentage = Math.round((obtainedCount / obtainableTrophies) * 100);
-      
+
       const statistics = {
         obtainable: obtainedCount,
         historical: historicalCount,
@@ -456,14 +468,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         reputationPercentage: Math.min(reputationPercentage, 100),
         lastUpdated: new Date().toISOString()
       };
-      
+
       // Create recent trophies list (first 10 trophies)
       const recentTrophies = earnedTrophies.slice(0, 10).map(trophy => ({
         name: trophy.name,
         imageUrl: `/public-objects/Trophy-${trophy.name.replace(/\s+/g, '_')}.png`,
         earnedDate: new Date().toISOString() // Placeholder since we don't have actual dates
       }));
-      
+
       res.json({ 
         earnedTrophies,
         statistics,
