@@ -69,25 +69,20 @@ export const PUZZLE_PIRATES_OCEANS = [
   { value: "opal", label: "Opal Ocean" },
 ];
 
-// Ship types and their specifications (from YPPedia)
+// Ship types and their specifications (from YPPedia) - ordered by crew size
 export const SHIP_TYPES = [
-  // Small Ships
   { name: 'Sloop', pirates: 7, sails: 3, carp: 2, bilge: 2, guns: 1, gunSize: 'small', shots: 4, mass: 13500, volume: 20250, maxMercs: 6, minSpeedLP: 1.0, maxSpeedLP: 5.0 },
   { name: 'Cutter', pirates: 12, sails: 5, carp: 3, bilge: 2, guns: 2, gunSize: 'small', shots: 8, mass: 40500, volume: 60750, maxMercs: 10, minSpeedLP: 1.0, maxSpeedLP: 5.0 },
   { name: 'Dhow', pirates: 12, sails: 5, carp: 3, bilge: 2, guns: 1, gunSize: 'medium', shots: 4, mass: 13500, volume: 20250, maxMercs: 10, minSpeedLP: 1.0, maxSpeedLP: 5.0 },
   { name: 'Fanchuan', pirates: 12, sails: 5, carp: 3, bilge: 2, guns: 1, gunSize: 'large', shots: 4, mass: 13500, volume: 20250, maxMercs: 10, minSpeedLP: 1.0, maxSpeedLP: 5.0 },
   { name: 'Longship', pirates: 15, sails: 5, carp: 3, bilge: 3, guns: 3, gunSize: 'small', shots: 12, mass: 13500, volume: 20250, maxMercs: 13, minSpeedLP: 1.25, maxSpeedLP: 5.0 },
   { name: 'Baghlah', pirates: 18, sails: 6, carp: 4, bilge: 4, guns: 3, gunSize: 'medium', shots: 12, mass: 18000, volume: 27000, maxMercs: 16, minSpeedLP: 1.25, maxSpeedLP: 5.0 },
-  
-  // Medium Ships
-  { name: 'Merchant Brig', pirates: 20, sails: 6, carp: 9, bilge: 6, guns: 2, gunSize: 'medium', shots: 8, mass: 90000, volume: 135000, maxMercs: 18, minSpeedLP: 1.25, maxSpeedLP: 5.0 },
   { name: 'Junk', pirates: 18, sails: 6, carp: 4, bilge: 4, guns: 3, gunSize: 'large', shots: 12, mass: 18000, volume: 27000, maxMercs: 16, minSpeedLP: 1.42, maxSpeedLP: 5.0 },
+  { name: 'Merchant Brig', pirates: 20, sails: 6, carp: 9, bilge: 6, guns: 2, gunSize: 'medium', shots: 8, mass: 90000, volume: 135000, maxMercs: 18, minSpeedLP: 1.25, maxSpeedLP: 5.0 },
   { name: 'War Brig', pirates: 30, sails: 9, carp: 6, bilge: 4, guns: 4, gunSize: 'medium', shots: 16, mass: 54000, volume: 81000, maxMercs: 23, minSpeedLP: 1.25, maxSpeedLP: 5.0 },
   { name: 'Merchant Galleon', pirates: 30, sails: 9, carp: 14, bilge: 14, guns: 3, gunSize: 'large', shots: 12, mass: 270000, volume: 405000, maxMercs: 28, minSpeedLP: 1.67, maxSpeedLP: 5.0 },
   { name: 'War Galleon', pirates: 40, sails: 12, carp: 8, bilge: 7, guns: 6, gunSize: 'large', shots: 24, mass: 90000, volume: 135000, maxMercs: 32, minSpeedLP: 1.67, maxSpeedLP: 5.0 },
   { name: 'Xebec', pirates: 45, sails: 14, carp: 9, bilge: 8, guns: 6, gunSize: 'medium', shots: 24, mass: 121500, volume: 182250, maxMercs: 36, minSpeedLP: 1.67, maxSpeedLP: 5.0 },
-  
-  // Large Ships
   { name: 'War Frigate', pirates: 75, sails: 18, carp: 18, bilge: 12, guns: 6, gunSize: 'large', shots: 24, mass: 216000, volume: 324000, maxMercs: 54, minSpeedLP: 1.67, maxSpeedLP: 5.0 },
   { name: 'Grand Frigate', pirates: 159, sails: 30, carp: 24, bilge: 16, guns: 6, gunSize: 'large', shots: 24, mass: 540000, volume: 810000, maxMercs: 75, minSpeedLP: 1.67, maxSpeedLP: 5.0 }
 ] as const;
