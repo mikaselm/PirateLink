@@ -92,9 +92,11 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
   const maxMercenaries = cfg.maxMercenariesByShip[ship];
   const maxCrew = cfg.maxCrewByShip[ship];
   
-  // Calculate current crew numbers
-  const currentSwabbies = Math.floor((swabbiePercent / 100) * maxSwabbies);
+  // Calculate current crew numbers (mutually exclusive bots)
+  const currentSwabbies = mercenaryPercent > 0 ? 0 : Math.floor((swabbiePercent / 100) * maxSwabbies);
   const currentMercenaries = Math.floor((mercenaryPercent / 100) * maxMercenaries);
+  const totalBots = currentSwabbies + currentMercenaries;
+  const availablePlayerSlots = maxCrew - totalBots;
 
   return (
     <div className="space-y-6">
@@ -208,14 +210,18 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
                 min="0"
                 max="100"
                 value={swabbiePercent}
-                onChange={(e) => setSwabbiePercent(parseInt(e.target.value))}
-                className="w-full h-2 bg-amber-200 rounded-lg appearance-none cursor-pointer"
+                onChange={(e) => {
+                  setSwabbiePercent(parseInt(e.target.value));
+                  if (parseInt(e.target.value) > 0) setMercenaryPercent(0);
+                }}
+                disabled={mercenaryPercent > 0}
+                className={`w-full h-2 bg-amber-200 rounded-lg appearance-none cursor-pointer ${mercenaryPercent > 0 ? 'opacity-50' : ''}`}
                 style={{
                   background: `linear-gradient(to right, #8B4513 0%, #8B4513 ${swabbiePercent}%, #F5DEB3 ${swabbiePercent}%, #F5DEB3 100%)`
                 }}
               />
               <div className="text-xs mt-1 opacity-60" style={{ color: '#76360C' }}>
-                Standard crew, consume rum at lower rate than players
+                {mercenaryPercent > 0 ? "Disabled (mercenaries hired)" : "Standard crew, consume rum at lower rate than players"}
               </div>
             </div>
 
@@ -234,28 +240,35 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
                 min="0"
                 max="100"
                 value={mercenaryPercent}
-                onChange={(e) => setMercenaryPercent(parseInt(e.target.value))}
-                className="w-full h-2 bg-red-200 rounded-lg appearance-none cursor-pointer"
+                onChange={(e) => {
+                  setMercenaryPercent(parseInt(e.target.value));
+                  if (parseInt(e.target.value) > 0) setSwabbiePercent(0);
+                }}
+                disabled={swabbiePercent > 0}
+                className={`w-full h-2 bg-red-200 rounded-lg appearance-none cursor-pointer ${swabbiePercent > 0 ? 'opacity-50' : ''}`}
                 style={{
                   background: `linear-gradient(to right, #DC143C 0%, #DC143C ${mercenaryPercent}%, #F5DEB3 ${mercenaryPercent}%, #F5DEB3 100%)`
                 }}
               />
               <div className="text-xs mt-1 opacity-60" style={{ color: '#76360C' }}>
-                Requires 5 rum spice minimum + 1 rum + 1.6 rum spice per hour each
+                {swabbiePercent > 0 ? "Disabled (swabbies hired)" : "Requires 5 rum spice minimum + 1 rum + 1.6 rum spice per hour each"}
               </div>
             </div>
             
             {/* Crew Summary */}
-            {result && (
-              <div className="p-3 bg-white/10 rounded-lg">
-                <div className="text-sm font-medium mb-1" style={{ color: '#76360C' }}>
-                  Total Crew: {result.crew.total}/{maxCrew}
-                </div>
-                <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
-                  {result.crew.players} players + {result.crew.swabbies} swabbies + {result.crew.mercenaries} mercenaries
-                </div>
+            <div className="p-3 bg-white/10 rounded-lg">
+              <div className="text-sm font-medium mb-1" style={{ color: '#76360C' }}>
+                Total Crew: {totalBots + Math.max(1, availablePlayerSlots)}/{maxCrew}
               </div>
-            )}
+              <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                {Math.max(1, availablePlayerSlots)} players + {currentSwabbies} swabbies + {currentMercenaries} mercenaries
+              </div>
+              {totalBots > maxCrew - 1 && (
+                <div className="text-xs text-red-600 mt-1">
+                  ⚠️ Not enough room for player crew!
+                </div>
+              )}
+            </div>
           </div>
         </CardContent>
       </Card>

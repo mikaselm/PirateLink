@@ -55,12 +55,14 @@ export function computeTotals(ship: Ship, legs: Leg[], cfg: Config, pairs: Map<s
   const ammo = Math.ceil(roundedBattles * cfg.cannonballsPerBattle[ship] + totalLP * cfg.cannonballsPerLP);
 
   // Calculate actual crew numbers from percentages
-  const swabbies = Math.floor((swabbiePercent / 100) * cfg.maxSwabbiesByShip[ship]);
+  // Swabbies and mercenaries are mutually exclusive bots
+  const swabbies = mercenaryPercent > 0 ? 0 : Math.floor((swabbiePercent / 100) * cfg.maxSwabbiesByShip[ship]);
   const mercenaries = Math.floor((mercenaryPercent / 100) * cfg.maxMercenariesByShip[ship]);
   
-  // Estimate player crew (total capacity minus bots)
+  // Calculate player crew (total capacity minus bots)
   const totalCapacity = cfg.maxCrewByShip[ship];
-  const players = Math.max(1, totalCapacity - swabbies - mercenaries); // At least 1 player (you)
+  const totalBots = swabbies + mercenaries;
+  const players = Math.max(1, totalCapacity - totalBots); // At least 1 player (you)
   
   // Rum consumption calculations
   const playerRumConsumption = Math.ceil(players * cfg.rumPerHour.pirate * totalHours);
