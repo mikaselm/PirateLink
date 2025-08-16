@@ -7,12 +7,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Trash2, Plus, Ship as ShipIcon, Clock, Zap, Package } from "lucide-react";
+import { useQuery } from '@tanstack/react-query';
 
 type Props = {
   islands: string[];
   graph: Record<string, string[]>;
   lpPairs?: Array<{ from: string; to: string; lp: number }>; // optional, drop in later
   defaultConfig?: Partial<Config>;
+  selectedOcean?: string; // Added selectedOcean prop
 };
 
 const DEFAULTS: Config = {
@@ -45,8 +47,57 @@ const SHIP_OPTIONS = SHIP_TYPES.map(ship => ({
   label: ship.name
 }));
 
-export default function RouteCalculatorSection({ islands, graph, lpPairs, defaultConfig }: Props) {
+export default function RouteCalculatorSection({ islands, graph, lpPairs: initialLPPairs, defaultConfig, selectedOcean }: Props) {
   const cfg = { ...DEFAULTS, ...defaultConfig };
+  
+  // Load LP data for the selected ocean
+  const { data: lpData, isLoading: lpLoading } = useQuery({
+    queryKey: ['lp-data', selectedOcean],
+    queryFn: async () => {
+      if (!selectedOcean) return null;
+
+      // For now, we'll use the emerald data directly
+      // In the future, this could be dynamic based on selectedOcean
+      if (selectedOcean === 'emerald') {
+        try {
+          // Load the real emerald routes data
+          const routesResponse = await fetch('/attached_assets/emerald_routes_1755387151977.json');
+          const graphResponse = await fetch('/attached_assets/emerald_graph_by_island_1755387156069.json');
+
+          if (routesResponse.ok && graphResponse.ok) {
+            const routes = await routesResponse.json();
+            const graph = await graphResponse.json();
+            return { routes: routes.routes, graph };
+          }
+        } catch (error) {
+          console.error('Failed to load real LP data:', error);
+        }
+      }
+
+      // Fallback to API if available
+      try {
+        const response = await fetch(`/api/pillage-data/${selectedOcean}/routes`);
+        if (!response.ok) return null;
+        return await response.json();
+      } catch (error) {
+        console.error('Failed to load LP data:', error);
+        return null;
+      }
+    },
+    enabled: !!selectedOcean
+  });
+
+  // Process LP pairs from real data
+  const lpPairs = useMemo(() => {
+    if (!lpData?.routes) return initialLPPairs || []; // Use initialLPPairs as fallback
+    return lpData.routes.map((route: any) => ({
+      from: route.from,
+      to: route.to,
+      lp: route.league_points || route.lp
+    }));
+  }, [lpData, initialLPPairs]);
+
+
   const pairs = useMemo(() => pairMap(lpPairs), [lpPairs]);
 
   const [ship, setShip] = useState<Ship>("sloop");
@@ -68,12 +119,56 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
 
   const removeLeg = (i: number) => setLegs(legs.filter((_, idx) => idx !== i));
 
-  const connected = (from: string) => islands.filter(n => graph[from]?.includes(n));
+  // Create island graph for pathfinding
+  const islandGraph = useMemo(() => {
+    // If we have real graph data, use it directly
+    if (lpData?.graph) {
+      const graph: Record<string, string[]> = {};
+
+      // Convert the real graph data to the format we need
+      Object.entries(lpData.graph).forEach(([island, connections]: [string, any]) => {
+        graph[island] = (connections as any[]).map(conn => conn.to);
+      });
+
+      return graph;
+    }
+
+    // Fallback to building from islands and LP pairs
+    if (!islands || islands.length === 0) return {};
+
+    const graph: Record<string, string[]> = {};
+
+    // Initialize all islands
+    islands.forEach(island => {
+      const key = island.toLowerCase().replace(/\s+/g, '_');
+      graph[key] = [];
+    });
+
+    // Add connections from LP data
+    lpPairs.forEach(pair => {
+      const from = pair.from.toLowerCase().replace(/\s+/g, '_');
+      const to = pair.to.toLowerCase().replace(/\s+/g, '_');
+
+      if (graph[from] && graph[to]) {
+        if (!graph[from].includes(to)) {
+          graph[from].push(to);
+        }
+        if (!graph[to].includes(from)) {
+          graph[to].push(from);
+        }
+      }
+    });
+
+    return graph;
+  }, [islands, lpPairs, lpData]);
+
+
+  const connected = (from: string) => islands.filter(n => islandGraph[from]?.includes(n));
 
   const validLegs = legs.filter(l => l.from && l.to);
   let result;
   try {
-    result = computeTotals(ship, validLegs, cfg, pairs, graph, swabbiePercent, mercenaryPercent);
+    result = computeTotals(ship, validLegs, cfg, pairs, islandGraph, swabbiePercent, mercenaryPercent);
   } catch (e) {
     result = null;
   }
@@ -300,7 +395,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
                   ℹ️ Ship filled entirely with pirates
                 </div>
               )}
-              
+
             </div>
           </div>
         </CardContent>

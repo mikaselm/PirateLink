@@ -5,6 +5,12 @@ import { insertPirateSearchSchema, pirateSearchFormSchema, REPUTATION_LEVELS, ST
 import { z } from "zod";
 import * as cheerio from "cheerio";
 import { ObjectStorageService } from "./objectStorage";
+import { Router } from "express";
+import { db } from "db";
+import { pirateSearches } from "@shared/schema";
+import { desc } from "drizzle-orm";
+import fetch from 'node-fetch';
+import path from 'path';
 
 // Middleware to disable caching
 const noCacheMiddleware = (req: any, res: any, next: any) => {
@@ -32,7 +38,7 @@ function extractEarnedTrophies(html: string, ocean: string = 'emerald'): TrophyD
     const trophyText = $(element).text().trim();
 
     // Check if this is a trophy name (contains typical trophy keywords)
-    if (trophyText.includes('Ultimate') || trophyText.includes('Incredible') || 
+    if (trophyText.includes('Ultimate') || trophyText.includes('Incredible') ||
         trophyText.includes('Forager') || trophyText.includes('Sailor') ||
         trophyText.includes('Rigger') || trophyText.includes('Carpenter') ||
         trophyText.includes('Bilger') || trophyText.includes('Gunner') ||
@@ -139,7 +145,7 @@ function extractAllReputationsFromHtml(html: string): PirateReputations {
     const reputationText = $(element).closest('tr').find('font').last().text().trim();
 
     // Find matching reputation level
-    const matchingLevel = REPUTATION_LEVELS.find(level => 
+    const matchingLevel = REPUTATION_LEVELS.find(level =>
       level.name.toLowerCase() === reputationText.toLowerCase()
     );
 
@@ -183,12 +189,12 @@ function extractAllSkillsFromHtml(html: string): PirateSkills {
     const [experienceName, standingName] = match.split('/');
 
     // Find matching experience level
-    const matchingExperience = EXPERIENCE_LEVELS.find(level => 
+    const matchingExperience = EXPERIENCE_LEVELS.find(level =>
       level.name.toLowerCase().replace(/[\s-]/g, '') === experienceName.toLowerCase().replace(/[\s-]/g, '')
     );
 
     // Find matching standing level
-    const matchingStanding = STANDING_LEVELS.find(level => 
+    const matchingStanding = STANDING_LEVELS.find(level =>
       level.name.toLowerCase().replace(/[\s-]/g, '') === standingName.toLowerCase().replace(/[\s-]/g, '')
     );
 
@@ -375,9 +381,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const response = await fetch(url);
 
       if (!response.ok) {
-        res.status(response.status).json({ 
+        res.status(response.status).json({
           message: "Failed to fetch pirate profile",
-          profileUrl: url 
+          profileUrl: url
         });
         return;
       }
@@ -476,7 +482,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         earnedDate: new Date().toISOString() // Placeholder since we don't have actual dates
       }));
 
-      res.json({ 
+      res.json({
         earnedTrophies,
         statistics,
         recentTrophies,
