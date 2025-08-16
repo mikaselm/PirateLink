@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { SHIP_TYPES, OCEAN_ISLANDS, type PillageCalculation } from "@shared/schema";
+import { SHIP_TYPES, type PillageCalculation } from "@shared/schema";
 import { usePirate } from "@/context/pirate-context";
 import SubHeaderBanner from "@/components/subheader-banner";
 import DataCredits from "@/components/data-credits";
@@ -102,7 +102,10 @@ export default function PillagePlanner() {
     setCalculation(result);
   };
 
-  const islands = getIslandsForOcean(defaultOcean || 'emerald');
+  // Force emerald islands to be used for now
+  const islands = getIslandsForOcean('emerald');
+  
+  console.log('Islands being used:', islands.length, islands.slice(0, 5));
 
   return (
     <div className="container mx-auto px-4 py-6 space-y-6">
