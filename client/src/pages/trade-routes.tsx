@@ -16,8 +16,8 @@ import { PUZZLE_PIRATES_OCEANS } from "@shared/schema";
 import { Ship, TrendingUp, MapPin, Clock } from "lucide-react";
 
 // Import the route data
-import emeraldGraphData from "../../attached_assets/emerald_graph_by_island_1755380717795.json";
-import emeraldRoutesData from "../../attached_assets/emerald_routes_1755380717796.json";
+import emeraldGraphData from "@assets/emerald_graph_by_island_1755380717795.json";
+import emeraldRoutesData from "@assets/emerald_routes_1755380717796.json";
 
 const tradeFormSchema = z.object({
   ocean: z.string().min(1, "Ocean selection is required"),
