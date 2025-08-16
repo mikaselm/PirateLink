@@ -54,15 +54,29 @@ export function computeTotals(ship: Ship, legs: Leg[], cfg: Config, pairs: Map<s
 
   const ammo = Math.ceil(roundedBattles * cfg.cannonballsPerBattle[ship] + totalLP * cfg.cannonballsPerLP);
 
-  // Calculate actual crew numbers from percentages
-  // Swabbies and mercenaries are mutually exclusive bots
-  const swabbies = mercenaryPercent > 0 ? 0 : Math.floor((swabbiePercent / 100) * cfg.maxSwabbiesByShip[ship]);
-  const mercenaries = Math.floor((mercenaryPercent / 100) * cfg.maxMercenariesByShip[ship]);
+  // Calculate desired bot counts from percentages
+  const desiredSwabbies = Math.floor((swabbiePercent / 100) * cfg.maxSwabbiesByShip[ship]);
+  const desiredMercenaries = Math.floor((mercenaryPercent / 100) * cfg.maxMercenariesByShip[ship]);
+  const totalDesiredBots = desiredSwabbies + desiredMercenaries;
   
-  // Calculate player crew (total capacity minus bots)
+  // Crew logic: Always assume ship is completely full
   const totalCapacity = cfg.maxCrewByShip[ship];
-  const totalBots = swabbies + mercenaries;
-  const players = Math.max(1, totalCapacity - totalBots); // At least 1 player (you)
+  let players, swabbies, mercenaries;
+  
+  if (totalDesiredBots >= 1) {
+    // At least 1 bot hired - assume 1 pirate, fill rest with bots up to capacity
+    players = 1;
+    const availableBotSlots = totalCapacity - players;
+    
+    // Prioritize mercenaries, then fill with swabbies
+    mercenaries = Math.min(desiredMercenaries, availableBotSlots);
+    swabbies = Math.min(desiredSwabbies, availableBotSlots - mercenaries);
+  } else {
+    // No bots hired - fill ship entirely with pirates
+    players = totalCapacity;
+    mercenaries = 0;
+    swabbies = 0;
+  }
   
   // Rum consumption calculations
   const playerRumConsumption = Math.ceil(players * cfg.rumPerHour.pirate * totalHours);

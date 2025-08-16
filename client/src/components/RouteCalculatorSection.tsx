@@ -59,13 +59,13 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
     const last = legs[legs.length - 1];
     setLegs([...legs, { from: last.to || "", to: "" }]);
   };
-  
+
   const updateLeg = (i: number, patch: Partial<Leg>) => {
     const copy = legs.slice();
     copy[i] = { ...copy[i], ...patch };
     setLegs(copy);
   };
-  
+
   const removeLeg = (i: number) => setLegs(legs.filter((_, idx) => idx !== i));
 
   const connected = (from: string) => islands.filter(n => graph[from]?.includes(n));
@@ -85,29 +85,46 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
     swill: prices.swill ? parseFloat(prices.swill) : undefined
   };
   const drinkAnalysis = bestDrink(numPrices);
-  
+
   // Get current ship capacities
   const maxSwabbies = cfg.maxSwabbiesByShip[ship];
   const maxMercenaries = cfg.maxMercenariesByShip[ship];
   const maxCrew = cfg.maxCrewByShip[ship];
-  
-  // Calculate current crew numbers - when both are at 100%, prioritize mercenaries
-  const swabbieCount = Math.floor((swabbiePercent / 100) * maxSwabbies);
-  const mercenaryCount = Math.floor((mercenaryPercent / 100) * maxMercenaries);
-  
-  // If both are hired, prioritize mercenaries up to max capacity, then fill with swabbies
-  let currentMercenaries, currentSwabbies;
-  if (swabbiePercent > 0 && mercenaryPercent > 0) {
-    currentMercenaries = mercenaryCount;
-    const remainingBotSlots = Math.max(0, (maxCrew - 1) - currentMercenaries); // -1 for at least one player
-    currentSwabbies = Math.min(swabbieCount, remainingBotSlots);
+
+  // Calculate desired bot numbers based on percentages
+  const desiredSwabbies = Math.floor((swabbiePercent / 100) * maxSwabbies);
+  const desiredMercenaries = Math.floor((mercenaryPercent / 100) * maxMercenaries);
+
+  let currentPirates = 0;
+  let currentSwabbies = 0;
+  let currentMercenaries = 0;
+  let totalCrew = 0;
+  let totalDesiredBots = desiredSwabbies + desiredMercenaries;
+
+  // New crew calculation logic
+  if (totalDesiredBots >= 1) {
+    // Assume 1 pirate and fill the rest with bots up to ship capacity
+    currentPirates = 1;
+    const botSlots = maxCrew - currentPirates;
+
+    // Prioritize mercenaries if both are selected
+    if (desiredMercenaries > 0 && desiredSwabbies > 0) {
+      currentMercenaries = Math.min(desiredMercenaries, botSlots);
+      const remainingBotSlots = Math.max(0, botSlots - currentMercenaries);
+      currentSwabbies = Math.min(desiredSwabbies, remainingBotSlots);
+    } else if (desiredMercenaries > 0) {
+      currentMercenaries = Math.min(desiredMercenaries, botSlots);
+    } else { // Only swabbies desired
+      currentSwabbies = Math.min(desiredSwabbies, botSlots);
+    }
   } else {
-    currentMercenaries = mercenaryCount;
-    currentSwabbies = swabbieCount;
+    // Assume all remaining spots will be filled with pirates
+    currentPirates = maxCrew;
+    currentSwabbies = 0;
+    currentMercenaries = 0;
   }
-  
-  const totalBots = currentSwabbies + currentMercenaries;
-  const availablePlayerSlots = maxCrew - totalBots;
+
+  totalCrew = currentPirates + currentSwabbies + currentMercenaries;
 
   return (
     <div className="space-y-6">
@@ -143,7 +160,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
               <i className="fas fa-map"></i>
               Route Planning
             </h3>
-            
+
             {legs.map((l, i) => (
               <div key={i} className="flex items-center gap-3 p-3 bg-white/20 rounded-lg">
                 <div className="flex-1">
@@ -162,9 +179,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
                 <div className="text-lg" style={{ color: '#76360C' }}>→</div>
 
                 <div className="flex-1">
-                  <Select 
-                    value={l.to} 
-                    onValueChange={(value) => updateLeg(i, { to: value })} 
+                  <Select
+                    value={l.to}
+                    onValueChange={(value) => updateLeg(i, { to: value })}
                     disabled={!l.from}
                   >
                     <SelectTrigger>
@@ -178,9 +195,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
                   </Select>
                 </div>
 
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
+                <Button
+                  variant="ghost"
+                  size="sm"
                   onClick={() => removeLeg(i)}
                   className="text-red-600 hover:text-red-700"
                 >
@@ -204,7 +221,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
             <i className="fas fa-users"></i>
             Configure Crew ({ship.charAt(0).toUpperCase() + ship.slice(1)} - Max {maxCrew})
           </h3>
-          
+
           <div className="space-y-6">
             {/* Swabbies Slider */}
             <div>
@@ -213,7 +230,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
                   Swabbies to hire: {swabbiePercent}%
                 </Label>
                 <span className="text-sm opacity-75" style={{ color: '#76360C' }}>
-                  {currentSwabbies}/{maxSwabbies}
+                  {desiredSwabbies}/{maxSwabbies}
                 </span>
               </div>
               <input
@@ -239,7 +256,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
                   Mercenaries to hire: {mercenaryPercent}%
                 </Label>
                 <span className="text-sm opacity-75" style={{ color: '#76360C' }}>
-                  {currentMercenaries}/{maxMercenaries}
+                  {desiredMercenaries}/{maxMercenaries}
                 </span>
               </div>
               <input
@@ -257,23 +274,28 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
                 Requires 5 rum spice minimum + 1 rum + 1.6 rum spice per hour each
               </div>
             </div>
-            
+
             {/* Crew Summary */}
             <div className="p-3 bg-white/10 rounded-lg">
               <div className="text-sm font-medium mb-1" style={{ color: '#76360C' }}>
-                Total Crew: {totalBots + Math.max(1, availablePlayerSlots)}/{maxCrew}
+                Total Crew: {totalCrew}/{maxCrew} (Full Capacity)
               </div>
               <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
-                {Math.max(1, availablePlayerSlots)} players + {currentSwabbies} swabbies + {currentMercenaries} mercenaries
+                {currentPirates} pirates + {currentSwabbies} swabbies + {currentMercenaries} mercenaries
               </div>
-              {totalBots > maxCrew - 1 && (
-                <div className="text-xs text-red-600 mt-1">
-                  ⚠️ Not enough room for player crew!
+              {totalDesiredBots > 0 && totalDesiredBots >= 1 && (
+                <div className="text-xs text-blue-600 mt-1">
+                  ℹ️ Ship filled with 1 pirate + bots up to capacity
+                </div>
+              )}
+              {totalDesiredBots < 1 && (
+                <div className="text-xs text-blue-600 mt-1">
+                  ℹ️ Ship filled entirely with pirates
                 </div>
               )}
               {swabbiePercent > 0 && mercenaryPercent > 0 && (
-                <div className="text-xs text-blue-600 mt-1">
-                  ℹ️ Both bot types selected - mercenaries prioritized
+                <div className="text-xs text-orange-600 mt-1">
+                  ⚠️ Both bot types selected - mercenaries prioritized
                 </div>
               )}
             </div>
@@ -378,7 +400,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
             <i className="fas fa-glass-cheers"></i>
             Drink Value Helper
           </h3>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
             <div>
               <Label htmlFor="rum-price" style={{ color: '#76360C' }}>Rum Price</Label>
