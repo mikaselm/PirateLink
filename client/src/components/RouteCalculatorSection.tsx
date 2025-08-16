@@ -425,13 +425,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 Real LP data not loaded, using 5 LP per hop for calculations
               </div>
             </div>
-          ) : (
-            <div className="mb-4 p-3 bg-green-100 border border-green-300 rounded-lg">
-              <div className="text-sm text-green-800">
-                Using real LP data with {lpPairs.length} route connections
-              </div>
-            </div>
-          )}
+          ) : null}
 
           {result ? (
             <div className="grid gap-4">
