@@ -7,12 +7,10 @@ import { PirateProvider } from "@/context/pirate-context";
 import MobileLayout from "@/components/mobile-layout";
 import Home from "@/pages/home";
 import TrophiesPage from "@/pages/trophies";
-import PillagePlanner from "@/pages/pillage-planner";
-import TradeRoutes from "@/pages/trade-routes";
-import Settings from "@/pages/settings";
+import PillageCalculatorPage from "@/pages/pillage-calculator";
 
 function App() {
-  const [activeTab, setActiveTab] = useState<'home' | 'trophies' | 'pillage' | 'trade' | 'settings'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'trophies' | 'pillage'>('home');
 
   const renderCurrentTab = () => {
     switch (activeTab) {
@@ -21,11 +19,7 @@ function App() {
       case 'trophies':
         return <TrophiesPage />;
       case 'pillage':
-        return <PillagePlanner />;
-      case 'trade':
-        return <TradeRoutes />;
-      case 'settings':
-        return <Settings />;
+        return <PillageCalculatorPage />;
       default:
         return <Home />;
     }

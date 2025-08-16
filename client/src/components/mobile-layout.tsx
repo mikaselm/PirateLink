@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Home, Trophy, Swords, Ship } from "lucide-react";
+import { Home, Trophy, Swords } from "lucide-react";
 import { usePirate } from "@/context/pirate-context";
 import SettingsContent from "./settings-content";
 
 interface MobileLayoutProps {
   children: React.ReactNode;
-  activeTab: 'home' | 'trophies' | 'pillage' | 'trade' | 'settings';
-  onTabChange: (tab: 'home' | 'trophies' | 'pillage' | 'trade' | 'settings') => void;
+  activeTab: 'home' | 'trophies' | 'pillage';
+  onTabChange: (tab: 'home' | 'trophies' | 'pillage') => void;
 }
 
 export default function MobileLayout({ children, activeTab, onTabChange }: MobileLayoutProps) {
@@ -123,20 +123,6 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
           >
             <Swords size={20} />
             <span className="text-xs font-medium">Pillage</span>
-          </Button>
-          
-          <Button
-            variant="ghost"
-            size="lg"
-            onClick={() => onTabChange('trade')}
-            className={`doodle-tab flex flex-col items-center space-y-1 px-4 py-3 ${
-              activeTab === 'trade' 
-                ? 'active text-aged-paper bg-parchment-medium/20' 
-                : 'text-aged-paper hover:bg-parchment-medium/10'
-            }`}
-          >
-            <Ship size={20} />
-            <span className="text-xs font-medium">Trade</span>
           </Button>
           
           <Button
