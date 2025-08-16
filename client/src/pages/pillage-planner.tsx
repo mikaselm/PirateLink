@@ -12,6 +12,8 @@ import { SHIP_TYPES, OCEAN_ISLANDS, type PillageCalculation } from "@shared/sche
 import { usePirate } from "@/context/pirate-context";
 import SubHeaderBanner from "@/components/subheader-banner";
 import DataCredits from "@/components/data-credits";
+// Import and use the real island data
+import { getIslandsForOcean } from "@/data/islands";
 
 const pillageFormSchema = z.object({
   shipType: z.string().min(1, "Ship type is required"),
@@ -68,18 +70,18 @@ export default function PillagePlanner() {
 
     // More realistic league point calculation (8-25 league points for typical routes)
     const baseLeaguePoints = Math.floor(Math.random() * 18) + 8; // 8-25 league points
-    
+
     // Better time calculation: average between min and max speed based on crew efficiency
     // Assume decent crew performance gives ~75% max speed
     const avgSpeedLP = ship.minSpeedLP * 0.25 + ship.maxSpeedLP * 0.75;
     const travelTimeMinutes = baseLeaguePoints * avgSpeedLP;
-    
+
     // Mercenary costs (1 fine rum + 1.6 rum spice per merc per hour)
     const voyageHours = travelTimeMinutes / 60;
     const actualMercsHired = Math.floor((data.mercenaryPercentage / 100) * ship.maxMercs);
     const rumCost = actualMercsHired * voyageHours * 1; // 1 fine rum per hour
     const rumSpiceCost = actualMercsHired * voyageHours * 1.6; // 1.6 rum spice per hour
-    
+
     // More realistic costs (current market prices)
     const rumCostPoE = rumCost * 80; // ~80 PoE per fine rum
     const rumSpiceCostPoE = rumSpiceCost * 120; // ~120 PoE per rum spice
@@ -100,12 +102,12 @@ export default function PillagePlanner() {
     setCalculation(result);
   };
 
-  const islands = OCEAN_ISLANDS[defaultOcean as keyof typeof OCEAN_ISLANDS] || [];
+  const islands = getIslandsForOcean(defaultOcean || 'emerald');
 
   return (
     <div className="container mx-auto px-4 py-6 space-y-6">
       <SubHeaderBanner title="Pillage Planner" />
-      
+
       <Card className="bg-transparent doodle-border">
         <CardContent className="pt-8 p-6 pb-8">
           <Form {...form}>
@@ -239,7 +241,7 @@ export default function PillagePlanner() {
                 <h3 className="font-fell-sc text-lg mb-4" style={{ color: '#76360C' }}>
                   VOYAGE CALCULATIONS
                 </h3>
-                
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-3">
                     <div className="flex justify-between">
@@ -353,7 +355,7 @@ export default function PillagePlanner() {
                 <h3 className="font-fell-sc text-lg mb-4" style={{ color: '#76360C' }}>
                   RESTOCKING INFORMATION
                 </h3>
-                
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-3">
                     <h4 className="font-fell-sc text-base" style={{ color: '#76360C' }}>Starting Island: {calculation.startIsland}</h4>
@@ -364,7 +366,7 @@ export default function PillagePlanner() {
                       <p>• Rum Spice: Market prices loading...</p>
                     </div>
                   </div>
-                  
+
                   <div className="space-y-3">
                     <h4 className="font-fell-sc text-base" style={{ color: '#76360C' }}>If Uninhabited/No Market</h4>
                     <div className="text-sm font-fell" style={{ color: '#76360C' }}>
@@ -376,10 +378,10 @@ export default function PillagePlanner() {
               </div>
 
               {/* Data Attribution Section */}
-              <DataCredits 
-                showYarrg={true} 
-                showMantid={true} 
-                yarrgLastUpdated={yarrgLastUpdated} 
+              <DataCredits
+                showYarrg={true}
+                showMantid={true}
+                yarrgLastUpdated={yarrgLastUpdated}
               />
             </div>
           )}
