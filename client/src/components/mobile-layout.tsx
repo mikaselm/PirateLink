@@ -7,8 +7,8 @@ import SettingsContent from "./settings-content";
 
 interface MobileLayoutProps {
   children: React.ReactNode;
-  activeTab: 'home' | 'trophies' | 'pillage';
-  onTabChange: (tab: 'home' | 'trophies' | 'pillage') => void;
+  activeTab: 'home' | 'trophies' | 'pillage' | 'trade' | 'settings';
+  onTabChange: (tab: 'home' | 'trophies' | 'pillage' | 'trade' | 'settings') => void;
 }
 
 export default function MobileLayout({ children, activeTab, onTabChange }: MobileLayoutProps) {
