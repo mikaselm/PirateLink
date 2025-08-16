@@ -46,15 +46,15 @@ export default function PillageCalculator({ ocean }: PillageCalculatorProps) {
 
     // Simple league point calculation (in real app, you'd use actual island distances)
     const baseLeaguePoints = Math.floor(Math.random() * 15) + 5; // 5-20 league points
-    
+
     // Travel time calculation based on ship speed
     const travelTimeMinutes = baseLeaguePoints * ship.maxSpeed;
-    
+
     // Mercenary costs (1 fine rum + 1.6 rum spice per merc per hour)
     const voyageHours = travelTimeMinutes / 60;
     const rumCost = data.mercenariesHired * voyageHours * 1; // 1 fine rum per hour
     const rumSpiceCost = data.mercenariesHired * voyageHours * 1.6; // 1.6 rum spice per hour
-    
+
     // Estimated costs (PoE values - adjust as needed)
     const rumCostPoE = rumCost * 50; // ~50 PoE per fine rum
     const rumSpiceCostPoE = rumSpiceCost * 80; // ~80 PoE per rum spice
@@ -196,7 +196,7 @@ export default function PillageCalculator({ ocean }: PillageCalculatorProps) {
               <h3 className="font-fell-sc text-lg mb-3" style={{ color: '#76360C' }}>
                 PILLAGE CALCULATIONS
               </h3>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <div className="flex justify-between">
