@@ -4,6 +4,7 @@ import { emeraldIslands, graph } from "@/data/islands";
 
 export default function PillageCalculatorPage() {
   console.log('Pillage Calculator using emerald islands:', emeraldIslands.length, 'islands');
+  console.log('Graph connections available for:', Object.keys(graph).length, 'islands');
   
   return (
     <div className="space-y-2">
