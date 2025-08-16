@@ -12,6 +12,7 @@ export default function PillageCalculatorPage() {
       <RouteCalculatorSection 
         islands={emeraldIslands}
         graph={graph}
+        selectedOcean="emerald"
         // lpPairs will be added later when we load real data
       />
     </div>

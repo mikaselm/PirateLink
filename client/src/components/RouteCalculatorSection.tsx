@@ -121,7 +121,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
   // Create island graph for pathfinding
   const islandGraph = useMemo(() => {
-    // If we have real graph data, use it directly
+    // If we have real graph data from JSON files, use it directly
     if (lpData?.graph) {
       const graph: Record<string, string[]> = {};
 
@@ -155,43 +155,16 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
         graph[displayName] = connectedIslands;
       });
 
-      console.log('Built graph from real data:', Object.keys(graph).length, 'islands');
+      console.log('Built graph from real JSON data:', Object.keys(graph).length, 'islands');
       console.log('Sample connections for Admiral Island:', graph['Admiral Island']);
       return graph;
     }
 
-    // Fallback to building from islands and LP pairs
-    if (!islands || islands.length === 0) return {};
-
-    const graph: Record<string, string[]> = {};
-
-    // Initialize all islands
-    islands.forEach(island => {
-      graph[island] = [];
-    });
-
-    // Add connections from LP data
-    lpPairs.forEach(pair => {
-      // Convert underscore format to display names
-      const fromDisplay = pair.from.split('_').map(word => 
-        word.charAt(0).toUpperCase() + word.slice(1)
-      ).join(' ');
-      const toDisplay = pair.to.split('_').map(word => 
-        word.charAt(0).toUpperCase() + word.slice(1)
-      ).join(' ');
-
-      if (graph[fromDisplay] && graph[toDisplay]) {
-        if (!graph[fromDisplay].includes(toDisplay)) {
-          graph[fromDisplay].push(toDisplay);
-        }
-        if (!graph[toDisplay].includes(fromDisplay)) {
-          graph[toDisplay].push(fromDisplay);
-        }
-      }
-    });
-
+    // Use the static graph data from islands.ts as fallback
+    console.log('Using static graph data from islands.ts');
+    console.log('Static graph connections for Admiral Island:', graph['Admiral Island']);
     return graph;
-  }, [islands, lpPairs, lpData]);
+  }, [lpData, graph]);
 
 
   const connected = (from: string) => {
@@ -449,10 +422,16 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
           {!lpPairs || lpPairs.length === 0 ? (
             <div className="mb-4 p-3 bg-yellow-100 border border-yellow-300 rounded-lg">
               <div className="text-sm text-yellow-800">
-                Real LP data not loaded, using 5 LP per hop for now
+                Real LP data not loaded, using 5 LP per hop for calculations
               </div>
             </div>
-          ) : null}
+          ) : (
+            <div className="mb-4 p-3 bg-green-100 border border-green-300 rounded-lg">
+              <div className="text-sm text-green-800">
+                Using real LP data with {lpPairs.length} route connections
+              </div>
+            </div>
+          )}
 
           {result ? (
             <div className="grid gap-4">
