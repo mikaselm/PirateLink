@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { computeTotals, pairMap, bestDrink, type Ship, type Leg, type Config } from "@/utils/calc";
+import { SHIP_TYPES } from "../../../shared/schema";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -38,13 +39,11 @@ const DEFAULTS: Config = {
   mercenaryRumSpiceMinimum: 5 // 5 rum spice per mercenary to hire
 };
 
-const SHIP_LABELS = {
-  sloop: "Sloop",
-  cutter: "Cutter", 
-  merchant: "Merchant Brig",
-  warBrig: "War Brig",
-  warFrig: "War Frigate"
-};
+// Create ship options from the shared schema
+const SHIP_OPTIONS = SHIP_TYPES.map(ship => ({
+  value: ship.name.toLowerCase().replace(/ /g, ''),
+  label: ship.name
+}));
 
 export default function RouteCalculatorSection({ islands, graph, lpPairs, defaultConfig }: Props) {
   const cfg = { ...DEFAULTS, ...defaultConfig };
@@ -114,8 +113,8 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs, defaul
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {Object.entries(SHIP_LABELS).map(([key, label]) => (
-                    <SelectItem key={key} value={key}>{label}</SelectItem>
+                  {SHIP_OPTIONS.map(({ value, label }) => (
+                    <SelectItem key={value} value={value}>{label}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
