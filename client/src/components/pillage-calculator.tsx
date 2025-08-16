@@ -7,6 +7,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { SHIP_TYPES, OCEAN_ISLANDS, type PillageCalculation } from "@shared/schema";
 
 const pillageFormSchema = z.object({
@@ -96,11 +97,13 @@ export default function PillageCalculator({ ocean }: PillageCalculatorProps) {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {SHIP_TYPES.map((ship) => (
-                          <SelectItem key={ship.name} value={ship.name}>
-                            {ship.name} ({ship.pirates} pirates)
-                          </SelectItem>
-                        ))}
+                        <ScrollArea className="h-60">
+                          {SHIP_TYPES.map((ship) => (
+                            <SelectItem key={ship.name} value={ship.name}>
+                              {ship.name} ({ship.pirates} pirates)
+                            </SelectItem>
+                          ))}
+                        </ScrollArea>
                       </SelectContent>
                     </Select>
                     <FormMessage />
