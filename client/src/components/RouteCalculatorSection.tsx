@@ -1006,23 +1006,23 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
                       return (
                         <tr key={island} className={isCurrentIsland ? '' : ''} style={isCurrentIsland ? { backgroundColor: 'rgba(118, 54, 12, 0.15)' } : {}}>
-                          <td className="p-2 font-fell" style={{ color: '#76360C' }}>
+                          <td className={`p-2 font-fell ${isCurrentIsland ? 'font-bold' : ''}`} style={{ color: '#76360C' }}>
                             {island}
                             {isCurrentIsland && <span className="ml-1 text-xs opacity-75">(current)</span>}
                           </td>
-                          <td className={`text-center p-2 font-fell ${islandPrices.rum && currentRum && islandPrices.rum < currentRum ? 'font-bold' : ''}`} style={{ color: islandPrices.rum && currentRum && islandPrices.rum < currentRum ? '#2D1B0E' : '#76360C' }}>
+                          <td className={`text-center p-2 font-fell ${isCurrentIsland ? 'font-bold' : ''}`} style={{ color: islandPrices.rum && currentRum && islandPrices.rum < currentRum ? '#059669' : '#76360C' }}>
                             {islandPrices.rum ? `${islandPrices.rum}` : '—'}
                           </td>
-                          <td className={`text-center p-2 font-fell ${islandPrices.grog && currentGrog && islandPrices.grog < currentGrog ? 'font-bold' : ''}`} style={{ color: islandPrices.grog && currentGrog && islandPrices.grog < currentGrog ? '#2D1B0E' : '#76360C' }}>
+                          <td className={`text-center p-2 font-fell ${isCurrentIsland ? 'font-bold' : ''}`} style={{ color: islandPrices.grog && currentGrog && islandPrices.grog < currentGrog ? '#059669' : '#76360C' }}>
                             {islandPrices.grog ? `${islandPrices.grog}` : '—'}
                           </td>
-                          <td className={`text-center p-2 font-fell ${islandPrices.swill && currentSwill && islandPrices.swill < currentSwill ? 'font-bold' : ''}`} style={{ color: islandPrices.swill && currentSwill && islandPrices.swill < currentSwill ? '#2D1B0E' : '#76360C' }}>
+                          <td className={`text-center p-2 font-fell ${isCurrentIsland ? 'font-bold' : ''}`} style={{ color: islandPrices.swill && currentSwill && islandPrices.swill < currentSwill ? '#059669' : '#76360C' }}>
                             {islandPrices.swill ? `${islandPrices.swill}` : '—'}
                           </td>
-                          <td className={`text-center p-2 font-fell ${islandPrices[cannonballKey] && currentCannonballs && islandPrices[cannonballKey] < currentCannonballs ? 'font-bold' : ''}`} style={{ color: islandPrices[cannonballKey] && currentCannonballs && islandPrices[cannonballKey] < currentCannonballs ? '#2D1B0E' : '#76360C' }}>
+                          <td className={`text-center p-2 font-fell ${isCurrentIsland ? 'font-bold' : ''}`} style={{ color: islandPrices[cannonballKey] && currentCannonballs && islandPrices[cannonballKey] < currentCannonballs ? '#059669' : '#76360C' }}>
                             {islandPrices[cannonballKey] ? `${islandPrices[cannonballKey]}` : '—'}
                           </td>
-                          <td className={`text-center p-2 font-fell ${islandPrices.rumSpice && currentRumSpice && islandPrices.rumSpice < currentRumSpice ? 'font-bold' : ''}`} style={{ color: islandPrices.rumSpice && currentRumSpice && islandPrices.rumSpice < currentRumSpice ? '#2D1B0E' : '#76360C' }}>
+                          <td className={`text-center p-2 font-fell ${isCurrentIsland ? 'font-bold' : ''}`} style={{ color: islandPrices.rumSpice && currentRumSpice && islandPrices.rumSpice < currentRumSpice ? '#059669' : '#76360C' }}>
                             {islandPrices.rumSpice ? `${islandPrices.rumSpice}` : '—'}
                           </td>
                         </tr>
@@ -1032,7 +1032,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 </table>
               </div>
               <div className="text-xs font-fell opacity-75 mt-2" style={{ color: '#76360C' }}>
-                <span style={{ color: '#2D1B0E', fontWeight: 'bold' }}>Dark brown prices</span> are better than the current island
+                <span style={{ color: '#059669' }}>Green prices</span> are better than the current island
               </div>
             </div>
           )}
