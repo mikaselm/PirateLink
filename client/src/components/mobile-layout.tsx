@@ -14,7 +14,7 @@ interface MobileLayoutProps {
 export default function MobileLayout({ children, activeTab, onTabChange }: MobileLayoutProps) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const { currentPirate, defaultPirateName } = usePirate();
-  
+
   const displayName = currentPirate?.pirateName || defaultPirateName || "No Pirate Selected";
 
   return (
@@ -110,7 +110,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             <Home size={20} />
             <span className="text-xs font-medium">Home</span>
           </Button>
-          
+
           <Button
             variant="ghost"
             size="lg"
@@ -124,7 +124,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             <Swords size={20} />
             <span className="text-xs font-medium">Pillage</span>
           </Button>
-          
+
           <Button
             variant="ghost"
             size="lg"
