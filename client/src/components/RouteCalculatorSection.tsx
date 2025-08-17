@@ -296,15 +296,15 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
   // Fetch archipelago prices for comparison
   const fetchArchipelagoPrices = async (island: string) => {
     if (!island || !autoFetchPrices || !selectedOcean) return;
-    
+
     // Get the archipelago info for the current island
     const info = getIslandInfo(island);
     if (!info?.archipelago) return;
-    
+
     try {
       console.log(`Fetching archipelago prices for ${info.archipelago}...`);
       const response = await fetch(`/api/archipelago-prices?ocean=${selectedOcean}&archipelago=${encodeURIComponent(info.archipelago)}`);
-      
+
       if (response.ok) {
         const data = await response.json();
         console.log('Received archipelago price data:', data);
@@ -898,15 +898,15 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 const currentShipData = SHIP_OPTIONS.find(s => s.value === ship);
                 const shipType = SHIP_TYPES.find(s => s.name.toLowerCase().replace(/ /g, '') === ship);
                 const cannonballSize = shipType?.gunSize || 'small';
-                
+
                 // Map the cannonball size to the correct price key and get actual price from API response
                 const sizeKey = cannonballSize === 'small' ? 'smallCannonballs' : 
                                cannonballSize === 'medium' ? 'mediumCannonballs' : 
                                'largeCannonballs';
-                               
+
                 // Get the price directly from the API response structure
                 const rawPrice = prices[sizeKey];
-                
+
                 let displayPrice;
                 if (rawPrice && rawPrice !== "Uninhabited") {
                   displayPrice = `${rawPrice} PoE`;
@@ -915,7 +915,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 } else {
                   displayPrice = "No data";
                 }
-                
+
                 return (
                   <div className="text-center flex-1 min-w-0 p-3 rounded-lg">
                     <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>
@@ -935,7 +935,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   </div>
                 );
               })()}
-              
+
               <div className="text-center flex-1 min-w-0 p-3 rounded-lg">
                 <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>
                   Rum Spice
@@ -1005,24 +1005,24 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                       const currentRumSpice = parseFloat(prices.rumSpice) || null;
 
                       return (
-                        <tr key={island} className={`border-b border-amber-700/10 ${isCurrentIsland ? 'bg-amber-100/30' : ''}`}>
-                          <td className="p-2 font-fell font-medium" style={{ color: '#76360C' }}>
+                        <tr key={island} className={isCurrentIsland ? '' : ''} style={isCurrentIsland ? { backgroundColor: 'rgba(118, 54, 12, 0.15)' } : {}}>
+                          <td className={`p-2 font-fell ${isCurrentIsland ? 'font-bold' : ''}`} style={{ color: '#76360C' }}>
                             {island}
                             {isCurrentIsland && <span className="ml-1 text-xs opacity-75">(current)</span>}
                           </td>
-                          <td className="text-center p-2 font-fell" style={{ color: islandPrices.rum && currentRum && islandPrices.rum < currentRum ? '#059669' : '#76360C' }}>
+                          <td className={`text-center p-2 font-fell ${isCurrentIsland ? 'font-bold' : ''}`} style={{ color: islandPrices.rum && currentRum && islandPrices.rum < currentRum ? '#059669' : '#76360C' }}>
                             {islandPrices.rum ? `${islandPrices.rum}` : '—'}
                           </td>
-                          <td className="text-center p-2 font-fell" style={{ color: islandPrices.grog && currentGrog && islandPrices.grog < currentGrog ? '#059669' : '#76360C' }}>
+                          <td className={`text-center p-2 font-fell ${isCurrentIsland ? 'font-bold' : ''}`} style={{ color: islandPrices.grog && currentGrog && islandPrices.grog < currentGrog ? '#059669' : '#76360C' }}>
                             {islandPrices.grog ? `${islandPrices.grog}` : '—'}
                           </td>
-                          <td className="text-center p-2 font-fell" style={{ color: islandPrices.swill && currentSwill && islandPrices.swill < currentSwill ? '#059669' : '#76360C' }}>
+                          <td className={`text-center p-2 font-fell ${isCurrentIsland ? 'font-bold' : ''}`} style={{ color: islandPrices.swill && currentSwill && islandPrices.swill < currentSwill ? '#059669' : '#76360C' }}>
                             {islandPrices.swill ? `${islandPrices.swill}` : '—'}
                           </td>
-                          <td className="text-center p-2 font-fell" style={{ color: islandPrices[cannonballKey] && currentCannonballs && islandPrices[cannonballKey] < currentCannonballs ? '#059669' : '#76360C' }}>
+                          <td className={`text-center p-2 font-fell ${isCurrentIsland ? 'font-bold' : ''}`} style={{ color: islandPrices[cannonballKey] && currentCannonballs && islandPrices[cannonballKey] < currentCannonballs ? '#059669' : '#76360C' }}>
                             {islandPrices[cannonballKey] ? `${islandPrices[cannonballKey]}` : '—'}
                           </td>
-                          <td className="text-center p-2 font-fell" style={{ color: islandPrices.rumSpice && currentRumSpice && islandPrices.rumSpice < currentRumSpice ? '#059669' : '#76360C' }}>
+                          <td className={`text-center p-2 font-fell ${isCurrentIsland ? 'font-bold' : ''}`} style={{ color: islandPrices.rumSpice && currentRumSpice && islandPrices.rumSpice < currentRumSpice ? '#059669' : '#76360C' }}>
                             {islandPrices.rumSpice ? `${islandPrices.rumSpice}` : '—'}
                           </td>
                         </tr>
