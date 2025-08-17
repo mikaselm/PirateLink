@@ -734,7 +734,13 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-4 rounded-lg text-center flex flex-col min-h-28" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                  <div className="text-sm opacity-80 min-h-8 flex items-center justify-center" style={{ color: '#76360C' }}>Cannonballs</div>
+                  <div className="text-sm opacity-80 min-h-8 flex items-center justify-center" style={{ color: '#76360C' }}>
+                    {(() => {
+                      const shipType = SHIP_TYPES.find(s => s.name.toLowerCase().replace(/ /g, '') === ship);
+                      const cannonballSize = shipType?.gunSize || 'small';
+                      return `${cannonballSize.charAt(0).toUpperCase() + cannonballSize.slice(1)} Cannonballs`;
+                    })()}
+                  </div>
                   <div className="text-xl font-bold flex-1 flex items-center justify-center voyage-calcs mt-4" style={{ color: '#76360C' }}>{result.ammo.cannonballs}</div>
                 </div>
 
