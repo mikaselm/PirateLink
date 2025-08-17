@@ -482,7 +482,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   </Label>
                   
                   {/* Ship Grid */}
-                  <div className="grid grid-cols-4 gap-2 mb-3">
+                  <div className="flex flex-wrap gap-2 mb-3 justify-center">
                     {[
                       { value: 'sloop', image: sloopImage, name: 'Sloop' },
                       { value: 'cutter', image: cutterImage, name: 'Cutter' },
@@ -501,10 +501,10 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                     ].map(({ value, image, name }) => (
                       <div 
                         key={value}
-                        className={`cursor-pointer p-2 rounded-lg border-2 transition-all duration-200 ${
+                        className={`cursor-pointer p-2 rounded-lg transition-all duration-200 flex items-end ${
                           ship === value 
-                            ? 'border-amber-600 bg-amber-100/20 shadow-lg' 
-                            : 'border-amber-300/50 hover:border-amber-500 hover:bg-amber-50/10'
+                            ? 'bg-amber-100/20 shadow-lg' 
+                            : 'hover:bg-amber-50/10'
                         }`}
                         onClick={() => setShip(value as Ship)}
                         data-testid={`ship-select-${value}`}
