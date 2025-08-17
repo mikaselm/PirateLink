@@ -487,7 +487,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                     <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Rum Spice Needed</div>
                     <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.supplies.rumSpiceUnits}</div>
                     <div className="text-xs opacity-60" style={{ color: '#76360C' }}>
-                      Min: {result.supplies.mercenaryRumSpiceMinimum} (for hiring)
+                      Hiring: {result.supplies.mercenaryRumSpiceMinimum} + Consumption: {result.supplies.rumSpiceUnits - result.supplies.mercenaryRumSpiceMinimum}
                     </div>
                   </div>
                 </div>
