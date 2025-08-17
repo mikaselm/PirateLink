@@ -740,11 +740,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Find islands in the specified archipelago that are colonized (inhabited)
-      const inhabitedIslands = Object.entries(archipelagoData)
-        .filter(([island, data]: [string, any]) => 
-          data.archipelago === archipelago && data.colonized === true
-        )
-        .map(([island]) => island.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()));
+      const archipelagoIslands = archipelagoData[archipelago];
+      if (!archipelagoIslands || !Array.isArray(archipelagoIslands)) {
+        return res.status(404).json({ error: `Archipelago "${archipelago}" not found` });
+      }
+
+      const inhabitedIslands = archipelagoIslands
+        .filter((islandData: any) => islandData.colonized === true)
+        .map((islandData: any) => islandData.name);
 
       if (inhabitedIslands.length === 0) {
         return res.status(404).json({ error: "No inhabited islands found in archipelago" });
