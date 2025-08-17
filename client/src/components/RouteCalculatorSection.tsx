@@ -235,8 +235,8 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
   // Helper function to get distance (LP) between two islands
   const distance = (from: string, to: string): number => {
-    const pair = pairs.find(p => p.from === from && p.to === to);
-    return pair ? pair.lp : 0;
+    const key = `${from}→${to}`;
+    return pairs.get(key) || 0;
   };
 
   // Helper function to format island names with archipelago and colonization status
