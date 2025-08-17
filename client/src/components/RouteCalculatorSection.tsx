@@ -142,6 +142,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
   });
   const [selectedIslandForPrices, setSelectedIslandForPrices] = useState<string>("");
   const [autoFetchPrices, setAutoFetchPrices] = useState<boolean>(true);
+  const [archipelagoPrices, setArchipelagoPrices] = useState<any>(null);
   const [swabbiePercent, setSwabbiePercent] = useState<number>(100);
   const [mercenaryPercent, setMercenaryPercent] = useState<number>(0);
   const [rumDisplayType, setRumDisplayType] = useState<"Fine Rum" | "Grog" | "Swill">("Fine Rum");
@@ -292,9 +293,36 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
     }
   };
 
+  // Fetch archipelago prices for comparison
+  const fetchArchipelagoPrices = async (island: string) => {
+    if (!island || !autoFetchPrices || !selectedOcean) return;
+    
+    // Get the archipelago info for the current island
+    const info = getIslandInfo(island);
+    if (!info?.archipelago) return;
+    
+    try {
+      console.log(`Fetching archipelago prices for ${info.archipelago}...`);
+      const response = await fetch(`/api/archipelago-prices?ocean=${selectedOcean}&archipelago=${encodeURIComponent(info.archipelago)}`);
+      
+      if (response.ok) {
+        const data = await response.json();
+        console.log('Received archipelago price data:', data);
+        setArchipelagoPrices(data);
+      } else {
+        console.error('Failed to fetch archipelago prices:', response.status);
+        setArchipelagoPrices(null);
+      }
+    } catch (error) {
+      console.error('Error fetching archipelago prices:', error);
+      setArchipelagoPrices(null);
+    }
+  };
+
   React.useEffect(() => {
     if (selectedIslandForPrices) {
       fetchPricesForIsland(selectedIslandForPrices);
+      fetchArchipelagoPrices(selectedIslandForPrices);
     }
   }, [selectedIslandForPrices, autoFetchPrices]);
 
@@ -934,6 +962,80 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
               </div>
             </div>
           </div>
+
+          {/* Archipelago price comparison table */}
+          {archipelagoPrices && selectedIslandForPrices && (
+            <div className="mt-4 p-4 bg-white/20 border border-amber-700/30 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+              <h4 className="text-base font-fell font-semibold mb-3" style={{ color: '#76360C' }}>
+                {archipelagoPrices.archipelago} Archipelago Price Comparison
+              </h4>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-amber-700/20">
+                      <th className="text-left p-2 font-fell font-medium" style={{ color: '#76360C' }}>Island</th>
+                      <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Rum</th>
+                      <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Grog</th>
+                      <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Swill</th>
+                      {(() => {
+                        const currentShipData = SHIP_OPTIONS.find(s => s.value === ship);
+                        const shipType = SHIP_TYPES.find(s => s.name.toLowerCase().replace(/ /g, '') === ship);
+                        const cannonballSize = shipType?.gunSize || 'small';
+                        const displaySize = cannonballSize.charAt(0).toUpperCase() + cannonballSize.slice(1) + ' Balls';
+                        return <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>{displaySize}</th>;
+                      })()}
+                      <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Rum Spice</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {Object.entries(archipelagoPrices.islands).map(([island, islandPrices]: [string, any]) => {
+                      const isCurrentIsland = island === selectedIslandForPrices;
+                      const currentShipData = SHIP_OPTIONS.find(s => s.value === ship);
+                      const shipType = SHIP_TYPES.find(s => s.name.toLowerCase().replace(/ /g, '') === ship);
+                      const cannonballSize = shipType?.gunSize || 'small';
+                      const cannonballKey = cannonballSize === 'small' ? 'smallCannonballs' : 
+                                           cannonballSize === 'medium' ? 'mediumCannonballs' : 
+                                           'largeCannonballs';
+
+                      // Current island prices for comparison
+                      const currentRum = parseFloat(prices.rum) || null;
+                      const currentGrog = parseFloat(prices.grog) || null;
+                      const currentSwill = parseFloat(prices.swill) || null;
+                      const currentCannonballs = parseFloat(prices[cannonballKey]) || null;
+                      const currentRumSpice = parseFloat(prices.rumSpice) || null;
+
+                      return (
+                        <tr key={island} className={`border-b border-amber-700/10 ${isCurrentIsland ? 'bg-amber-100/30' : ''}`}>
+                          <td className="p-2 font-fell font-medium" style={{ color: '#76360C' }}>
+                            {island}
+                            {isCurrentIsland && <span className="ml-1 text-xs opacity-75">(current)</span>}
+                          </td>
+                          <td className="text-center p-2 font-fell" style={{ color: islandPrices.rum && currentRum && islandPrices.rum < currentRum ? '#059669' : '#76360C' }}>
+                            {islandPrices.rum ? `${islandPrices.rum}` : '—'}
+                          </td>
+                          <td className="text-center p-2 font-fell" style={{ color: islandPrices.grog && currentGrog && islandPrices.grog < currentGrog ? '#059669' : '#76360C' }}>
+                            {islandPrices.grog ? `${islandPrices.grog}` : '—'}
+                          </td>
+                          <td className="text-center p-2 font-fell" style={{ color: islandPrices.swill && currentSwill && islandPrices.swill < currentSwill ? '#059669' : '#76360C' }}>
+                            {islandPrices.swill ? `${islandPrices.swill}` : '—'}
+                          </td>
+                          <td className="text-center p-2 font-fell" style={{ color: islandPrices[cannonballKey] && currentCannonballs && islandPrices[cannonballKey] < currentCannonballs ? '#059669' : '#76360C' }}>
+                            {islandPrices[cannonballKey] ? `${islandPrices[cannonballKey]}` : '—'}
+                          </td>
+                          <td className="text-center p-2 font-fell" style={{ color: islandPrices.rumSpice && currentRumSpice && islandPrices.rumSpice < currentRumSpice ? '#059669' : '#76360C' }}>
+                            {islandPrices.rumSpice ? `${islandPrices.rumSpice}` : '—'}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <div className="text-xs font-fell opacity-75 mt-2" style={{ color: '#76360C' }}>
+                <span style={{ color: '#059669' }}>Green prices</span> are better than the current island
+              </div>
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>

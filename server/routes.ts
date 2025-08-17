@@ -709,6 +709,121 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Fetch archipelago-wide commodity prices for comparison
+  app.get("/api/archipelago-prices", async (req, res) => {
+    try {
+      const { ocean, archipelago } = req.query;
+      
+      if (!ocean || !archipelago) {
+        return res.status(400).json({ error: "Ocean and archipelago are required" });
+      }
+
+      const oceanName = (ocean as string).charAt(0).toUpperCase() + (ocean as string).slice(1).toLowerCase();
+      const dbFileName = `OCEAN-${oceanName}.db`;
+      const localDbPath = path.join(process.cwd(), 'temp', dbFileName);
+
+      // Use existing database file if available
+      if (!fs.existsSync(localDbPath)) {
+        return res.status(404).json({ error: "Yarrg database not available" });
+      }
+
+      // Get archipelago islands from our JSON data
+      const archipelagoFile = path.join(process.cwd(), 'attached_assets', 'emerald_archipelagos_colonized_1755389589034.json');
+      let archipelagoData: any = {};
+      
+      try {
+        const archipelagoContent = fs.readFileSync(archipelagoFile, 'utf8');
+        archipelagoData = JSON.parse(archipelagoContent);
+      } catch (error) {
+        console.error("Error reading archipelago data:", error);
+        return res.status(500).json({ error: "Archipelago data not available" });
+      }
+
+      // Find islands in the specified archipelago that are colonized (inhabited)
+      const inhabitedIslands = Object.entries(archipelagoData)
+        .filter(([island, data]: [string, any]) => 
+          data.archipelago === archipelago && data.colonized === true
+        )
+        .map(([island]) => island.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()));
+
+      if (inhabitedIslands.length === 0) {
+        return res.status(404).json({ error: "No inhabited islands found in archipelago" });
+      }
+
+      // Query database for prices across all inhabited islands in archipelago
+      const db = new Database.Database(localDbPath, Database.OPEN_READONLY);
+      
+      const commodityNames = [
+        'Swill', 'Grog', 'Fine rum', 'Rum spice',
+        'Small cannon balls', 'Medium cannon balls', 'Large cannon balls'
+      ];
+      
+      const placeholders = commodityNames.map(() => '?').join(', ');
+      const islandPlaceholders = inhabitedIslands.map(() => '?').join(', ');
+      
+      const archipelagoPriceQuery = `
+        SELECT i.islandname, c.commodname, MIN(s.price) as price
+        FROM commods c
+        JOIN sell s ON c.commodid = s.commodid
+        JOIN islands i ON s.islandid = i.islandid
+        WHERE c.commodname IN (${placeholders}) 
+        AND i.islandname IN (${islandPlaceholders})
+        AND s.price > 0
+        GROUP BY i.islandname, c.commodname
+        ORDER BY i.islandname, c.commodname
+      `;
+
+      const allPrices: any = {};
+      
+      await new Promise((resolve, reject) => {
+        db.all(archipelagoPriceQuery, [...commodityNames, ...inhabitedIslands], (err, rows: any[]) => {
+          if (err) {
+            console.error("Database query error:", err);
+            reject(err);
+            return;
+          }
+          
+          rows.forEach((row) => {
+            if (!allPrices[row.islandname]) {
+              allPrices[row.islandname] = {};
+            }
+            allPrices[row.islandname][row.commodname] = row.price;
+          });
+          
+          resolve(rows);
+        });
+      });
+
+      db.close();
+
+      // Normalize the data structure
+      const normalizedPrices: any = {};
+      Object.entries(allPrices).forEach(([island, commodities]: [string, any]) => {
+        normalizedPrices[island] = {
+          rum: commodities['Fine rum'] || null,
+          swill: commodities['Swill'] || null,
+          grog: commodities['Grog'] || null,
+          rumSpice: commodities['Rum spice'] || null,
+          smallCannonballs: commodities['Small cannon balls'] || null,
+          mediumCannonballs: commodities['Medium cannon balls'] || null,
+          largeCannonballs: commodities['Large cannon balls'] || null
+        };
+      });
+
+      res.json({
+        ocean: oceanName,
+        archipelago,
+        islands: normalizedPrices,
+        lastUpdated: new Date().toISOString(),
+        source: "yarrg"
+      });
+      
+    } catch (error) {
+      console.error("Error fetching archipelago prices:", error);
+      res.status(500).json({ error: "Failed to fetch archipelago prices" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
