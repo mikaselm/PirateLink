@@ -19,16 +19,38 @@ type Props = {
   selectedOcean?: string; // Added selectedOcean prop
 };
 
+// Create configuration from SHIP_TYPES data automatically
+const createShipConfig = () => {
+  const minutesPerLP: Record<string, number> = {};
+  const cannonballsPerBattle: Record<string, number> = {};
+  const maxCrewByShip: Record<string, number> = {};
+  const maxSwabbiesByShip: Record<string, number> = {};
+  const maxMercenariesByShip: Record<string, number> = {};
+
+  SHIP_TYPES.forEach(ship => {
+    const key = ship.name.toLowerCase().replace(/ /g, '');
+    minutesPerLP[key] = ship.minSpeedLP * 3.5; // Base sloop timing scaled by speed
+    cannonballsPerBattle[key] = ship.shots; // Based on guns and shots
+    maxCrewByShip[key] = ship.pirates;
+    maxSwabbiesByShip[key] = Math.max(1, ship.pirates - 2); // Leave room for a few pirates
+    maxMercenariesByShip[key] = ship.maxMercs;
+  });
+
+  return { minutesPerLP, cannonballsPerBattle, maxCrewByShip, maxSwabbiesByShip, maxMercenariesByShip };
+};
+
+const shipConfig = createShipConfig();
+
 const DEFAULTS: Config = {
-  minutesPerLP: { sloop:3.5, cutter:3.3, merchant:4.2, warBrig:4.5, warFrig:5.0 },
+  minutesPerLP: shipConfig.minutesPerLP as any,
   battlesPerLP: 0.20,
   battleDurationMin: 8,
-  cannonballsPerBattle: { sloop:20, cutter:24, merchant:40, warBrig:80, warFrig:120 },
+  cannonballsPerBattle: shipConfig.cannonballsPerBattle as any,
   cannonballsPerLP: 2,
   // YPPedia exact ship capacities
-  maxCrewByShip: { sloop:7, cutter:12, merchant:20, warBrig:30, warFrig:75 },
-  maxSwabbiesByShip: { sloop:5, cutter:10, merchant:18, warBrig:22, warFrig:54 },
-  maxMercenariesByShip: { sloop:6, cutter:10, merchant:18, warBrig:23, warFrig:54 },
+  maxCrewByShip: shipConfig.maxCrewByShip as any,
+  maxSwabbiesByShip: shipConfig.maxSwabbiesByShip as any,
+  maxMercenariesByShip: shipConfig.maxMercenariesByShip as any,
   // Based on YPPedia: rum consumption varies by rank, using estimated rates per hour
   rumPerHour: {
     cabinPerson: 0.8, // Lower consumption
@@ -43,7 +65,7 @@ const DEFAULTS: Config = {
   mercenaryRumSpiceMinimum: 5 // 5 rum spice per mercenary to hire
 };
 
-// Create ship options from the shared schema
+// Create ship options from the shared schema with proper mapping
 const SHIP_OPTIONS = SHIP_TYPES.map(ship => ({
   value: ship.name.toLowerCase().replace(/ /g, ''),
   label: ship.name

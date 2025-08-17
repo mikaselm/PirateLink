@@ -1,5 +1,5 @@
 // calc.ts
-export type Ship = "sloop" | "cutter" | "merchant" | "warBrig" | "warFrig";
+export type Ship = "sloop" | "cutter" | "dhow" | "fanchuan" | "longship" | "baghlah" | "junk" | "merchantbrig" | "warbrig" | "merchantgalleon" | "wargalleon" | "xebec" | "warfrigate" | "grandfrigate";
 export type Leg = { from: string; to: string };
 
 export type Config = {
@@ -148,6 +148,10 @@ export function computeTotals(
   const totalRumUnits = playerRumConsumption + swabbieRumConsumption + mercenaryRumConsumption;
   // Total rum spice needed = consumption during voyage + minimum required at end
   const totalRumSpiceUnits = mercenaryRumSpiceConsumption + mercenaryRumSpiceMinimum;
+  
+  // Crew minimum requirement: rum count must be at least equal to crew count (YPPedia rule)
+  const totalCrew = players + swabbies + mercenaries;
+  const minimumRumForCrew = Math.max(totalRumUnits, totalCrew);
 
   return {
     totalLP,
@@ -164,7 +168,7 @@ export function computeTotals(
       mercenaryRumConsumption
     },
     supplies: { 
-      rumUnits: totalRumUnits, 
+      rumUnits: minimumRumForCrew, 
       rumSpiceUnits: totalRumSpiceUnits,
       mercenaryRumSpiceMinimum
     }
