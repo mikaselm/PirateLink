@@ -358,39 +358,45 @@ export default function PillagePlanner() {
               </CardContent>
             </Card>
           </div>
-
-          {/* Commodities Section */}
-          <div className="space-y-2">
-            <SubHeaderBanner title="Commodities" />
-            <Card className="bg-transparent">
-              <CardContent className="pt-8 p-6 pb-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-3">
-                    <div className="flex justify-between items-center p-3 bg-white/20 rounded">
-                      <span className="font-medium text-pirate-brown">Fine Rum</span>
-                      <span className="font-bold text-pirate-brown">{calculation.rumCost} bottles</span>
-                    </div>
-                    <div className="flex justify-between items-center p-3 bg-white/20 rounded">
-                      <span className="font-medium text-pirate-brown">Rum Spice</span>
-                      <span className="font-bold text-pirate-brown">{calculation.rumSpiceCost} bottles</span>
-                    </div>
-                  </div>
-                  <div className="space-y-3">
-                    <div className="flex justify-between items-center p-3 bg-white/20 rounded">
-                      <span className="font-medium text-pirate-brown">Rum Cost</span>
-                      <span className="font-bold text-pirate-brown">{(calculation.rumCost * 80).toLocaleString()} PoE</span>
-                    </div>
-                    <div className="flex justify-between items-center p-3 bg-white/20 rounded">
-                      <span className="font-medium text-pirate-brown">Spice Cost</span>
-                      <span className="font-bold text-pirate-brown">{(calculation.rumSpiceCost * 120).toLocaleString()} PoE</span>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
         </>
       )}
+
+      {/* Commodities Section */}
+      <div className="space-y-2">
+        <SubHeaderBanner title="Commodities" />
+        <Card className="bg-transparent">
+          <CardContent className="pt-8 p-6 pb-8">
+            {calculation ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center p-3 bg-white/20 rounded">
+                    <span className="font-medium text-pirate-brown">Fine Rum</span>
+                    <span className="font-bold text-pirate-brown">{calculation.rumCost} bottles</span>
+                  </div>
+                  <div className="flex justify-between items-center p-3 bg-white/20 rounded">
+                    <span className="font-medium text-pirate-brown">Rum Spice</span>
+                    <span className="font-bold text-pirate-brown">{calculation.rumSpiceCost} bottles</span>
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center p-3 bg-white/20 rounded">
+                    <span className="font-medium text-pirate-brown">Rum Cost</span>
+                    <span className="font-bold text-pirate-brown">{(calculation.rumCost * 80).toLocaleString()} PoE</span>
+                  </div>
+                  <div className="flex justify-between items-center p-3 bg-white/20 rounded">
+                    <span className="font-medium text-pirate-brown">Spice Cost</span>
+                    <span className="font-bold text-pirate-brown">{(calculation.rumSpiceCost * 120).toLocaleString()} PoE</span>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="text-center text-pirate-brown opacity-75">
+                Calculate a pillage route to see commodity requirements
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
 
       <DataCredits yarrgLastUpdated={yarrgLastUpdated} />
     </div>
