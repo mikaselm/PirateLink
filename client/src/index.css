@@ -44,6 +44,7 @@ html {
   --parchment-light: hsl(35, 25%, 55%);
   --weathered-brown: hsl(30, 40%, 30%);
   --aged-paper: hsl(40, 35%, 85%);
+  --vibrant-text: rgb(118, 54, 12);
 }
 
 .dark {
@@ -195,12 +196,10 @@ html {
 
 /* Hand-drawn main container borders - CLEAN CONTENT */
 .doodle-border {
-  border: 4px solid rgb(52, 157, 64, 0.5) !important;
-  border-width: 4px !important;
-  border-style: solid !important;
-  border-color: rgba(156, 107, 52, 0.5) !important;
+  border: 0px solid rgb(52, 157, 64, 0.5) !important;
+ 
   border-radius: 6px;
-  background: rgba(156, 107, 52, 0.02);
+
   position: relative;
   transform: rotate(-0.1deg);
   /* Deep carved effect like second image */
@@ -213,7 +212,8 @@ html {
 .doodle-border::before {
   content: '';
   position: absolute;
-  top: -4px;
+  background: rgb(156, 107, 52, .1);
+  top: -40px;
   left: -4px;
   right: -4px;
   bottom: -4px;
@@ -386,7 +386,7 @@ html {
   font-size: 1.125rem; /* text-lg */
   font-weight: bold;
   letter-spacing: 0.025em; /* tracking-wide */
-  color: #00ff00 !important;
+  color: var(--vibrant-text);
 }
 
 .pirate-subtitle-text {
@@ -394,7 +394,7 @@ html {
   font-size: 1rem; /* text-base */
   font-weight: bold;
   letter-spacing: 0.05em; /* tracking-wider */
-  color: #00fbff;
+  color: var(--vibrant-text);
 }
 
 .pirate-header-text {
@@ -402,7 +402,7 @@ html {
   font-size: 1.25rem; /* text-xl */
   font-weight: bold;
   letter-spacing: 0.05em; /* tracking-wider */
-  color: #ff00d0;
+  color: var(--vibrant-text);
 }
 
 .pirate-subheader-text {
@@ -411,26 +411,28 @@ html {
   font-weight: normal;
   letter-spacing: 0.025em; /* tracking-wide */
   text-transform: uppercase;
-  color: #fff700;
+  color: var(--vibrant-text);
 }
 
 .pirate-body-text {
   font-family: var(--font-fell);
   font-size: 0.875rem; /* text-sm */
-  color: #2b00ff;
+  color: var(--vibrant-text);
 }
 
 .pirate-small-text {
-  font-family: var(--font-fell);
-  font-size: 0.75rem; /* text-xs */
-  color: #ff0000;
+  color: var(--parchment-dark);
+  font-size: 1.1rem; /* text-xs */
+  font-weight: 900;
+  text-align: center;
+  text-transform: capitalize;
 }
 
 .pirate-label-text {
   font-family: var(--font-fell);
   font-size: 0.875rem; /* text-sm */
   font-weight: bold;
-  color: #8c00ff;
+  color: var(--vibrant-text);
 }
 
 /* Hand-drawn tab styling */
@@ -493,15 +495,21 @@ html {
 /* Conditional text styling for skills and experience */
 .label-bold {
   font-weight: bold !important;
+  font-weight:1100!important;
+  color: var(--parchment-dark)!important;
+
 }
 
 .label-ital {
   font-style: italic !important;
+  font-weight:800!important;
+  color: var(--parchment-dark);
+
 }
 
 /* Skills Gauge Component Styling */
 .skill-name-container {
-  color: #76360C;
+  color: var(--vibrant-text);
   font-size: 0.75rem; /* text-xs */
   font-weight: 500; /* font-medium */
   margin-bottom: 0.25rem; /* mb-1 */
@@ -566,7 +574,8 @@ html {
 }
 
 .experience-label {
-  color: #76360C;
+  color: var(--vibrant-text);
+
   font-size: 0.75rem; /* text-xs */
   font-weight: 500; /* font-medium */
   margin-top: 0.25rem; /* mt-1 */
@@ -582,14 +591,14 @@ html {
 }
 
 .no-experience-text {
-  color: #76360C;
+  color: var(--vibrant-text);
   font-size: 0.75rem; /* text-xs */
 }
 
 .standing-text {
-  color: #76360C;
+  color: var(--vibrant-text);
   font-size: 0.875rem; /* text-sm */
-  font-weight: bold;
+  font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -658,6 +667,7 @@ html {
   width: 100%;
   max-width: 150px;
   min-width: 120px;
+  margin-bottom: 1rem; /* mb-4 */;
 }
 
 .skills-section-container {
@@ -673,7 +683,7 @@ html {
 }
 
 .no-data-text {
-  color: #76360C;
+  color: var(--vibrant-text);
   font-size: 0.875rem; /* text-sm */
 }
 
@@ -683,7 +693,7 @@ html {
   font-size: 1.5rem; /* text-2xl */
   font-weight: bold;
   letter-spacing: 0.05em;
-  color: #76360C;
+  color: var(--vibrant-text);
   text-align: center;
 }
 
@@ -692,32 +702,32 @@ html {
   font-size: 1.25rem; /* text-xl */
   font-weight: bold;
   letter-spacing: 0.025em;
-  color: #76360C;
+  color: var(--parchment-dark);
   text-align: center;
 }
 
 .subheader {
   font-family: 'IM Fell English SC', serif;
-  font-size: 1rem; /* text-base */
+  font-size: 1.2rem; /* text-base */
   font-weight: 600;
   letter-spacing: 0.025em;
-  color: #76360C;
+  color: var(--parchment-dark);
   text-transform: uppercase;
   text-align: center;
   margin-bottom: 1rem;
 }
 
 .skill-names {
-  color: #76360C;
-  font-size: 0.75rem; /* text-xs */
-  font-weight: 500;
+  color: var(--parchment-dark);
+  font-size: 1.1rem; /* text-xs */
+  font-weight: 900;
   text-align: center;
 }
 
 .exp-logo {
-  color: #76360C;
-  font-size: 0.75rem; /* text-xs */
-  font-weight: 500;
+  color: var(--vibrant-text);
+  font-size: 1rem; /* text-xs */
+  font-weight: 600;
   margin-top: 0.25rem;
   text-align: center;
   overflow: hidden;
@@ -726,9 +736,9 @@ html {
 }
 
 .standing-label {
-  color: #76360C;
-  font-size: 0.875rem; /* text-sm */
-  font-weight: bold;
+  color: var(--vibrant-text);
+  font-size: 1.1rem; /* text-sm */
+
   text-align: center;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -874,10 +884,10 @@ html {
   align-items: center;
   justify-content: center;
   font-family: 'IM Fell English SC', serif;
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: bold;
   letter-spacing: 0.05em;
-  color: #ff00d0;
+   color: var(--vibrant-text);
   transform: translateY(7px);
 }
 
