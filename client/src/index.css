@@ -360,7 +360,7 @@ html {
 
 .rope-gauge-fill {
   width: 95% !important;
-  filter: brightness(0.7); /* Darken by 30% (70% brightness) */
+  filter: brightness(0.85); /* Darken by 15% (85% brightness) */
 }
 
 /* Remove extra spacing above skills section */
