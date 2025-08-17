@@ -14,10 +14,6 @@ export default function FullWidthHeader({ title, className }: FullWidthHeaderPro
         backgroundRepeat: 'no-repeat'
       }}
     >
-      <h2 className={`full-width-header-text ${className || ''}`}
-          data-text={title.toUpperCase()}>
-        {title.toUpperCase()}
-      </h2>
     </div>
   );
 }
