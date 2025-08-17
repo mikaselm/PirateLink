@@ -747,12 +747,10 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
       </Card>
 
       {/* Drink Value Helper */}
-      <Card className="bg-transparent doodle-border">
-        <CardContent className="pt-6">
-          <h3 className="text-lg font-semibold mb-4 flex items-center gap-2" style={{ color: '#76360C' }}>
-            <i className="fas fa-glass-cheers"></i>
-            Drink Value Helper
-          </h3>
+      <div>
+        <SubHeaderBanner title="Drink Value Helper" />
+        <Card className="bg-transparent doodle-border">
+          <CardContent className="pt-6">
 
           {/* Island Selection for Pricing */}
           <div className="mb-6">
@@ -1022,6 +1020,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
           )}
           </CardContent>
         </Card>
+      </div>
       </div>
     </div>
   );
