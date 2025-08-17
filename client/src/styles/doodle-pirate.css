@@ -190,6 +190,12 @@
   padding-top: 0 !important;
 }
 
+/* Remove padding/margins from images in doodle containers */
+.doodle-border img {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 /* Removed dotted border that was creating lines */
 
 /* Sketchy shadows */
