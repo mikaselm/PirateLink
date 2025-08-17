@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 // Removed lucide-react imports, using Font Awesome duotone icons instead
 import SettingsContent from "./settings-content";
+import { usePirate } from "@/context/pirate-context";
 
 interface MobileLayoutProps {
   children: React.ReactNode;
