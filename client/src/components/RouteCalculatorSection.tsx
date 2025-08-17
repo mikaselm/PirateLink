@@ -715,7 +715,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
                 <div className="p-4 rounded-lg text-center flex flex-col min-h-28" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
                   <div className="text-sm opacity-80 min-h-8 flex items-center justify-center" style={{ color: '#76360C' }}>Total Time</div>
-                  <div className="text-xl font-bold flex-1 flex items-center justify-center voyage-calcs mt-4" style={{ color: '#76360C' }}>{result.time.hours}h ({result.time.total}m)</div>
+                  <div className="text-xl font-bold flex-1 flex items-center justify-center voyage-calcs mt-4" style={{ color: '#76360C' }}>
+                    {result.time.hours >= 1 ? `${result.time.hours}h` : `${result.time.total}m`}
+                  </div>
                   <div className="text-xs opacity-60 mt-4" style={{ color: '#76360C' }}>
                     Base: {result.time.base}m + Battles: {result.time.battles}m
                   </div>
