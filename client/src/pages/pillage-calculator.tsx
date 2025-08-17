@@ -7,7 +7,7 @@ export default function PillageCalculatorPage() {
   console.log('Graph connections available for:', Object.keys(graph).length, 'islands');
   
   return (
-    <div className="space-y-2">
+    <div className="main-content">
       <SubHeaderBanner title="Pillage Calculator" />
       <RouteCalculatorSection 
         islands={emeraldIslands}
