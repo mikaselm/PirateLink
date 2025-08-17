@@ -184,6 +184,12 @@
   transform: rotate(0.05deg);
 }
 
+/* Remove extra spacing above skills section */
+.skills-section {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
 /* Removed dotted border that was creating lines */
 
 /* Sketchy shadows */
