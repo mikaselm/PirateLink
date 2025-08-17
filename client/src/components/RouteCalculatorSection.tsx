@@ -769,9 +769,41 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   })()}
                 </div>
                 <div className="text-xs text-blue-600 mt-1">
-                  {autoFetchPrices ? "Real-time prices from Yarrg database" : "Manual price entry mode"}
+                  {autoFetchPrices ? (
+                    priceData?.lastUpdated ? (
+                      `Yarrg data from ${new Date(priceData.lastUpdated).toLocaleString()}`
+                    ) : (
+                      "Yarrg database prices"
+                    )
+                  ) : (
+                    "Manual price entry mode"
+                  )}
                 </div>
               </div>
+              
+              {/* Data freshness warning */}
+              {autoFetchPrices && priceData?.lastUpdated && (
+                (() => {
+                  const lastUpdated = new Date(priceData.lastUpdated);
+                  const now = new Date();
+                  const hoursSinceUpdate = (now.getTime() - lastUpdated.getTime()) / (1000 * 60 * 60);
+                  
+                  if (hoursSinceUpdate > 24) {
+                    return (
+                      <div className="mt-2 p-2 bg-yellow-50 border border-yellow-200 rounded text-xs text-yellow-800">
+                        ⚠️ Price data is {Math.floor(hoursSinceUpdate)} hours old. Yarrg updates periodically, not in real-time.
+                      </div>
+                    );
+                  } else if (hoursSinceUpdate > 6) {
+                    return (
+                      <div className="mt-2 p-2 bg-blue-50 border border-blue-200 rounded text-xs text-blue-700">
+                        📊 Price data is {Math.floor(hoursSinceUpdate)} hours old.
+                      </div>
+                    );
+                  }
+                  return null;
+                })()
+              )}
             )}
           </div>
 

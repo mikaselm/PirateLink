@@ -595,13 +595,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const availableCommodities = Object.keys(prices);
       const isUninhabited = availableCommodities.length === 0;
 
+      const lastUpdated = fs.statSync(localDbPath).mtime;
+      const now = new Date();
+      const hoursSinceUpdate = (now.getTime() - lastUpdated.getTime()) / (1000 * 60 * 60);
+
       res.json({
         ocean: oceanName,
         island,
         prices: bestPrices,
         available: availableCommodities,
         isUninhabited,
-        lastUpdated: fs.statSync(localDbPath).mtime.toISOString(),
+        lastUpdated: lastUpdated.toISOString(),
+        hoursSinceUpdate: Math.floor(hoursSinceUpdate),
+        dataFreshness: hoursSinceUpdate < 6 ? 'fresh' : hoursSinceUpdate < 24 ? 'moderate' : 'stale',
         source: 'yarrg'
       });
 
