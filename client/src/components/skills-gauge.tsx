@@ -157,7 +157,7 @@ function SingleSkillGauge({ skillCategory, category }: SingleSkillGaugeProps) {
       <div className="flex flex-wrap gap-6 justify-center">
         {skillEntries.map(([skillName, skill]) => {
           return (
-            <div key={skillName} style={{ width: '100px' }}>
+            <div key={skillName} style={{ width: '150px' }}>
               <IndividualSkillGauge
                 skillName={skillName}
                 skill={skill}
