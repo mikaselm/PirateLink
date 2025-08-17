@@ -45,6 +45,34 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   // Experience level for rope gauge selection
   const experienceLevel = skill.experience?.level || 0; // Use 0 for no data
 
+  // Map experience level to rope gauge filename with proper timestamp
+  const getRopeGaugeFilename = (level: number): string => {
+    // Clamp level between 0 and 14
+    const clampedLevel = Math.max(0, Math.min(14, level));
+    
+    // The rope gauge files have different timestamps based on their level
+    // Create a mapping for the exact filenames
+    const ropeGaugeMap: { [key: number]: string } = {
+      0: 'RopeGauge_0014_0_1755452196155.png',
+      1: 'RopeGauge_0013_1_1755452196156.png',
+      2: 'RopeGauge_0012_2_1755452196156.png',
+      3: 'RopeGauge_0011_3_1755452196157.png',
+      4: 'RopeGauge_0010_4_1755452196157.png',
+      5: 'RopeGauge_0009_5_1755452196158.png',
+      6: 'RopeGauge_0008_6_1755452196158.png',
+      7: 'RopeGauge_0007_7_1755452196158.png',
+      8: 'RopeGauge_0006_8_1755452196159.png',
+      9: 'RopeGauge_0005_9_1755452196159.png',
+      10: 'RopeGauge_0004_10_1755452196160.png',
+      11: 'RopeGauge_0003_11_1755452196160.png',
+      12: 'RopeGauge_0002_12_1755452196161.png',
+      13: 'RopeGauge_0001_13_1755452196161.png',
+      14: 'RopeGauge_0000_14_1755452196161.png'
+    };
+    
+    return ropeGaugeMap[clampedLevel] || ropeGaugeMap[0];
+  };
+
   return (
     <div className="doodle-gauge p-2 text-center min-h-[140px] flex flex-col justify-center">
       {/* Skill name label with icon */}
@@ -93,7 +121,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             style={{
               width: `${size}px`,
               height: '20px',
-              backgroundImage: `url('/attached_assets/RopeGauge_00${experienceLevel.toString().padStart(2, '0')}_${14 - experienceLevel}_1755452196161.png')`,
+              backgroundImage: `url('/attached_assets/${getRopeGaugeFilename(experienceLevel)}')`,
               backgroundSize: 'contain',
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat'
