@@ -708,50 +708,37 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
           {result ? (
             <div className="grid gap-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="flex items-center gap-3 p-4 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                  <i className="fas fa-anchor text-2xl" style={{ color: '#76360C' }}></i>
-                  <div>
-                    <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Total League Points</div>
-                    <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.totalLP}</div>
+                <div className="p-4 rounded-lg text-center" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+                  <div className="text-sm opacity-80 mb-2" style={{ color: '#76360C' }}>Total League<br />Points</div>
+                  <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.totalLP}</div>
+                </div>
+
+                <div className="p-4 rounded-lg text-center" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+                  <div className="text-sm opacity-80 mb-2" style={{ color: '#76360C' }}>Total Time</div>
+                  <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.time.hours}h ({result.time.total}m)</div>
+                  <div className="text-xs opacity-60" style={{ color: '#76360C' }}>
+                    Base: {result.time.base}m + Battles: {result.time.battles}m
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 p-4 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                  <Clock className="w-8 h-8" style={{ color: '#76360C' }} />
-                  <div>
-                    <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Total Time</div>
-                    <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.time.hours}h ({result.time.total}m)</div>
-                    <div className="text-xs opacity-60" style={{ color: '#76360C' }}>
-                      Base: {result.time.base}m + Battles: {result.time.battles}m
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 p-4 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                  <Zap className="w-8 h-8" style={{ color: '#76360C' }} />
-                  <div>
-                    <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Expected Battles</div>
-                    <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.battles.rounded}</div>
-                    <div className="text-xs opacity-60" style={{ color: '#76360C' }}>
-                      Expected: {result.battles.expected}
-                    </div>
+                <div className="p-4 rounded-lg text-center" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+                  <div className="text-sm opacity-80 mb-2" style={{ color: '#76360C' }}>Expected<br />Battles</div>
+                  <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.battles.rounded}</div>
+                  <div className="text-xs opacity-60" style={{ color: '#76360C' }}>
+                    Expected: {result.battles.expected}
                   </div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="flex items-center gap-3 p-4 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                  <Package className="w-8 h-8" style={{ color: '#76360C' }} />
-                  <div>
-                    <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Cannonballs</div>
-                    <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.ammo.cannonballs}</div>
-                  </div>
+                <div className="p-4 rounded-lg text-center" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+                  <div className="text-sm opacity-80 mb-2" style={{ color: '#76360C' }}>Cannonballs</div>
+                  <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.ammo.cannonballs}</div>
                 </div>
 
-                <div className="flex items-center gap-3 p-4 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                  <i className="fas fa-wine-bottle text-2xl" style={{ color: '#76360C' }}></i>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-1">
+                <div className="p-4 rounded-lg text-center" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+                  <div className="mb-2">
+                    <div className="flex items-center justify-center gap-2 mb-1">
                       <span className="text-sm opacity-80" style={{ color: '#76360C' }}>Total</span>
                       <Select value={rumDisplayType} onValueChange={(value) => setRumDisplayType(value as "Fine Rum" | "Grog" | "Swill")}>
                         <SelectTrigger className="w-24 h-6 text-xs">
@@ -765,23 +752,20 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                       </Select>
                       <span className="text-sm opacity-80" style={{ color: '#76360C' }}>Needed</span>
                     </div>
-                    <div className="text-xl font-bold" style={{ color: '#76360C' }}>
-                      {convertRumAmount(result.supplies.rumUnits, rumDisplayType)}
-                    </div>
-                    <div className="text-xs opacity-60" style={{ color: '#76360C' }}>
-                      Players: {convertRumAmount(result.crew.playerRumConsumption, rumDisplayType)} + Swabbies: {convertRumAmount(result.crew.swabbieRumConsumption, rumDisplayType)} + Mercs: {convertRumAmount(result.crew.mercenaryRumConsumption, rumDisplayType)}
-                    </div>
+                  </div>
+                  <div className="text-xl font-bold" style={{ color: '#76360C' }}>
+                    {convertRumAmount(result.supplies.rumUnits, rumDisplayType)}
+                  </div>
+                  <div className="text-xs opacity-60" style={{ color: '#76360C' }}>
+                    Players: {convertRumAmount(result.crew.playerRumConsumption, rumDisplayType)} + Swabbies: {convertRumAmount(result.crew.swabbieRumConsumption, rumDisplayType)} + Mercs: {convertRumAmount(result.crew.mercenaryRumConsumption, rumDisplayType)}
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 p-4 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                  <i className="fas fa-pepper-hot text-2xl" style={{ color: '#76360C' }}></i>
-                  <div>
-                    <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Rum Spice Needed</div>
-                    <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.supplies.rumSpiceUnits}</div>
-                    <div className="text-xs opacity-60" style={{ color: '#76360C' }}>
-                      Hiring: {result.supplies.mercenaryRumSpiceMinimum} + Consumption: {result.supplies.rumSpiceUnits - result.supplies.mercenaryRumSpiceMinimum}
-                    </div>
+                <div className="p-4 rounded-lg text-center" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+                  <div className="text-sm opacity-80 mb-2" style={{ color: '#76360C' }}>Rum Spice<br />Needed</div>
+                  <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.supplies.rumSpiceUnits}</div>
+                  <div className="text-xs opacity-60" style={{ color: '#76360C' }}>
+                    Hiring: {result.supplies.mercenaryRumSpiceMinimum} + Consumption: {result.supplies.rumSpiceUnits - result.supplies.mercenaryRumSpiceMinimum}
                   </div>
                 </div>
               </div>
