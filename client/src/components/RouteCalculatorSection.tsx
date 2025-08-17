@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Trash2, Plus, Ship as ShipIcon, Clock, Zap, Package } from "lucide-react";
 import { useQuery } from '@tanstack/react-query';
-import { getIslandInfo } from '@shared/schema';
+
 
 type Props = {
   islands: string[];
@@ -110,6 +110,8 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
   const [ship, setShip] = useState<Ship>("sloop");
   const [legs, setLegs] = useState<Leg[]>([{ from: "", to: "" }]);
   const [prices, setPrices] = useState({ rum: "", grog: "", swill: "" });
+  const [selectedIslandForPrices, setSelectedIslandForPrices] = useState<string>("");
+  const [autoFetchPrices, setAutoFetchPrices] = useState<boolean>(true);
   const [swabbiePercent, setSwabbiePercent] = useState<number>(100);
   const [mercenaryPercent, setMercenaryPercent] = useState<number>(0);
   const [rumDisplayType, setRumDisplayType] = useState<"Fine Rum" | "Grog" | "Swill">("Fine Rum");
@@ -183,6 +185,8 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
     return connections;
   };
 
+
+
   const validLegs = legs.filter(l => l.from && l.to);
   let result;
   try {
@@ -198,6 +202,41 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
     swill: prices.swill ? parseFloat(prices.swill) : undefined
   };
   const drinkAnalysis = bestDrink(numPrices);
+
+  // Automatically set price island to the starting island when available
+  React.useEffect(() => {
+    if (legs.length > 0 && legs[0].from && !selectedIslandForPrices) {
+      setSelectedIslandForPrices(legs[0].from);
+    }
+  }, [legs, selectedIslandForPrices]);
+
+  // Fetch prices from Yarrg when island is selected (future implementation)
+  const fetchPricesForIsland = async (island: string) => {
+    if (!island || !autoFetchPrices) return;
+    
+    try {
+      // TODO: Implement Yarrg API integration when available
+      // For now, we'll provide manual input with helpful hints
+      console.log(`Would fetch prices for ${island} from Yarrg API`);
+      
+      // Placeholder for future implementation:
+      // const response = await fetch(`/api/yarrg-prices/${encodeURIComponent(island)}`);
+      // const data = await response.json();
+      // setPrices({
+      //   rum: data.rum?.toString() || "",
+      //   grog: data.grog?.toString() || "",
+      //   swill: data.swill?.toString() || ""
+      // });
+    } catch (error) {
+      console.error('Error fetching prices:', error);
+    }
+  };
+
+  React.useEffect(() => {
+    if (selectedIslandForPrices) {
+      fetchPricesForIsland(selectedIslandForPrices);
+    }
+  }, [selectedIslandForPrices, autoFetchPrices]);
 
   // Get current ship capacities
   const maxSwabbies = cfg.maxSwabbiesByShip[ship];
@@ -278,14 +317,11 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
     return result;
   };
 
-  // Helper function to format island names with archipelago and colonization status
+  // Helper function to format island names with colonization status
   const formatIslandDisplay = (islandName: string) => {
-    const islandInfo = getIslandInfo(islandName);
-    if (!islandInfo) return islandName; // Fallback if info not found
-
-    const { archipelago, colonized } = islandInfo;
-    const status = colonized ? " (Colonized)" : "";
-    return `${islandName} ${archipelago ? `[${archipelago}]` : ''}${status}`;
+    // For now, just return the island name
+    // Future enhancement: add colonization data integration from emerald colonization data
+    return islandName;
   };
 
   return (
@@ -588,6 +624,53 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
             <i className="fas fa-glass-cheers"></i>
             Drink Value Helper
           </h3>
+
+          {/* Island Selection for Pricing */}
+          <div className="mb-6">
+            <div className="flex items-center gap-4 mb-3">
+              <div className="flex-1">
+                <Label htmlFor="price-island-select" className="text-base font-medium" style={{ color: '#76360C' }}>
+                  Island for Price Lookup
+                </Label>
+                <Select 
+                  value={selectedIslandForPrices} 
+                  onValueChange={setSelectedIslandForPrices}
+                >
+                  <SelectTrigger className="mt-2">
+                    <SelectValue placeholder="Select an island" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {islands.map(island => (
+                      <SelectItem key={island} value={island}>{formatIslandDisplay(island)}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  id="auto-fetch-prices"
+                  checked={autoFetchPrices}
+                  onChange={(e) => setAutoFetchPrices(e.target.checked)}
+                  className="w-4 h-4"
+                />
+                <Label htmlFor="auto-fetch-prices" className="text-sm" style={{ color: '#76360C' }}>
+                  Auto-fetch prices
+                </Label>
+              </div>
+            </div>
+            
+            {selectedIslandForPrices && (
+              <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                <div className="text-sm text-blue-800">
+                  <strong>Selected Island:</strong> {formatIslandDisplay(selectedIslandForPrices)}
+                </div>
+                <div className="text-xs text-blue-600 mt-1">
+                  Yarrg API integration pending - manual price entry required for now
+                </div>
+              </div>
+            )}
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
             <div>
