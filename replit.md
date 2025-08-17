@@ -7,7 +7,6 @@ This is a full-stack web application designed to help users search for and view 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
-Styling preference: Use regular CSS instead of Tailwind CSS throughout the application.
 
 ## System Architecture
 
