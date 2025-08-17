@@ -742,7 +742,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                       <div className="flex items-center gap-2">
                         <span className="text-sm opacity-80" style={{ color: '#76360C' }}>Total</span>
                         <Select value={rumDisplayType} onValueChange={(value) => setRumDisplayType(value as "Fine Rum" | "Grog" | "Swill")}>
-                          <SelectTrigger className="w-24 h-6 text-xs">
+                          <SelectTrigger className="w-24 h-6 text-xs custom-dd-1">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>

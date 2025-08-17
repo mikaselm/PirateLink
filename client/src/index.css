@@ -970,3 +970,13 @@ h4 {font-size:1.4rem!important;
 nav .text-xs {color:#ffffff!important}
 
 nav svg {color:#ffffff!important}
+
+/* Custom dropdown styling for rum quality selector */
+.custom-dd-1 {
+  background: rgba(118, 54, 12, 0.1) !important;
+  border: 2px solid #76360C !important;
+  border-radius: 6px !important;
+  color: #76360C !important;
+  font-family: 'IM Fell English', serif !important;
+  font-weight: bold !important;
+}
