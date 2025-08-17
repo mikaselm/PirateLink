@@ -783,22 +783,22 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
           {/* Show current prices fetched from Yarrg in single horizontal container */}
           <div className="p-4 bg-white/20 border border-amber-700/30 rounded-lg mb-4" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
             <h4 className="text-base font-fell font-semibold mb-3" style={{ color: '#76360C' }}>Rum Prices</h4>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="text-center">
+            <div className="flex flex-wrap gap-6 justify-around">
+              <div className="text-center flex-1 min-w-0">
                 <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>Fine Rum</div>
                 <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
                   {prices.rum ? `${prices.rum} PoE` : "No data"}
                 </div>
                 <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>per unit</div>
               </div>
-              <div className="text-center">
+              <div className="text-center flex-1 min-w-0">
                 <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>Grog</div>
                 <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
                   {prices.grog ? `${prices.grog} PoE` : "No data"}
                 </div>
                 <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>per unit</div>
               </div>
-              <div className="text-center">
+              <div className="text-center flex-1 min-w-0">
                 <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>Swill</div>
                 <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
                   {prices.swill ? `${prices.swill} PoE` : "No data"}
