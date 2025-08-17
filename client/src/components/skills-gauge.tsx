@@ -128,11 +128,10 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             <div
               className="absolute inset-0"
               style={{
-                backgroundImage: `url('/attached_assets/${getRopeGaugeFilename(0)}')`,
+                backgroundImage: `url('/attached_assets/RopeGauge_0014_0_1755452196155.png')`,
                 backgroundSize: 'contain',
                 backgroundPosition: 'center',
-                backgroundRepeat: 'no-repeat',
-                backgroundColor: 'transparent'
+                backgroundRepeat: 'no-repeat'
               }}
             />
             
@@ -144,8 +143,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
                   backgroundImage: `url('/attached_assets/${getRopeGaugeFilename(experienceLevel)}')`,
                   backgroundSize: 'contain',
                   backgroundPosition: 'center',
-                  backgroundRepeat: 'no-repeat',
-                  backgroundColor: 'transparent'
+                  backgroundRepeat: 'no-repeat'
                 }}
               />
             )}

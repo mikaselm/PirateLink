@@ -350,13 +350,6 @@ html {
 /* Rope gauge specific styling - remove white backgrounds */
 .doodle-gauge [style*="RopeGauge"] {
   background: transparent !important;
-  mix-blend-mode: multiply;
-}
-
-/* Ensure rope gauge containers are transparent */
-.doodle-gauge div[style*="RopeGauge"] {
-  background: transparent !important;
-  background-color: transparent !important;
 }
 
 /* Remove extra spacing above skills section */
