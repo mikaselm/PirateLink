@@ -131,7 +131,8 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
                 backgroundImage: `url('/attached_assets/RopeGauge_0014_0_1755452196155.png')`,
                 backgroundSize: 'contain',
                 backgroundPosition: 'center',
-                backgroundRepeat: 'no-repeat'
+                backgroundRepeat: 'no-repeat',
+                border: '1px solid red' // Debug border to see if container is visible
               }}
             />
             
