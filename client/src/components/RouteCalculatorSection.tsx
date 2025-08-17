@@ -708,21 +708,21 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
           {result ? (
             <div className="grid gap-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-4 rounded-lg text-center flex flex-col h-24" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                  <div className="text-sm opacity-80 h-8 flex items-center justify-center" style={{ color: '#76360C' }}>Total League Points</div>
+                <div className="p-4 rounded-lg text-center flex flex-col min-h-24" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+                  <div className="text-sm opacity-80 min-h-8 flex items-center justify-center" style={{ color: '#76360C' }}>Total League Points</div>
                   <div className="text-xl font-bold flex-1 flex items-center justify-center" style={{ color: '#76360C' }}>{result.totalLP}</div>
                 </div>
 
-                <div className="p-4 rounded-lg text-center flex flex-col h-24" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                  <div className="text-sm opacity-80 h-8 flex items-center justify-center" style={{ color: '#76360C' }}>Total Time</div>
+                <div className="p-4 rounded-lg text-center flex flex-col min-h-24" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+                  <div className="text-sm opacity-80 min-h-8 flex items-center justify-center" style={{ color: '#76360C' }}>Total Time</div>
                   <div className="text-xl font-bold flex-1 flex items-center justify-center" style={{ color: '#76360C' }}>{result.time.hours}h ({result.time.total}m)</div>
                   <div className="text-xs opacity-60 mt-auto" style={{ color: '#76360C' }}>
                     Base: {result.time.base}m + Battles: {result.time.battles}m
                   </div>
                 </div>
 
-                <div className="p-4 rounded-lg text-center flex flex-col h-24" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                  <div className="text-sm opacity-80 h-8 flex items-center justify-center" style={{ color: '#76360C' }}>Expected Battles</div>
+                <div className="p-4 rounded-lg text-center flex flex-col min-h-24" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+                  <div className="text-sm opacity-80 min-h-8 flex items-center justify-center" style={{ color: '#76360C' }}>Expected Battles</div>
                   <div className="text-xl font-bold flex-1 flex items-center justify-center" style={{ color: '#76360C' }}>{result.battles.rounded}</div>
                   <div className="text-xs opacity-60 mt-auto" style={{ color: '#76360C' }}>
                     Expected: {result.battles.expected}
@@ -731,25 +731,27 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-4 rounded-lg text-center flex flex-col h-24" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                  <div className="text-sm opacity-80 h-8 flex items-center justify-center" style={{ color: '#76360C' }}>Cannonballs</div>
+                <div className="p-4 rounded-lg text-center flex flex-col min-h-24" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+                  <div className="text-sm opacity-80 min-h-8 flex items-center justify-center" style={{ color: '#76360C' }}>Cannonballs</div>
                   <div className="text-xl font-bold flex-1 flex items-center justify-center" style={{ color: '#76360C' }}>{result.ammo.cannonballs}</div>
                 </div>
 
-                <div className="p-4 rounded-lg text-center flex flex-col h-24" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                  <div className="h-8 flex items-center justify-center">
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm opacity-80" style={{ color: '#76360C' }}>Total</span>
-                      <Select value={rumDisplayType} onValueChange={(value) => setRumDisplayType(value as "Fine Rum" | "Grog" | "Swill")}>
-                        <SelectTrigger className="w-24 h-6 text-xs">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="Fine Rum">Fine Rum</SelectItem>
-                          <SelectItem value="Grog">Grog</SelectItem>
-                          <SelectItem value="Swill">Swill</SelectItem>
-                        </SelectContent>
-                      </Select>
+                <div className="p-4 rounded-lg text-center flex flex-col min-h-24" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+                  <div className="min-h-8 flex items-center justify-center">
+                    <div className="flex flex-col items-center gap-1">
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm opacity-80" style={{ color: '#76360C' }}>Total</span>
+                        <Select value={rumDisplayType} onValueChange={(value) => setRumDisplayType(value as "Fine Rum" | "Grog" | "Swill")}>
+                          <SelectTrigger className="w-24 h-6 text-xs">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="Fine Rum">Fine Rum</SelectItem>
+                            <SelectItem value="Grog">Grog</SelectItem>
+                            <SelectItem value="Swill">Swill</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
                       <span className="text-sm opacity-80" style={{ color: '#76360C' }}>Needed</span>
                     </div>
                   </div>
@@ -761,8 +763,8 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   </div>
                 </div>
 
-                <div className="p-4 rounded-lg text-center flex flex-col h-24" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                  <div className="text-sm opacity-80 h-8 flex items-center justify-center" style={{ color: '#76360C' }}>Rum Spice Needed</div>
+                <div className="p-4 rounded-lg text-center flex flex-col min-h-24" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+                  <div className="text-sm opacity-80 min-h-8 flex items-center justify-center" style={{ color: '#76360C' }}>Rum Spice Needed</div>
                   <div className="text-xl font-bold flex-1 flex items-center justify-center" style={{ color: '#76360C' }}>{result.supplies.rumSpiceUnits}</div>
                   <div className="text-xs opacity-60 mt-auto" style={{ color: '#76360C' }}>
                     Hiring: {result.supplies.mercenaryRumSpiceMinimum} + Consumption: {result.supplies.rumSpiceUnits - result.supplies.mercenaryRumSpiceMinimum}
