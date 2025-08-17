@@ -747,8 +747,8 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
       </Card>
 
       {/* Drink Value Helper */}
-      <div>
-        <SubHeaderBanner title="Drink Value Helper" />
+      <div className="mt-6">
+        <SubHeaderBanner title="Commodities" />
         <Card className="bg-transparent doodle-border">
           <CardContent className="pt-6">
 
