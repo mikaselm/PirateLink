@@ -4,7 +4,7 @@ interface ReputationGaugeProps {
 }
 
 export default function ReputationGauge({ skillName, skill }: ReputationGaugeProps) {
-  const size = 80; // Smaller size to fit in 100px container
+  const size = 80; // Smaller size to fit in responsive container
   
   // Only show gauge if skill data exists
   if (!skill?.level) {
