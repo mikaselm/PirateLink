@@ -750,15 +750,15 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
             </div>
 
             {selectedIslandForPrices && (
-              <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                <div className="text-sm text-blue-800">
+              <div className="p-3 bg-white/20 border border-amber-700/30 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+                <div className="text-sm font-fell" style={{ color: '#76360C' }}>
                   <strong>Selected Island:</strong> {formatIslandDisplay(selectedIslandForPrices)}
                   {(() => {
                     const info = getIslandInfo(selectedIslandForPrices);
                     if (info) {
                       return (
                         <span className="ml-2">
-                          <span className="text-gray-600">({info.archipelago})</span>
+                          <span className="opacity-75">({info.archipelago})</span>
                           <span className="ml-1">
                             {info.colonized ? "🏘️" : "🌴"}
                           </span>
@@ -768,11 +768,11 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                     return null;
                   })()}
                 </div>
-                <div className="text-xs text-blue-600 mt-1">
+                <div className="text-xs opacity-75 mt-1 font-fell" style={{ color: '#76360C' }}>
                   {autoFetchPrices ? "Yarrg database prices" : "Manual price entry mode"}
                 </div>
                 {autoFetchPrices && (
-                  <div className="mt-2 p-2 bg-blue-50 border border-blue-200 rounded text-xs text-blue-700">
+                  <div className="mt-2 p-2 bg-white/10 border border-amber-700/20 rounded text-xs font-fell" style={{ color: '#76360C' }}>
                     📊 Yarrg updates periodically, not in real-time.
                   </div>
                 )}
@@ -780,28 +780,31 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
             )}
           </div>
 
-          {/* Show current prices fetched from Yarrg */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-            <div className="p-3 border border-gray-200 rounded-lg">
-              <div className="text-sm font-medium" style={{ color: '#76360C' }}>Fine Rum</div>
-              <div className="text-lg font-bold" style={{ color: '#76360C' }}>
-                {prices.rum ? `${prices.rum} PoE` : "No data"}
+          {/* Show current prices fetched from Yarrg in single horizontal container */}
+          <div className="p-4 bg-white/20 border border-amber-700/30 rounded-lg mb-4" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+            <h4 className="text-base font-fell font-semibold mb-3" style={{ color: '#76360C' }}>Rum Prices</h4>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="text-center">
+                <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>Fine Rum</div>
+                <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
+                  {prices.rum ? `${prices.rum} PoE` : "No data"}
+                </div>
+                <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>per unit</div>
               </div>
-              <div className="text-xs text-gray-500">per unit</div>
-            </div>
-            <div className="p-3 border border-gray-200 rounded-lg">
-              <div className="text-sm font-medium" style={{ color: '#76360C' }}>Grog</div>
-              <div className="text-lg font-bold" style={{ color: '#76360C' }}>
-                {prices.grog ? `${prices.grog} PoE` : "No data"}
+              <div className="text-center">
+                <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>Grog</div>
+                <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
+                  {prices.grog ? `${prices.grog} PoE` : "No data"}
+                </div>
+                <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>per unit</div>
               </div>
-              <div className="text-xs text-gray-500">per unit</div>
-            </div>
-            <div className="p-3 border border-gray-200 rounded-lg">
-              <div className="text-sm font-medium" style={{ color: '#76360C' }}>Swill</div>
-              <div className="text-lg font-bold" style={{ color: '#76360C' }}>
-                {prices.swill ? `${prices.swill} PoE` : "No data"}
+              <div className="text-center">
+                <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>Swill</div>
+                <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
+                  {prices.swill ? `${prices.swill} PoE` : "No data"}
+                </div>
+                <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>per unit</div>
               </div>
-              <div className="text-xs text-gray-500">per unit</div>
             </div>
           </div>
 
