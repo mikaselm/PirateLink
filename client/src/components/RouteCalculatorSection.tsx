@@ -223,7 +223,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
     grog: prices.grog ? parseFloat(prices.grog) : undefined,
     swill: prices.swill ? parseFloat(prices.swill) : undefined
   };
-  const drinkAnalysis = bestDrink(numPrices);
+  const drinkAnalysis = bestDrink(numPrices, false);
 
   // Automatically set price island to the starting island when available
   React.useEffect(() => {
@@ -771,16 +771,14 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 <div className="text-xs text-blue-600 mt-1">
                   {autoFetchPrices ? "Yarrg database prices" : "Manual price entry mode"}
                 </div>
+                {autoFetchPrices && (
+                  <div className="mt-2 p-2 bg-blue-50 border border-blue-200 rounded text-xs text-blue-700">
+                    📊 Yarrg updates periodically, not in real-time.
+                  </div>
+                )}
               </div>
-              
-              {autoFetchPrices && (
-                <div className="mt-2 p-2 bg-blue-50 border border-blue-200 rounded text-xs text-blue-700">
-                  📊 Yarrg updates periodically, not in real-time.
-                </div>
-              )}
-            </div>
-          )}
-        </div>
+            )}
+          </div>
 
           {/* Show current prices fetched from Yarrg */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
