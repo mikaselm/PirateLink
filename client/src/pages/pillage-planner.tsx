@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -123,7 +122,7 @@ export default function PillagePlanner() {
       {/* Voyage Configuration Section - Combined all voyage setup into one doodle-border */}
       <div className="space-y-2">
         <SubHeaderBanner title="Voyage Configuration" />
-        <Card className="bg-transparent doodle-border">
+        <Card className="bg-transparent">
           <CardContent className="pt-8 p-6 pb-8">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(calculatePillage)} className="space-y-8">
@@ -337,7 +336,7 @@ export default function PillagePlanner() {
           {/* Voyage Calculations Section */}
           <div className="space-y-2">
             <SubHeaderBanner title="Voyage Calculations" />
-            <Card className="bg-transparent doodle-border">
+            <Card className="bg-transparent">
               <CardContent className="pt-8 p-6 pb-8">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
                   <div>
@@ -364,7 +363,7 @@ export default function PillagePlanner() {
           {/* Commodities Section */}
           <div className="space-y-2">
             <SubHeaderBanner title="Commodities" />
-            <Card className="bg-transparent doodle-border">
+            <Card className="bg-transparent">
               <CardContent className="pt-8 p-6 pb-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-3">
