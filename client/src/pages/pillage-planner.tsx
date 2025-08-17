@@ -362,7 +362,7 @@ export default function PillagePlanner() {
       )}
 
       {/* Commodities Section */}
-      <div className="space-y-2">
+      <div className="space-y-2 mt-6">
         <SubHeaderBanner title="Commodities" />
         <Card className="bg-transparent">
           <CardContent className="pt-8 p-6 pb-8">
