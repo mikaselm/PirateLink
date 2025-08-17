@@ -14,8 +14,7 @@ export default function SubHeaderBanner({ title, className }: SubHeaderBannerPro
         backgroundRepeat: 'no-repeat'
       }}
     >
-      <h2 className={`pirate-header-text absolute inset-0 flex items-center justify-center doodle-text ${className || ''}`}
-          style={{ transform: 'translateY(7px)' }}
+      <h2 className={`subheader-banner-text ${className || ''}`}
           data-text={title.toUpperCase()}>
         {title.toUpperCase()}
       </h2>

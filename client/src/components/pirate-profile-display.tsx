@@ -102,7 +102,7 @@ export default function PirateProfileDisplay({ profileData, onClose }: PiratePro
               <ReputationGauges reputations={profileData.reputations} />
             )}
           </div>
-          
+
           {/* Skills Gauges */}
           <div>
             {profileData.skills && (

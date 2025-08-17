@@ -677,28 +677,221 @@ html {
   font-size: 0.875rem; /* text-sm */
 }
 
+/* Page Level Text Styling */
 .page-title {
-  /* Styles for pirate name titles */
+  font-family: 'IM Fell English SC', serif;
+  font-size: 1.5rem; /* text-2xl */
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  color: #76360C;
+  text-align: center;
 }
 
 .section-title {
-  /* Styles for "Reputation" and "Skills" box headers */
+  font-family: 'IM Fell English SC', serif;
+  font-size: 1.25rem; /* text-xl */
+  font-weight: bold;
+  letter-spacing: 0.025em;
+  color: #76360C;
+  text-align: center;
 }
 
 .subheader {
-  /* Styles for category headers like "Piracy Skills" */
+  font-family: 'IM Fell English SC', serif;
+  font-size: 1rem; /* text-base */
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  color: #76360C;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 1rem;
 }
 
 .skill-names {
-  /* Styles for skill names above gauges */
+  color: #76360C;
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 500;
+  text-align: center;
 }
 
 .exp-logo {
-  /* Styles for experience rating text */
+  color: #76360C;
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 500;
+  margin-top: 0.25rem;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .standing-label {
-  /* Styles for standing text (proficient, ultimate, etc) */
+  color: #76360C;
+  font-size: 0.875rem; /* text-sm */
+  font-weight: bold;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* General Text Size Classes */
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.text-base {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+
+/* Font Weight Classes */
+.font-normal {
+  font-weight: 400;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+/* Text Alignment Classes */
+.text-left {
+  text-align: left;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* Text Colors */
+.text-pirate-brown {
+  color: #76360C;
+}
+
+.text-muted {
+  color: #6b7280;
+}
+
+.text-muted-foreground {
+  color: #9ca3af;
+}
+
+.text-foreground {
+  color: hsl(218, 15%, 21%);
+}
+
+/* Text Overflow Classes */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Letter Spacing */
+.tracking-tight {
+  letter-spacing: -0.025em;
+}
+
+.tracking-normal {
+  letter-spacing: 0em;
+}
+
+.tracking-wide {
+  letter-spacing: 0.025em;
+}
+
+.tracking-wider {
+  letter-spacing: 0.05em;
+}
+
+/* Text Transform */
+.uppercase {
+  text-transform: uppercase;
+}
+
+.lowercase {
+  text-transform: lowercase;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+/* Profile Display Styles */
+.profile-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.ocean-info {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+/* Subheader Banner Styles */
+.subheader-banner-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IM Fell English SC', serif;
+  font-size: 1.25rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  color: #ff00d0;
+  transform: translateY(7px);
+}
+
+/* Screen Reader */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }
 
 
