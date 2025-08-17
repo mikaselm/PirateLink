@@ -782,7 +782,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
           {/* Show current prices fetched from Yarrg in single horizontal container */}
           <div className="p-4 bg-white/20 border border-amber-700/30 rounded-lg mb-4" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-            <h4 className="text-base font-fell font-semibold mb-3" style={{ color: '#76360C' }}>Rum Prices</h4>
+            <h4 className="text-base font-fell font-semibold mb-3" style={{ color: '#76360C' }}>
+              Rum Prices at {formatIslandDisplay(selectedIslandForPrices)}
+            </h4>
             <div className="flex flex-wrap gap-6 justify-around">
               <div className={`text-center flex-1 min-w-0 p-3 rounded-lg ${drinkAnalysis.winner === 'rum' ? 'bg-white/30' : ''}`}>
                 <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>
