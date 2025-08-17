@@ -15,7 +15,7 @@ interface IndividualSkillGaugeProps {
 }
 
 function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
-  const size = 100; // Match reputation gauge size
+  const size = 80; // Smaller size to fit in 100px container
   
   // Find the skill icon from SKILL_CATEGORIES
   const getSkillIcon = (skillName: string): string => {
@@ -47,11 +47,11 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   const experienceProgress = (experienceLevel - 1) / 13; // 0 to 1 for 14 levels
 
   return (
-    <div className="doodle-gauge p-6 text-center min-h-[160px] flex flex-col justify-center">
+    <div className="doodle-gauge p-2 text-center min-h-[140px] flex flex-col justify-center">
       {/* Skill name label with icon */}
-      <div className="text-base font-medium mb-2 truncate flex items-center justify-center" style={{ color: '#76360C' }}>
-        <i className={`${skillIcon} mr-2`}></i>
-        {skillName}
+      <div className="text-xs font-medium mb-1 truncate flex items-center justify-center" style={{ color: '#76360C' }}>
+        <i className={`${skillIcon} mr-1 text-xs`}></i>
+        <span className="truncate">{skillName}</span>
       </div>
       
       <div className="relative flex justify-center mb-2">
@@ -115,7 +115,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             />
           </div>
           <div 
-            className="text-sm font-medium mt-1"
+            className="text-xs font-medium mt-1 truncate"
             style={{ color: '#76360C' }}
           >
             {skill.experience.name}
@@ -123,13 +123,13 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
         </div>
       ) : (
         <div className="mt-1 mb-2 text-center">
-          <div className="text-sm" style={{ color: '#76360C' }}>
+          <div className="text-xs" style={{ color: '#76360C' }}>
             No experience data
           </div>
         </div>
       )}
       
-      <div className="text-base font-bold" style={{ color: '#76360C' }}>
+      <div className="text-sm font-bold truncate" style={{ color: '#76360C' }}>
         {skill.standing.name}
       </div>
     </div>
@@ -154,14 +154,15 @@ function SingleSkillGauge({ skillCategory, category }: SingleSkillGaugeProps) {
         {category.label.toUpperCase()}
       </h4>
       
-      <div className="grid grid-cols-2 gap-6">
+      <div className="flex flex-wrap gap-6 justify-center">
         {skillEntries.map(([skillName, skill]) => {
           return (
-            <IndividualSkillGauge
-              key={skillName}
-              skillName={skillName}
-              skill={skill}
-            />
+            <div key={skillName} style={{ width: '100px' }}>
+              <IndividualSkillGauge
+                skillName={skillName}
+                skill={skill}
+              />
+            </div>
           );
         })}
       </div>
