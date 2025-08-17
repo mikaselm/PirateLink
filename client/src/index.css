@@ -499,4 +499,177 @@ html {
   font-style: italic !important;
 }
 
+/* Skills Gauge Component Styling */
+.skill-name-container {
+  color: #76360C;
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 500; /* font-medium */
+  margin-bottom: 0.25rem; /* mb-1 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skill-name-icon {
+  margin-right: 0.25rem; /* mr-1 */
+  font-size: 0.75rem; /* text-xs */
+}
+
+.skill-name-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gauge-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.5rem; /* mb-2 */
+}
+
+.sword-indicator {
+  position: absolute;
+  left: calc(50% - 1px);
+  bottom: 1px;
+  width: 25px;
+  height: 46px;
+  background-image: url('/attached_assets/sword indicator_1754094297086.png');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform-origin: 12.5px 36.9px;
+  z-index: 10;
+}
+
+.experience-container {
+  margin-top: 0.25rem; /* mt-1 */
+  margin-bottom: 0.5rem; /* mb-2 */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.experience-gauge-wrapper {
+  position: relative;
+}
+
+.rope-gauge-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.experience-label {
+  color: #76360C;
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 500; /* font-medium */
+  margin-top: 0.25rem; /* mt-1 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.no-experience-container {
+  margin-top: 0.25rem; /* mt-1 */
+  margin-bottom: 0.5rem; /* mb-2 */
+  text-align: center;
+}
+
+.no-experience-text {
+  color: #76360C;
+  font-size: 0.75rem; /* text-xs */
+}
+
+.standing-text {
+  color: #76360C;
+  font-size: 0.875rem; /* text-sm */
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.individual-skill-container {
+  background-color: transparent;
+  border-radius: 0.375rem; /* rounded-md */
+  padding: 0.5rem; /* p-2 */
+  text-align: center;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.single-skill-container {
+  background-color: transparent;
+  border-radius: 0.5rem; /* rounded-lg */
+  padding: 0.75rem; /* p-3 */
+  margin-bottom: 0.75rem; /* mb-3 */
+}
+
+.category-header {
+  margin-bottom: 1rem; /* mb-4 */
+  text-align: center;
+}
+
+.category-icon {
+  margin-right: 0.5rem; /* mr-2 */
+  font-size: 1.125rem; /* text-lg */
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* grid-cols-2 */
+  gap: 1rem; /* gap-4 */
+  justify-items: center;
+}
+
+@media (min-width: 640px) {
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr); /* sm:grid-cols-3 */
+  }
+}
+
+@media (min-width: 768px) {
+  .skills-grid {
+    grid-template-columns: repeat(4, 1fr); /* md:grid-cols-4 */
+  }
+}
+
+@media (min-width: 1024px) {
+  .skills-grid {
+    grid-template-columns: repeat(5, 1fr); /* lg:grid-cols-5 */
+  }
+}
+
+@media (min-width: 1280px) {
+  .skills-grid {
+    grid-template-columns: repeat(6, 1fr); /* xl:grid-cols-6 */
+  }
+}
+
+.skill-item-wrapper {
+  width: 100%;
+  max-width: 150px;
+  min-width: 120px;
+}
+
+.skills-section-container {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 0;
+}
+
+.main-skills-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* space-y-4 */
+}
+
 

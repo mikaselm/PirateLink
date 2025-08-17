@@ -80,14 +80,14 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   };
 
   return (
-    <div className="doodle-gauge p-2 text-center min-h-[140px] flex flex-col justify-center">
+    <div className="doodle-gauge individual-skill-container">
       {/* Skill name label with icon */}
-      <div className="skill-names text-xs font-medium mb-1 truncate flex items-center justify-center" style={{ color: '#76360C' }}>
-        <i className={`${skillIcon} mr-1 text-xs`}></i>
-        <span className="truncate">{skillName}</span>
+      <div className="skill-names skill-name-container">
+        <i className={`${skillIcon} skill-name-icon`}></i>
+        <span className="skill-name-text">{skillName}</span>
       </div>
 
-      <div className="relative flex justify-center mb-2">
+      <div className="gauge-container">
         <div
           className="relative"
           style={{
@@ -101,19 +101,9 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
         >
           {/* Sword indicator */}
           <div
-            className="absolute"
+            className="sword-indicator"
             style={{
-              left: 'calc(50% - 1px)', // Move right by 1px (was -2px, now -1px)
-              bottom: '1px', // Move down by 2px (was 3px, now 1px)
-              width: '25px',
-              height: '46px',
-              backgroundImage: `url('/attached_assets/sword indicator_1754094297086.png')`,
-              backgroundSize: 'contain',
-              backgroundPosition: 'center',
-              backgroundRepeat: 'no-repeat',
-              transformOrigin: '12.5px 36.9px', // Scaled pivot: 30px->12.5px, 111px->36.9px (25px/30px = 0.833 scale factor)
               transform: `translateX(-50%) rotate(${angle - 90}deg)`, // -90 to align with semicircle orientation
-              zIndex: 10
             }}
           />
         </div>
@@ -121,9 +111,9 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
 
       {/* Experience rope gauge - layered system */}
       {skill.experience ? (
-        <div className="mt-1 mb-2" style={{ width: `${ropeWidth}px`, margin: '0 auto' }}>
+        <div className="experience-container" style={{ width: `${ropeWidth}px` }}>
           <div 
-            className="relative"
+            className="experience-gauge-wrapper"
             style={{
               width: `${ropeWidth}px`,
               height: '30px'
@@ -133,17 +123,9 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             <img
               src={`/attached_assets/${getRopeGaugeFilename(0)}`}
               alt="Base rope gauge"
-              className="absolute inset-0 w-full h-full object-contain rope-gauge-base"
+              className="rope-gauge-base rope-gauge-image"
               onError={handleImageError}
               onLoad={() => console.log('Base rope gauge loaded successfully')}
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%',
-                height: '100%',
-                objectFit: 'contain'
-              }}
             />
             
             {/* Filled rope gauge overlay - only shown if experience level > 0 */}
@@ -151,44 +133,37 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
               <img
                 src={`/attached_assets/${getRopeGaugeFilename(experienceLevel)}`}
                 alt={`Rope gauge level ${experienceLevel}`}
-                className="absolute inset-0 w-full h-full object-contain rope-gauge-fill"
+                className="rope-gauge-fill rope-gauge-image"
                 onError={handleImageError}
                 onLoad={() => console.log(`Rope gauge level ${experienceLevel} loaded successfully`)}
                 style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
                   width: '95%',
-                  height: '100%',
-                  objectFit: 'contain'
                 }}
               />
             )}
           </div>
           <div
-            className={`exp-logo text-xs font-medium mt-1 truncate ${
+            className={`exp-logo experience-label ${
               skill.experience.level >= 5 ? 'label-bold' : ''
             } ${
               skill.experience.level >= 11 ? 'label-ital' : ''
             }`}
-            style={{ color: '#76360C' }}
           >
             {skill.experience.name}
           </div>
         </div>
       ) : (
-        <div className="mt-1 mb-2 text-center">
-          <div className="text-xs" style={{ color: '#76360C' }}>
+        <div className="no-experience-container">
+          <div className="no-experience-text">
             No experience data
           </div>
         </div>
       )}
 
       <div 
-        className={`standing-label text-sm font-bold truncate ${
+        className={`standing-label standing-text ${
           skill.standing.level >= 2 ? 'label-bold' : ''
-        }`} 
-        style={{ color: '#76360C' }}
+        }`}
       >
         {skill.standing.name}
       </div>
@@ -208,16 +183,16 @@ function SingleSkillGauge({ skillCategory, category }: SingleSkillGaugeProps) {
   const categoryInfo = SKILL_CATEGORIES.find(cat => cat.key === category.key);
 
   return (
-    <div className="bg-transparent rounded-lg p-3 mb-3">
-      <h4 className="pirate-subheader-text subheader mb-4 text-center" style={{ color: '#76360C' }}>
-        <i className={`${categoryInfo?.icon || 'fas fa-cog'} mr-2 text-lg`}></i>
+    <div className="single-skill-container">
+      <h4 className="pirate-subheader-text subheader category-header" style={{ color: '#76360C' }}>
+        <i className={`${categoryInfo?.icon || 'fas fa-cog'} category-icon`}></i>
         {category.label.toUpperCase()}
       </h4>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 justify-items-center">
+      <div className="skills-grid">
         {skillEntries.map(([skillName, skill]) => {
           return (
-            <div key={skillName} className="w-full max-w-[150px] min-w-[120px]">
+            <div key={skillName} className="skill-item-wrapper">
               <IndividualSkillGauge
                 skillName={skillName}
                 skill={skill}
@@ -241,7 +216,7 @@ export default function SkillsGauge({ skills }: SkillsGaugeProps) {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="main-skills-container">
       {availableSkills.map(category => {
         const key = category.key as keyof PirateSkills;
         const skillCategory = skills[key];
