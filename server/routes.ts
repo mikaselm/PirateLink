@@ -605,9 +605,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Add cannonball prices if requested
       if (includeCannonballs === 'true') {
-        bestPrices.smallCannonballs = getBestPrice(prices['Small cannonball']);
-        bestPrices.mediumCannonballs = getBestPrice(prices['Medium cannonball']);
-        bestPrices.largeCannonballs = getBestPrice(prices['Large cannonball']);
+        bestPrices.smallCannonballs = getBestPrice(prices['Small cannonball']) || getBestPrice(prices['Small cannonballs']);
+        bestPrices.mediumCannonballs = getBestPrice(prices['Medium cannonball']) || getBestPrice(prices['Medium cannonballs']);
+        bestPrices.largeCannonballs = getBestPrice(prices['Large cannonball']) || getBestPrice(prices['Large cannonballs']);
       }
 
       // Add rum spice price if requested

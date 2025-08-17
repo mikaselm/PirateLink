@@ -878,7 +878,15 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 const currentShipData = SHIP_OPTIONS.find(s => s.value === ship);
                 const shipType = SHIP_TYPES.find(s => s.name.toLowerCase().replace(/ /g, '') === ship);
                 const cannonballSize = shipType?.gunSize || 'small';
-                const cannonballPrice = prices.cannonballs?.[cannonballSize] || "No data";
+                
+                // Map the cannonball size to the correct price key
+                const sizeKey = cannonballSize === 'small' ? 'smallCannonballs' : 
+                               cannonballSize === 'medium' ? 'mediumCannonballs' : 
+                               'largeCannonballs';
+                               
+                const cannonballPrice = prices.cannonballs?.[sizeKey];
+                const displayPrice = cannonballPrice ? `${cannonballPrice} PoE` : 
+                                   (prices.cannonballs && Object.values(prices.cannonballs).some(v => v === "Uninhabited")) ? "Uninhabited" : "No data";
                 
                 return (
                   <div className="text-center flex-1 min-w-0 p-3 rounded-lg">
@@ -886,11 +894,16 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                       {cannonballSize.charAt(0).toUpperCase() + cannonballSize.slice(1)} Cannonballs
                     </div>
                     <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
-                      {cannonballPrice !== "No data" ? `${cannonballPrice} PoE` : cannonballPrice}
+                      {displayPrice}
                     </div>
                     <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>
                       for {currentShipData?.label || ship}
                     </div>
+                    {result?.ammo?.cannonballs && (
+                      <div className="text-xs font-fell opacity-75 mt-1" style={{ color: '#76360C' }}>
+                        Need: {result.ammo.cannonballs} balls
+                      </div>
+                    )}
                   </div>
                 );
               })()}
@@ -900,7 +913,8 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   Rum Spice
                 </div>
                 <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
-                  {prices.rumSpice ? `${prices.rumSpice} PoE` : "No data"}
+                  {prices.rumSpice ? `${prices.rumSpice} PoE` : 
+                   (prices.rumSpice === "Uninhabited" ? "Uninhabited" : "No data")}
                 </div>
                 <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>per unit</div>
                 {result?.supplies?.rumSpiceUnits && (
