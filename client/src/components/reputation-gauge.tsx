@@ -27,7 +27,7 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
       </div>
 
       <div className="relative flex justify-center mb-2">
-        <div 
+        <div
           className="relative"
           style={{
             width: `${size}px`,
@@ -59,7 +59,7 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
       </div>
 
       <div className="pirate-small-text text-center mt-1">
-        {skill.standing?.name || 'Unknown'}
+        {skill.name || 'Unknown'}
       </div>
     </div>
   );
