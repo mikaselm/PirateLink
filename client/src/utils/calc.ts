@@ -148,7 +148,7 @@ export function computeTotals(
   const totalRumUnits = playerRumConsumption + swabbieRumConsumption + mercenaryRumConsumption;
   // Total rum spice needed = consumption during voyage + minimum required at end
   const totalRumSpiceUnits = mercenaryRumSpiceConsumption + mercenaryRumSpiceMinimum;
-  
+
   // Crew minimum requirement: rum count must be at least equal to crew count (YPPedia rule)
   const totalCrew = players + swabbies + mercenaries;
   const minimumRumForCrew = Math.max(totalRumUnits, totalCrew);
@@ -175,26 +175,38 @@ export function computeTotals(
   };
 }
 
-export function bestDrink(prices: {rum?:number; grog?:number; swill?:number}) {
+export function bestDrink(prices: {rum?:number; grog?:number; swill?:number}, islandIsUninhabited: boolean) {
   // YPPedia equivalencies: 15 swill = 10 grog = 6 fine rum
   // So: 5 swill = 2 fine rum, and 5 grog = 3 fine rum
   // Effective price per fine rum unit:
   const effectivePrices: Record<string, number> = {};
   const analysis: Record<string, { price: number; effectiveness: number; costPerUnit: number }> = {};
 
-  if (prices.rum && prices.rum > 0) {
+  if (islandIsUninhabited) {
+    return {
+      winner: null,
+      analysis: {},
+      recommendation: "Uninhabited"
+    };
+  }
+
+  if (prices.rum !== undefined && prices.rum !== null && prices.rum > 0) {
     effectivePrices.rum = prices.rum; // 1 fine rum = 1 fine rum
     analysis.rum = { price: prices.rum, effectiveness: 1, costPerUnit: prices.rum };
   }
 
-  if (prices.grog && prices.grog > 0) {
+  if (prices.grog !== undefined && prices.grog !== null && prices.grog > 0) {
     effectivePrices.grog = (prices.grog * 5) / 3; // 5 grog = 3 fine rum
     analysis.grog = { price: prices.grog, effectiveness: 0.6, costPerUnit: effectivePrices.grog };
+  } else {
+    analysis.grog = { price: NaN, effectiveness: 0.6, costPerUnit: NaN }; // Mark as not available
   }
 
-  if (prices.swill && prices.swill > 0) {
+  if (prices.swill !== undefined && prices.swill !== null && prices.swill > 0) {
     effectivePrices.swill = (prices.swill * 5) / 2; // 5 swill = 2 fine rum  
     analysis.swill = { price: prices.swill, effectiveness: 0.4, costPerUnit: effectivePrices.swill };
+  } else {
+    analysis.swill = { price: NaN, effectiveness: 0.4, costPerUnit: NaN }; // Mark as not available
   }
 
   // Find the cheapest effective price
@@ -208,9 +220,18 @@ export function bestDrink(prices: {rum?:number; grog?:number; swill?:number}) {
     }
   }
 
+  // Determine recommendation text
+  let recommendation = "Enter prices to compare";
+  if (winner) {
+    recommendation = `${winner.charAt(0).toUpperCase() + winner.slice(1)} is the best deal`;
+  } else if (!islandIsUninhabited) {
+    // If island is inhabited but no drinks have valid prices
+    recommendation = "No data";
+  }
+
   return { 
     winner, 
     analysis,
-    recommendation: winner ? `${winner.charAt(0).toUpperCase() + winner.slice(1)} is the best deal` : "Enter prices to compare"
+    recommendation
   };
 }

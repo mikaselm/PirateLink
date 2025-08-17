@@ -583,11 +583,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         fineRum: prices['Fine rum']?.[0]?.price || null
       };
 
+      const availableCommodities = Object.keys(prices);
+      const isUninhabited = availableCommodities.length === 0;
+
       res.json({
         ocean: oceanName,
         island,
         prices: bestPrices,
-        available: Object.keys(prices),
+        available: availableCommodities,
+        isUninhabited,
         lastUpdated: fs.statSync(localDbPath).mtime.toISOString(),
         source: 'yarrg'
       });

@@ -244,16 +244,23 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
         const data = await response.json();
         console.log('Received price data:', data);
         
+        // Check if island is uninhabited (no commodities available at all)
+        const isUninhabited = data.available.length === 0;
+        
         setPrices({
-          rum: data.prices.fineRum?.toString() || "",
-          grog: data.prices.grog?.toString() || "",
-          swill: data.prices.swill?.toString() || ""
+          rum: data.prices.fineRum?.toString() || (isUninhabited ? "Uninhabited" : ""),
+          grog: data.prices.grog?.toString() || (isUninhabited ? "Uninhabited" : ""),
+          swill: data.prices.swill?.toString() || (isUninhabited ? "Uninhabited" : "")
         });
       } else {
         console.error('Failed to fetch prices:', response.status);
+        // On error, show as uninhabited
+        setPrices({ rum: "Uninhabited", grog: "Uninhabited", swill: "Uninhabited" });
       }
     } catch (error) {
       console.error('Error fetching prices:', error);
+      // On error, show as uninhabited
+      setPrices({ rum: "Uninhabited", grog: "Uninhabited", swill: "Uninhabited" });
     }
   };
 
