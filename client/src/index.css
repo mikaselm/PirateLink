@@ -291,16 +291,16 @@ html {
   background: rgba(253, 247, 241, 1);
 }
 
-/* Transparent white dropdowns */
+/* Brown bordered dropdowns */
 [data-radix-select-content] {
   background: rgba(255, 255, 255, 0.3) !important;
   backdrop-filter: blur(10px);
-  border: 2px solid rgba(118, 54, 12, 0.3) !important;
+  border: 2px solid #76360C !important;
 }
 
 [data-radix-select-trigger] {
   background: rgba(255, 255, 255, 0.3) !important;
-  border: 2px solid rgba(118, 54, 12, 0.3) !important;
+  border: 2px solid #76360C !important;
 }
 
 [data-radix-select-item] {
@@ -316,10 +316,29 @@ html {
 .bg-popover {
   background: rgba(255, 255, 255, 0.3) !important;
   backdrop-filter: blur(10px);
+  border: 2px solid #76360C !important;
 }
 
 .bg-background {
   background: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Additional dropdown border overrides */
+button[role="combobox"] {
+  border: 2px solid #76360C !important;
+}
+
+div[role="listbox"] {
+  border: 2px solid #76360C !important;
+}
+
+/* Select component border overrides */
+.border {
+  border-color: #76360C !important;
+}
+
+.border-input {
+  border-color: #76360C !important;
 }
 
 /* Wobbly text effects */
