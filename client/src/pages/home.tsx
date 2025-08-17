@@ -55,7 +55,7 @@ export default function Home() {
 
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-6">
       {/* Reputation Section */}
       {currentPirate.reputations && Object.keys(currentPirate.reputations).length > 0 && (
         <>
