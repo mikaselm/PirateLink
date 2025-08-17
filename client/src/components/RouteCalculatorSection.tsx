@@ -512,7 +512,6 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                         <img 
                           src={image} 
                           alt={name}
-                          className="w-full object-contain"
                           style={{ imageRendering: 'pixelated' }}
                         />
                       </div>
