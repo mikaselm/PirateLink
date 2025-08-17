@@ -493,4 +493,13 @@ html {
   outline-offset: 3px;
 }
 
+/* Conditional text styling for skills and experience */
+.label-bold {
+  font-weight: bold !important;
+}
+
+.label-ital {
+  font-style: italic !important;
+}
+
 

@@ -166,7 +166,11 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             )}
           </div>
           <div
-            className="exp-logo text-xs font-medium mt-1 truncate"
+            className={`exp-logo text-xs font-medium mt-1 truncate ${
+              skill.experience.level >= 5 ? 'label-bold' : ''
+            } ${
+              skill.experience.level >= 11 ? 'label-ital' : ''
+            }`}
             style={{ color: '#76360C' }}
           >
             {skill.experience.name}
@@ -180,7 +184,12 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
         </div>
       )}
 
-      <div className="text-sm font-bold truncate" style={{ color: '#76360C' }}>
+      <div 
+        className={`standing-label text-sm font-bold truncate ${
+          skill.standing.level >= 2 ? 'label-bold' : ''
+        }`} 
+        style={{ color: '#76360C' }}
+      >
         {skill.standing.name}
       </div>
     </div>
