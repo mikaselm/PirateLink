@@ -353,6 +353,15 @@ html {
   background: transparent !important;
 }
 
+/* Fix rope gauge alignment - fill images are slightly wider than base */
+.rope-gauge-base {
+  width: 100% !important;
+}
+
+.rope-gauge-fill {
+  width: 95% !important;
+}
+
 /* Remove extra spacing above skills section */
 .skills-section {
   margin-top: 0 !important;

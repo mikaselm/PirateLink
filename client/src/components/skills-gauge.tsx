@@ -138,11 +138,10 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
               onLoad={() => console.log('Base rope gauge loaded successfully')}
               style={{
                 position: 'absolute',
-                top: '50%',
-                left: '50%',
-                transform: 'translate(-50%, -50%)',
-                maxWidth: '100%',
-                maxHeight: '100%',
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: '100%',
                 objectFit: 'contain'
               }}
             />
@@ -157,11 +156,10 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
                 onLoad={() => console.log(`Rope gauge level ${experienceLevel} loaded successfully`)}
                 style={{
                   position: 'absolute',
-                  top: '50%',
-                  left: '50%',
-                  transform: 'translate(-50%, -50%)',
-                  maxWidth: '100%',
-                  maxHeight: '100%',
+                  top: 0,
+                  left: 0,
+                  width: '95%',
+                  height: '100%',
                   objectFit: 'contain'
                 }}
               />
