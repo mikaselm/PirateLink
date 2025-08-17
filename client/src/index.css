@@ -347,14 +347,9 @@ html {
   transform: rotate(0.05deg);
 }
 
-/* Rope gauge specific styling - remove white backgrounds */
-.doodle-gauge img[src*="RopeGauge"] {
-  background: transparent !important;
-  mix-blend-mode: multiply;
-}
-
-/* Remove any white backgrounds from rope gauge containers */
-.doodle-gauge img {
+/* Rope gauge specific styling - clean display */
+.rope-gauge-base,
+.rope-gauge-fill {
   background: transparent !important;
 }
 
