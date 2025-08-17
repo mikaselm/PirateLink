@@ -606,7 +606,7 @@ body {
 }
 
 .doodle-pirate {
-  color: #rgb(25, 16, 7);
+  color: rgb(25, 16, 7);
 }
 
 .doodle-pirate input, 
@@ -1021,6 +1021,84 @@ body {
   font-size: 0.75rem;
   opacity: 0.75;
   margin-top: 0.25rem;
+}
+
+/* Home Page Layout */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+/* Trophy Page Layout */
+.trophy-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.trophy-info {
+  font-size: 0.875rem;
+  color: #6B7280;
+  font-family: var(--font-fell);
+}
+
+.trophy-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.card-content-table {
+  padding: 0;
+}
+
+.trophy-table-container {
+  overflow-x: auto;
+}
+
+.trophy-table {
+  min-width: 100%;
+}
+
+.trophy-table-header {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #E8D5B7;
+  border-bottom: 2px solid #76360C;
+}
+
+.trophy-table-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid #76360C;
+}
+
+.trophy-table-row:hover {
+  background: #F5E6D3;
+}
+
+.trophy-refresh-btn {
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+}
+
+.trophy-refresh-btn:hover {
+  background: #DBEAFE;
+}
+
+.trophy-extract-btn {
+  background: #FFFBEB;
+  border: 1px solid #FED7AA;
+}
+
+.trophy-extract-btn:hover {
+  background: #FEF3C7;
+}
+
+.trophy-btn-icon {
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.25rem;
 }
 
 

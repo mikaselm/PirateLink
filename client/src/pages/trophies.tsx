@@ -227,23 +227,23 @@ export default function TrophiesPage() {
   const earnedTrophies = trophyData?.earnedTrophies || [];
 
   return (
-    <div className="container mx-auto px-4 py-6 space-y-6">
+    <div className="main-content">
       <SubHeaderBanner title="Piracy Trophies" />
       
       {/* Controls */}
-      <div className="flex justify-between items-center">
-        <div className="text-sm text-gray-600 font-fell">
+      <div className="trophy-controls">
+        <div className="trophy-info">
           Showing trophies for <span className="font-semibold">{currentPirate.pirateName}</span> on {currentPirate.ocean}
         </div>
-        <div className="flex gap-2">
+        <div className="trophy-actions">
           <Button 
             variant="outline" 
             size="sm" 
             onClick={() => refetch()}
             disabled={isLoading}
-            className="bg-blue-50 border-blue-200 hover:bg-blue-100"
+            className="trophy-refresh-btn"
           >
-            <RefreshCw className={`w-4 h-4 mr-1 ${isLoading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`trophy-btn-icon ${isLoading ? 'animate-spin' : ''}`} />
             Refresh
           </Button>
           <Button 
@@ -251,21 +251,21 @@ export default function TrophiesPage() {
             size="sm" 
             onClick={handleExtractTrophies}
             disabled={isExtracting}
-            className="bg-yellow-50 border-yellow-200 hover:bg-yellow-100"
+            className="trophy-extract-btn"
           >
-            <Download className={`w-4 h-4 mr-1 ${isExtracting ? 'animate-bounce' : ''}`} />
+            <Download className={`trophy-btn-icon ${isExtracting ? 'animate-bounce' : ''}`} />
             {isExtracting ? 'Extracting...' : 'Extract Images'}
           </Button>
         </div>
       </div>
       
-      <Card className="bg-transparent doodle-border overflow-hidden">
-        <CardContent className="p-0">
+      <Card className="card-section">
+        <CardContent className="card-content-table">
           {/* Table Header */}
-          <div className="overflow-x-auto">
-            <div className="min-w-full">
+          <div className="trophy-table-container">
+            <div className="trophy-table">
               {/* Header Row */}
-              <div className="grid grid-cols-4 bg-[#E8D5B7] border-b-2 border-[#76360C]">
+              <div className="trophy-table-header">
                 <div className="p-2 font-fell-sc text-xs text-center border-r border-[#76360C]" style={{ color: '#76360C' }}>
                   Skill
                 </div>
@@ -282,7 +282,7 @@ export default function TrophiesPage() {
 
               {/* Skill Rows */}
               {PIRACY_SKILLS.map((skill) => (
-                <div key={skill.name} className="grid grid-cols-4 border-b border-[#76360C] hover:bg-[#F5E6D3]">
+                <div key={skill.name} className="trophy-table-row">
                   {/* Skill Name */}
                   <div className="p-3 font-fell text-sm text-center border-r border-[#76360C] flex items-center justify-center" style={{ color: '#76360C' }}>
                     {skill.name}
