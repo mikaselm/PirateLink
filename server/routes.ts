@@ -538,21 +538,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const db = new Database.Database(localDbPath, Database.OPEN_READONLY);
       console.log(`Querying prices for ${island} in ocean ${oceanName}`);
       
-      // Query for swill, grog, and fine rum prices (both buy and sell) on the specified island
+      // Query for swill, grog, and fine rum SELL prices only (what players pay to shopkeeps)
       const commodities = [9, 10, 11]; // Swill=9, Grog=10, Fine rum=11
       
-      // Query both buy and sell prices
-      const buyPriceQuery = `
-        SELECT c.commodname, b.price, b.qty, 'buy' as type
-        FROM commods c
-        JOIN buy b ON c.commodid = b.commodid
-        JOIN islands i ON b.islandid = i.islandid
-        WHERE i.islandname = ? AND c.commodid IN (?, ?, ?)
-        AND b.price > 0
-      `;
-      
+      // Only query sell prices - this is what players pay when buying from shopkeeps
       const sellPriceQuery = `
-        SELECT c.commodname, s.price, s.qty, 'sell' as type
+        SELECT c.commodname, s.price, s.qty
         FROM commods c
         JOIN sell s ON c.commodid = s.commodid
         JOIN islands i ON s.islandid = i.islandid
@@ -562,30 +553,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const prices: any = {};
       
-      // Get buy prices
-      await new Promise((resolve, reject) => {
-        db.all(buyPriceQuery, [island, ...commodities], (err, rows: any[]) => {
-          if (err) {
-            reject(err);
-            return;
-          }
-          
-          rows.forEach((row) => {
-            if (!prices[row.commodname]) {
-              prices[row.commodname] = [];
-            }
-            prices[row.commodname].push({
-              price: row.price,
-              quantity: row.qty,
-              type: row.type
-            });
-          });
-          
-          resolve(rows);
-        });
-      });
-      
-      // Get sell prices
+      // Get sell prices only
       await new Promise((resolve, reject) => {
         db.all(sellPriceQuery, [island, ...commodities], (err, rows: any[]) => {
           if (err) {
@@ -599,8 +567,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             }
             prices[row.commodname].push({
               price: row.price,
-              quantity: row.qty,
-              type: row.type
+              quantity: row.qty
             });
           });
           
@@ -610,23 +577,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       db.close();
 
-      // Calculate best prices (lowest buy price, or lowest sell price if no buy prices)
+      // Calculate best prices (lowest sell price - what players pay)
       const getBestPrice = (commodityPrices: any[]) => {
         if (!commodityPrices || commodityPrices.length === 0) return null;
         
-        // Sort by price ascending
+        // Sort by price ascending and return the lowest price
         commodityPrices.sort((a, b) => a.price - b.price);
-        
-        // Prefer buy prices (what players pay), but fall back to sell prices
-        const buyPrices = commodityPrices.filter(p => p.type === 'buy');
-        const sellPrices = commodityPrices.filter(p => p.type === 'sell');
-        
-        if (buyPrices.length > 0) {
-          return buyPrices[0].price;
-        } else if (sellPrices.length > 0) {
-          return sellPrices[0].price;
-        }
-        return null;
+        return commodityPrices[0].price;
       };
       
       const bestPrices = {
