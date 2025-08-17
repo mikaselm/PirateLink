@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -126,13 +127,14 @@ export default function PillagePlanner() {
           <CardContent className="pt-8 p-6 pb-8">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(calculatePillage)} className="space-y-6">
+                {/* Ship Type and Ocean */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <FormField
                     control={form.control}
                     name="shipType"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="font-fell text-base" style={{ color: '#76360C' }}>Ship Type</FormLabel>
+                        <FormLabel className="section-title">Ship Type</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
                             <SelectTrigger className="doodle-input">
@@ -159,7 +161,7 @@ export default function PillagePlanner() {
                     name="ocean"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="font-fell text-base" style={{ color: '#76360C' }}>Ocean</FormLabel>
+                        <FormLabel className="section-title">Ocean</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
                             <SelectTrigger className="doodle-input">
@@ -179,13 +181,14 @@ export default function PillagePlanner() {
                   />
                 </div>
 
+                {/* Route Planning */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <FormField
                     control={form.control}
                     name="startIsland"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="font-fell text-base" style={{ color: '#76360C' }}>Starting Island</FormLabel>
+                        <FormLabel className="section-title">Starting Island</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
                             <SelectTrigger className="doodle-input">
@@ -212,7 +215,7 @@ export default function PillagePlanner() {
                     name="endIsland"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="font-fell text-base" style={{ color: '#76360C' }}>Ending Island</FormLabel>
+                        <FormLabel className="section-title">Ending Island</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
                             <SelectTrigger className="doodle-input">
@@ -235,13 +238,14 @@ export default function PillagePlanner() {
                   />
                 </div>
 
+                {/* Crew Configuration */}
                 <div className="space-y-4">
                   <FormField
                     control={form.control}
                     name="mercenaryPercentage"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="font-fell text-base" style={{ color: '#76360C' }}>
+                        <FormLabel className="section-title">
                           Mercenary Percentage: {field.value}% ({mercenariesHired} mercs)
                         </FormLabel>
                         <FormControl>
@@ -265,41 +269,41 @@ export default function PillagePlanner() {
                   {selectedShip && (
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-white/10 rounded-lg">
                       <div className="space-y-2">
-                        <div className="text-sm font-medium" style={{ color: '#76360C' }}>Ship Details</div>
-                        <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                        <div className="text-sm font-medium text-pirate-brown">Ship Details</div>
+                        <div className="text-xs text-pirate-brown opacity-75">
                           Pirates: {selectedShip.pirates}
                         </div>
-                        <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                        <div className="text-xs text-pirate-brown opacity-75">
                           Max Mercs: {selectedShip.maxMercs}
                         </div>
-                        <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                        <div className="text-xs text-pirate-brown opacity-75">
                           Speed: {selectedShip.minSpeedLP}-{selectedShip.maxSpeedLP} min/LP
                         </div>
                       </div>
 
                       <div className="space-y-2">
-                        <div className="text-sm font-medium" style={{ color: '#76360C' }}>Route Info</div>
+                        <div className="text-sm font-medium text-pirate-brown">Route Info</div>
                         {startIslandInfo && (
-                          <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                          <div className="text-xs text-pirate-brown opacity-75">
                             Start: {startIslandInfo.archipelago}
                           </div>
                         )}
                         {endIslandInfo && (
-                          <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                          <div className="text-xs text-pirate-brown opacity-75">
                             End: {endIslandInfo.archipelago}
                           </div>
                         )}
                       </div>
 
                       <div className="space-y-2">
-                        <div className="text-sm font-medium" style={{ color: '#76360C' }}>Crew Summary</div>
-                        <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                        <div className="text-sm font-medium text-pirate-brown">Crew Summary</div>
+                        <div className="text-xs text-pirate-brown opacity-75">
                           Pirates: {selectedShip.pirates}
                         </div>
-                        <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                        <div className="text-xs text-pirate-brown opacity-75">
                           Mercenaries: {mercenariesHired}
                         </div>
-                        <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                        <div className="text-xs text-pirate-brown opacity-75">
                           Total: {selectedShip.pirates + mercenariesHired}
                         </div>
                       </div>
@@ -324,27 +328,22 @@ export default function PillagePlanner() {
             <SubHeaderBanner title="Voyage Calculations" />
             <Card className="bg-transparent doodle-border">
               <CardContent className="pt-8 p-6 pb-8">
-                <div className="bg-transparent rounded-lg p-6" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                  <h3 className="font-fell-sc text-lg mb-4" style={{ color: '#76360C' }}>
-                    VOYAGE CALCULATIONS
-                  </h3>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-                    <div>
-                      <div className="text-2xl font-bold" style={{ color: '#76360C' }}>{calculation.leaguePoints}</div>
-                      <div className="text-sm opacity-75" style={{ color: '#76360C' }}>League Points</div>
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold" style={{ color: '#76360C' }}>{Math.floor(calculation.travelTimeMinutes / 60)}h {calculation.travelTimeMinutes % 60}m</div>
-                      <div className="text-sm opacity-75" style={{ color: '#76360C' }}>Travel Time</div>
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold" style={{ color: '#76360C' }}>{calculation.mercenariesHired}</div>
-                      <div className="text-sm opacity-75" style={{ color: '#76360C' }}>Mercenaries</div>
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold" style={{ color: '#76360C' }}>{calculation.totalCost.toLocaleString()}</div>
-                      <div className="text-sm opacity-75" style={{ color: '#76360C' }}>Total Cost (PoE)</div>
-                    </div>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                  <div>
+                    <div className="text-2xl font-bold text-pirate-brown">{calculation.leaguePoints}</div>
+                    <div className="text-sm text-pirate-brown opacity-75">League Points</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-pirate-brown">{Math.floor(calculation.travelTimeMinutes / 60)}h {calculation.travelTimeMinutes % 60}m</div>
+                    <div className="text-sm text-pirate-brown opacity-75">Travel Time</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-pirate-brown">{calculation.mercenariesHired}</div>
+                    <div className="text-sm text-pirate-brown opacity-75">Mercenaries</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-pirate-brown">{calculation.totalCost.toLocaleString()}</div>
+                    <div className="text-sm text-pirate-brown opacity-75">Total Cost (PoE)</div>
                   </div>
                 </div>
               </CardContent>
@@ -356,30 +355,25 @@ export default function PillagePlanner() {
             <SubHeaderBanner title="Commodities" />
             <Card className="bg-transparent doodle-border">
               <CardContent className="pt-8 p-6 pb-8">
-                <div className="bg-transparent rounded-lg p-6" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                  <h3 className="font-fell-sc text-lg mb-4" style={{ color: '#76360C' }}>
-                    MERCENARY COSTS
-                  </h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-3">
-                      <div className="flex justify-between items-center p-3 bg-white/20 rounded">
-                        <span className="font-medium" style={{ color: '#76360C' }}>Fine Rum</span>
-                        <span className="font-bold" style={{ color: '#76360C' }}>{calculation.rumCost} bottles</span>
-                      </div>
-                      <div className="flex justify-between items-center p-3 bg-white/20 rounded">
-                        <span className="font-medium" style={{ color: '#76360C' }}>Rum Spice</span>
-                        <span className="font-bold" style={{ color: '#76360C' }}>{calculation.rumSpiceCost} bottles</span>
-                      </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center p-3 bg-white/20 rounded">
+                      <span className="font-medium text-pirate-brown">Fine Rum</span>
+                      <span className="font-bold text-pirate-brown">{calculation.rumCost} bottles</span>
                     </div>
-                    <div className="space-y-3">
-                      <div className="flex justify-between items-center p-3 bg-white/20 rounded">
-                        <span className="font-medium" style={{ color: '#76360C' }}>Rum Cost</span>
-                        <span className="font-bold" style={{ color: '#76360C' }}>{(calculation.rumCost * 80).toLocaleString()} PoE</span>
-                      </div>
-                      <div className="flex justify-between items-center p-3 bg-white/20 rounded">
-                        <span className="font-medium" style={{ color: '#76360C' }}>Spice Cost</span>
-                        <span className="font-bold" style={{ color: '#76360C' }}>{(calculation.rumSpiceCost * 120).toLocaleString()} PoE</span>
-                      </div>
+                    <div className="flex justify-between items-center p-3 bg-white/20 rounded">
+                      <span className="font-medium text-pirate-brown">Rum Spice</span>
+                      <span className="font-bold text-pirate-brown">{calculation.rumSpiceCost} bottles</span>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center p-3 bg-white/20 rounded">
+                      <span className="font-medium text-pirate-brown">Rum Cost</span>
+                      <span className="font-bold text-pirate-brown">{(calculation.rumCost * 80).toLocaleString()} PoE</span>
+                    </div>
+                    <div className="flex justify-between items-center p-3 bg-white/20 rounded">
+                      <span className="font-medium text-pirate-brown">Spice Cost</span>
+                      <span className="font-bold text-pirate-brown">{(calculation.rumSpiceCost * 120).toLocaleString()} PoE</span>
                     </div>
                   </div>
                 </div>
