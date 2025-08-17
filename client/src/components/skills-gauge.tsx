@@ -33,8 +33,8 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   // Only show gauge if standing exists
   if (!skill?.standing) {
     return (
-      <div className="bg-transparent rounded-md p-2 text-center">
-        <div className="text-sm" style={{ color: '#76360C' }}>No data</div>
+      <div className="individual-skill-container">
+        <div className="no-data-text">No data</div>
       </div>
     );
   }

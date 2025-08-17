@@ -672,4 +672,33 @@ html {
   gap: 1rem; /* space-y-4 */
 }
 
+.no-data-text {
+  color: #76360C;
+  font-size: 0.875rem; /* text-sm */
+}
+
+.page-title {
+  /* Styles for pirate name titles */
+}
+
+.section-title {
+  /* Styles for "Reputation" and "Skills" box headers */
+}
+
+.subheader {
+  /* Styles for category headers like "Piracy Skills" */
+}
+
+.skill-names {
+  /* Styles for skill names above gauges */
+}
+
+.exp-logo {
+  /* Styles for experience rating text */
+}
+
+.standing-label {
+  /* Styles for standing text (proficient, ultimate, etc) */
+}
+
 
