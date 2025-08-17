@@ -18,7 +18,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
   const displayName = currentPirate?.pirateName || defaultPirateName || "No Pirate Selected";
 
   return (
-    <div className="min-h-screen relative" style={{
+    <div className="min-h-screen relative piracy-skills-page-container" style={{
       backgroundImage: `url('/attached_assets/App Background_1754080978605.png')`,
       backgroundSize: 'cover',
       backgroundPosition: 'center',
