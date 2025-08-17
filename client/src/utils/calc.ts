@@ -89,7 +89,8 @@ export function computeTotals(ship: Ship, legs: Leg[], cfg: Config, pairs: Map<s
   
   // Total consumption
   const totalRumUnits = playerRumConsumption + swabbieRumConsumption + mercenaryRumConsumption;
-  const totalRumSpiceUnits = Math.max(mercenaryRumSpiceConsumption, mercenaryRumSpiceMinimum);
+  // Total rum spice needed = consumption during voyage + minimum required at end
+  const totalRumSpiceUnits = mercenaryRumSpiceConsumption + mercenaryRumSpiceMinimum;
 
   return {
     totalLP,
