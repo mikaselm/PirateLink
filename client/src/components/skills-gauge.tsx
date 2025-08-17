@@ -125,26 +125,33 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             }}
           >
             {/* Base empty rope gauge (level 0) - always shown */}
-            <div
-              className="absolute inset-0"
+            <img
+              src="/attached_assets/RopeGauge_0014_0_1755452196155.png"
+              alt="Base rope gauge"
+              className="absolute inset-0 w-full h-full object-contain"
               style={{
-                backgroundImage: `url('/attached_assets/RopeGauge_0014_0_1755452196155.png')`,
-                backgroundSize: 'contain',
-                backgroundPosition: 'center',
-                backgroundRepeat: 'no-repeat',
-                border: '1px solid red' // Debug border to see if container is visible
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'contain'
               }}
             />
             
             {/* Filled rope gauge overlay - only shown if experience level > 0 */}
             {experienceLevel > 0 && (
-              <div
-                className="absolute inset-0"
+              <img
+                src={`/attached_assets/${getRopeGaugeFilename(experienceLevel)}`}
+                alt={`Rope gauge level ${experienceLevel}`}
+                className="absolute inset-0 w-full h-full object-contain"
                 style={{
-                  backgroundImage: `url('/attached_assets/${getRopeGaugeFilename(experienceLevel)}')`,
-                  backgroundSize: 'contain',
-                  backgroundPosition: 'center',
-                  backgroundRepeat: 'no-repeat'
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'contain'
                 }}
               />
             )}
