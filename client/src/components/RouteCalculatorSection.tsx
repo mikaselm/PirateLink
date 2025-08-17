@@ -9,6 +9,8 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Trash2, Plus, Ship as ShipIcon, Clock, Zap, Package } from "lucide-react";
 import { useQuery } from '@tanstack/react-query';
+import FullWidthHeader from "@/components/full-width-header";
+import SubHeaderBanner from "@/components/subheader-banner";
 
 
 type Props = {
@@ -441,229 +443,211 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
   return (
     <div className="space-y-6">
-      {/* Ship Selection */}
-      <Card className="bg-transparent doodle-border">
-        <CardContent className="pt-6">
-          <div className="flex items-center gap-4">
-            <ShipIcon className="w-6 h-6" style={{ color: '#76360C' }} />
-            <div className="flex-1">
-              <Label htmlFor="ship-select" className="text-base font-medium" style={{ color: '#76360C' }}>
-                Ship Type
-              </Label>
-              <Select value={ship} onValueChange={(value) => setShip(value as Ship)}>
-                <SelectTrigger className="mt-2">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {SHIP_OPTIONS.map(({ value, label }) => (
-                    <SelectItem key={value} value={value}>{label}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      {/* Combined Voyage Configuration */}
+      <div>
+        <FullWidthHeader title="Voyage Configuration" />
+        <Card className="bg-transparent doodle-border">
+          <CardContent className="pt-6">
+            <div className="space-y-6">
 
-      {/* Route Planning */}
-      <Card className="bg-transparent doodle-border">
-        <CardContent className="pt-6">
-          <div className="space-y-4">
-            <h3 className="text-lg font-semibold flex items-center gap-2" style={{ color: '#76360C' }}>
-              <i className="fas fa-map"></i>
-              Route Planning
-            </h3>
-
-            {legs.map((l, i) => (
-              <div key={i} className="flex items-center gap-3 p-3 bg-white/20 rounded-lg">
-                <div className="flex-1">
-                  <Select value={l.from} onValueChange={(value) => updateLeg(i, { from: value, to: "" })}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="From island" />
+            {/* Ship Type and Crew Configuration in one row */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Ship & Crew Section */}
+              <div className="space-y-4">
+                <h4 className="text-lg font-semibold flex items-center gap-2" style={{ color: '#76360C' }}>
+                  <ShipIcon className="w-5 h-5" />
+                  Ship & Crew
+                </h4>
+                
+                {/* Ship Selection */}
+                <div>
+                  <Label htmlFor="ship-select" className="text-sm font-medium" style={{ color: '#76360C' }}>
+                    Ship Type
+                  </Label>
+                  <Select value={ship} onValueChange={(value) => setShip(value as Ship)}>
+                    <SelectTrigger className="mt-1">
+                      <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      {islands.map(island => (
-                        <SelectItem key={island} value={island}>{formatIslandDisplay(island)}</SelectItem>
+                      {SHIP_OPTIONS.map(({ value, label }) => (
+                        <SelectItem key={value} value={value}>{label}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
-                  {l.from && (
-                    <div className="mt-1 text-xs text-gray-600">
-                      {(() => {
-                        const info = getIslandInfo(l.from);
-                        if (info) {
-                          return (
-                            <span>
-                              {info.archipelago} {info.colonized ? "🏘️" : "🌴"}
-                            </span>
-                          );
-                        }
-                        return null;
-                      })()}
+                </div>
+
+                {/* Crew Configuration */}
+                <div className="space-y-4">
+                  {/* Swabbies Slider */}
+                  <div>
+                    <div className="flex justify-between items-center mb-2">
+                      <Label className="text-sm font-medium" style={{ color: '#76360C' }}>
+                        Swabbies: {swabbiePercent}%
+                      </Label>
+                      <span className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                        {desiredSwabbies || 0}/{maxSwabbies || 0}
+                      </span>
                     </div>
-                  )}
-                </div>
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      value={swabbiePercent}
+                      onChange={(e) => setSwabbiePercent(parseInt(e.target.value))}
+                      className="w-full h-2 bg-amber-200 rounded-lg appearance-none cursor-pointer"
+                      style={{
+                        background: `linear-gradient(to right, #8B4513 0%, #8B4513 ${swabbiePercent}%, #F5DEB3 ${swabbiePercent}%, #F5DEB3 100%)`
+                      }}
+                    />
+                  </div>
 
-                <div className="text-lg" style={{ color: '#76360C' }}>→</div>
-
-                <div className="flex-1">
-                  <Select
-                    value={l.to}
-                    onValueChange={(value) => updateLeg(i, { to: value })}
-                    disabled={!l.from}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="To island" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {(l.from ? connected(l.from) : []).map(island => (
-                        <SelectItem key={island} value={island}>{formatIslandDisplay(island)}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  {l.to && (
-                    <div className="mt-1 text-xs text-gray-600">
-                      {(() => {
-                        const info = getIslandInfo(l.to);
-                        if (info) {
-                          return (
-                            <span>
-                              {info.archipelago} {info.colonized ? "🏘️" : "🌴"}
-                            </span>
-                          );
-                        }
-                        return null;
-                      })()}
+                  {/* Mercenaries Slider */}
+                  <div>
+                    <div className="flex justify-between items-center mb-2">
+                      <Label className="text-sm font-medium" style={{ color: '#76360C' }}>
+                        Mercenaries: {mercenaryPercent}%
+                      </Label>
+                      <span className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                        {desiredMercenaries || 0}/{maxMercenaries || 0}
+                      </span>
                     </div>
-                  )}
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      step={1}
+                      value={mercenaryPercent}
+                      onChange={(e) => {
+                        const rawValue = parseInt(e.target.value);
+                        const mercenaryCount = Math.round((rawValue / 100) * maxMercenaries);
+                        const snappedValue = Math.round((mercenaryCount / maxMercenaries) * 100);
+                        setMercenaryPercent(snappedValue);
+                      }}
+                      className="w-full h-2 bg-red-200 rounded-lg appearance-none cursor-pointer"
+                      style={{
+                        background: `linear-gradient(to right, #DC143C 0%, #DC143C ${mercenaryPercent}%, #F5DEB3 ${mercenaryPercent}%, #F5DEB3 100%)`
+                      }}
+                    />
+                  </div>
+
+                  {/* Crew Summary */}
+                  <div className="p-3 bg-white/10 rounded-lg">
+                    <div className="text-sm font-medium mb-1" style={{ color: '#76360C' }}>
+                      Total Crew: {totalCrew || 0}/{maxCrew || 0}
+                    </div>
+                    <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                      {currentPirates || 0} pirates + {currentSwabbies || 0} swabbies + {currentMercenaries || 0} mercenaries
+                    </div>
+                  </div>
                 </div>
-
-                <div className="flex flex-col gap-2">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => removeLeg(i)}
-                    disabled={legs.length <= 1}
-                    className="h-8 w-8 p-0"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
-                  {l.from && l.to && (
-                    <Badge variant="outline" className="text-xs">
-                      {distance(l.from, l.to)} LP
-                    </Badge>
-                  )}
-                </div>
               </div>
-            ))}
 
-            <Button onClick={addLeg} variant="outline" className="w-full">
-              <Plus className="w-4 h-4 mr-2" />
-              Add Leg
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+              {/* Route Planning Section */}
+              <div className="space-y-4">
+                <h4 className="text-lg font-semibold flex items-center gap-2" style={{ color: '#76360C' }}>
+                  <i className="fas fa-map w-5 h-5"></i>
+                  Route Planning
+                </h4>
 
-      {/* Crew Configuration */}
-      <Card className="bg-transparent doodle-border">
-        <CardContent className="pt-6">
-          <h3 className="text-lg font-semibold mb-4 flex items-center gap-2" style={{ color: '#76360C' }}>
-            <i className="fas fa-users"></i>
-            Configure Crew ({ship.charAt(0).toUpperCase() + ship.slice(1)} - Max {maxCrew})
-          </h3>
+                {legs.map((l, i) => (
+                  <div key={i} className="flex items-center gap-3 p-3 bg-white/20 rounded-lg">
+                    <div className="flex-1">
+                      <Select value={l.from} onValueChange={(value) => updateLeg(i, { from: value, to: "" })}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="From island" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {islands.map(island => (
+                            <SelectItem key={island} value={island}>{formatIslandDisplay(island)}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      {l.from && (
+                        <div className="mt-1 text-xs text-gray-600">
+                          {(() => {
+                            const info = getIslandInfo(l.from);
+                            if (info) {
+                              return (
+                                <span>
+                                  {info.archipelago} {info.colonized ? "🏘️" : "🌴"}
+                                </span>
+                              );
+                            }
+                            return null;
+                          })()}
+                        </div>
+                      )}
+                    </div>
 
-          <div className="space-y-6">
-            {/* Swabbies Slider */}
-            <div>
-              <div className="flex justify-between items-center mb-2">
-                <Label className="text-base font-medium" style={{ color: '#76360C' }}>
-                  Swabbies to hire: {swabbiePercent}%
-                </Label>
-                <span className="text-sm opacity-75" style={{ color: '#76360C' }}>
-                  {desiredSwabbies || 0}/{maxSwabbies || 0}
-                </span>
-              </div>
-              <input
-                type="range"
-                min="0"
-                max="100"
-                value={swabbiePercent}
-                onChange={(e) => setSwabbiePercent(parseInt(e.target.value))}
-                className="w-full h-2 bg-amber-200 rounded-lg appearance-none cursor-pointer"
-                style={{
-                  background: `linear-gradient(to right, #8B4513 0%, #8B4513 ${swabbiePercent}%, #F5DEB3 ${swabbiePercent}%, #F5DEB3 100%)`
-                }}
-              />
-              <div className="text-xs mt-1 opacity-60" style={{ color: '#76360C' }}>
-                Standard crew, consume rum at lower rate than players
-              </div>
-            </div>
+                    <div className="text-lg" style={{ color: '#76360C' }}>→</div>
 
-            {/* Mercenaries Slider */}
-            <div>
-              <div className="flex justify-between items-center mb-2">
-                <Label className="text-base font-medium" style={{ color: '#76360C' }}>
-                  Mercenaries to hire: {mercenaryPercent}%
-                </Label>
-                <span className="text-sm opacity-75" style={{ color: '#76360C' }}>
-                  {desiredMercenaries || 0}/{maxMercenaries || 0}
-                </span>
-              </div>
-              <input
-                type="range"
-                min="0"
-                max="100"
-                step={1}
-                value={mercenaryPercent}
-                onChange={(e) => {
-                  const rawValue = parseInt(e.target.value);
-                  // Snap to values that give whole mercenaries
-                  const mercenaryCount = Math.round((rawValue / 100) * maxMercenaries);
-                  const snappedValue = Math.round((mercenaryCount / maxMercenaries) * 100);
-                  setMercenaryPercent(snappedValue);
-                }}
-                className="w-full h-2 bg-red-200 rounded-lg appearance-none cursor-pointer"
-                style={{
-                  background: `linear-gradient(to right, #DC143C 0%, #DC143C ${mercenaryPercent}%, #F5DEB3 ${mercenaryPercent}%, #F5DEB3 100%)`
-                }}
-              />
-              <div className="text-xs mt-1 opacity-60" style={{ color: '#76360C' }}>
-                Requires 5 rum spice minimum + 1 rum + 1.6 rum spice per hour each
-              </div>
-            </div>
+                    <div className="flex-1">
+                      <Select
+                        value={l.to}
+                        onValueChange={(value) => updateLeg(i, { to: value })}
+                        disabled={!l.from}
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder="To island" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {(l.from ? connected(l.from) : []).map(island => (
+                            <SelectItem key={island} value={island}>{formatIslandDisplay(island)}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      {l.to && (
+                        <div className="mt-1 text-xs text-gray-600">
+                          {(() => {
+                            const info = getIslandInfo(l.to);
+                            if (info) {
+                              return (
+                                <span>
+                                  {info.archipelago} {info.colonized ? "🏘️" : "🌴"}
+                                </span>
+                              );
+                            }
+                            return null;
+                          })()}
+                        </div>
+                      )}
+                    </div>
 
-            {/* Crew Summary */}
-            <div className="p-3 bg-white/10 rounded-lg">
-              <div className="text-sm font-medium mb-1" style={{ color: '#76360C' }}>
-                Total Crew: {totalCrew || 0}/{maxCrew || 0} (Full Capacity)
-              </div>
-              <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
-                {currentPirates || 0} pirates + {currentSwabbies || 0} swabbies + {currentMercenaries || 0} mercenaries
-              </div>
-              {totalDesiredBots > 0 && totalDesiredBots >= 1 && (
-                <div className="text-xs text-blue-600 mt-1">
-                  ℹ️ Ship filled with 1 pirate + bots up to capacity
-                </div>
-              )}
-              {totalDesiredBots < 1 && (
-                <div className="text-xs text-blue-600 mt-1">
-                  ℹ️ Ship filled entirely with pirates
-                </div>
-              )}
+                    <div className="flex flex-col gap-2">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => removeLeg(i)}
+                        disabled={legs.length <= 1}
+                        className="h-8 w-8 p-0"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                      {l.from && l.to && (
+                        <Badge variant="outline" className="text-xs">
+                          {distance(l.from, l.to)} LP
+                        </Badge>
+                      )}
+                    </div>
+                  </div>
+                ))}
 
+                <Button onClick={addLeg} variant="outline" className="w-full">
+                  <Plus className="w-4 h-4 mr-2" />
+                  Add Leg
+                </Button>
+              </div>
             </div>
           </div>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      </div>
 
       {/* Results */}
-      <Card className="bg-transparent doodle-border">
-        <CardContent className="pt-6">
-          <h3 className="text-lg font-semibold mb-4 flex items-center gap-2" style={{ color: '#76360C' }}>
-            <i className="fas fa-calculator"></i>
-            Voyage Calculations
-          </h3>
+      <div>
+        <SubHeaderBanner title="Voyage Calculations" />
+        <Card className="bg-transparent doodle-border">
+          <CardContent className="pt-6">
 
           {!lpPairs || lpPairs.length === 0 ? (
             <div className="mb-4 p-3 bg-yellow-100 border border-yellow-300 rounded-lg">
@@ -1036,8 +1020,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
               </div>
             </div>
           )}
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }
