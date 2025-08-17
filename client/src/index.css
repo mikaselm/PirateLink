@@ -348,7 +348,13 @@ html {
 }
 
 /* Rope gauge specific styling - remove white backgrounds */
-.doodle-gauge [style*="RopeGauge"] {
+.doodle-gauge img[src*="RopeGauge"] {
+  background: transparent !important;
+  mix-blend-mode: multiply;
+}
+
+/* Remove any white backgrounds from rope gauge containers */
+.doodle-gauge img {
   background: transparent !important;
 }
 

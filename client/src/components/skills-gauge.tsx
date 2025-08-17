@@ -128,14 +128,16 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             <img
               src="/attached_assets/RopeGauge_0014_0_1755452196155.png"
               alt="Base rope gauge"
-              className="absolute inset-0 w-full h-full object-contain"
+              className="absolute inset-0 w-full h-full object-contain rope-gauge-base"
               style={{
                 position: 'absolute',
                 top: 0,
                 left: 0,
                 width: '100%',
                 height: '100%',
-                objectFit: 'contain'
+                objectFit: 'contain',
+                background: 'transparent',
+                mixBlendMode: 'multiply'
               }}
             />
             
@@ -144,14 +146,16 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
               <img
                 src={`/attached_assets/${getRopeGaugeFilename(experienceLevel)}`}
                 alt={`Rope gauge level ${experienceLevel}`}
-                className="absolute inset-0 w-full h-full object-contain"
+                className="absolute inset-0 w-full h-full object-contain rope-gauge-fill"
                 style={{
                   position: 'absolute',
                   top: 0,
                   left: 0,
                   width: '100%',
                   height: '100%',
-                  objectFit: 'contain'
+                  objectFit: 'contain',
+                  background: 'transparent',
+                  mixBlendMode: 'multiply'
                 }}
               />
             )}
