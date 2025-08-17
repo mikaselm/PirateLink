@@ -245,7 +245,7 @@ export default function PillagePlanner() {
                   </div>
                 </div>
 
-                <hr className="doodle-hr" />
+                <hr className="poodle-hr" />
 
                 {/* Crew Configuration */}
                 <div className="space-y-4">
