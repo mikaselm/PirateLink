@@ -20,7 +20,7 @@ html {
   --background: hsl(60, 100%, 98.8%);
   --foreground: hsl(218, 15%, 21%);
   --muted: hsl(60, 20%, 95%);
-  --muted-foreground: hsl(60, 10%, 45%);
+  --muted-foreground: hsl(30, 100%, 22%);
   --popover: hsl(60, 20%, 98%);
   --popover-foreground: hsl(218, 15%, 21%);
   --card: hsl(60, 20%, 98%);
@@ -766,18 +766,24 @@ div[role="listbox"] {
 
 /* General Text Size Classes */
 .text-xs {
-  font-size: 0.75rem;
-  line-height: 1rem;
+  font-size: 1rem;
+  line-height: 1.3rem;
+  color: var(--parchment-dark)!important;
+  font-weight: 600!important;
 }
 
 .text-sm {
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: 1.3rem;
+  line-height: 1.4rem;
+  color: var(--parchment-dark);
+  font-weight: 600!important;
 }
 
 .text-base {
   font-size: 1rem;
   line-height: 1.5rem;
+  color: var(--parchment-dark);
+  font-weight: 600;
 }
 
 .text-lg {
@@ -958,3 +964,5 @@ button[role="combobox"] {border:solid 1px rgba(110,55,0,.8)!important}
 
 h4 {font-size:1.4rem!important;
    color: var(--parchment-dark-text)!important;}
+
+.data-\[placeholder\]\:text-muted-foreground[data-placeholder] {font-weight:bolder}
