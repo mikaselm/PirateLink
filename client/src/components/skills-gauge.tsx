@@ -115,11 +115,11 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
 
       {/* Experience rope gauge - layered system */}
       {skill.experience ? (
-        <div className="mt-1 mb-2" style={{ width: `${Math.round(size * 1.5)}px`, margin: '0 auto' }}>
+        <div className="mt-1 mb-2" style={{ width: `${size}px`, margin: '0 auto' }}>
           <div 
             className="relative"
             style={{
-              width: `${Math.round(size * 1.5)}px`,
+              width: `${size}px`,
               height: '20px'
             }}
           >
@@ -130,9 +130,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
                 backgroundImage: `url('/attached_assets/${getRopeGaugeFilename(0)}')`,
                 backgroundSize: 'contain',
                 backgroundPosition: 'center',
-                backgroundRepeat: 'no-repeat',
-                border: 'none',
-                outline: 'none'
+                backgroundRepeat: 'no-repeat'
               }}
             />
             
@@ -144,9 +142,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
                   backgroundImage: `url('/attached_assets/${getRopeGaugeFilename(experienceLevel)}')`,
                   backgroundSize: 'contain',
                   backgroundPosition: 'center',
-                  backgroundRepeat: 'no-repeat',
-                  border: 'none',
-                  outline: 'none'
+                  backgroundRepeat: 'no-repeat'
                 }}
               />
             )}
