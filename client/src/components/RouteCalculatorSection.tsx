@@ -965,26 +965,24 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
           {/* Archipelago price comparison table */}
           {archipelagoPrices && selectedIslandForPrices && (
-            <div className="mt-4 p-4 bg-white/20 border border-amber-700/30 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-              <h4 className="text-base font-fell font-semibold mb-3" style={{ color: '#76360C' }}>
-                {archipelagoPrices.archipelago} Archipelago Price Comparison
-              </h4>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+            <div className="price-comparison">
+              <h4>{archipelagoPrices.archipelago} Archipelago Price Comparison</h4>
+              <div style={{ overflowX: 'auto' }}>
+                <table className="price-table">
                   <thead>
-                    <tr className="border-b border-amber-700/20">
-                      <th className="text-left p-2 font-fell font-medium" style={{ color: '#76360C' }}>Island</th>
-                      <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Rum</th>
-                      <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Grog</th>
-                      <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Swill</th>
+                    <tr>
+                      <th>Island</th>
+                      <th>Rum</th>
+                      <th>Grog</th>
+                      <th>Swill</th>
                       {(() => {
                         const currentShipData = SHIP_OPTIONS.find(s => s.value === ship);
                         const shipType = SHIP_TYPES.find(s => s.name.toLowerCase().replace(/ /g, '') === ship);
                         const cannonballSize = shipType?.gunSize || 'small';
                         const displaySize = cannonballSize.charAt(0).toUpperCase() + cannonballSize.slice(1) + ' Balls';
-                        return <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>{displaySize}</th>;
+                        return <th>{displaySize}</th>;
                       })()}
-                      <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Rum Spice</th>
+                      <th>Rum Spice</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1005,24 +1003,24 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                       const currentRumSpice = parseFloat(prices.rumSpice) || null;
 
                       return (
-                        <tr key={island} className={isCurrentIsland ? '' : ''} style={isCurrentIsland ? { backgroundColor: 'rgba(118, 54, 12, 0.15)' } : {}}>
-                          <td className="p-2 font-fell" style={{ color: '#76360C' }}>
+                        <tr key={island} className={isCurrentIsland ? 'current-island' : ''}>
+                          <td>
                             {island}
-                            {isCurrentIsland && <span className="ml-1 text-xs opacity-75">(current)</span>}
+                            {isCurrentIsland && <span style={{ marginLeft: '4px', fontSize: '12px', opacity: '0.75' }}>(current)</span>}
                           </td>
-                          <td className={`text-center p-2 font-fell ${islandPrices.rum && currentRum && islandPrices.rum < currentRum ? 'font-bold' : ''}`} style={{ color: islandPrices.rum && currentRum && islandPrices.rum < currentRum ? '#2D1B0E' : '#76360C' }}>
+                          <td className={islandPrices.rum && currentRum && islandPrices.rum < currentRum ? 'price-better' : 'price-normal'}>
                             {islandPrices.rum ? `${islandPrices.rum}` : '—'}
                           </td>
-                          <td className={`text-center p-2 font-fell ${islandPrices.grog && currentGrog && islandPrices.grog < currentGrog ? 'font-bold' : ''}`} style={{ color: islandPrices.grog && currentGrog && islandPrices.grog < currentGrog ? '#2D1B0E' : '#76360C' }}>
+                          <td className={islandPrices.grog && currentGrog && islandPrices.grog < currentGrog ? 'price-better' : 'price-normal'}>
                             {islandPrices.grog ? `${islandPrices.grog}` : '—'}
                           </td>
-                          <td className={`text-center p-2 font-fell ${islandPrices.swill && currentSwill && islandPrices.swill < currentSwill ? 'font-bold' : ''}`} style={{ color: islandPrices.swill && currentSwill && islandPrices.swill < currentSwill ? '#2D1B0E' : '#76360C' }}>
+                          <td className={islandPrices.swill && currentSwill && islandPrices.swill < currentSwill ? 'price-better' : 'price-normal'}>
                             {islandPrices.swill ? `${islandPrices.swill}` : '—'}
                           </td>
-                          <td className={`text-center p-2 font-fell ${islandPrices[cannonballKey] && currentCannonballs && islandPrices[cannonballKey] < currentCannonballs ? 'font-bold' : ''}`} style={{ color: islandPrices[cannonballKey] && currentCannonballs && islandPrices[cannonballKey] < currentCannonballs ? '#2D1B0E' : '#76360C' }}>
+                          <td className={islandPrices[cannonballKey] && currentCannonballs && islandPrices[cannonballKey] < currentCannonballs ? 'price-better' : 'price-normal'}>
                             {islandPrices[cannonballKey] ? `${islandPrices[cannonballKey]}` : '—'}
                           </td>
-                          <td className={`text-center p-2 font-fell ${islandPrices.rumSpice && currentRumSpice && islandPrices.rumSpice < currentRumSpice ? 'font-bold' : ''}`} style={{ color: islandPrices.rumSpice && currentRumSpice && islandPrices.rumSpice < currentRumSpice ? '#2D1B0E' : '#76360C' }}>
+                          <td className={islandPrices.rumSpice && currentRumSpice && islandPrices.rumSpice < currentRumSpice ? 'price-better' : 'price-normal'}>
                             {islandPrices.rumSpice ? `${islandPrices.rumSpice}` : '—'}
                           </td>
                         </tr>
@@ -1031,8 +1029,8 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   </tbody>
                 </table>
               </div>
-              <div className="text-xs font-fell opacity-75 mt-2" style={{ color: '#76360C' }}>
-                <span style={{ color: '#2D1B0E', fontWeight: 'bold' }}>Dark brown prices</span> are better than the current island
+              <div style={{ fontSize: '12px', opacity: '0.75', marginTop: '8px', color: 'var(--parchment-dark)' }}>
+                <span className="price-better">Green prices</span> are better than the current island
               </div>
             </div>
           )}
