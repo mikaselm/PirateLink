@@ -16,6 +16,7 @@ interface IndividualSkillGaugeProps {
 
 function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   const size = 80; // Smaller size to fit in 100px container
+  const ropeWidth = size * 1.5; // 50% wider than skill gauges
 
   // Find the skill icon from SKILL_CATEGORIES
   const getSkillIcon = (skillName: string): string => {
@@ -115,12 +116,12 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
 
       {/* Experience rope gauge - layered system */}
       {skill.experience ? (
-        <div className="mt-1 mb-2" style={{ width: `${size}px`, margin: '0 auto' }}>
+        <div className="mt-1 mb-2" style={{ width: `${ropeWidth}px`, margin: '0 auto' }}>
           <div 
             className="relative"
             style={{
-              width: `${size}px`,
-              height: '20px'
+              width: `${ropeWidth}px`,
+              height: '30px'
             }}
           >
             {/* Base empty rope gauge (level 0) - always shown */}
@@ -130,7 +131,8 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
                 backgroundImage: `url('/attached_assets/${getRopeGaugeFilename(0)}')`,
                 backgroundSize: 'contain',
                 backgroundPosition: 'center',
-                backgroundRepeat: 'no-repeat'
+                backgroundRepeat: 'no-repeat',
+                backgroundColor: 'transparent'
               }}
             />
             
@@ -142,7 +144,8 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
                   backgroundImage: `url('/attached_assets/${getRopeGaugeFilename(experienceLevel)}')`,
                   backgroundSize: 'contain',
                   backgroundPosition: 'center',
-                  backgroundRepeat: 'no-repeat'
+                  backgroundRepeat: 'no-repeat',
+                  backgroundColor: 'transparent'
                 }}
               />
             )}
