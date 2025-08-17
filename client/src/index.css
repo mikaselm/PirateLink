@@ -995,3 +995,5 @@ nav svg {color:#ffffff!important}
 .voyage-calcs {color: #76360C; 
 font-size:3em!important;
  margin-bottom:.3rem!important;}
+
+nav {z-index: 99999;}
