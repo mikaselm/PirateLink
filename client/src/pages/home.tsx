@@ -64,26 +64,13 @@ export default function Home() {
           <Card className="bg-transparent doodle-border">
             <CardContent className="pt-8 p-4">
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 justify-items-center">
-                {Object.entries(currentPirate.reputations).map(([category, skills]) => (
-                  <React.Fragment key={category}>
-                    {Object.entries(skills as any).map(([skillName, skillData]) => (
-                      <div key={skillName} className="w-full max-w-[150px] min-w-[120px]">
-                        <MapStainCard className="h-full">
-                          <div className="text-center">
-                            <h4 className="font-fell-sc text-sm tracking-wide mb-2 text-parchment-dark">
-                              {skillName.toUpperCase()}
-                            </h4>
-                            <div className="flex justify-center mb-2">
-                              <ReputationGauge
-                                skillName={skillName}
-                                skill={(skillData as any)?.standing}
-                              />
-                            </div>
-                          </div>
-                        </MapStainCard>
-                      </div>
-                    ))}
-                  </React.Fragment>
+                {Object.entries(currentPirate.reputations).map(([skillName, skillData]) => (
+                  <div key={skillName} className="w-full max-w-[150px] min-w-[120px]">
+                    <ReputationGauge
+                      skillName={skillName}
+                      skill={skillData}
+                    />
+                  </div>
                 ))}
               </div>
             </CardContent>
