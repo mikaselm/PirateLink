@@ -477,10 +477,6 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
                 {/* Ship Selection */}
                 <div>
-                  <Label className="text-sm font-medium mb-3 block" style={{ color: '#76360C' }}>
-                    Ship Type
-                  </Label>
-                  
                   {/* Ship Grid */}
                   <div className="flex flex-wrap gap-2 mb-3 justify-center">
                     {[
