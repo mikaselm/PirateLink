@@ -515,8 +515,8 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   </div>
                   
                   {/* Selected Ship Name */}
-                  <div className="text-center p-2 bg-white/10 rounded-lg border border-amber-300/30">
-                    <span className="text-base font-semibold" style={{ color: '#76360C' }}>
+                  <div className="text-center">
+                    <span className="text-xl font-semibold" style={{ color: '#76360C' }}>
                       {SHIP_OPTIONS.find(option => option.value === ship)?.label || 'No ship selected'}
                     </span>
                   </div>
