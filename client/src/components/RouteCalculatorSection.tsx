@@ -135,11 +135,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
     rum: "", 
     grog: "", 
     swill: "",
-    cannonballs: {
-      small: "",
-      medium: "",
-      large: ""
-    },
+    smallCannonballs: "",
+    mediumCannonballs: "",
+    largeCannonballs: "",
     rumSpice: ""
   });
   const [selectedIslandForPrices, setSelectedIslandForPrices] = useState<string>("");
@@ -261,11 +259,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
           rum: data.prices.fineRum?.toString() || (isUninhabited ? "Uninhabited" : ""),
           grog: data.prices.grog?.toString() || (isUninhabited ? "Uninhabited" : ""),
           swill: data.prices.swill?.toString() || (isUninhabited ? "Uninhabited" : ""),
-          cannonballs: {
-            small: data.prices.smallCannonballs?.toString() || (isUninhabited ? "Uninhabited" : ""),
-            medium: data.prices.mediumCannonballs?.toString() || (isUninhabited ? "Uninhabited" : ""),
-            large: data.prices.largeCannonballs?.toString() || (isUninhabited ? "Uninhabited" : "")
-          },
+          smallCannonballs: data.prices.smallCannonballs?.toString() || (isUninhabited ? "Uninhabited" : ""),
+          mediumCannonballs: data.prices.mediumCannonballs?.toString() || (isUninhabited ? "Uninhabited" : ""),
+          largeCannonballs: data.prices.largeCannonballs?.toString() || (isUninhabited ? "Uninhabited" : ""),
           rumSpice: data.prices.rumSpice?.toString() || (isUninhabited ? "Uninhabited" : "")
         });
       } else {
@@ -275,11 +271,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
           rum: "Uninhabited", 
           grog: "Uninhabited", 
           swill: "Uninhabited",
-          cannonballs: {
-            small: "Uninhabited",
-            medium: "Uninhabited", 
-            large: "Uninhabited"
-          },
+          smallCannonballs: "Uninhabited",
+          mediumCannonballs: "Uninhabited", 
+          largeCannonballs: "Uninhabited",
           rumSpice: "Uninhabited"
         });
       }
@@ -290,11 +284,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
         rum: "Uninhabited", 
         grog: "Uninhabited", 
         swill: "Uninhabited",
-        cannonballs: {
-          small: "Uninhabited",
-          medium: "Uninhabited",
-          large: "Uninhabited"
-        },
+        smallCannonballs: "Uninhabited",
+        mediumCannonballs: "Uninhabited",
+        largeCannonballs: "Uninhabited",
         rumSpice: "Uninhabited"
       });
     }
@@ -879,14 +871,22 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 const shipType = SHIP_TYPES.find(s => s.name.toLowerCase().replace(/ /g, '') === ship);
                 const cannonballSize = shipType?.gunSize || 'small';
                 
-                // Map the cannonball size to the correct price key
+                // Map the cannonball size to the correct price key and get actual price from API response
                 const sizeKey = cannonballSize === 'small' ? 'smallCannonballs' : 
                                cannonballSize === 'medium' ? 'mediumCannonballs' : 
                                'largeCannonballs';
                                
-                const cannonballPrice = prices.cannonballs?.[sizeKey];
-                const displayPrice = cannonballPrice ? `${cannonballPrice} PoE` : 
-                                   (prices.cannonballs && Object.values(prices.cannonballs).some(v => v === "Uninhabited")) ? "Uninhabited" : "No data";
+                // Get the price directly from the API response structure
+                const rawPrice = prices.cannonballs?.[sizeKey] || prices[sizeKey];
+                
+                let displayPrice;
+                if (rawPrice && rawPrice !== "Uninhabited") {
+                  displayPrice = `${rawPrice} PoE`;
+                } else if (rawPrice === "Uninhabited" || prices.rum === "Uninhabited") {
+                  displayPrice = "Uninhabited";
+                } else {
+                  displayPrice = "No data";
+                }
                 
                 return (
                   <div className="text-center flex-1 min-w-0 p-3 rounded-lg">
@@ -913,8 +913,17 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   Rum Spice
                 </div>
                 <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
-                  {prices.rumSpice ? `${prices.rumSpice} PoE` : 
-                   (prices.rumSpice === "Uninhabited" ? "Uninhabited" : "No data")}
+                  {(() => {
+                    // Get rum spice price from API response
+                    const rawPrice = prices.rumSpice;
+                    if (rawPrice && rawPrice !== "Uninhabited") {
+                      return `${rawPrice} PoE`;
+                    } else if (rawPrice === "Uninhabited" || prices.rum === "Uninhabited") {
+                      return "Uninhabited";
+                    } else {
+                      return "No data";
+                    }
+                  })()}
                 </div>
                 <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>per unit</div>
                 {result?.supplies?.rumSpiceUnits && (

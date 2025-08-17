@@ -605,14 +605,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Add cannonball prices if requested
       if (includeCannonballs === 'true') {
-        bestPrices.smallCannonballs = getBestPrice(prices['Small cannonball']) || getBestPrice(prices['Small cannonballs']);
-        bestPrices.mediumCannonballs = getBestPrice(prices['Medium cannonball']) || getBestPrice(prices['Medium cannonballs']);
-        bestPrices.largeCannonballs = getBestPrice(prices['Large cannonball']) || getBestPrice(prices['Large cannonballs']);
+        bestPrices.smallCannonballs = getBestPrice(prices['Small cannonball']) || 
+                                      getBestPrice(prices['Small cannonballs']) || 
+                                      getBestPrice(prices['Small cannon balls']);
+        bestPrices.mediumCannonballs = getBestPrice(prices['Medium cannonball']) || 
+                                       getBestPrice(prices['Medium cannonballs']) || 
+                                       getBestPrice(prices['Medium cannon balls']);
+        bestPrices.largeCannonballs = getBestPrice(prices['Large cannonball']) || 
+                                      getBestPrice(prices['Large cannonballs']) || 
+                                      getBestPrice(prices['Large cannon balls']);
       }
 
       // Add rum spice price if requested
       if (includeRumSpice === 'true') {
-        bestPrices.rumSpice = getBestPrice(prices['Rum spice']);
+        bestPrices.rumSpice = getBestPrice(prices['Rum spice']) || getBestPrice(prices['Rumspice']);
       }
 
       const availableCommodities = Object.keys(prices);
