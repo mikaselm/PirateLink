@@ -378,10 +378,7 @@ html {
 /* Removed dotted border that was creating lines */
 
 /* Sketchy shadows */
-.doodle-shadow {
-  filter: drop-shadow(2px 3px 0px rgba(118, 54, 12, 0.2))
-           drop-shadow(1px 1px 0px rgba(118, 54, 12, 0.1));
-}
+
 
 /* Consistent Pirate Text Styling Classes */
 .pirate-title-text {
@@ -389,7 +386,7 @@ html {
   font-size: 1.125rem; /* text-lg */
   font-weight: bold;
   letter-spacing: 0.025em; /* tracking-wide */
-  color: #76360C;
+  color: #00ff00 !important;
 }
 
 .pirate-subtitle-text {
@@ -397,7 +394,7 @@ html {
   font-size: 1rem; /* text-base */
   font-weight: bold;
   letter-spacing: 0.05em; /* tracking-wider */
-  color: #76360C;
+  color: #00fbff;
 }
 
 .pirate-header-text {
@@ -405,7 +402,7 @@ html {
   font-size: 1.25rem; /* text-xl */
   font-weight: bold;
   letter-spacing: 0.05em; /* tracking-wider */
-  color: #76360C;
+  color: #ff00d0;
 }
 
 .pirate-subheader-text {
@@ -414,26 +411,26 @@ html {
   font-weight: normal;
   letter-spacing: 0.025em; /* tracking-wide */
   text-transform: uppercase;
-  color: #76360C;
+  color: #fff700;
 }
 
 .pirate-body-text {
   font-family: var(--font-fell);
   font-size: 0.875rem; /* text-sm */
-  color: #76360C;
+  color: #2b00ff;
 }
 
 .pirate-small-text {
   font-family: var(--font-fell);
   font-size: 0.75rem; /* text-xs */
-  color: #76360C;
+  color: #ff0000;
 }
 
 .pirate-label-text {
   font-family: var(--font-fell);
   font-size: 0.875rem; /* text-sm */
   font-weight: bold;
-  color: #76360C;
+  color: #8c00ff;
 }
 
 /* Hand-drawn tab styling */
