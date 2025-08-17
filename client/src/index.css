@@ -205,7 +205,7 @@ html {
   transform: rotate(-0.1deg);
   /* Deep carved effect like second image */
   box-shadow: 
-    inset 6px 6px 25px rgba(156, 107, 52, .8);
+    inset 6px 6px 25px rgba(156, 107, 52, .0);
   /* No filter on main element to keep content clear */
 }
 
