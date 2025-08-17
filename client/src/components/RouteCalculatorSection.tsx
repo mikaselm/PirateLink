@@ -131,7 +131,17 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
   const [ship, setShip] = useState<Ship>("sloop");
   const [legs, setLegs] = useState<Leg[]>([{ from: "", to: "" }]);
-  const [prices, setPrices] = useState({ rum: "", grog: "", swill: "" });
+  const [prices, setPrices] = useState({ 
+    rum: "", 
+    grog: "", 
+    swill: "",
+    cannonballs: {
+      small: "",
+      medium: "",
+      large: ""
+    },
+    rumSpice: ""
+  });
   const [selectedIslandForPrices, setSelectedIslandForPrices] = useState<string>("");
   const [autoFetchPrices, setAutoFetchPrices] = useState<boolean>(true);
   const [swabbiePercent, setSwabbiePercent] = useState<number>(100);
@@ -238,7 +248,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
     try {
       console.log(`Fetching prices for ${island} from Yarrg database...`);
-      const response = await fetch(`/api/commodity-prices?ocean=${selectedOcean}&island=${encodeURIComponent(island)}`);
+      const response = await fetch(`/api/commodity-prices?ocean=${selectedOcean}&island=${encodeURIComponent(island)}&includeCannonballs=true&includeRumSpice=true`);
 
       if (response.ok) {
         const data = await response.json();
@@ -250,17 +260,43 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
         setPrices({
           rum: data.prices.fineRum?.toString() || (isUninhabited ? "Uninhabited" : ""),
           grog: data.prices.grog?.toString() || (isUninhabited ? "Uninhabited" : ""),
-          swill: data.prices.swill?.toString() || (isUninhabited ? "Uninhabited" : "")
+          swill: data.prices.swill?.toString() || (isUninhabited ? "Uninhabited" : ""),
+          cannonballs: {
+            small: data.prices.smallCannonballs?.toString() || (isUninhabited ? "Uninhabited" : ""),
+            medium: data.prices.mediumCannonballs?.toString() || (isUninhabited ? "Uninhabited" : ""),
+            large: data.prices.largeCannonballs?.toString() || (isUninhabited ? "Uninhabited" : "")
+          },
+          rumSpice: data.prices.rumSpice?.toString() || (isUninhabited ? "Uninhabited" : "")
         });
       } else {
         console.error('Failed to fetch prices:', response.status);
         // On error, show as uninhabited
-        setPrices({ rum: "Uninhabited", grog: "Uninhabited", swill: "Uninhabited" });
+        setPrices({ 
+          rum: "Uninhabited", 
+          grog: "Uninhabited", 
+          swill: "Uninhabited",
+          cannonballs: {
+            small: "Uninhabited",
+            medium: "Uninhabited", 
+            large: "Uninhabited"
+          },
+          rumSpice: "Uninhabited"
+        });
       }
     } catch (error) {
       console.error('Error fetching prices:', error);
       // On error, show as uninhabited
-      setPrices({ rum: "Uninhabited", grog: "Uninhabited", swill: "Uninhabited" });
+      setPrices({ 
+        rum: "Uninhabited", 
+        grog: "Uninhabited", 
+        swill: "Uninhabited",
+        cannonballs: {
+          small: "Uninhabited",
+          medium: "Uninhabited",
+          large: "Uninhabited"
+        },
+        rumSpice: "Uninhabited"
+      });
     }
   };
 
@@ -825,6 +861,51 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 {drinkAnalysis.analysis.swill && !isNaN(drinkAnalysis.analysis.swill.costPerUnit) && (
                   <div className="text-xs font-fell opacity-75 mt-1" style={{ color: '#76360C' }}>
                     {drinkAnalysis.analysis.swill.costPerUnit.toFixed(1)} PoE per fine rum equiv.
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Additional box for cannonballs and rum spice */}
+          <div className="p-4 bg-white/20 border border-amber-700/30 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+            <h4 className="text-base font-fell font-semibold mb-3" style={{ color: '#76360C' }}>
+              Cannonballs & Rum Spice
+            </h4>
+            <div className="flex flex-wrap gap-6 justify-around">
+              {/* Get current ship's cannonball size */}
+              {(() => {
+                const currentShipData = SHIP_OPTIONS.find(s => s.value === ship);
+                const shipType = SHIP_TYPES.find(s => s.name.toLowerCase().replace(/ /g, '') === ship);
+                const cannonballSize = shipType?.gunSize || 'small';
+                const cannonballPrice = prices.cannonballs?.[cannonballSize] || "No data";
+                
+                return (
+                  <div className="text-center flex-1 min-w-0 p-3 rounded-lg">
+                    <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>
+                      {cannonballSize.charAt(0).toUpperCase() + cannonballSize.slice(1)} Cannonballs
+                    </div>
+                    <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
+                      {cannonballPrice !== "No data" ? `${cannonballPrice} PoE` : cannonballPrice}
+                    </div>
+                    <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>
+                      for {currentShipData?.label || ship}
+                    </div>
+                  </div>
+                );
+              })()}
+              
+              <div className="text-center flex-1 min-w-0 p-3 rounded-lg">
+                <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>
+                  Rum Spice
+                </div>
+                <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
+                  {prices.rumSpice ? `${prices.rumSpice} PoE` : "No data"}
+                </div>
+                <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>per unit</div>
+                {result?.supplies?.rumSpiceUnits && (
+                  <div className="text-xs font-fell opacity-75 mt-1" style={{ color: '#76360C' }}>
+                    Need: {result.supplies.rumSpiceUnits} units
                   </div>
                 )}
               </div>

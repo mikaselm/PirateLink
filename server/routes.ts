@@ -500,7 +500,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Fetch commodity prices from Yarrg database
   app.get("/api/commodity-prices", async (req, res) => {
     try {
-      const { ocean, island } = req.query;
+      const { ocean, island, includeCannonballs, includeRumSpice } = req.query;
       
       if (!ocean || !island) {
         return res.status(400).json({ error: "Ocean and island are required" });
@@ -538,16 +538,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const db = new Database.Database(localDbPath, Database.OPEN_READONLY);
       console.log(`Querying prices for ${island} in ocean ${oceanName}`);
       
-      // Query for swill, grog, and fine rum SELL prices only (what players pay to shopkeeps)
-      const commodities = [9, 10, 11]; // Swill=9, Grog=10, Fine rum=11
+      // Base commodities: swill, grog, fine rum
+      let commodities = [9, 10, 11]; // Swill=9, Grog=10, Fine rum=11
+      
+      // Add cannonballs if requested: Small=1, Medium=2, Large=3
+      if (includeCannonballs === 'true') {
+        commodities = commodities.concat([1, 2, 3]);
+      }
+      
+      // Add rum spice if requested: Rum spice=12
+      if (includeRumSpice === 'true') {
+        commodities.push(12);
+      }
       
       // Only query sell prices - this is what players pay when buying from shopkeeps
+      const placeholders = commodities.map(() => '?').join(', ');
       const sellPriceQuery = `
         SELECT c.commodname, s.price, s.qty
         FROM commods c
         JOIN sell s ON c.commodid = s.commodid
         JOIN islands i ON s.islandid = i.islandid
-        WHERE i.islandname = ? AND c.commodid IN (?, ?, ?)
+        WHERE i.islandname = ? AND c.commodid IN (${placeholders})
         AND s.price > 0
       `;
 
@@ -586,11 +597,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return commodityPrices[0].price;
       };
       
-      const bestPrices = {
+      const bestPrices: any = {
         swill: getBestPrice(prices['Swill']),
         grog: getBestPrice(prices['Grog']),
         fineRum: getBestPrice(prices['Fine rum'])
       };
+
+      // Add cannonball prices if requested
+      if (includeCannonballs === 'true') {
+        bestPrices.smallCannonballs = getBestPrice(prices['Small cannonball']);
+        bestPrices.mediumCannonballs = getBestPrice(prices['Medium cannonball']);
+        bestPrices.largeCannonballs = getBestPrice(prices['Large cannonball']);
+      }
+
+      // Add rum spice price if requested
+      if (includeRumSpice === 'true') {
+        bestPrices.rumSpice = getBestPrice(prices['Rum spice']);
+      }
 
       const availableCommodities = Object.keys(prices);
       const isUninhabited = availableCommodities.length === 0;
