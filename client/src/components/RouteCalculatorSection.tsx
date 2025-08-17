@@ -778,8 +778,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   📊 Yarrg updates periodically, not in real-time.
                 </div>
               )}
-            )}
-          </div>
+            </div>
+          )}
+        </div>
 
           {/* Show current prices fetched from Yarrg */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
