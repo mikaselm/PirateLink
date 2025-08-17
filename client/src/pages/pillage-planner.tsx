@@ -119,315 +119,277 @@ export default function PillagePlanner() {
     <div className="container mx-auto px-4 py-6 space-y-6">
       <SubHeaderBanner title="Pillage Planner" />
 
-      <Card className="bg-transparent doodle-border">
-        <CardContent className="pt-8 p-6 pb-8">
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(calculatePillage)} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <FormField
-                  control={form.control}
-                  name="shipType"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="font-fell text-base" style={{ color: '#76360C' }}>Ship Type</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                          <SelectTrigger className="doodle-input">
-                            <SelectValue placeholder="Select ship type" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <ScrollArea className="h-30">
-                            {SHIP_TYPES.map((ship) => (
-                              <SelectItem key={ship.name} value={ship.name}>
-                                {ship.name} ({ship.pirates} pirates, {ship.maxMercs} mercs)
-                              </SelectItem>
-                            ))}
-                          </ScrollArea>
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+      {/* Voyage Configuration Section */}
+      <div className="space-y-2">
+        <SubHeaderBanner title="Voyage Configuration" />
+        <Card className="bg-transparent doodle-border">
+          <CardContent className="pt-8 p-6 pb-8">
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(calculatePillage)} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <FormField
+                    control={form.control}
+                    name="shipType"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="font-fell text-base" style={{ color: '#76360C' }}>Ship Type</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="doodle-input">
+                              <SelectValue placeholder="Select ship type" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <ScrollArea className="h-30">
+                              {SHIP_TYPES.map((ship) => (
+                                <SelectItem key={ship.name} value={ship.name}>
+                                  {ship.name} ({ship.pirates} pirates, {ship.maxMercs} mercs)
+                                </SelectItem>
+                              ))}
+                            </ScrollArea>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
 
-                <FormField
-                  control={form.control}
-                  name="mercenaryPercentage"
-                  render={({ field }) => (
-                    <FormItem className="space-y-3">
-                      <FormLabel className="font-fell text-base" style={{ color: '#76360C' }}>
-                        Mercenaries: {mercenariesHired}/{selectedShip?.maxMercs || 0} ({watchedMercPercentage}%)
-                      </FormLabel>
-                      <FormControl>
-                        <div className="px-3">
+                  <FormField
+                    control={form.control}
+                    name="ocean"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="font-fell text-base" style={{ color: '#76360C' }}>Ocean</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="doodle-input">
+                              <SelectValue placeholder="Select ocean" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="emerald">Emerald</SelectItem>
+                            <SelectItem value="ice">Ice</SelectItem>
+                            <SelectItem value="meridian">Meridian</SelectItem>
+                            <SelectItem value="sage">Sage</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <FormField
+                    control={form.control}
+                    name="startIsland"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="font-fell text-base" style={{ color: '#76360C' }}>Starting Island</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="doodle-input">
+                              <SelectValue placeholder="Select starting island" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <ScrollArea className="h-40">
+                              {islands.map((island) => (
+                                <SelectItem key={island.name} value={island.name}>
+                                  {island.name}
+                                </SelectItem>
+                              ))}
+                            </ScrollArea>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="endIsland"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="font-fell text-base" style={{ color: '#76360C' }}>Ending Island</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="doodle-input">
+                              <SelectValue placeholder="Select ending island" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <ScrollArea className="h-40">
+                              {islands.map((island) => (
+                                <SelectItem key={island.name} value={island.name}>
+                                  {island.name}
+                                </SelectItem>
+                              ))}
+                            </ScrollArea>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="space-y-4">
+                  <FormField
+                    control={form.control}
+                    name="mercenaryPercentage"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="font-fell text-base" style={{ color: '#76360C' }}>
+                          Mercenary Percentage: {field.value}% ({mercenariesHired} mercs)
+                        </FormLabel>
+                        <FormControl>
                           <Slider
-                            min={0}
-                            max={100}
-                            step={5}
                             value={[field.value]}
                             onValueChange={(value) => field.onChange(value[0])}
+                            max={100}
+                            step={1}
                             className="w-full"
-                            disabled={!selectedShip}
                           />
-                          <div className="flex justify-between text-xs mt-1" style={{ color: '#76360C' }}>
-                            <span>0%</span>
-                            <span>25%</span>
-                            <span>50%</span>
-                            <span>75%</span>
-                            <span>100%</span>
-                          </div>
-                        </div>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="startIsland"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="font-fell text-base" style={{ color: '#76360C' }}>Starting Island</FormLabel>
-                      {startIslandInfo && (
-                        <div className="mb-2 space-y-1">
-                          <div className="text-sm font-fell" style={{ color: '#76360C' }}>
-                            <span className="font-semibold">Archipelago:</span> {startIslandInfo.archipelago}
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Badge
-                              variant={startIslandInfo.colonized ? "default" : "secondary"}
-                              className={startIslandInfo.colonized ? "bg-green-100 text-green-800 border-green-300" : "bg-red-100 text-red-800 border-red-300"}
-                            >
-                              {startIslandInfo.colonized ? "Colonized" : "Uncolonized"}
-                            </Badge>
-                          </div>
-                        </div>
-                      )}
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                          <SelectTrigger className="doodle-input">
-                            <SelectValue placeholder="Select starting island" />
-                          </SelectTrigger>
                         </FormControl>
-                        <SelectContent>
-                          <ScrollArea className="h-60">
-                            {islands.map((island) => (
-                              <SelectItem key={island} value={island}>
-                                {island}
-                              </SelectItem>
-                            ))}
-                          </ScrollArea>
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="endIsland"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="font-fell text-base" style={{ color: '#76360C' }}>Destination Island</FormLabel>
-                      {endIslandInfo && (
-                        <div className="mb-2 space-y-1">
-                          <div className="text-sm font-fell" style={{ color: '#76360C' }}>
-                            <span className="font-semibold">Archipelago:</span> {endIslandInfo.archipelago}
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Badge
-                              variant={endIslandInfo.colonized ? "default" : "secondary"}
-                              className={endIslandInfo.colonized ? "bg-green-100 text-green-800 border-green-300" : "bg-red-100 text-red-800 border-red-300"}
-                            >
-                              {endIslandInfo.colonized ? "Colonized" : "Uncolonized"}
-                            </Badge>
-                          </div>
+                        <div className="flex justify-between text-sm text-muted-foreground">
+                          <span>0%</span>
+                          <span>100%</span>
                         </div>
-                      )}
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                          <SelectTrigger className="doodle-input">
-                            <SelectValue placeholder="Select destination island" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <ScrollArea className="h-60">
-                            {islands.map((island) => (
-                              <SelectItem key={island} value={island}>
-                                {island}
-                              </SelectItem>
-                            ))}
-                          </ScrollArea>
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {selectedShip && (
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-white/10 rounded-lg">
+                      <div className="space-y-2">
+                        <div className="text-sm font-medium" style={{ color: '#76360C' }}>Ship Details</div>
+                        <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                          Pirates: {selectedShip.pirates}
+                        </div>
+                        <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                          Max Mercs: {selectedShip.maxMercs}
+                        </div>
+                        <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                          Speed: {selectedShip.minSpeedLP}-{selectedShip.maxSpeedLP} min/LP
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <div className="text-sm font-medium" style={{ color: '#76360C' }}>Route Info</div>
+                        {startIslandInfo && (
+                          <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                            Start: {startIslandInfo.archipelago}
+                          </div>
+                        )}
+                        {endIslandInfo && (
+                          <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                            End: {endIslandInfo.archipelago}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="space-y-2">
+                        <div className="text-sm font-medium" style={{ color: '#76360C' }}>Crew Summary</div>
+                        <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                          Pirates: {selectedShip.pirates}
+                        </div>
+                        <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                          Mercenaries: {mercenariesHired}
+                        </div>
+                        <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                          Total: {selectedShip.pirates + mercenariesHired}
+                        </div>
+                      </div>
+                    </div>
                   )}
-                />
-              </div>
-
-              <Button type="submit" className="doodle-button w-full" data-testid="button-calculate-pillage">
-                <i className="fas fa-calculator mr-2"></i>
-                Calculate Pillage Route
-              </Button>
-            </form>
-          </Form>
-
-          {calculation && (
-            <div className="mt-8 space-y-6">
-              <div className="bg-transparent rounded-lg p-6" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                <h3 className="font-fell-sc text-lg mb-4" style={{ color: '#76360C' }}>
-                  VOYAGE CALCULATIONS
-                </h3>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-3">
-                    <div className="flex justify-between">
-                      <span className="font-fell" style={{ color: '#76360C' }}>Route:</span>
-                      <span className="font-fell font-bold" style={{ color: '#76360C' }}>
-                        {calculation.startIsland} → {calculation.endIsland}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-fell" style={{ color: '#76360C' }}>League Points:</span>
-                      <span className="font-fell font-bold" style={{ color: '#76360C' }}>
-                        {calculation.leaguePoints} LP
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-fell" style={{ color: '#76360C' }}>Travel Time:</span>
-                      <span className="font-fell font-bold" style={{ color: '#76360C' }}>
-                        {Math.floor(calculation.travelTimeMinutes / 60)}h {calculation.travelTimeMinutes % 60}m
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-fell" style={{ color: '#76360C' }}>Speed:</span>
-                      <span className="font-fell font-bold" style={{ color: '#76360C' }}>
-                        {(calculation.travelTimeMinutes / calculation.leaguePoints).toFixed(1)} min/LP
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="space-y-3">
-                    <div className="flex justify-between">
-                      <span className="font-fell" style={{ color: '#76360C' }}>Mercenaries:</span>
-                      <span className="font-fell font-bold" style={{ color: '#76360C' }}>
-                        {calculation.mercenariesHired}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-fell" style={{ color: '#76360C' }}>Rum Needed:</span>
-                      <span className="font-fell font-bold" style={{ color: '#76360C' }}>
-                        {calculation.rumCost} fine rum
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-fell" style={{ color: '#76360C' }}>Rum Spice:</span>
-                      <span className="font-fell font-bold" style={{ color: '#76360C' }}>
-                        {calculation.rumSpiceCost} units
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-fell" style={{ color: '#76360C' }}>Hourly Cost:</span>
-                      <span className="font-fell font-bold" style={{ color: '#76360C' }}>
-                        {Math.round(calculation.totalCost / (calculation.travelTimeMinutes / 60)).toLocaleString()} PoE/hr
-                      </span>
-                    </div>
-                  </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-brown-300">
-                  <div className="flex justify-between text-xl">
-                    <span className="font-fell-sc" style={{ color: '#76360C' }}>TOTAL COST:</span>
-                    <span className="font-fell-sc font-bold" style={{ color: '#76360C' }}>
-                      {calculation.totalCost.toLocaleString()} PoE
-                    </span>
-                  </div>
-                </div>
-              </div>
+                <Button type="submit" className="doodle-button w-full" data-testid="button-calculate-pillage">
+                  <i className="fas fa-calculator mr-2"></i>
+                  Calculate Pillage Route
+                </Button>
+              </form>
+            </Form>
+          </CardContent>
+        </Card>
+      </div>
 
-              {selectedShip && (
+      {calculation && (
+        <>
+          {/* Voyage Calculations Section */}
+          <div className="space-y-2">
+            <SubHeaderBanner title="Voyage Calculations" />
+            <Card className="bg-transparent doodle-border">
+              <CardContent className="pt-8 p-6 pb-8">
                 <div className="bg-transparent rounded-lg p-6" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                  <h4 className="font-fell-sc text-base mb-3" style={{ color: '#76360C' }}>
-                    {selectedShip.name.toUpperCase()} SPECIFICATIONS
-                  </h4>
-                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 text-sm">
-                    <div className="text-center">
-                      <div className="font-fell text-xs" style={{ color: '#76360C' }}>Pirates</div>
-                      <div className="font-fell font-bold" style={{ color: '#76360C' }}>{selectedShip.pirates}</div>
+                  <h3 className="font-fell-sc text-lg mb-4" style={{ color: '#76360C' }}>
+                    VOYAGE CALCULATIONS
+                  </h3>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div>
+                      <div className="text-2xl font-bold" style={{ color: '#76360C' }}>{calculation.leaguePoints}</div>
+                      <div className="text-sm opacity-75" style={{ color: '#76360C' }}>League Points</div>
                     </div>
-                    <div className="text-center">
-                      <div className="font-fell text-xs" style={{ color: '#76360C' }}>Guns</div>
-                      <div className="font-fell font-bold" style={{ color: '#76360C' }}>{selectedShip.guns}</div>
+                    <div>
+                      <div className="text-2xl font-bold" style={{ color: '#76360C' }}>{Math.floor(calculation.travelTimeMinutes / 60)}h {calculation.travelTimeMinutes % 60}m</div>
+                      <div className="text-sm opacity-75" style={{ color: '#76360C' }}>Travel Time</div>
                     </div>
-                    <div className="text-center">
-                      <div className="font-fell text-xs" style={{ color: '#76360C' }}>Gun Size</div>
-                      <div className="font-fell font-bold" style={{ color: '#76360C' }}>{selectedShip.gunSize}</div>
+                    <div>
+                      <div className="text-2xl font-bold" style={{ color: '#76360C' }}>{calculation.mercenariesHired}</div>
+                      <div className="text-sm opacity-75" style={{ color: '#76360C' }}>Mercenaries</div>
                     </div>
-                    <div className="text-center">
-                      <div className="font-fell text-xs" style={{ color: '#76360C' }}>Max Mercs</div>
-                      <div className="font-fell font-bold" style={{ color: '#76360C' }}>{selectedShip.maxMercs}</div>
+                    <div>
+                      <div className="text-2xl font-bold" style={{ color: '#76360C' }}>{calculation.totalCost.toLocaleString()}</div>
+                      <div className="text-sm opacity-75" style={{ color: '#76360C' }}>Total Cost (PoE)</div>
                     </div>
-                    <div className="text-center">
-                      <div className="font-fell text-xs" style={{ color: '#76360C' }}>Speed</div>
-                      <div className="font-fell font-bold text-xs" style={{ color: '#76360C' }}>
-                        {selectedShip.maxSpeedLP}-{selectedShip.minSpeedLP} min/LP
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Commodities Section */}
+          <div className="space-y-2">
+            <SubHeaderBanner title="Commodities" />
+            <Card className="bg-transparent doodle-border">
+              <CardContent className="pt-8 p-6 pb-8">
+                <div className="bg-transparent rounded-lg p-6" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+                  <h3 className="font-fell-sc text-lg mb-4" style={{ color: '#76360C' }}>
+                    MERCENARY COSTS
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center p-3 bg-white/20 rounded">
+                        <span className="font-medium" style={{ color: '#76360C' }}>Fine Rum</span>
+                        <span className="font-bold" style={{ color: '#76360C' }}>{calculation.rumCost} bottles</span>
+                      </div>
+                      <div className="flex justify-between items-center p-3 bg-white/20 rounded">
+                        <span className="font-medium" style={{ color: '#76360C' }}>Rum Spice</span>
+                        <span className="font-bold" style={{ color: '#76360C' }}>{calculation.rumSpiceCost} bottles</span>
                       </div>
                     </div>
-                    <div className="text-center">
-                      <div className="font-fell text-xs" style={{ color: '#76360C' }}>Volume</div>
-                      <div className="font-fell font-bold text-xs" style={{ color: '#76360C' }}>
-                        {(selectedShip.volume / 1000).toFixed(0)}k
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center p-3 bg-white/20 rounded">
+                        <span className="font-medium" style={{ color: '#76360C' }}>Rum Cost</span>
+                        <span className="font-bold" style={{ color: '#76360C' }}>{(calculation.rumCost * 80).toLocaleString()} PoE</span>
+                      </div>
+                      <div className="flex justify-between items-center p-3 bg-white/20 rounded">
+                        <span className="font-medium" style={{ color: '#76360C' }}>Spice Cost</span>
+                        <span className="font-bold" style={{ color: '#76360C' }}>{(calculation.rumSpiceCost * 120).toLocaleString()} PoE</span>
                       </div>
                     </div>
                   </div>
                 </div>
-              )}
-            </div>
-          )}
+              </CardContent>
+            </Card>
+          </div>
+        </>
+      )}
 
-          {/* Stocking Information Section - Enhanced */}
-          {calculation && (
-            <div className="mt-6 space-y-4">
-              <div className="bg-transparent rounded-lg p-6" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                <h3 className="font-fell-sc text-lg mb-4" style={{ color: '#76360C' }}>
-                  RESTOCKING INFORMATION
-                </h3>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-3">
-                    <h4 className="font-fell-sc text-base" style={{ color: '#76360C' }}>Starting Island: {calculation.startIsland}</h4>
-                    <div className="text-sm font-fell" style={{ color: '#76360C' }}>
-                      {/* This is where we'll show commodity prices for the starting island */}
-                      <p>• Cannonballs: Market prices loading...</p>
-                      <p>• Fine Rum: Market prices loading...</p>
-                      <p>• Rum Spice: Market prices loading...</p>
-                    </div>
-                  </div>
-
-                  <div className="space-y-3">
-                    <h4 className="font-fell-sc text-base" style={{ color: '#76360C' }}>If Uninhabited/No Market</h4>
-                    <div className="text-sm font-fell" style={{ color: '#76360C' }}>
-                      <p>• Closest inhabited island: [To be determined]</p>
-                      <p>• Cheapest restocking in archipelago: [To be determined]</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Data Attribution Section */}
-              <DataCredits
-                showYarrg={true}
-                showMantid={true}
-                yarrgLastUpdated={yarrgLastUpdated}
-              />
-            </div>
-          )}
-        </CardContent>
-      </Card>
+      <DataCredits yarrgLastUpdated={yarrgLastUpdated} />
     </div>
   );
 }
