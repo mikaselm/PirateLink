@@ -58,9 +58,9 @@ export default function Home() {
     <div className="space-y-6">
       {/* Reputation Section */}
       {currentPirate.reputations && Object.keys(currentPirate.reputations).length > 0 && (
-        <>
+        <div>
           <SubHeaderBanner title="Reputation" />
-          <Card className="bg-transparent doodle-border">
+          <Card className="bg-transparent doodle-border mt-4">
             <CardContent className="pt-8 p-4">
               <div className="grid grid-cols-2 gap-6">
                 {Object.entries(currentPirate.reputations).map(([skillName, skillData]) => (
@@ -73,22 +73,20 @@ export default function Home() {
               </div>
             </CardContent>
           </Card>
-        </>
+        </div>
       )}
 
       {/* Skills Section */}
       {currentPirate.skills && (
-        <>
+        <div>
           <SubHeaderBanner title="Skills" />
-          <Card className="bg-transparent doodle-border">
+          <Card className="bg-transparent doodle-border mt-4">
             <CardContent className="pt-8 p-4">
               <SkillsGauge skills={currentPirate.skills} />
             </CardContent>
           </Card>
-        </>
+        </div>
       )}
-
-
     </div>
   );
 }
