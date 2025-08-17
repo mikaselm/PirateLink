@@ -784,7 +784,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
           <div className="p-4 bg-white/20 border border-amber-700/30 rounded-lg mb-4" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
             <h4 className="text-base font-fell font-semibold mb-3" style={{ color: '#76360C' }}>Rum Prices</h4>
             <div className="flex flex-wrap gap-6 justify-around">
-              <div className={`text-center flex-1 min-w-0 p-3 rounded-lg ${drinkAnalysis.winner === 'rum' ? 'bg-green-100 border-2 border-green-500' : ''}`}>
+              <div className={`text-center flex-1 min-w-0 p-3 rounded-lg ${drinkAnalysis.winner === 'rum' ? 'bg-white/30' : ''}`}>
                 <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>
                   Fine Rum {drinkAnalysis.winner === 'rum' ? '🏆' : ''}
                 </div>
@@ -798,7 +798,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   </div>
                 )}
               </div>
-              <div className={`text-center flex-1 min-w-0 p-3 rounded-lg ${drinkAnalysis.winner === 'grog' ? 'bg-green-100 border-2 border-green-500' : ''}`}>
+              <div className={`text-center flex-1 min-w-0 p-3 rounded-lg ${drinkAnalysis.winner === 'grog' ? 'bg-white/30' : ''}`}>
                 <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>
                   Grog {drinkAnalysis.winner === 'grog' ? '🏆' : ''}
                 </div>
@@ -812,7 +812,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   </div>
                 )}
               </div>
-              <div className={`text-center flex-1 min-w-0 p-3 rounded-lg ${drinkAnalysis.winner === 'swill' ? 'bg-green-100 border-2 border-green-500' : ''}`}>
+              <div className={`text-center flex-1 min-w-0 p-3 rounded-lg ${drinkAnalysis.winner === 'swill' ? 'bg-white/30' : ''}`}>
                 <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>
                   Swill {drinkAnalysis.winner === 'swill' ? '🏆' : ''}
                 </div>
@@ -828,22 +828,6 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
               </div>
             </div>
           </div>
-
-          {drinkAnalysis.winner && (
-            <div className="p-4 bg-green-100 border border-green-300 rounded-lg">
-              <div className="font-semibold text-green-800 text-lg">
-                {drinkAnalysis.recommendation}
-              </div>
-              <div className="text-sm text-green-700 mt-2">
-                Cost per fine rum equivalent:
-              </div>
-              <div className="text-sm text-green-700">
-                {Object.entries(drinkAnalysis.analysis)
-                  .map(([drink, data]) => `${drink.charAt(0).toUpperCase() + drink.slice(1)}: ${data.costPerUnit.toFixed(1)} PoE`)
-                  .join(" • ")}
-              </div>
-            </div>
-          )}
         </CardContent>
       </Card>
     </div>
