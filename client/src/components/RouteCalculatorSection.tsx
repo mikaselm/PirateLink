@@ -458,7 +458,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   <ShipIcon className="w-5 h-5" />
                   Ship & Crew
                 </h4>
-                
+
                 {/* Ship Selection */}
                 <div>
                   <Label htmlFor="ship-select" className="text-sm font-medium" style={{ color: '#76360C' }}>
@@ -660,7 +660,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
           {result ? (
             <div className="grid gap-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="flex items-center gap-3 p-4 bg-white/10 rounded-lg">
+                <div className="flex items-center gap-3 p-4 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
                   <i className="fas fa-anchor text-2xl" style={{ color: '#76360C' }}></i>
                   <div>
                     <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Total League Points</div>
@@ -668,7 +668,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 p-4 bg-white/10 rounded-lg">
+                <div className="flex items-center gap-3 p-4 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
                   <Clock className="w-8 h-8" style={{ color: '#76360C' }} />
                   <div>
                     <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Total Time</div>
@@ -679,7 +679,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 p-4 bg-white/10 rounded-lg">
+                <div className="flex items-center gap-3 p-4 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
                   <Zap className="w-8 h-8" style={{ color: '#76360C' }} />
                   <div>
                     <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Expected Battles</div>
@@ -692,7 +692,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="flex items-center gap-3 p-4 bg-white/10 rounded-lg">
+                <div className="flex items-center gap-3 p-4 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
                   <Package className="w-8 h-8" style={{ color: '#76360C' }} />
                   <div>
                     <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Cannonballs</div>
@@ -700,7 +700,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 p-4 bg-white/10 rounded-lg">
+                <div className="flex items-center gap-3 p-4 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
                   <i className="fas fa-wine-bottle text-2xl" style={{ color: '#76360C' }}></i>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
@@ -726,7 +726,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 p-4 bg-white/10 rounded-lg">
+                <div className="flex items-center gap-3 p-4 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
                   <i className="fas fa-pepper-hot text-2xl" style={{ color: '#76360C' }}></i>
                   <div>
                     <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Rum Spice Needed</div>

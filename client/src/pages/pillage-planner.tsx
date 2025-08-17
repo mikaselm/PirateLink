@@ -369,21 +369,21 @@ export default function PillagePlanner() {
             {calculation ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-3">
-                  <div className="flex justify-between items-center p-3 bg-white/20 rounded">
+                  <div className="flex justify-between items-center p-3 rounded" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
                     <span className="font-medium text-pirate-brown">Fine Rum</span>
                     <span className="font-bold text-pirate-brown">{calculation.rumCost} bottles</span>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-white/20 rounded">
+                  <div className="flex justify-between items-center p-3 rounded" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
                     <span className="font-medium text-pirate-brown">Rum Spice</span>
                     <span className="font-bold text-pirate-brown">{calculation.rumSpiceCost} bottles</span>
                   </div>
                 </div>
                 <div className="space-y-3">
-                  <div className="flex justify-between items-center p-3 bg-white/20 rounded">
+                  <div className="flex justify-between items-center p-3 rounded" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
                     <span className="font-medium text-pirate-brown">Rum Cost</span>
                     <span className="font-bold text-pirate-brown">{(calculation.rumCost * 80).toLocaleString()} PoE</span>
                   </div>
-                  <div className="flex justify-between items-center p-3 bg-white/20 rounded">
+                  <div className="flex justify-between items-center p-3 rounded" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
                     <span className="font-medium text-pirate-brown">Spice Cost</span>
                     <span className="font-bold text-pirate-brown">{(calculation.rumSpiceCost * 120).toLocaleString()} PoE</span>
                   </div>
