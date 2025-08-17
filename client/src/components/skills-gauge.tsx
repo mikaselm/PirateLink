@@ -46,11 +46,31 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   // Experience level for rope gauge selection
   const experienceLevel = skill.experience?.level || 0; // Use 0 for no data
 
-  // Map experience level to rope gauge filename using new simplified names
+  // Map experience level to rope gauge filename using FixedRopeGauge images
   const getRopeGaugeFilename = (level: number): string => {
     // Clamp level between 0 and 14
     const clampedLevel = Math.max(0, Math.min(14, level));
-    return `rope_gauge_${clampedLevel}.png`;
+    
+    // Create mapping for FixedRopeGauge files (they're numbered in reverse)
+    const ropeGaugeMap: { [key: number]: string } = {
+      0: 'FixedRopeGauge_0014_0_1755455225355.png',
+      1: 'FixedRopeGauge_0013_1_1755455225355.png',
+      2: 'FixedRopeGauge_0012_2_1755455225356.png',
+      3: 'FixedRopeGauge_0011_3_1755455225356.png',
+      4: 'FixedRopeGauge_0010_4_1755455225357.png',
+      5: 'FixedRopeGauge_0009_5_1755455225357.png',
+      6: 'FixedRopeGauge_0008_6_1755455225357.png',
+      7: 'FixedRopeGauge_0007_7_1755455225358.png',
+      8: 'FixedRopeGauge_0006_8_1755455225358.png',
+      9: 'FixedRopeGauge_0005_9_1755455225359.png',
+      10: 'FixedRopeGauge_0004_10_1755455225360.png',
+      11: 'FixedRopeGauge_0003_11_1755455225360.png',
+      12: 'FixedRopeGauge_0002_12_1755455225361.png',
+      13: 'FixedRopeGauge_0001_13_1755455225361.png',
+      14: 'FixedRopeGauge_0000_14_1755455225362.png'
+    };
+    
+    return ropeGaugeMap[clampedLevel] || ropeGaugeMap[0];
   };
 
   // Add error handling for image loading
