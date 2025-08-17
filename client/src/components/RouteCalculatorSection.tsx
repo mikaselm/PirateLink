@@ -860,7 +860,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
             <div className="flex flex-wrap gap-6 justify-around">
               <div className={`text-center flex-1 min-w-0 p-3 rounded-lg ${drinkAnalysis.winner === 'rum' ? 'bg-white/30' : ''}`}>
                 <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>
-                  Fine Rum {drinkAnalysis.winner === 'rum' ? '🏆' : ''}
+                  Fine Rum
                 </div>
                 <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
                   {prices.rum ? `${prices.rum} PoE` : "No data"}
@@ -874,7 +874,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
               </div>
               <div className={`text-center flex-1 min-w-0 p-3 rounded-lg ${drinkAnalysis.winner === 'grog' ? 'bg-white/30' : ''}`}>
                 <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>
-                  Grog {drinkAnalysis.winner === 'grog' ? '🏆' : ''}
+                  Grog
                 </div>
                 <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
                   {prices.grog ? `${prices.grog} PoE` : "No data"}
@@ -888,7 +888,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
               </div>
               <div className={`text-center flex-1 min-w-0 p-3 rounded-lg ${drinkAnalysis.winner === 'swill' ? 'bg-white/30' : ''}`}>
                 <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>
-                  Swill {drinkAnalysis.winner === 'swill' ? '🏆' : ''}
+                  Swill
                 </div>
                 <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
                   {prices.swill ? `${prices.swill} PoE` : "No data"}
