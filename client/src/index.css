@@ -324,9 +324,7 @@ html {
 }
 
 /* Additional dropdown border overrides */
-button[role="combobox"] {
-  border: 2px solid #76360C !important;
-}
+
 
 div[role="listbox"] {
   border: 2px solid #76360C !important;
@@ -956,7 +954,7 @@ div[role="listbox"] {
 
 .bg-background {background-color: rgba(118, 54, 12, 0.05)!important;}
 
-button[role="combobox"] {border:solid 1px rgba(110,55,0,.8)!important}
+button[role="combobox"] {border:solid rgba(110,55,0,.8) 1px}
 
 .bg-white\/10 {background-color: rgba(118, 54, 12, 0.05);}
 
@@ -974,13 +972,15 @@ nav svg {color:#ffffff!important}
 /* Custom dropdown styling for rum quality selector */
 .custom-dd-1 {
   background: transparent !important;
-  border: none !important;
+  border-width: 0px!important;
   color: #76360C !important;
   font-family: 'IM Fell English', serif !important;
   font-weight: bold !important;
-  padding: 0px !important;
-  font-size: 1.2rem !important;
+  padding: 4px !important;
+  font-size: 1.3rem !important;
   width: auto !important;
   min-width: fit-content !important;
   white-space: nowrap !important;
 }
+.custom-dd-1 path {color: #76360C; 
+stroke-width:4px;}
