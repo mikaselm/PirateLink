@@ -58,6 +58,35 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
         </div>
       </div>
 
+      {/* Experience rope gauge - matching gauge width */}
+      {skill.experience ? (
+        <div className="mt-1 mb-2" style={{ width: `${size}px`, margin: '0 auto' }}>
+          <div 
+            className="relative"
+            style={{
+              width: `${size}px`,
+              height: '20px',
+              backgroundImage: `url('/attached_assets/RopeGauge_00${skill.experience.level.toString().padStart(2, '0')}_${14 - skill.experience.level}_1755452196161.png')`,
+              backgroundSize: 'contain',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat'
+            }}
+          />
+          <div
+            className="text-xs font-medium mt-1 truncate"
+            style={{ color: '#76360C' }}
+          >
+            {skill.experience.name}
+          </div>
+        </div>
+      ) : (
+        <div className="mt-1 mb-2 text-center">
+          <div className="text-xs" style={{ color: '#76360C' }}>
+            No experience data
+          </div>
+        </div>
+      )}
+
       <div className="pirate-small-text text-center mt-1">
         {skill.name || 'Unknown'}
       </div>

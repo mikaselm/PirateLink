@@ -42,9 +42,8 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   // Map levels 1-9 to angles 0°-180° for semicircle gauge
   const angle = ((skill.standing.level - 1) / 8) * 180;
 
-  // Experience bar calculation (14 levels total, smooth gradient)
-  const experienceLevel = skill.experience?.level || 1;
-  const experienceProgress = (experienceLevel - 1) / 13; // 0 to 1 for 14 levels
+  // Experience level for rope gauge selection
+  const experienceLevel = skill.experience?.level || 0; // Use 0 for no data
 
   return (
     <div className="doodle-gauge p-2 text-center min-h-[140px] flex flex-col justify-center">
@@ -86,34 +85,20 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
         </div>
       </div>
 
-      {/* Experience bar - matching gauge width */}
+      {/* Experience rope gauge - matching gauge width */}
       {skill.experience ? (
         <div className="mt-1 mb-2" style={{ width: `${size}px`, margin: '0 auto' }}>
-          <div className="relative h-2 bg-gray-200 rounded-full overflow-hidden">
-            {/* Gradient background */}
-            <div
-              className="absolute inset-0 rounded-full"
-              style={{
-                background: `linear-gradient(to right,
-                  rgb(209, 107, 107) 0%,
-                  rgb(216, 119, 113) 14.3%,
-                  rgb(223, 131, 119) 28.6%,
-                  rgb(218, 148, 125) 42.9%,
-                  rgb(223, 231, 134) 57.1%,
-                  rgb(172, 218, 188) 71.4%,
-                  rgb(147, 212, 215) 85.7%,
-                  rgb(95, 156, 251) 100%)`
-              }}
-            />
-            {/* Arrow indicator */}
-            <div
-              className="absolute top-0 w-0.5 h-full"
-              style={{
-                left: `${experienceProgress * 100}%`,
-                backgroundColor: '#76360C'
-              }}
-            />
-          </div>
+          <div 
+            className="relative"
+            style={{
+              width: `${size}px`,
+              height: '20px',
+              backgroundImage: `url('/attached_assets/RopeGauge_00${experienceLevel.toString().padStart(2, '0')}_${14 - experienceLevel}_1755452196161.png')`,
+              backgroundSize: 'contain',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat'
+            }}
+          />
           <div
             className="text-xs font-medium mt-1 truncate"
             style={{ color: '#76360C' }}
