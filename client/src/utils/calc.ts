@@ -26,6 +26,28 @@ export type Config = {
   mercenaryRumSpiceMinimum: number; // 5 rum spice per mercenary to hire
 };
 
+// Define ComputeResult type if it's not defined elsewhere
+type ComputeResult = {
+  totalLP: number;
+  time: { base: number; battles: number; total: number; hours: number };
+  battles: { expected: number; rounded: number };
+  ammo: { cannonballs: number };
+  crew: {
+    total: number;
+    players: number;
+    swabbies: number;
+    mercenaries: number;
+    playerRumConsumption: number;
+    swabbieRumConsumption: number;
+    mercenaryRumConsumption: number;
+  };
+  supplies: { 
+    rumUnits: number; 
+    rumSpiceUnits: number;
+    mercenaryRumSpiceMinimum: number;
+  };
+};
+
 export function pairMap(pairs?: {from:string;to:string;lp:number}[]) {
   const m = new Map<string, number>();
   if (!pairs) return m;
@@ -43,8 +65,43 @@ export function legLP(a: string, b: string, pairs: Map<string,number>, graph: Re
   return 5; // temporary fallback
 }
 
-export function computeTotals(ship: Ship, legs: Leg[], cfg: Config, pairs: Map<string,number>, graph: Record<string,string[]>, swabbiePercent: number = 0, mercenaryPercent: number = 0) {
-  const totalLP = legs.reduce((sum, l) => sum + legLP(l.from, l.to, pairs, graph), 0);
+export function computeTotals(
+  ship: Ship,
+  legs: Leg[],
+  cfg: Config,
+  pairs: Map<string, number>,
+  graph: Record<string, string[]>,
+  swabbiePercent: number = 0,
+  mercenaryPercent: number = 0
+): ComputeResult {
+  // Helper function to get distance (LP) between two islands
+  const getDistance = (from: string, to: string): number => {
+    // Convert display names to underscore format to match JSON data
+    const formatForLookup = (name: string) => {
+      return name
+        .toLowerCase()
+        .replace(/'/g, '') // Remove apostrophes
+        .replace(/\s+/g, '_') // Replace spaces with underscores
+        .replace(/[^\w_]/g, '') // Remove special characters except underscores
+        .replace(/__+/g, '_'); // Replace multiple underscores with single
+    };
+
+    const fromKey = formatForLookup(from);
+    const toKey = formatForLookup(to);
+
+    const key = `${fromKey}→${toKey}`;
+    const reverseKey = `${toKey}→${fromKey}`;
+
+    return pairs.get(key) || pairs.get(reverseKey) || 5; // Fallback to 5 LP if not found
+  };
+
+  // Calculate total LP using real distance data
+  const totalLP = legs.reduce((sum, leg) => {
+    const lpForLeg = getDistance(leg.from, leg.to);
+    console.log(`Calc: ${leg.from} -> ${leg.to} = ${lpForLeg} LP`);
+    return sum + lpForLeg;
+  }, 0);
+  
   const baseMinutes = totalLP * cfg.minutesPerLP[ship];
   const expectedBattles = totalLP * cfg.battlesPerLP;
   const roundedBattles = Math.ceil(expectedBattles);
@@ -58,16 +115,16 @@ export function computeTotals(ship: Ship, legs: Leg[], cfg: Config, pairs: Map<s
   const desiredSwabbies = Math.floor((swabbiePercent / 100) * cfg.maxSwabbiesByShip[ship]);
   const desiredMercenaries = Math.floor((mercenaryPercent / 100) * cfg.maxMercenariesByShip[ship]);
   const totalDesiredBots = desiredSwabbies + desiredMercenaries;
-  
+
   // Crew logic: Always assume ship is completely full
   const totalCapacity = cfg.maxCrewByShip[ship];
   let players, swabbies, mercenaries;
-  
+
   if (totalDesiredBots >= 1) {
     // At least 1 bot hired - assume 1 pirate, fill rest with bots up to capacity
     players = 1;
     const availableBotSlots = totalCapacity - players;
-    
+
     // Prioritize mercenaries, then fill with swabbies
     mercenaries = Math.min(desiredMercenaries, availableBotSlots);
     swabbies = Math.min(desiredSwabbies, availableBotSlots - mercenaries);
@@ -77,16 +134,16 @@ export function computeTotals(ship: Ship, legs: Leg[], cfg: Config, pairs: Map<s
     mercenaries = 0;
     swabbies = 0;
   }
-  
+
   // Rum consumption calculations
   const playerRumConsumption = Math.ceil(players * cfg.rumPerHour.pirate * totalHours);
   const swabbieRumConsumption = Math.ceil(swabbies * cfg.swabbieRumPerHour * totalHours);
   const mercenaryRumConsumption = Math.ceil(mercenaries * cfg.mercenaryRumPerHour * totalHours);
-  
+
   // Mercenary rum spice requirements
   const mercenaryRumSpiceConsumption = Math.ceil(mercenaries * cfg.mercenaryRumSpicePerHour * totalHours);
   const mercenaryRumSpiceMinimum = mercenaries * cfg.mercenaryRumSpiceMinimum;
-  
+
   // Total consumption
   const totalRumUnits = playerRumConsumption + swabbieRumConsumption + mercenaryRumConsumption;
   // Total rum spice needed = consumption during voyage + minimum required at end
@@ -120,17 +177,17 @@ export function bestDrink(prices: {rum?:number; grog?:number; swill?:number}) {
   // Effective price per fine rum unit:
   const effectivePrices: Record<string, number> = {};
   const analysis: Record<string, { price: number; effectiveness: number; costPerUnit: number }> = {};
-  
+
   if (prices.rum && prices.rum > 0) {
     effectivePrices.rum = prices.rum; // 1 fine rum = 1 fine rum
     analysis.rum = { price: prices.rum, effectiveness: 1, costPerUnit: prices.rum };
   }
-  
+
   if (prices.grog && prices.grog > 0) {
     effectivePrices.grog = (prices.grog * 5) / 3; // 5 grog = 3 fine rum
     analysis.grog = { price: prices.grog, effectiveness: 0.6, costPerUnit: effectivePrices.grog };
   }
-  
+
   if (prices.swill && prices.swill > 0) {
     effectivePrices.swill = (prices.swill * 5) / 2; // 5 swill = 2 fine rum  
     analysis.swill = { price: prices.swill, effectiveness: 0.4, costPerUnit: effectivePrices.swill };
@@ -139,7 +196,7 @@ export function bestDrink(prices: {rum?:number; grog?:number; swill?:number}) {
   // Find the cheapest effective price
   let winner: string | null = null;
   let bestPrice = Infinity;
-  
+
   for (const [drink, price] of Object.entries(effectivePrices)) {
     if (price < bestPrice) {
       bestPrice = price;
