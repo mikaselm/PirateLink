@@ -60,11 +60,11 @@ export default function Home() {
       {currentPirate.reputations && Object.keys(currentPirate.reputations).length > 0 && (
         <div>
           <SubHeaderBanner title="Reputation" />
-          <Card className="bg-transparent doodle-border mt-4">
+          <Card className="bg-transparent doodle-border">
             <CardContent className="pt-8 p-4">
               <div className="grid grid-cols-2 gap-6">
                 {Object.entries(currentPirate.reputations).map(([skillName, skillData]) => (
-                  <ReputationGauge 
+                  <ReputationGauge
                     key={skillName}
                     skillName={skillName}
                     skill={skillData}
@@ -80,7 +80,7 @@ export default function Home() {
       {currentPirate.skills && (
         <div>
           <SubHeaderBanner title="Skills" />
-          <Card className="bg-transparent doodle-border mt-4">
+          <Card className="bg-transparent doodle-border">
             <CardContent className="pt-8 p-4">
               <SkillsGauge skills={currentPirate.skills} />
             </CardContent>
