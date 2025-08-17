@@ -12,6 +12,22 @@ import { useQuery } from '@tanstack/react-query';
 import FullWidthHeader from "@/components/full-width-header";
 import SubHeaderBanner from "@/components/subheader-banner";
 
+// Import ship images
+import sloopImage from '@assets/Sloop_dock_1755466173806.png';
+import cutterImage from '@assets/Cutter_dock_1755466173807.png';
+import dhowImage from '@assets/Dhow_dock_1755466173806.png';
+import fanchuanImage from '@assets/Fanchuan_dock_1755466173805.png';
+import longshipImage from '@assets/Longship_dock_1755466173805.png';
+import baghlaImage from '@assets/Baghlah_dock_1755466173804.png';
+import junkImage from '@assets/Junk_dock_1755466173804.png';
+import merchantBrigImage from '@assets/Merchant_brig_dock_1755466173803.png';
+import warBrigImage from '@assets/War_brig_dock_1755466173803.png';
+import merchantGalleonImage from '@assets/Merchant_galleon_dock_1755466173802.png';
+import warGalleonImage from '@assets/War_galleon_dock_1755466173801.png';
+import xebecImage from '@assets/Xebec_dock_1755466173800.png';
+import warFrigateImage from '@assets/War_frigate_dock_1755466173799.png';
+import grandFrigateImage from '@assets/Grand_frigate_dock_1755466173797.png';
+
 
 type Props = {
   islands: string[];
@@ -461,19 +477,54 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
                 {/* Ship Selection */}
                 <div>
-                  <Label htmlFor="ship-select" className="text-sm font-medium" style={{ color: '#76360C' }}>
+                  <Label className="text-sm font-medium mb-3 block" style={{ color: '#76360C' }}>
                     Ship Type
                   </Label>
-                  <Select value={ship} onValueChange={(value) => setShip(value as Ship)}>
-                    <SelectTrigger className="mt-1">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {SHIP_OPTIONS.map(({ value, label }) => (
-                        <SelectItem key={value} value={value}>{label}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  
+                  {/* Ship Grid */}
+                  <div className="grid grid-cols-4 gap-2 mb-3">
+                    {[
+                      { value: 'sloop', image: sloopImage, name: 'Sloop' },
+                      { value: 'cutter', image: cutterImage, name: 'Cutter' },
+                      { value: 'dhow', image: dhowImage, name: 'Dhow' },
+                      { value: 'fanchuan', image: fanchuanImage, name: 'Fanchuan' },
+                      { value: 'longship', image: longshipImage, name: 'Longship' },
+                      { value: 'baghlah', image: baghlaImage, name: 'Baghlah' },
+                      { value: 'junk', image: junkImage, name: 'Junk' },
+                      { value: 'merchantbrig', image: merchantBrigImage, name: 'Merchant Brig' },
+                      { value: 'warbrig', image: warBrigImage, name: 'War Brig' },
+                      { value: 'merchantgalleon', image: merchantGalleonImage, name: 'Merchant Galleon' },
+                      { value: 'wargalleon', image: warGalleonImage, name: 'War Galleon' },
+                      { value: 'xebec', image: xebecImage, name: 'Xebec' },
+                      { value: 'warfrigate', image: warFrigateImage, name: 'War Frigate' },
+                      { value: 'grandfrigate', image: grandFrigateImage, name: 'Grand Frigate' },
+                    ].map(({ value, image, name }) => (
+                      <div 
+                        key={value}
+                        className={`cursor-pointer p-2 rounded-lg border-2 transition-all duration-200 ${
+                          ship === value 
+                            ? 'border-amber-600 bg-amber-100/20 shadow-lg' 
+                            : 'border-amber-300/50 hover:border-amber-500 hover:bg-amber-50/10'
+                        }`}
+                        onClick={() => setShip(value as Ship)}
+                        data-testid={`ship-select-${value}`}
+                      >
+                        <img 
+                          src={image} 
+                          alt={name}
+                          className="w-full h-12 object-contain"
+                          style={{ imageRendering: 'pixelated' }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  
+                  {/* Selected Ship Name */}
+                  <div className="text-center p-2 bg-white/10 rounded-lg border border-amber-300/30">
+                    <span className="text-base font-semibold" style={{ color: '#76360C' }}>
+                      {SHIP_OPTIONS.find(option => option.value === ship)?.label || 'No ship selected'}
+                    </span>
+                  </div>
                 </div>
 
                 {/* Crew Configuration */}
