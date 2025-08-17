@@ -940,7 +940,7 @@ div[role="listbox"] {
 .p-4 {border:dotted 1px rgba(110,55,0,.4)!important}
 
 /* Remove border from CardContent on home page only */
-.space-y-6 .p-4 {
+.space-y-6 .bg-transparent .pt-8.p-4 {
   border: none !important;
 }
 
