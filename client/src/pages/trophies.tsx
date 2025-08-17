@@ -6,7 +6,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { type TrophyData } from "@shared/schema";
-import { Download, RefreshCw } from "lucide-react";
+import { RefreshCw } from "lucide-react";
+import { Download } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"; // Import FontAwesomeIcon
+import { faTrophy } from "@fortawesome/free-solid-svg-icons"; // Import trophy icon (adjust if duotone is separate)
+import { faTrophy as faTrophyDuotone } from "@fortawesome/pro-duotone-svg-icons"; // Import duotone trophy icon
 
 // Define piracy skills trophy structure based on the table
 const PIRACY_SKILLS = [
@@ -60,6 +64,21 @@ const TROPHY_INFO: Record<string, { requirement: string; localImage: string }> =
   }
 };
 
+// Helper function to get trophy colors
+const getTrophyColor = (level: string): string => {
+  const colors: Record<string, string> = {
+    'Ultimate': '#5F9CFB',      // Blue
+    'Incredible': '#93D4D7',    // Light Blue  
+    'Transcendent': '#ACDABC',  // Light Green
+    'Exalted': '#C5E3A0',       // Green
+    'Revered': '#DFE786',       // Yellow-Green
+    'Sublime': '#E0BC83',       // Yellow
+    'Expert': '#DDA87D',        // Orange
+    'Broad': '#DA9477'          // Light Orange
+  };
+  return colors[level] || '#888';
+};
+
 export default function TrophiesPage() {
   const { currentPirate } = usePirate();
   const [selectedTrophy, setSelectedTrophy] = useState<{ name: string; skill: string; level: string } | null>(null);
@@ -71,7 +90,7 @@ export default function TrophiesPage() {
       if (!currentPirate?.pirateName || !currentPirate?.ocean) {
         throw new Error('No pirate selected');
       }
-      
+
       const response = await fetch(`/api/pirate-trophies?pirate=${encodeURIComponent(currentPirate.pirateName)}&ocean=${currentPirate.ocean}`);
       if (!response.ok) {
         throw new Error('Failed to fetch trophy data');
@@ -83,7 +102,7 @@ export default function TrophiesPage() {
 
   const handleExtractTrophies = async () => {
     if (!currentPirate?.pirateName || !currentPirate?.ocean) return;
-    
+
     setIsExtracting(true);
     try {
       const response = await fetch('/api/extract-trophy-images', {
@@ -94,7 +113,7 @@ export default function TrophiesPage() {
           ocean: currentPirate.ocean
         })
       });
-      
+
       if (response.ok) {
         // Refresh trophy data after extraction
         refetch();
@@ -110,7 +129,7 @@ export default function TrophiesPage() {
   const isTrophyEarned = (skillName: string, level: string): boolean => {
     const earnedTrophies = trophyData?.earnedTrophies || [];
     const trophyName = `${level} ${skillName}`;
-    
+
     return earnedTrophies.some((earned: TrophyData) => 
       earned.name.toLowerCase().includes(trophyName.toLowerCase()) ||
       trophyName.toLowerCase().includes(earned.name.toLowerCase())
@@ -126,6 +145,7 @@ export default function TrophiesPage() {
 
   // Check if we have a real trophy image for this trophy
   const hasRealTrophyImage = (trophyName: string): boolean => {
+    const earnedTrophies = trophyData?.earnedTrophies || [];
     return earnedTrophies.some((trophy: any) => trophy.name === trophyName);
   };
 
@@ -141,10 +161,10 @@ export default function TrophiesPage() {
       'Expert': '#DDA87D',        // Orange
       'Broad': '#DA9477'          // Light Orange
     };
-    
+
     const color = colors[level] || '#888';
     const opacity = isGeneric ? '0.6' : '1';
-    
+
     return `data:image/svg+xml,${encodeURIComponent(`
       <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
         <circle cx="24" cy="20" r="12" fill="${color}" opacity="${opacity}" stroke="#333" stroke-width="2"/>
@@ -158,10 +178,10 @@ export default function TrophiesPage() {
   // Get the highest standing trophy earned for this skill (for the "Experience" column)
   const getHighestStandingTrophy = (skillName: string): { imageUrl: string; level: string } | null => {
     const earnedTrophies = trophyData?.earnedTrophies || [];
-    
+
     // Standing trophy levels in order of preference (highest to lowest)
     const standingLevels = ['Transcendent', 'Exalted', 'Revered', 'Sublime', 'Expert', 'Broad'];
-    
+
     for (const level of standingLevels) {
       const found = earnedTrophies.find((earned: TrophyData) => 
         earned.name.toLowerCase().includes(level.toLowerCase()) && 
@@ -172,7 +192,7 @@ export default function TrophiesPage() {
         level 
       };
     }
-    
+
     return null;
   };
 
@@ -180,14 +200,14 @@ export default function TrophiesPage() {
   const getNextTrophyLevel = (skillName: string, currentLevel: string): { level: string; imageUrl: string } | null => {
     // Trophy progression order (from lowest to highest)
     const progressionOrder = ['Broad', 'Expert', 'Sublime', 'Revered', 'Exalted', 'Transcendent', 'Ultimate', 'Incredible'];
-    
+
     const currentIndex = progressionOrder.indexOf(currentLevel);
     if (currentIndex === -1 || currentIndex === progressionOrder.length - 1) {
       return null; // Already at highest level or invalid level
     }
-    
+
     const nextLevel = progressionOrder[currentIndex + 1];
-    
+
     return {
       level: nextLevel,
       imageUrl: getTrophyImageUrl(skillName, nextLevel)
@@ -229,7 +249,7 @@ export default function TrophiesPage() {
   return (
     <div className="container mx-auto px-4 py-6 space-y-6">
       <SubHeaderBanner title="Piracy Trophies" />
-      
+
       {/* Controls */}
       <div className="flex justify-between items-center">
         <div className="text-sm text-gray-600 font-fell">
@@ -258,7 +278,7 @@ export default function TrophiesPage() {
           </Button>
         </div>
       </div>
-      
+
       <Card className="bg-transparent doodle-border overflow-hidden">
         <CardContent className="p-0">
           {/* Table Header */}
@@ -383,12 +403,12 @@ export default function TrophiesPage() {
                       {isTrophyEarned(selectedTrophy.name.replace(`${selectedTrophy.level} `, ''), selectedTrophy.level) ? 'Earned Trophy' : 'Target Trophy'}
                     </p>
                   </div>
-                  
+
                   {/* Next trophy to work towards */}
                   {(() => {
                     const skillName = selectedTrophy.name.replace(`${selectedTrophy.level} `, '');
                     const nextTrophy = getNextTrophyLevel(skillName, selectedTrophy.level);
-                    
+
                     return nextTrophy ? (
                       <div className="text-center">
                         <img
@@ -409,7 +429,7 @@ export default function TrophiesPage() {
                   <p className="font-fell text-sm mb-4" style={{ color: '#76360C' }}>
                     {TROPHY_INFO[selectedTrophy.level]?.requirement || `Achieve ${selectedTrophy.level} standing in ${selectedTrophy.skill}`}
                   </p>
-                  
+
                   <div className="bg-[#E8D5B7] border border-[#76360C] rounded-lg p-3 mb-4">
                     <p className="font-fell text-sm" style={{ color: '#76360C' }}>
                       <strong>Skill:</strong> {selectedTrophy.skill}<br/>
