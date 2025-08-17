@@ -440,13 +440,13 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
   };
 
   return (
-    <div className="route-calculator">
+    <div className="space-y-6">
       {/* Ship Selection */}
-      <Card className="card-section">
-        <CardContent className="card-content">
-          <div className="ship-selection">
-            <ShipIcon className="calculation-icon" style={{ color: '#76360C' }} />
-            <div className="ship-select-wrapper">
+      <Card className="bg-transparent doodle-border">
+        <CardContent className="pt-6">
+          <div className="flex items-center gap-4">
+            <ShipIcon className="w-6 h-6" style={{ color: '#76360C' }} />
+            <div className="flex-1">
               <Label htmlFor="ship-select" className="text-base font-medium" style={{ color: '#76360C' }}>
                 Ship Type
               </Label>
@@ -466,17 +466,17 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
       </Card>
 
       {/* Route Planning */}
-      <Card className="card-section">
-        <CardContent className="card-content">
-          <div className="route-planning">
+      <Card className="bg-transparent doodle-border">
+        <CardContent className="pt-6">
+          <div className="space-y-4">
             <h3 className="text-lg font-semibold flex items-center gap-2" style={{ color: '#76360C' }}>
               <i className="fas fa-map"></i>
               Route Planning
             </h3>
 
             {legs.map((l, i) => (
-              <div key={i} className="route-leg">
-                <div className="route-leg-select">
+              <div key={i} className="flex items-center gap-3 p-3 bg-white/20 rounded-lg">
+                <div className="flex-1">
                   <Select value={l.from} onValueChange={(value) => updateLeg(i, { from: value, to: "" })}>
                     <SelectTrigger>
                       <SelectValue placeholder="From island" />
@@ -488,7 +488,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                     </SelectContent>
                   </Select>
                   {l.from && (
-                    <div className="route-leg-info">
+                    <div className="mt-1 text-xs text-gray-600">
                       {(() => {
                         const info = getIslandInfo(l.from);
                         if (info) {
@@ -506,7 +506,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
                 <div className="text-lg" style={{ color: '#76360C' }}>→</div>
 
-                <div className="route-leg-select">
+                <div className="flex-1">
                   <Select
                     value={l.to}
                     onValueChange={(value) => updateLeg(i, { to: value })}
@@ -522,7 +522,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                     </SelectContent>
                   </Select>
                   {l.to && (
-                    <div className="route-leg-info">
+                    <div className="mt-1 text-xs text-gray-600">
                       {(() => {
                         const info = getIslandInfo(l.to);
                         if (info) {
@@ -538,7 +538,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   )}
                 </div>
 
-                <div className="route-leg-actions">
+                <div className="flex flex-col gap-2">
                   <Button
                     variant="ghost"
                     size="sm"
@@ -566,17 +566,17 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
       </Card>
 
       {/* Crew Configuration */}
-      <Card className="card-section">
-        <CardContent className="card-content">
+      <Card className="bg-transparent doodle-border">
+        <CardContent className="pt-6">
           <h3 className="text-lg font-semibold mb-4 flex items-center gap-2" style={{ color: '#76360C' }}>
             <i className="fas fa-users"></i>
             Configure Crew ({ship.charAt(0).toUpperCase() + ship.slice(1)} - Max {maxCrew})
           </h3>
 
-          <div className="crew-config">
+          <div className="space-y-6">
             {/* Swabbies Slider */}
-            <div className="crew-slider">
-              <div className="crew-slider-header">
+            <div>
+              <div className="flex justify-between items-center mb-2">
                 <Label className="text-base font-medium" style={{ color: '#76360C' }}>
                   Swabbies to hire: {swabbiePercent}%
                 </Label>
@@ -601,8 +601,8 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
             </div>
 
             {/* Mercenaries Slider */}
-            <div className="crew-slider">
-              <div className="crew-slider-header">
+            <div>
+              <div className="flex justify-between items-center mb-2">
                 <Label className="text-base font-medium" style={{ color: '#76360C' }}>
                   Mercenaries to hire: {mercenaryPercent}%
                 </Label>
@@ -634,7 +634,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
             </div>
 
             {/* Crew Summary */}
-            <div className="crew-summary">
+            <div className="p-3 bg-white/10 rounded-lg">
               <div className="text-sm font-medium mb-1" style={{ color: '#76360C' }}>
                 Total Crew: {totalCrew || 0}/{maxCrew || 0} (Full Capacity)
               </div>
@@ -658,8 +658,8 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
       </Card>
 
       {/* Results */}
-      <Card className="card-section">
-        <CardContent className="card-content">
+      <Card className="bg-transparent doodle-border">
+        <CardContent className="pt-6">
           <h3 className="text-lg font-semibold mb-4 flex items-center gap-2" style={{ color: '#76360C' }}>
             <i className="fas fa-calculator"></i>
             Voyage Calculations
@@ -674,51 +674,51 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
           ) : null}
 
           {result ? (
-            <div className="voyage-calculations">
-              <div className="calculations-grid">
-                <div className="calculation-card">
-                  <i className="fas fa-anchor calculation-icon" style={{ color: '#76360C' }}></i>
-                  <div className="calculation-content">
-                    <div className="calculation-label" style={{ color: '#76360C' }}>Total League Points</div>
-                    <div className="calculation-value" style={{ color: '#76360C' }}>{result.totalLP}</div>
+            <div className="grid gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="flex items-center gap-3 p-4 bg-white/10 rounded-lg">
+                  <i className="fas fa-anchor text-2xl" style={{ color: '#76360C' }}></i>
+                  <div>
+                    <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Total League Points</div>
+                    <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.totalLP}</div>
                   </div>
                 </div>
 
-                <div className="calculation-card">
-                  <Clock className="calculation-icon" style={{ color: '#76360C' }} />
-                  <div className="calculation-content">
-                    <div className="calculation-label" style={{ color: '#76360C' }}>Total Time</div>
-                    <div className="calculation-value" style={{ color: '#76360C' }}>{result.time.hours}h ({result.time.total}m)</div>
-                    <div className="calculation-details" style={{ color: '#76360C' }}>
+                <div className="flex items-center gap-3 p-4 bg-white/10 rounded-lg">
+                  <Clock className="w-8 h-8" style={{ color: '#76360C' }} />
+                  <div>
+                    <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Total Time</div>
+                    <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.time.hours}h ({result.time.total}m)</div>
+                    <div className="text-xs opacity-60" style={{ color: '#76360C' }}>
                       Base: {result.time.base}m + Battles: {result.time.battles}m
                     </div>
                   </div>
                 </div>
 
-                <div className="calculation-card">
-                  <Zap className="calculation-icon" style={{ color: '#76360C' }} />
-                  <div className="calculation-content">
-                    <div className="calculation-label" style={{ color: '#76360C' }}>Expected Battles</div>
-                    <div className="calculation-value" style={{ color: '#76360C' }}>{result.battles.rounded}</div>
-                    <div className="calculation-details" style={{ color: '#76360C' }}>
+                <div className="flex items-center gap-3 p-4 bg-white/10 rounded-lg">
+                  <Zap className="w-8 h-8" style={{ color: '#76360C' }} />
+                  <div>
+                    <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Expected Battles</div>
+                    <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.battles.rounded}</div>
+                    <div className="text-xs opacity-60" style={{ color: '#76360C' }}>
                       Expected: {result.battles.expected}
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="calculations-grid">
-                <div className="calculation-card">
-                  <Package className="calculation-icon" style={{ color: '#76360C' }} />
-                  <div className="calculation-content">
-                    <div className="calculation-label" style={{ color: '#76360C' }}>Cannonballs</div>
-                    <div className="calculation-value" style={{ color: '#76360C' }}>{result.ammo.cannonballs}</div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="flex items-center gap-3 p-4 bg-white/10 rounded-lg">
+                  <Package className="w-8 h-8" style={{ color: '#76360C' }} />
+                  <div>
+                    <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Cannonballs</div>
+                    <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.ammo.cannonballs}</div>
                   </div>
                 </div>
 
-                <div className="calculation-card">
-                  <i className="fas fa-wine-bottle calculation-icon" style={{ color: '#76360C' }}></i>
-                  <div className="calculation-content">
+                <div className="flex items-center gap-3 p-4 bg-white/10 rounded-lg">
+                  <i className="fas fa-wine-bottle text-2xl" style={{ color: '#76360C' }}></i>
+                  <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
                       <span className="text-sm opacity-80" style={{ color: '#76360C' }}>Total</span>
                       <Select value={rumDisplayType} onValueChange={(value) => setRumDisplayType(value as "Fine Rum" | "Grog" | "Swill")}>
@@ -742,12 +742,12 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   </div>
                 </div>
 
-                <div className="calculation-card">
-                  <i className="fas fa-pepper-hot calculation-icon" style={{ color: '#76360C' }}></i>
-                  <div className="calculation-content">
-                    <div className="calculation-label" style={{ color: '#76360C' }}>Rum Spice Needed</div>
-                    <div className="calculation-value" style={{ color: '#76360C' }}>{result.supplies.rumSpiceUnits}</div>
-                    <div className="calculation-details" style={{ color: '#76360C' }}>
+                <div className="flex items-center gap-3 p-4 bg-white/10 rounded-lg">
+                  <i className="fas fa-pepper-hot text-2xl" style={{ color: '#76360C' }}></i>
+                  <div>
+                    <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Rum Spice Needed</div>
+                    <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.supplies.rumSpiceUnits}</div>
+                    <div className="text-xs opacity-60" style={{ color: '#76360C' }}>
                       Hiring: {result.supplies.mercenaryRumSpiceMinimum} + Consumption: {result.supplies.rumSpiceUnits - result.supplies.mercenaryRumSpiceMinimum}
                     </div>
                   </div>
@@ -763,16 +763,16 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
       </Card>
 
       {/* Drink Value Helper */}
-      <Card className="card-section">
-        <CardContent className="card-content">
+      <Card className="bg-transparent doodle-border">
+        <CardContent className="pt-6">
           <h3 className="text-lg font-semibold mb-4 flex items-center gap-2" style={{ color: '#76360C' }}>
             <i className="fas fa-glass-cheers"></i>
             Drink Value Helper
           </h3>
 
           {/* Island Selection for Pricing */}
-          <div className="drink-helper">
-            <div className="ship-selection">
+          <div className="mb-6">
+            <div className="flex items-center gap-4 mb-3">
               <div className="flex-1">
                 <Label htmlFor="price-island-select" className="text-base font-medium" style={{ color: '#76360C' }}>
                   Island for Price Lookup
@@ -837,49 +837,49 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
           </div>
 
           {/* Show current prices fetched from Yarrg in single horizontal container */}
-          <div className="drink-prices">
+          <div className="p-4 bg-white/20 border border-amber-700/30 rounded-lg mb-4" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
             <h4 className="text-base font-fell font-semibold mb-3" style={{ color: '#76360C' }}>
               Rum Prices at {formatIslandDisplay(selectedIslandForPrices)}
             </h4>
-            <div className="drink-prices-grid">
-              <div className={`drink-price-item ${drinkAnalysis.winner === 'rum' ? 'winner' : ''}`}>
-                <div className="drink-price-name" style={{ color: '#76360C' }}>
+            <div className="flex flex-wrap gap-6 justify-around">
+              <div className={`text-center flex-1 min-w-0 p-3 rounded-lg ${drinkAnalysis.winner === 'rum' ? 'bg-white/30' : ''}`}>
+                <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>
                   Fine Rum {drinkAnalysis.winner === 'rum' ? '🏆' : ''}
                 </div>
-                <div className="drink-price-value" style={{ color: '#76360C' }}>
+                <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
                   {prices.rum ? `${prices.rum} PoE` : "No data"}
                 </div>
-                <div className="drink-price-unit" style={{ color: '#76360C' }}>per unit</div>
+                <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>per unit</div>
                 {drinkAnalysis.analysis.rum && !isNaN(drinkAnalysis.analysis.rum.costPerUnit) && (
-                  <div className="drink-price-equiv" style={{ color: '#76360C' }}>
+                  <div className="text-xs font-fell opacity-75 mt-1" style={{ color: '#76360C' }}>
                     {drinkAnalysis.analysis.rum.costPerUnit.toFixed(1)} PoE per fine rum equiv.
                   </div>
                 )}
               </div>
-              <div className={`drink-price-item ${drinkAnalysis.winner === 'grog' ? 'winner' : ''}`}>
-                <div className="drink-price-name" style={{ color: '#76360C' }}>
+              <div className={`text-center flex-1 min-w-0 p-3 rounded-lg ${drinkAnalysis.winner === 'grog' ? 'bg-white/30' : ''}`}>
+                <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>
                   Grog {drinkAnalysis.winner === 'grog' ? '🏆' : ''}
                 </div>
-                <div className="drink-price-value" style={{ color: '#76360C' }}>
+                <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
                   {prices.grog ? `${prices.grog} PoE` : "No data"}
                 </div>
-                <div className="drink-price-unit" style={{ color: '#76360C' }}>per unit</div>
+                <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>per unit</div>
                 {drinkAnalysis.analysis.grog && !isNaN(drinkAnalysis.analysis.grog.costPerUnit) && (
-                  <div className="drink-price-equiv" style={{ color: '#76360C' }}>
+                  <div className="text-xs font-fell opacity-75 mt-1" style={{ color: '#76360C' }}>
                     {drinkAnalysis.analysis.grog.costPerUnit.toFixed(1)} PoE per fine rum equiv.
                   </div>
                 )}
               </div>
-              <div className={`drink-price-item ${drinkAnalysis.winner === 'swill' ? 'winner' : ''}`}>
-                <div className="drink-price-name" style={{ color: '#76360C' }}>
+              <div className={`text-center flex-1 min-w-0 p-3 rounded-lg ${drinkAnalysis.winner === 'swill' ? 'bg-white/30' : ''}`}>
+                <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>
                   Swill {drinkAnalysis.winner === 'swill' ? '🏆' : ''}
                 </div>
-                <div className="drink-price-value" style={{ color: '#76360C' }}>
+                <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
                   {prices.swill ? `${prices.swill} PoE` : "No data"}
                 </div>
-                <div className="drink-price-unit" style={{ color: '#76360C' }}>per unit</div>
+                <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>per unit</div>
                 {drinkAnalysis.analysis.swill && !isNaN(drinkAnalysis.analysis.swill.costPerUnit) && (
-                  <div className="drink-price-equiv" style={{ color: '#76360C' }}>
+                  <div className="text-xs font-fell opacity-75 mt-1" style={{ color: '#76360C' }}>
                     {drinkAnalysis.analysis.swill.costPerUnit.toFixed(1)} PoE per fine rum equiv.
                   </div>
                 )}
@@ -965,24 +965,26 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
           {/* Archipelago price comparison table */}
           {archipelagoPrices && selectedIslandForPrices && (
-            <div className="price-comparison">
-              <h4>{archipelagoPrices.archipelago} Archipelago Price Comparison</h4>
-              <div style={{ overflowX: 'auto' }}>
-                <table className="price-table">
+            <div className="mt-4 p-4 bg-white/20 border border-amber-700/30 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+              <h4 className="text-base font-fell font-semibold mb-3" style={{ color: '#76360C' }}>
+                {archipelagoPrices.archipelago} Archipelago Price Comparison
+              </h4>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
                   <thead>
-                    <tr>
-                      <th>Island</th>
-                      <th>Rum</th>
-                      <th>Grog</th>
-                      <th>Swill</th>
+                    <tr className="border-b border-amber-700/20">
+                      <th className="text-left p-2 font-fell font-medium" style={{ color: '#76360C' }}>Island</th>
+                      <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Rum</th>
+                      <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Grog</th>
+                      <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Swill</th>
                       {(() => {
                         const currentShipData = SHIP_OPTIONS.find(s => s.value === ship);
                         const shipType = SHIP_TYPES.find(s => s.name.toLowerCase().replace(/ /g, '') === ship);
                         const cannonballSize = shipType?.gunSize || 'small';
                         const displaySize = cannonballSize.charAt(0).toUpperCase() + cannonballSize.slice(1) + ' Balls';
-                        return <th>{displaySize}</th>;
+                        return <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>{displaySize}</th>;
                       })()}
-                      <th>Rum Spice</th>
+                      <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Rum Spice</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1003,24 +1005,24 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                       const currentRumSpice = parseFloat(prices.rumSpice) || null;
 
                       return (
-                        <tr key={island} className={isCurrentIsland ? 'current-island' : ''}>
-                          <td>
+                        <tr key={island} className={isCurrentIsland ? '' : ''} style={isCurrentIsland ? { backgroundColor: 'rgba(118, 54, 12, 0.15)' } : {}}>
+                          <td className="p-2 font-fell" style={{ color: '#76360C' }}>
                             {island}
-                            {isCurrentIsland && <span style={{ marginLeft: '4px', fontSize: '12px', opacity: '0.75' }}>(current)</span>}
+                            {isCurrentIsland && <span className="ml-1 text-xs opacity-75">(current)</span>}
                           </td>
-                          <td className={islandPrices.rum && currentRum && islandPrices.rum < currentRum ? 'price-better' : 'price-normal'}>
+                          <td className={`text-center p-2 font-fell ${islandPrices.rum && currentRum && islandPrices.rum < currentRum ? 'font-bold' : ''}`} style={{ color: islandPrices.rum && currentRum && islandPrices.rum < currentRum ? '#2D1B0E' : '#76360C' }}>
                             {islandPrices.rum ? `${islandPrices.rum}` : '—'}
                           </td>
-                          <td className={islandPrices.grog && currentGrog && islandPrices.grog < currentGrog ? 'price-better' : 'price-normal'}>
+                          <td className={`text-center p-2 font-fell ${islandPrices.grog && currentGrog && islandPrices.grog < currentGrog ? 'font-bold' : ''}`} style={{ color: islandPrices.grog && currentGrog && islandPrices.grog < currentGrog ? '#2D1B0E' : '#76360C' }}>
                             {islandPrices.grog ? `${islandPrices.grog}` : '—'}
                           </td>
-                          <td className={islandPrices.swill && currentSwill && islandPrices.swill < currentSwill ? 'price-better' : 'price-normal'}>
+                          <td className={`text-center p-2 font-fell ${islandPrices.swill && currentSwill && islandPrices.swill < currentSwill ? 'font-bold' : ''}`} style={{ color: islandPrices.swill && currentSwill && islandPrices.swill < currentSwill ? '#2D1B0E' : '#76360C' }}>
                             {islandPrices.swill ? `${islandPrices.swill}` : '—'}
                           </td>
-                          <td className={islandPrices[cannonballKey] && currentCannonballs && islandPrices[cannonballKey] < currentCannonballs ? 'price-better' : 'price-normal'}>
+                          <td className={`text-center p-2 font-fell ${islandPrices[cannonballKey] && currentCannonballs && islandPrices[cannonballKey] < currentCannonballs ? 'font-bold' : ''}`} style={{ color: islandPrices[cannonballKey] && currentCannonballs && islandPrices[cannonballKey] < currentCannonballs ? '#2D1B0E' : '#76360C' }}>
                             {islandPrices[cannonballKey] ? `${islandPrices[cannonballKey]}` : '—'}
                           </td>
-                          <td className={islandPrices.rumSpice && currentRumSpice && islandPrices.rumSpice < currentRumSpice ? 'price-better' : 'price-normal'}>
+                          <td className={`text-center p-2 font-fell ${islandPrices.rumSpice && currentRumSpice && islandPrices.rumSpice < currentRumSpice ? 'font-bold' : ''}`} style={{ color: islandPrices.rumSpice && currentRumSpice && islandPrices.rumSpice < currentRumSpice ? '#2D1B0E' : '#76360C' }}>
                             {islandPrices.rumSpice ? `${islandPrices.rumSpice}` : '—'}
                           </td>
                         </tr>
@@ -1029,8 +1031,8 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   </tbody>
                 </table>
               </div>
-              <div style={{ fontSize: '12px', opacity: '0.75', marginTop: '8px', color: 'var(--parchment-dark)' }}>
-                <span className="price-better">Green prices</span> are better than the current island
+              <div className="text-xs font-fell opacity-75 mt-2" style={{ color: '#76360C' }}>
+                <span style={{ color: '#2D1B0E', fontWeight: 'bold' }}>Dark brown prices</span> are better than the current island
               </div>
             </div>
           )}

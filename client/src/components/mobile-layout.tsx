@@ -18,14 +18,32 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
   const displayName = currentPirate?.pirateName || defaultPirateName || "No Pirate Selected";
 
   return (
-    <div className="mobile-app">
+    <div className="min-h-screen relative" style={{
+      backgroundImage: `url('/attached_assets/App Background_1754080978605.png')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundRepeat: 'no-repeat',
+      backgroundAttachment: 'fixed'
+    }}>
       {/* Floating Settings Button */}
-      <div>
+      <div className="fixed top-4 right-4 z-50">
         <Sheet open={settingsOpen} onOpenChange={setSettingsOpen}>
           <SheetTrigger asChild>
-            <button className="settings-button">
-              <span style={{ position: 'absolute', width: '1px', height: '1px', padding: '0', margin: '-1px', overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: '0' }}>Settings</span>
-            </button>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="bg-transparent hover:bg-black/10 p-2 rounded-full"
+              style={{ 
+                backgroundImage: `url('/attached_assets/settings Gear_1754081683034.png')`,
+                backgroundSize: '32px 32px',
+                backgroundRepeat: 'no-repeat',
+                backgroundPosition: 'center',
+                width: '48px',
+                height: '48px'
+              }}
+            >
+              <span className="sr-only">Settings</span>
+            </Button>
           </SheetTrigger>
           <SheetContent side="right" className="content-overlay">
             <SheetHeader>
@@ -53,45 +71,73 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
       </div>
 
       {/* Pirate Header */}
-      <div className="pirate-header">
-        <div className="pirate-header-bg">
-          <h1 className="pirate-name" data-text={displayName.toUpperCase()}>
+      <div className="relative pt-4 pb-0">
+        <div 
+          className="w-full h-20 flex items-center justify-center relative max-w-full"
+          style={{
+            backgroundImage: `url('/attached_assets/Full Width Header_1754082223445.png')`,
+            backgroundSize: 'contain',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat'
+          }}
+        >
+          <h1 className="font-fell-sc text-3xl font-bold tracking-wider absolute inset-0 flex items-center justify-center doodle-text" 
+              style={{ color: '#76360C', transform: 'translateY(-3px)' }}
+              data-text={displayName.toUpperCase()}>
             {displayName.toUpperCase()}
           </h1>
         </div>
       </div>
 
       {/* Main Content */}
-      <main className="main-content-mobile">
+      <main className="container mx-auto px-4 py-2 pb-20 font-fell">
         {children}
       </main>
 
       {/* Bottom Navigation */}
-      <nav className="bottom-nav">
-        <div className="bottom-nav-content">
-          <button
+      <nav className="fixed bottom-0 left-0 right-0 bg-parchment-dark border-t border-parchment-medium shadow-lg">
+        <div className="flex justify-around items-center py-2">
+          <Button
+            variant="ghost"
+            size="lg"
             onClick={() => onTabChange('home')}
-            className={`nav-tab ${activeTab === 'home' ? 'active' : ''}`}
+            className={`doodle-tab flex flex-col items-center space-y-1 px-4 py-3 ${
+              activeTab === 'home' 
+                ? 'active text-aged-paper bg-parchment-medium/20' 
+                : 'text-aged-paper hover:bg-parchment-medium/10'
+            }`}
           >
-            <Home className="nav-tab-icon" />
-            <span className="nav-tab-label">Home</span>
-          </button>
+            <Home size={20} />
+            <span className="text-xs font-medium">Home</span>
+          </Button>
           
-          <button
+          <Button
+            variant="ghost"
+            size="lg"
             onClick={() => onTabChange('pillage')}
-            className={`nav-tab ${activeTab === 'pillage' ? 'active' : ''}`}
+            className={`doodle-tab flex flex-col items-center space-y-1 px-4 py-3 ${
+              activeTab === 'pillage' 
+                ? 'active text-aged-paper bg-parchment-medium/20' 
+                : 'text-aged-paper hover:bg-parchment-medium/10'
+            }`}
           >
-            <Swords className="nav-tab-icon" />
-            <span className="nav-tab-label">Pillage</span>
-          </button>
+            <Swords size={20} />
+            <span className="text-xs font-medium">Pillage</span>
+          </Button>
           
-          <button
+          <Button
+            variant="ghost"
+            size="lg"
             onClick={() => onTabChange('trophies')}
-            className={`nav-tab ${activeTab === 'trophies' ? 'active' : ''}`}
+            className={`doodle-tab flex flex-col items-center space-y-1 px-4 py-3 ${
+              activeTab === 'trophies' 
+                ? 'active text-aged-paper bg-parchment-medium/20' 
+                : 'text-aged-paper hover:bg-parchment-medium/10'
+            }`}
           >
-            <Trophy className="nav-tab-icon" />
-            <span className="nav-tab-label">Trophies</span>
-          </button>
+            <Trophy size={20} />
+            <span className="text-xs font-medium">Trophies</span>
+          </Button>
         </div>
       </nav>
     </div>

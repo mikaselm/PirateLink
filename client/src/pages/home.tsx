@@ -55,14 +55,14 @@ export default function Home() {
 
 
   return (
-    <div className="main-content">
+    <div className="space-y-2">
       {/* Reputation Section */}
       {currentPirate.reputations && Object.keys(currentPirate.reputations).length > 0 && (
         <>
           <SubHeaderBanner title="Reputation" />
-          <Card className="card-section">
-            <CardContent className="card-content">
-              <div className="skills-grid">
+          <Card className="bg-transparent doodle-border">
+            <CardContent className="pt-8 p-6 pb-8">
+              <div className="grid grid-cols-2 gap-6">
                 {Object.entries(currentPirate.reputations).map(([skillName, skillData]) => (
                   <ReputationGauge 
                     key={skillName}
@@ -80,8 +80,8 @@ export default function Home() {
       {currentPirate.skills && (
         <>
           <SubHeaderBanner title="Skills" />
-          <Card className="card-section">
-            <CardContent className="card-content">
+          <Card className="bg-transparent doodle-border">
+            <CardContent className="pt-8 p-4">
               <SkillsGauge skills={currentPirate.skills} />
             </CardContent>
           </Card>
