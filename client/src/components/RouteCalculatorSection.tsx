@@ -780,7 +780,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
             {selectedIslandForPrices && (
               <div className="p-3 bg-white/20 border border-amber-700/30 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
                 <div className="text-sm font-fell" style={{ color: '#76360C' }}>
-                  <strong>Selected Island:</strong> {formatIslandDisplay(selectedIslandForPrices)}
+                  {formatIslandDisplay(selectedIslandForPrices)}
                   {(() => {
                     const info = getIslandInfo(selectedIslandForPrices);
                     if (info) {
@@ -877,7 +877,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                                'largeCannonballs';
                                
                 // Get the price directly from the API response structure
-                const rawPrice = prices.cannonballs?.[sizeKey] || prices[sizeKey];
+                const rawPrice = prices[sizeKey];
                 
                 let displayPrice;
                 if (rawPrice && rawPrice !== "Uninhabited") {

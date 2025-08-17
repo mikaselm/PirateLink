@@ -538,27 +538,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const db = new Database.Database(localDbPath, Database.OPEN_READONLY);
       console.log(`Querying prices for ${island} in ocean ${oceanName}`);
       
-      // Base commodities: swill, grog, fine rum
-      let commodities = [9, 10, 11]; // Swill=9, Grog=10, Fine rum=11
+      // Build commodity name conditions dynamically instead of using hardcoded IDs
+      let commodityNames = ['Swill', 'Grog', 'Fine rum'];
       
-      // Add cannonballs if requested: Small=1, Medium=2, Large=3
+      // Add cannonballs if requested
       if (includeCannonballs === 'true') {
-        commodities = commodities.concat([1, 2, 3]);
+        commodityNames = commodityNames.concat([
+          'Small cannon balls', 'Medium cannon balls', 'Large cannon balls',
+          'Small cannonballs', 'Medium cannonballs', 'Large cannonballs'
+        ]);
       }
       
-      // Add rum spice if requested: Rum spice=12
+      // Add rum spice if requested
       if (includeRumSpice === 'true') {
-        commodities.push(12);
+        commodityNames = commodityNames.concat(['Rum spice', 'Rumspice']);
       }
       
       // Only query sell prices - this is what players pay when buying from shopkeeps
-      const placeholders = commodities.map(() => '?').join(', ');
+      const placeholders = commodityNames.map(() => '?').join(', ');
       const sellPriceQuery = `
         SELECT c.commodname, s.price, s.qty
         FROM commods c
         JOIN sell s ON c.commodid = s.commodid
         JOIN islands i ON s.islandid = i.islandid
-        WHERE i.islandname = ? AND c.commodid IN (${placeholders})
+        WHERE i.islandname = ? AND c.commodname IN (${placeholders})
         AND s.price > 0
       `;
 
@@ -566,7 +569,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Get sell prices only
       await new Promise((resolve, reject) => {
-        db.all(sellPriceQuery, [island, ...commodities], (err, rows: any[]) => {
+        db.all(sellPriceQuery, [island, ...commodityNames], (err, rows: any[]) => {
           if (err) {
             reject(err);
             return;
