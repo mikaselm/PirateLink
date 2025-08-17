@@ -586,6 +586,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       });
 
+      // Also query for all commodities to see what's available and debug naming
+      console.log(`Available commodities at ${island}:`, Object.keys(prices));
+      
+      // Query all commodities to see exact naming patterns
+      const allCommodsQuery = `
+        SELECT DISTINCT c.commodname
+        FROM commods c
+        JOIN sell s ON c.commodid = s.commodid
+        JOIN islands i ON s.islandid = i.islandid
+        WHERE i.islandname = ? AND s.price > 0
+        ORDER BY c.commodname
+      `;
+      
+      const allCommodNames: string[] = [];
+      await new Promise((resolve, reject) => {
+        db.all(allCommodsQuery, [island], (err, rows: any[]) => {
+          if (err) {
+            reject(err);
+            return;
+          }
+          
+          rows.forEach((row) => {
+            allCommodNames.push(row.commodname);
+          });
+          
+          resolve(rows);
+        });
+      });
+      
+      console.log(`All available commodity names at ${island}:`, allCommodNames);
+
       db.close();
 
       // Calculate best prices (lowest sell price - what players pay)
@@ -597,28 +628,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return commodityPrices[0].price;
       };
       
+      // Helper function to find price by trying multiple name variants
+      const findPriceByNameVariants = (nameVariants: string[]) => {
+        for (const variant of nameVariants) {
+          const price = getBestPrice(prices[variant]);
+          if (price !== null) return price;
+        }
+        return null;
+      };
+      
       const bestPrices: any = {
         swill: getBestPrice(prices['Swill']),
         grog: getBestPrice(prices['Grog']),
         fineRum: getBestPrice(prices['Fine rum'])
       };
 
-      // Add cannonball prices if requested
+      // Add cannonball prices if requested - try multiple naming variants
       if (includeCannonballs === 'true') {
-        bestPrices.smallCannonballs = getBestPrice(prices['Small cannonball']) || 
-                                      getBestPrice(prices['Small cannonballs']) || 
-                                      getBestPrice(prices['Small cannon balls']);
-        bestPrices.mediumCannonballs = getBestPrice(prices['Medium cannonball']) || 
-                                       getBestPrice(prices['Medium cannonballs']) || 
-                                       getBestPrice(prices['Medium cannon balls']);
-        bestPrices.largeCannonballs = getBestPrice(prices['Large cannonball']) || 
-                                      getBestPrice(prices['Large cannonballs']) || 
-                                      getBestPrice(prices['Large cannon balls']);
+        bestPrices.smallCannonballs = findPriceByNameVariants([
+          'Small cannonball', 'Small cannonballs', 'Small cannon balls', 'Small cannon ball'
+        ]);
+        bestPrices.mediumCannonballs = findPriceByNameVariants([
+          'Medium cannonball', 'Medium cannonballs', 'Medium cannon balls', 'Medium cannon ball'
+        ]);
+        bestPrices.largeCannonballs = findPriceByNameVariants([
+          'Large cannonball', 'Large cannonballs', 'Large cannon balls', 'Large cannon ball'
+        ]);
       }
 
-      // Add rum spice price if requested
+      // Add rum spice price if requested - try multiple naming variants
       if (includeRumSpice === 'true') {
-        bestPrices.rumSpice = getBestPrice(prices['Rum spice']) || getBestPrice(prices['Rumspice']);
+        bestPrices.rumSpice = findPriceByNameVariants([
+          'Rum spice', 'Rumspice', 'Rum Spice'
+        ]);
       }
 
       const availableCommodities = Object.keys(prices);
