@@ -129,9 +129,15 @@
 }
 
 /* Transparent white dropdowns */
-[data-radix-select-content],
+[data-radix-select-content] {
+  background: rgba(255, 255, 255, 0.3) !important;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(118, 54, 12, 0.3) !important;
+}
+
 [data-radix-select-trigger] {
   background: rgba(255, 255, 255, 0.3) !important;
+  border: 2px solid rgba(118, 54, 12, 0.3) !important;
 }
 
 [data-radix-select-item] {
@@ -141,6 +147,16 @@
 [data-radix-select-item]:hover,
 [data-radix-select-item][data-highlighted] {
   background: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Additional selectors for any other dropdown-like components */
+.bg-popover {
+  background: rgba(255, 255, 255, 0.3) !important;
+  backdrop-filter: blur(10px);
+}
+
+.bg-background {
+  background: rgba(255, 255, 255, 0.3) !important;
 }
 
 /* Wobbly text effects */
