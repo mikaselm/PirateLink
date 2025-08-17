@@ -126,122 +126,121 @@ export default function PillagePlanner() {
           <CardContent className="pt-8 p-6 pb-8">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(calculatePillage)} className="space-y-8">
-                {/* Ship Type and Ocean Configuration */}
-                <div className="space-y-4">
-                  <h3 className="subheader">Ship Configuration</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <FormField
-                      control={form.control}
-                      name="shipType"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="section-title">Ship Type</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="doodle-input">
-                                <SelectValue placeholder="Select ship type" />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              <ScrollArea className="h-30">
-                                {SHIP_TYPES.map((ship) => (
-                                  <SelectItem key={ship.name} value={ship.name}>
-                                    {ship.name} ({ship.pirates} pirates, {ship.maxMercs} mercs)
-                                  </SelectItem>
-                                ))}
-                              </ScrollArea>
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                {/* Ship Configuration and Route Planning */}
+                <div className="space-y-6">
+                  <div className="space-y-4">
+                    <h3 className="subheader">Ship Configuration</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <FormField
+                        control={form.control}
+                        name="shipType"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="section-title">Ship Type</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="doodle-input">
+                                  <SelectValue placeholder="Select ship type" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <ScrollArea className="h-30">
+                                  {SHIP_TYPES.map((ship) => (
+                                    <SelectItem key={ship.name} value={ship.name}>
+                                      {ship.name} ({ship.pirates} pirates, {ship.maxMercs} mercs)
+                                    </SelectItem>
+                                  ))}
+                                </ScrollArea>
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
 
-                    <FormField
-                      control={form.control}
-                      name="ocean"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="section-title">Ocean</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="doodle-input">
-                                <SelectValue placeholder="Select ocean" />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              <SelectItem value="emerald">Emerald</SelectItem>
-                              <SelectItem value="ice">Ice</SelectItem>
-                              <SelectItem value="meridian">Meridian</SelectItem>
-                              <SelectItem value="sage">Sage</SelectItem>
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                      <FormField
+                        control={form.control}
+                        name="ocean"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="section-title">Ocean</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="doodle-input">
+                                  <SelectValue placeholder="Select ocean" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="emerald">Emerald</SelectItem>
+                                <SelectItem value="ice">Ice</SelectItem>
+                                <SelectItem value="meridian">Meridian</SelectItem>
+                                <SelectItem value="sage">Sage</SelectItem>
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
                   </div>
-                </div>
 
-                <hr className="doodle-hr" />
+                  <div className="space-y-4">
+                    <h3 className="subheader">Route Planning</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <FormField
+                        control={form.control}
+                        name="startIsland"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="section-title">Starting Island</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="doodle-input">
+                                  <SelectValue placeholder="Select starting island" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <ScrollArea className="h-40">
+                                  {islands.map((island) => (
+                                    <SelectItem key={island.name} value={island.name}>
+                                      {island.name}
+                                    </SelectItem>
+                                  ))}
+                                </ScrollArea>
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
 
-                {/* Route Planning */}
-                <div className="space-y-4">
-                  <h3 className="subheader">Route Planning</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <FormField
-                      control={form.control}
-                      name="startIsland"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="section-title">Starting Island</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="doodle-input">
-                                <SelectValue placeholder="Select starting island" />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              <ScrollArea className="h-40">
-                                {islands.map((island) => (
-                                  <SelectItem key={island.name} value={island.name}>
-                                    {island.name}
-                                  </SelectItem>
-                                ))}
-                              </ScrollArea>
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name="endIsland"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="section-title">Ending Island</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="doodle-input">
-                                <SelectValue placeholder="Select ending island" />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              <ScrollArea className="h-40">
-                                {islands.map((island) => (
-                                  <SelectItem key={island.name} value={island.name}>
-                                    {island.name}
-                                  </SelectItem>
-                                ))}
-                              </ScrollArea>
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                      <FormField
+                        control={form.control}
+                        name="endIsland"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="section-title">Ending Island</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="doodle-input">
+                                  <SelectValue placeholder="Select ending island" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <ScrollArea className="h-40">
+                                  {islands.map((island) => (
+                                    <SelectItem key={island.name} value={island.name}>
+                                      {island.name}
+                                    </SelectItem>
+                                  ))}
+                                </ScrollArea>
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
                   </div>
                 </div>
 
