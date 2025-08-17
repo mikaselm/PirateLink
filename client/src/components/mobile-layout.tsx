@@ -136,9 +136,10 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
                 ? 'active text-aged-paper bg-parchment-medium/20' 
                 : 'text-aged-paper hover:bg-parchment-medium/10'
             }`}
+            style={{ color: 'white' }}
           >
-            <Trophy size={20} />
-            <span className="text-xs font-medium">Trophies</span>
+            <Trophy size={20} style={{ color: 'white' }} />
+            <span className="text-xs font-medium" style={{ color: 'white' }}>Trophies</span>
           </Button>
         </div>
       </nav>
