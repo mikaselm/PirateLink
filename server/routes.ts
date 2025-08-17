@@ -11,6 +11,8 @@ import { pirateSearches } from "@shared/schema";
 import { desc } from "drizzle-orm";
 import fetch from 'node-fetch';
 import path from 'path';
+import * as fs from 'fs';
+import Database from 'sqlite3';
 
 // Middleware to disable caching
 const noCacheMiddleware = (req: any, res: any, next: any) => {
@@ -492,6 +494,108 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching pirate trophies:", error);
       res.status(500).json({ error: "Failed to fetch pirate trophies" });
+    }
+  });
+
+  // Fetch commodity prices from Yarrg database
+  app.get("/api/commodity-prices", async (req, res) => {
+    try {
+      const { ocean, island } = req.query;
+      
+      if (!ocean || !island) {
+        return res.status(400).json({ error: "Ocean and island are required" });
+      }
+
+      const oceanName = (ocean as string).charAt(0).toUpperCase() + (ocean as string).slice(1).toLowerCase();
+      const dbFileName = `OCEAN-${oceanName}.db`;
+      const dbUrl = `http://yarrg.chiark.net/RSYNC/${dbFileName}`;
+      const localDbPath = path.join(process.cwd(), 'temp', dbFileName);
+
+      // Ensure temp directory exists
+      const tempDir = path.dirname(localDbPath);
+      if (!fs.existsSync(tempDir)) {
+        fs.mkdirSync(tempDir, { recursive: true });
+      }
+
+      // Download the database if it doesn't exist or is older than 1 hour
+      const shouldDownload = !fs.existsSync(localDbPath) || 
+        (Date.now() - fs.statSync(localDbPath).mtime.getTime()) > 3600000; // 1 hour
+
+      if (shouldDownload) {
+        console.log(`Downloading Yarrg database for ${oceanName}...`);
+        const response = await fetch(dbUrl);
+        
+        if (!response.ok) {
+          throw new Error(`Failed to download database: ${response.status}`);
+        }
+
+        const buffer = Buffer.from(await response.arrayBuffer());
+        fs.writeFileSync(localDbPath, buffer);
+        console.log(`Downloaded ${dbFileName} (${buffer.length} bytes)`);
+      }
+
+      // Query the SQLite database for commodity prices
+      const db = new Database.Database(localDbPath, Database.OPEN_READONLY);
+      
+      // Query for swill, grog, and fine rum prices on the specified island
+      const commodities = ['Swill', 'Grog', 'Fine rum'];
+      const priceQuery = `
+        SELECT c.commodname, o.price, o.quantity
+        FROM commodities c
+        JOIN offers o ON c.commodid = o.commodid
+        JOIN islands i ON o.islandid = i.islandid
+        WHERE i.islandname = ? AND c.commodname IN (?, ?, ?)
+        AND o.price > 0
+        ORDER BY c.commodname, o.price ASC
+      `;
+
+      const prices: any = {};
+      
+      await new Promise((resolve, reject) => {
+        db.all(priceQuery, [island, ...commodities], (err, rows: any[]) => {
+          if (err) {
+            reject(err);
+            return;
+          }
+          
+          rows.forEach((row) => {
+            if (!prices[row.commodname]) {
+              prices[row.commodname] = [];
+            }
+            prices[row.commodname].push({
+              price: row.price,
+              quantity: row.quantity
+            });
+          });
+          
+          resolve(rows);
+        });
+      });
+
+      db.close();
+
+      // Calculate best prices (lowest for each commodity)
+      const bestPrices = {
+        swill: prices['Swill']?.[0]?.price || null,
+        grog: prices['Grog']?.[0]?.price || null,
+        fineRum: prices['Fine rum']?.[0]?.price || null
+      };
+
+      res.json({
+        ocean: oceanName,
+        island,
+        prices: bestPrices,
+        available: Object.keys(prices),
+        lastUpdated: fs.statSync(localDbPath).mtime.toISOString(),
+        source: 'yarrg'
+      });
+
+    } catch (error) {
+      console.error("Error fetching commodity prices:", error);
+      res.status(500).json({ 
+        error: "Failed to fetch commodity prices",
+        message: error instanceof Error ? error.message : "Unknown error"
+      });
     }
   });
 

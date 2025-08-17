@@ -210,23 +210,26 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
     }
   }, [legs, selectedIslandForPrices]);
 
-  // Fetch prices from Yarrg when island is selected (future implementation)
+  // Fetch real prices from Yarrg database
   const fetchPricesForIsland = async (island: string) => {
-    if (!island || !autoFetchPrices) return;
+    if (!island || !autoFetchPrices || !selectedOcean) return;
     
     try {
-      // TODO: Implement Yarrg API integration when available
-      // For now, we'll provide manual input with helpful hints
-      console.log(`Would fetch prices for ${island} from Yarrg API`);
+      console.log(`Fetching prices for ${island} from Yarrg database...`);
+      const response = await fetch(`/api/commodity-prices?ocean=${selectedOcean}&island=${encodeURIComponent(island)}`);
       
-      // Placeholder for future implementation:
-      // const response = await fetch(`/api/yarrg-prices/${encodeURIComponent(island)}`);
-      // const data = await response.json();
-      // setPrices({
-      //   rum: data.rum?.toString() || "",
-      //   grog: data.grog?.toString() || "",
-      //   swill: data.swill?.toString() || ""
-      // });
+      if (response.ok) {
+        const data = await response.json();
+        console.log('Received price data:', data);
+        
+        setPrices({
+          rum: data.prices.fineRum?.toString() || "",
+          grog: data.prices.grog?.toString() || "",
+          swill: data.prices.swill?.toString() || ""
+        });
+      } else {
+        console.error('Failed to fetch prices:', response.status);
+      }
     } catch (error) {
       console.error('Error fetching prices:', error);
     }
@@ -666,7 +669,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   <strong>Selected Island:</strong> {formatIslandDisplay(selectedIslandForPrices)}
                 </div>
                 <div className="text-xs text-blue-600 mt-1">
-                  Yarrg API integration pending - manual price entry required for now
+                  {autoFetchPrices ? "Real-time prices from Yarrg database" : "Manual price entry mode"}
                 </div>
               </div>
             )}
