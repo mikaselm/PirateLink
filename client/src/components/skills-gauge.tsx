@@ -131,7 +131,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
           >
             {/* Base empty rope gauge (level 0) - always shown */}
             <img
-              src="/attached_assets/rope_gauge_0.png"
+              src={`/attached_assets/${getRopeGaugeFilename(0)}`}
               alt="Base rope gauge"
               className="absolute inset-0 w-full h-full object-contain rope-gauge-base"
               onError={handleImageError}
