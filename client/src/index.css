@@ -1,6 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Pirata+One&family=Creepster&family=Jolly+Lodger&family=Uncial+Antiqua:wght@400;700&family=IM+Fell+English:ital,wght@0,400;1,400&family=IM+Fell+English+SC&family=Short+Stack&display=swap');
 @import './styles/doodle-pirate.css';
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 /* Hide scrollbars */
 ::-webkit-scrollbar {
   width: 0;
@@ -34,7 +38,7 @@ html {
   --destructive-foreground: hsl(60, 9%, 98%);
   --ring: hsl(218, 15%, 21%);
   --radius: 0.5rem;
-
+  
   /* Custom Parchment Pirate colors */
   --parchment-dark: hsl(30, 40%, 15%);
   --parchment-medium: hsl(30, 30%, 35%);
@@ -65,22 +69,94 @@ html {
   --ring: hsl(240, 5%, 84%);
 }
 
-/* Reset and base styles */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-fell antialiased bg-background text-foreground;
+  }
 }
 
-body {
-  font-family: 'IM Fell English', serif;
-  -webkit-font-smoothing: antialiased;
-  background-color: var(--background);
-  color: var(--foreground);
+/* Custom utility classes */
+.bg-parchment-dark {
+  background-color: var(--parchment-dark);
 }
 
-/* Content overlay for better readability over background image */
+.bg-parchment-medium {
+  background-color: var(--parchment-medium);
+}
+
+.bg-parchment-light {
+  background-color: var(--parchment-light);
+}
+
+.text-parchment-dark {
+  color: var(--parchment-dark);
+}
+
+.text-parchment-medium {
+  color: var(--parchment-medium);
+}
+
+.text-parchment-light {
+  color: var(--parchment-light);
+}
+
+.text-aged-paper {
+  color: var(--aged-paper);
+}
+
+.bg-aged-paper {
+  background-color: var(--aged-paper);
+}
+
+.bg-slate-light {
+  background-color: var(--slate-light);
+}
+
+.text-ocean-deep {
+  color: var(--ocean-deep);
+}
+
+.text-ocean-teal {
+  color: var(--ocean-teal);
+}
+
+.text-sand-gold {
+  color: var(--sand-gold);
+}
+
+.text-slate-dark {
+  color: var(--slate-dark);
+}
+
+.text-slate-medium {
+  color: var(--slate-medium);
+}
+
+.hover\:bg-ocean-deep:hover {
+  background-color: var(--ocean-deep);
+}
+
+.hover\:text-ocean-deep:hover {
+  color: var(--ocean-deep);
+}
+
+.focus\:ring-ocean-teal:focus {
+  --tw-ring-color: var(--ocean-teal);
+}
+
+.focus\:border-ocean-teal:focus {
+  --tw-border-opacity: 1;
+  border-color: var(--ocean-teal);
+}
+
+/* Background overlay for better readability over background image */
 .content-overlay {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(2px);
 }
+
+

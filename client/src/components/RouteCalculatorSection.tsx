@@ -970,15 +970,21 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 {archipelagoPrices.archipelago} Archipelago Price Comparison
               </h4>
               <div className="overflow-x-auto">
-                <table className="table">
-                  <thead className="table-header">
-                    <tr>
-                      <th className="table-header-cell">Island</th>
-                      <th className="table-header-cell">Rum</th>
-                      <th className="table-header-cell">Grog</th>
-                      <th className="table-header-cell">Swill</th>
-                      <th className="table-header-cell">Cannonballs</th>
-                      <th className="table-header-cell">Rum Spice</th>
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-amber-700/20">
+                      <th className="text-left p-2 font-fell font-medium" style={{ color: '#76360C' }}>Island</th>
+                      <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Rum</th>
+                      <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Grog</th>
+                      <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Swill</th>
+                      {(() => {
+                        const currentShipData = SHIP_OPTIONS.find(s => s.value === ship);
+                        const shipType = SHIP_TYPES.find(s => s.name.toLowerCase().replace(/ /g, '') === ship);
+                        const cannonballSize = shipType?.gunSize || 'small';
+                        const displaySize = cannonballSize.charAt(0).toUpperCase() + cannonballSize.slice(1) + ' Balls';
+                        return <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>{displaySize}</th>;
+                      })()}
+                      <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Rum Spice</th>
                     </tr>
                   </thead>
                   <tbody>
