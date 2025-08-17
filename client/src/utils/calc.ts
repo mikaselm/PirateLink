@@ -101,7 +101,7 @@ export function computeTotals(
     console.log(`Calc: ${leg.from} -> ${leg.to} = ${lpForLeg} LP`);
     return sum + lpForLeg;
   }, 0);
-  
+
   const baseMinutes = totalLP * cfg.minutesPerLP[ship];
   const expectedBattles = totalLP * cfg.battlesPerLP;
   const roundedBattles = Math.ceil(expectedBattles);
