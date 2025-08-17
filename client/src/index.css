@@ -966,3 +966,7 @@ h4 {font-size:1.4rem!important;
    color: var(--parchment-dark-text)!important;}
 
 .data-\[placeholder\]\:text-muted-foreground[data-placeholder] {font-weight:bolder}
+
+nav .text-xs {color:#ffffff!important}
+
+nav svg {color:#ffffff!important}
