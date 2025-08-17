@@ -101,9 +101,9 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
 
       {/* Experience rope gauge - layered system */}
       {skill.experience ? (
-        <div className="mt-1 mb-2 rope-gauge" style={{ width: `${ropeWidth}px`, margin: '0 auto' }}>
+        <div className="mt-1 mb-2" style={{ width: `${ropeWidth}px`, margin: '0 auto' }}>
           <div 
-            className="relative rope-gauge"
+            className="relative"
             style={{
               width: `${ropeWidth}px`,
               height: '30px'
