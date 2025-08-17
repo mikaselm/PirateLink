@@ -37,7 +37,7 @@ html {
   --destructive-foreground: hsl(60, 9%, 98%);
   --ring: hsl(218, 15%, 21%);
   --radius: 0.5rem;
-  
+
   /* Custom Parchment Pirate colors */
   --parchment-dark: hsl(30, 40%, 15%);
   --parchment-medium: hsl(30, 30%, 35%);
@@ -197,7 +197,7 @@ html {
 /* Hand-drawn main container borders - CLEAN CONTENT */
 .doodle-border {
   border: 0px solid rgb(52, 157, 64, 0.5) !important;
- 
+
   border-radius: 6px;
 
   position: relative;
@@ -918,5 +918,3 @@ html {
   white-space: nowrap;
   border-width: 0;
 }
-
-
