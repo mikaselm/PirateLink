@@ -4,13 +4,13 @@ interface ReputationGaugeProps {
 }
 
 export default function ReputationGauge({ skillName, skill }: ReputationGaugeProps) {
-  const size = 100; // Size for 3-in-a-row layout
+  const size = 80; // Smaller size to fit in 100px container
   
   // Only show gauge if skill data exists
   if (!skill?.level) {
     return (
       <div className="bg-transparent rounded-md p-2 text-center">
-        <div className="text-sm" style={{ color: '#76360C' }}>No data</div>
+        <div className="text-xs" style={{ color: '#76360C' }}>No data</div>
       </div>
     );
   }
@@ -20,9 +20,9 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
   const angle = ((skill.level - 1) / 8) * 180;
 
   return (
-    <div className="doodle-gauge p-6 text-center min-h-[160px] flex flex-col justify-center">
+    <div className="doodle-gauge p-2 text-center min-h-[140px] flex flex-col justify-center">
       {/* Skill name label */}
-      <div className="text-base font-medium mb-2 truncate flex items-center justify-center" style={{ color: '#76360C' }}>
+      <div className="text-xs font-medium mb-1 truncate flex items-center justify-center" style={{ color: '#76360C' }}>
         {skillName}
       </div>
       
@@ -58,7 +58,7 @@ export default function ReputationGauge({ skillName, skill }: ReputationGaugePro
         </div>
       </div>
       
-      <div className="text-base font-bold" style={{ color: '#76360C' }}>
+      <div className="text-sm font-bold truncate" style={{ color: '#76360C' }}>
         {skill.name}
       </div>
     </div>
