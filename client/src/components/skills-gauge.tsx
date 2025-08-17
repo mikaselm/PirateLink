@@ -53,6 +53,12 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
     return `rope_gauge_${clampedLevel}.png`;
   };
 
+  // Add error handling for image loading
+  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    console.error('Failed to load rope gauge image:', e.currentTarget.src);
+    e.currentTarget.style.display = 'none';
+  };
+
   return (
     <div className="doodle-gauge p-2 text-center min-h-[140px] flex flex-col justify-center">
       {/* Skill name label with icon */}
@@ -108,6 +114,8 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
               src="/attached_assets/rope_gauge_0.png"
               alt="Base rope gauge"
               className="absolute inset-0 w-full h-full object-contain rope-gauge-base"
+              onError={handleImageError}
+              onLoad={() => console.log('Base rope gauge loaded successfully')}
               style={{
                 position: 'absolute',
                 top: 0,
@@ -126,6 +134,8 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
                 src={`/attached_assets/${getRopeGaugeFilename(experienceLevel)}`}
                 alt={`Rope gauge level ${experienceLevel}`}
                 className="absolute inset-0 w-full h-full object-contain rope-gauge-fill"
+                onError={handleImageError}
+                onLoad={() => console.log(`Rope gauge level ${experienceLevel} loaded successfully`)}
                 style={{
                   position: 'absolute',
                   top: 0,
