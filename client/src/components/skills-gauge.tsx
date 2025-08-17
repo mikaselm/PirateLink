@@ -113,20 +113,40 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
         </div>
       </div>
 
-      {/* Experience rope gauge - matching gauge width */}
-      {skill.experience && skill.experience.level > 0 ? (
+      {/* Experience rope gauge - layered system */}
+      {skill.experience ? (
         <div className="mt-1 mb-2" style={{ width: `${size}px`, margin: '0 auto' }}>
           <div 
             className="relative"
             style={{
               width: `${size}px`,
-              height: '20px',
-              backgroundImage: `url('/attached_assets/${getRopeGaugeFilename(experienceLevel)}')`,
-              backgroundSize: 'contain',
-              backgroundPosition: 'center',
-              backgroundRepeat: 'no-repeat'
+              height: '20px'
             }}
-          />
+          >
+            {/* Base empty rope gauge (level 0) - always shown */}
+            <div
+              className="absolute inset-0"
+              style={{
+                backgroundImage: `url('/attached_assets/${getRopeGaugeFilename(0)}')`,
+                backgroundSize: 'contain',
+                backgroundPosition: 'center',
+                backgroundRepeat: 'no-repeat'
+              }}
+            />
+            
+            {/* Filled rope gauge overlay - only shown if experience level > 0 */}
+            {experienceLevel > 0 && (
+              <div
+                className="absolute inset-0"
+                style={{
+                  backgroundImage: `url('/attached_assets/${getRopeGaugeFilename(experienceLevel)}')`,
+                  backgroundSize: 'contain',
+                  backgroundPosition: 'center',
+                  backgroundRepeat: 'no-repeat'
+                }}
+              />
+            )}
+          </div>
           <div
             className="text-xs font-medium mt-1 truncate"
             style={{ color: '#76360C' }}
