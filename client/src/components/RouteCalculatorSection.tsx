@@ -235,18 +235,18 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
   // Fetch real prices from Yarrg database
   const fetchPricesForIsland = async (island: string) => {
     if (!island || !autoFetchPrices || !selectedOcean) return;
-    
+
     try {
       console.log(`Fetching prices for ${island} from Yarrg database...`);
       const response = await fetch(`/api/commodity-prices?ocean=${selectedOcean}&island=${encodeURIComponent(island)}`);
-      
+
       if (response.ok) {
         const data = await response.json();
         console.log('Received price data:', data);
-        
+
         // Check if island is uninhabited (no commodities available at all)
         const isUninhabited = data.available.length === 0;
-        
+
         setPrices({
           rum: data.prices.fineRum?.toString() || (isUninhabited ? "Uninhabited" : ""),
           grog: data.prices.grog?.toString() || (isUninhabited ? "Uninhabited" : ""),
@@ -336,16 +336,16 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
         .replace(/[^\w_]/g, '') // Remove special characters except underscores
         .replace(/__+/g, '_'); // Replace multiple underscores with single
     };
-    
+
     const fromKey = formatForLookup(from);
     const toKey = formatForLookup(to);
-    
+
     const key = `${fromKey}→${toKey}`;
     const reverseKey = `${toKey}→${fromKey}`;
-    
+
     const result = pairs.get(key) || pairs.get(reverseKey) || 0;
     console.log(`Distance lookup: "${from}" -> "${to}" (${fromKey} -> ${toKey}) = ${result} LP`);
-    
+
     return result;
   };
 
@@ -748,7 +748,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 </Label>
               </div>
             </div>
-            
+
             {selectedIslandForPrices && (
               <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
                 <div className="text-sm text-blue-800">
