@@ -120,22 +120,45 @@ async function downloadAllTrophies() {
     
     console.log(`Found ${trophyImages.length} trophy images`);
     
-    // Download all images
-    const downloadPromises = trophyImages.map((trophy, index) => {
-      return new Promise(async (resolve) => {
-        try {
-          // Add a small delay to avoid overwhelming the server
-          await new Promise(r => setTimeout(r, index * 100));
-          await downloadImage(trophy.url, trophy.filename);
-          resolve({ success: true, trophy });
-        } catch (error) {
-          console.error(`Failed to download ${trophy.name}:`, error.message);
-          resolve({ success: false, trophy, error: error.message });
-        }
-      });
-    });
+    // Download images in batches of 10
+    const batchSize = 10;
+    const results = [];
     
-    const results = await Promise.all(downloadPromises);
+    console.log(`Starting download of ${trophyImages.length} images in batches of ${batchSize}...`);
+    
+    for (let i = 0; i < trophyImages.length; i += batchSize) {
+      const batch = trophyImages.slice(i, i + batchSize);
+      const batchNumber = Math.floor(i / batchSize) + 1;
+      const totalBatches = Math.ceil(trophyImages.length / batchSize);
+      
+      console.log(`\nProcessing batch ${batchNumber}/${totalBatches} (${batch.length} images)...`);
+      
+      const batchPromises = batch.map((trophy, batchIndex) => {
+        return new Promise(async (resolve) => {
+          try {
+            // Small delay between each image in the batch
+            await new Promise(r => setTimeout(r, batchIndex * 200));
+            await downloadImage(trophy.url, trophy.filename);
+            resolve({ success: true, trophy });
+          } catch (error) {
+            console.error(`Failed to download ${trophy.name}:`, error.message);
+            resolve({ success: false, trophy, error: error.message });
+          }
+        });
+      });
+      
+      const batchResults = await Promise.all(batchPromises);
+      results.push(...batchResults);
+      
+      const successful = batchResults.filter(r => r.success).length;
+      console.log(`Batch ${batchNumber} complete: ${successful}/${batch.length} successful`);
+      
+      // Wait 2 seconds between batches to be respectful to the server
+      if (i + batchSize < trophyImages.length) {
+        console.log('Waiting 2 seconds before next batch...');
+        await new Promise(r => setTimeout(r, 2000));
+      }
+    }
     
     // Generate mapping file
     const mappingFile = path.join(trophyDir, 'trophy-mapping.json');
