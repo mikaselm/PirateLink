@@ -120,16 +120,20 @@ async function downloadAllTrophies() {
     
     console.log(`Found ${trophyImages.length} trophy images`);
     
+    // Limit to first 10 for testing
+    const limitedTrophies = trophyImages.slice(0, 10);
+    console.log(`Limited to first ${limitedTrophies.length} trophies for testing`);
+    
     // Download images in batches of 10
     const batchSize = 10;
     const results = [];
     
-    console.log(`Starting download of ${trophyImages.length} images in batches of ${batchSize}...`);
+    console.log(`Starting download of ${limitedTrophies.length} images...`);
     
-    for (let i = 0; i < trophyImages.length; i += batchSize) {
-      const batch = trophyImages.slice(i, i + batchSize);
+    for (let i = 0; i < limitedTrophies.length; i += batchSize) {
+      const batch = limitedTrophies.slice(i, i + batchSize);
       const batchNumber = Math.floor(i / batchSize) + 1;
-      const totalBatches = Math.ceil(trophyImages.length / batchSize);
+      const totalBatches = Math.ceil(limitedTrophies.length / batchSize);
       
       console.log(`\nProcessing batch ${batchNumber}/${totalBatches} (${batch.length} images)...`);
       
@@ -154,7 +158,7 @@ async function downloadAllTrophies() {
       console.log(`Batch ${batchNumber} complete: ${successful}/${batch.length} successful`);
       
       // Wait 2 seconds between batches to be respectful to the server
-      if (i + batchSize < trophyImages.length) {
+      if (i + batchSize < limitedTrophies.length) {
         console.log('Waiting 2 seconds before next batch...');
         await new Promise(r => setTimeout(r, 2000));
       }
@@ -170,6 +174,7 @@ async function downloadAllTrophies() {
     
     console.log('\n=== DOWNLOAD SUMMARY ===');
     console.log(`Total found: ${trophyImages.length}`);
+    console.log(`Limited to: ${limitedTrophies.length}`);
     console.log(`Successfully downloaded: ${successful.length}`);
     console.log(`Failed: ${failed.length}`);
     
