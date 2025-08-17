@@ -240,11 +240,26 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
   // Helper function to get distance (LP) between two islands
   const distance = (from: string, to: string): number => {
-    const key = `${from}→${to}`;
-    const reverseKey = `${to}→${from}`;
+    // Convert display names to underscore format to match JSON data
+    const formatForLookup = (name: string) => {
+      return name
+        .toLowerCase()
+        .replace(/'/g, '') // Remove apostrophes
+        .replace(/\s+/g, '_') // Replace spaces with underscores
+        .replace(/[^\w_]/g, '') // Remove special characters except underscores
+        .replace(/__+/g, '_'); // Replace multiple underscores with single
+    };
     
-    // Try both directions since some routes might be bidirectional
-    return pairs.get(key) || pairs.get(reverseKey) || 0;
+    const fromKey = formatForLookup(from);
+    const toKey = formatForLookup(to);
+    
+    const key = `${fromKey}→${toKey}`;
+    const reverseKey = `${toKey}→${fromKey}`;
+    
+    const result = pairs.get(key) || pairs.get(reverseKey) || 0;
+    console.log(`Distance lookup: "${from}" -> "${to}" (${fromKey} -> ${toKey}) = ${result} LP`);
+    
+    return result;
   };
 
   // Helper function to format island names with archipelago and colonization status
