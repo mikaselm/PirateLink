@@ -16,7 +16,7 @@ interface IndividualSkillGaugeProps {
 
 function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   const size = 80; // Smaller size to fit in 100px container
-  
+
   // Find the skill icon from SKILL_CATEGORIES
   const getSkillIcon = (skillName: string): string => {
     for (const category of SKILL_CATEGORIES) {
@@ -26,9 +26,9 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
     }
     return 'fas fa-cog'; // Default icon
   };
-  
+
   const skillIcon = getSkillIcon(skillName);
-  
+
   // Only show gauge if standing exists
   if (!skill?.standing) {
     return (
@@ -53,9 +53,9 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
         <i className={`${skillIcon} mr-1 text-xs`}></i>
         <span className="truncate">{skillName}</span>
       </div>
-      
+
       <div className="relative flex justify-center mb-2">
-        <div 
+        <div
           className="relative"
           style={{
             width: `${size}px`,
@@ -85,16 +85,16 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
           />
         </div>
       </div>
-      
+
       {/* Experience bar - matching gauge width */}
       {skill.experience ? (
         <div className="mt-1 mb-2" style={{ width: `${size}px`, margin: '0 auto' }}>
           <div className="relative h-2 bg-gray-200 rounded-full overflow-hidden">
             {/* Gradient background */}
-            <div 
+            <div
               className="absolute inset-0 rounded-full"
               style={{
-                background: `linear-gradient(to right, 
+                background: `linear-gradient(to right,
                   rgb(209, 107, 107) 0%,
                   rgb(216, 119, 113) 14.3%,
                   rgb(223, 131, 119) 28.6%,
@@ -106,15 +106,15 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
               }}
             />
             {/* Arrow indicator */}
-            <div 
+            <div
               className="absolute top-0 w-0.5 h-full"
-              style={{ 
+              style={{
                 left: `${experienceProgress * 100}%`,
                 backgroundColor: '#76360C'
               }}
             />
           </div>
-          <div 
+          <div
             className="text-xs font-medium mt-1 truncate"
             style={{ color: '#76360C' }}
           >
@@ -128,7 +128,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
           </div>
         </div>
       )}
-      
+
       <div className="text-sm font-bold truncate" style={{ color: '#76360C' }}>
         {skill.standing.name}
       </div>
@@ -139,7 +139,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
 function SingleSkillGauge({ skillCategory, category }: SingleSkillGaugeProps) {
   // Get all skills in this category
   const skillEntries = Object.entries(skillCategory || {});
-  
+
   if (skillEntries.length === 0) {
     return null;
   }
@@ -149,11 +149,11 @@ function SingleSkillGauge({ skillCategory, category }: SingleSkillGaugeProps) {
 
   return (
     <div className="bg-transparent rounded-lg p-3 mb-3">
-      <h4 className="text-base font-semibold mb-3 flex items-center font-fell-sc tracking-wide" style={{ color: '#76360C' }}>
+      <h4 className="pirate-subheader-text mb-4 text-center" style={{ color: '#76360C' }}>
         <i className={`${categoryInfo?.icon || 'fas fa-cog'} mr-2 text-lg`}></i>
         {category.label.toUpperCase()}
       </h4>
-      
+
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 justify-items-center">
         {skillEntries.map(([skillName, skill]) => {
           return (
@@ -185,9 +185,9 @@ export default function SkillsGauge({ skills }: SkillsGaugeProps) {
       {availableSkills.map(category => {
         const key = category.key as keyof PirateSkills;
         const skillCategory = skills[key];
-        
+
         if (!skillCategory || Object.keys(skillCategory).length === 0) return null;
-        
+
         return (
           <SingleSkillGauge
             key={category.key}

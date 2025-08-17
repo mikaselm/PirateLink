@@ -367,6 +367,59 @@ html {
            drop-shadow(1px 1px 0px rgba(118, 54, 12, 0.1));
 }
 
+/* Consistent Pirate Text Styling Classes */
+.pirate-title-text {
+  font-family: var(--font-fell-sc);
+  font-size: 1.125rem; /* text-lg */
+  font-weight: bold;
+  letter-spacing: 0.025em; /* tracking-wide */
+  color: #76360C;
+}
+
+.pirate-subtitle-text {
+  font-family: var(--font-fell-sc);
+  font-size: 1rem; /* text-base */
+  font-weight: bold;
+  letter-spacing: 0.05em; /* tracking-wider */
+  color: #76360C;
+}
+
+.pirate-header-text {
+  font-family: var(--font-fell-sc);
+  font-size: 1.25rem; /* text-xl */
+  font-weight: bold;
+  letter-spacing: 0.05em; /* tracking-wider */
+  color: #76360C;
+}
+
+.pirate-subheader-text {
+  font-family: var(--font-fell-sc);
+  font-size: 0.875rem; /* text-sm */
+  font-weight: normal;
+  letter-spacing: 0.025em; /* tracking-wide */
+  text-transform: uppercase;
+  color: #76360C;
+}
+
+.pirate-body-text {
+  font-family: var(--font-fell);
+  font-size: 0.875rem; /* text-sm */
+  color: #76360C;
+}
+
+.pirate-small-text {
+  font-family: var(--font-fell);
+  font-size: 0.75rem; /* text-xs */
+  color: #76360C;
+}
+
+.pirate-label-text {
+  font-family: var(--font-fell);
+  font-size: 0.875rem; /* text-sm */
+  font-weight: bold;
+  color: #76360C;
+}
+
 /* Hand-drawn tab styling */
 .doodle-tab {
   border: 2px solid transparent;

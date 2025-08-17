@@ -38,13 +38,12 @@ export default function Home() {
       <div className="space-y-6">
         <Card className="bg-transparent doodle-border doodle-shadow">
           <CardHeader>
-            <CardTitle className="font-fell-sc text-lg tracking-wide doodle-text" style={{ color: '#76360C' }}
-                       data-text="NO PIRATE PROFILE">
+            <CardTitle className="pirate-title-text doodle-text" data-text="NO PIRATE PROFILE">
               NO PIRATE PROFILE
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="font-fell" style={{ color: '#76360C' }}>
+            <p className="pirate-body-text">
               Configure your default pirate in Settings to get started
             </p>
           </CardContent>
