@@ -8,7 +8,7 @@ export default function PillageCalculatorPage() {
   
   return (
     <div className="space-y-2">
-      <SubHeaderBanner title="Pillage Calculator" />
+      <SubHeaderBanner title="Voyage Config" />
       <RouteCalculatorSection 
         islands={emeraldIslands}
         graph={graph}
