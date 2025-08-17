@@ -1,11 +1,12 @@
-/* Doodle CSS - Pirate Theme Adaptation */
+
+/* Doodle CSS - Pirate Theme Adaptation - Comprehensive Styling */
 
 .doodle-pirate * {
   box-sizing: border-box;
 }
 
 .doodle-pirate {
-  color: #rgb(25, 16, 7);
+  color: rgb(25, 16, 7);
 }
 
 .doodle-pirate input, 
@@ -31,9 +32,741 @@
   display: inline-block;
 }
 
-/* Hand-drawn main container borders - CLEAN CONTENT */
+/* ===== LAYOUT CLASSES ===== */
+
+.page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  background-image: url('/attached_assets/App Background_1754080978605.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.content-wrapper {
+  flex: 1;
+  padding: 1rem;
+  margin-top: 4rem; /* Account for fixed header */
+}
+
+.page-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.section-spacing {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.grid-2-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.grid-3-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.grid-auto-fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ===== SPACING CLASSES ===== */
+
+.p-2 { padding: 0.5rem; }
+.p-4 { padding: 1rem; }
+.p-6 { padding: 1.5rem; }
+.p-8 { padding: 2rem; }
+
+.pt-2 { padding-top: 0.5rem; }
+.pt-4 { padding-top: 1rem; }
+.pt-6 { padding-top: 1.5rem; }
+.pt-8 { padding-top: 2rem; }
+
+.pb-2 { padding-bottom: 0.5rem; }
+.pb-4 { padding-bottom: 1rem; }
+.pb-6 { padding-bottom: 1.5rem; }
+.pb-8 { padding-bottom: 2rem; }
+
+.m-2 { margin: 0.5rem; }
+.m-4 { margin: 1rem; }
+.m-6 { margin: 1.5rem; }
+
+.mt-2 { margin-top: 0.5rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-6 { margin-top: 1.5rem; }
+
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+
+.ml-1 { margin-left: 0.25rem; }
+.ml-2 { margin-left: 0.5rem; }
+
+.gap-1 { gap: 0.25rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+
+/* ===== TEXT CLASSES ===== */
+
+.text-xs { font-size: 0.75rem; }
+.text-sm { font-size: 0.875rem; }
+.text-base { font-size: 1rem; }
+.text-lg { font-size: 1.125rem; }
+.text-xl { font-size: 1.25rem; }
+.text-2xl { font-size: 1.5rem; }
+.text-3xl { font-size: 1.875rem; }
+
+.font-fell { font-family: 'IM Fell English', serif; }
+.font-fell-sc { font-family: 'IM Fell English SC', serif; }
+.font-pirate { font-family: 'Pirata One', cursive; }
+.font-elegant { font-family: 'Cinzel', serif; }
+
+.font-normal { font-weight: 400; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.tracking-wide { letter-spacing: 0.025em; }
+.tracking-wider { letter-spacing: 0.05em; }
+
+.opacity-75 { opacity: 0.75; }
+.opacity-50 { opacity: 0.5; }
+
+/* ===== COLOR CLASSES ===== */
+
+.text-pirate-brown { color: #76360C; }
+.text-pirate-dark { color: #2D1B0E; }
+.text-pirate-light { color: rgba(118, 54, 12, 0.7); }
+.text-white { color: white; }
+.text-black { color: black; }
+
+.bg-transparent { background-color: transparent; }
+.bg-white-05 { background-color: rgba(255, 255, 255, 0.05); }
+.bg-white-1 { background-color: rgba(255, 255, 255, 0.1); }
+.bg-white-2 { background-color: rgba(255, 255, 255, 0.2); }
+.bg-pirate-brown-light { background-color: rgba(118, 54, 12, 0.1); }
+.bg-pirate-brown-highlight { background-color: rgba(118, 54, 12, 0.15); }
+
+/* ===== CARD COMPONENTS ===== */
+
+.card {
+  border-radius: 0.375rem;
+  border: 1px solid rgba(118, 54, 12, 0.2);
+  background-color: transparent;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.card-header {
+  padding: 1.5rem 1.5rem 0 1.5rem;
+}
+
+.card-title {
+  font-family: 'IM Fell English SC', serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  color: #76360C;
+}
+
+.card-content {
+  padding: 1.5rem;
+}
+
+.card-content-no-header {
+  padding: 2rem 1rem;
+}
+
+/* ===== NAVIGATION COMPONENTS ===== */
+
+.nav-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rem;
+  background-color: rgba(118, 54, 12, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid rgba(118, 54, 12, 0.3);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+}
+
+.nav-title {
+  font-family: 'Pirata One', cursive;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mobile-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(118, 54, 12, 0.95);
+  backdrop-filter: blur(8px);
+  border-top: 2px solid rgba(118, 54, 12, 0.3);
+  padding: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  z-index: 50;
+}
+
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  background-color: transparent;
+  color: white;
+  text-decoration: none;
+  font-family: 'IM Fell English', serif;
+  font-size: 0.75rem;
+  transition: background-color 0.2s ease;
+}
+
+.mobile-nav-item:hover,
+.mobile-nav-item.active {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ===== FORM COMPONENTS ===== */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-label {
+  font-family: 'IM Fell English', serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #76360C;
+}
+
+.form-input {
+  padding: 0.75rem;
+  border: 2px solid #76360C;
+  border-radius: 0.375rem;
+  background-color: rgba(253, 247, 241, 0.9);
+  color: #76360C;
+  font-family: 'IM Fell English', serif;
+  font-size: 0.95rem;
+  transform: rotate(0.1deg);
+}
+
+.form-input:focus {
+  outline: 2px dashed #76360C;
+  outline-offset: -4px;
+  background-color: rgba(253, 247, 241, 1);
+}
+
+.form-select {
+  padding: 0.75rem;
+  border: 2px solid rgba(118, 54, 12, 0.3);
+  border-radius: 0.375rem;
+  background-color: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  color: #76360C;
+  font-family: 'IM Fell English', serif;
+  cursor: pointer;
+}
+
+/* ===== TABLE COMPONENTS ===== */
+
+.table-container {
+  border-radius: 0.375rem;
+  border: 2px solid rgba(118, 54, 12, 0.3);
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'IM Fell English', serif;
+}
+
+.table-header {
+  background-color: rgba(118, 54, 12, 0.1);
+}
+
+.table-header-cell {
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  font-weight: bold;
+  color: #76360C;
+  border-bottom: 1px solid rgba(118, 54, 12, 0.2);
+}
+
+.table-cell {
+  padding: 0.5rem;
+  color: #76360C;
+  border-bottom: 1px solid rgba(118, 54, 12, 0.1);
+}
+
+.table-cell-center {
+  text-align: center;
+}
+
+.table-row-current {
+  background-color: rgba(118, 54, 12, 0.15);
+}
+
+.table-row:hover {
+  background-color: rgba(118, 54, 12, 0.05);
+}
+
+.price-better {
+  color: #2D1B0E;
+  font-weight: bold;
+}
+
+.price-normal {
+  color: #76360C;
+}
+
+/* ===== GAUGE COMPONENTS ===== */
+
+.gauge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  transform: rotate(0.05deg);
+}
+
+.gauge-skill-name {
+  font-family: 'IM Fell English', serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #76360C;
+  margin-bottom: 0.5rem;
+}
+
+.gauge-circle {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.gauge-background {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.gauge-progress {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotate(-90deg);
+}
+
+.gauge-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'IM Fell English', serif;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #76360C;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  font-family: 'IM Fell English', serif;
+  font-size: 0.75rem;
+  color: #76360C;
+}
+
+/* ===== BUTTON COMPONENTS ===== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid #76360C;
+  border-radius: 0.375rem;
+  background-color: rgba(118, 54, 12, 0.1);
+  color: #76360C;
+  font-family: 'IM Fell English', serif;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  transform: rotate(-0.3deg);
+}
+
+.btn:hover {
+  background-color: rgba(118, 54, 12, 0.15);
+  transform: translate(-1px, -1px);
+  filter: drop-shadow(2px 2px 4px rgba(118, 54, 12, 0.3));
+}
+
+.btn:active {
+  transform: translate(0px, 0px);
+  filter: drop-shadow(1px 1px 2px rgba(118, 54, 12, 0.3));
+}
+
+.btn-primary {
+  background-color: rgba(118, 54, 12, 0.2);
+  font-weight: bold;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border: 2px solid rgba(118, 54, 12, 0.5);
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+.btn-xs {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+/* ===== SEARCH COMPONENTS ===== */
+
+.search-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.search-inputs {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+}
+
+.search-button-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.recent-searches {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.recent-search-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+  border: 1px solid rgba(118, 54, 12, 0.2);
+  border-radius: 0.375rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  font-family: 'IM Fell English', serif;
+  color: #76360C;
+}
+
+.recent-search-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.recent-search-name {
+  font-weight: 600;
+}
+
+.recent-search-ocean {
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+
+/* ===== CALCULATOR COMPONENTS ===== */
+
+.calculator-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.calculator-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.calculator-results {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.route-display {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 2px solid rgba(118, 54, 12, 0.2);
+  border-radius: 0.375rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  font-family: 'IM Fell English', serif;
+  color: #76360C;
+}
+
+.route-arrow {
+  color: rgba(118, 54, 12, 0.5);
+  font-weight: bold;
+}
+
+.distance-display {
+  font-size: 1.125rem;
+  font-weight: bold;
+  color: #76360C;
+  text-align: center;
+  padding: 0.75rem;
+  border: 2px solid rgba(118, 54, 12, 0.3);
+  border-radius: 0.375rem;
+  background-color: rgba(118, 54, 12, 0.1);
+}
+
+.price-legend {
+  font-size: 0.75rem;
+  opacity: 0.75;
+  margin-top: 0.5rem;
+  color: #76360C;
+}
+
+.price-legend-highlight {
+  color: #2D1B0E;
+  font-weight: bold;
+}
+
+/* ===== BANNER COMPONENTS ===== */
+
+.banner {
+  position: relative;
+  width: 100%;
+  height: 4rem;
+  background-image: url('/attached_assets/SubHeader_1754082223445.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+.banner-title {
+  font-family: 'Pirata One', cursive;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  letter-spacing: 0.05em;
+}
+
+/* ===== PROFILE COMPONENTS ===== */
+
+.profile-display {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.profile-card {
+  padding: 1.5rem;
+  border: 2px solid rgba(118, 54, 12, 0.3);
+  border-radius: 0.375rem;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.profile-name {
+  font-family: 'IM Fell English SC', serif;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #76360C;
+}
+
+.profile-ocean {
+  font-family: 'IM Fell English', serif;
+  font-size: 0.875rem;
+  color: rgba(118, 54, 12, 0.7);
+}
+
+.profile-link {
+  font-size: 0.75rem;
+  color: rgba(118, 54, 12, 0.5);
+  text-decoration: underline;
+}
+
+/* ===== SETTINGS COMPONENTS ===== */
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 2px solid rgba(118, 54, 12, 0.2);
+  border-radius: 0.375rem;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.settings-title {
+  font-family: 'IM Fell English SC', serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #76360C;
+  margin-bottom: 0.5rem;
+}
+
+.settings-description {
+  font-family: 'IM Fell English', serif;
+  font-size: 0.875rem;
+  color: rgba(118, 54, 12, 0.7);
+  margin-bottom: 1rem;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 768px) {
+  .content-wrapper {
+    padding: 0.5rem;
+    margin-bottom: 5rem; /* Account for mobile nav */
+  }
+
+  .grid-2-col {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-3-col {
+    grid-template-columns: 1fr;
+  }
+
+  .search-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .calculator-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-header {
+    display: none;
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+
+  .table {
+    min-width: 600px;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-nav {
+    display: none;
+  }
+}
+
+/* ===== HAND-DRAWN MAIN CONTAINER BORDERS ===== */
 .doodle-border {
-  border: 4px solid rgb(52, 157, 64, 0.5) !important;
+  border: 4px solid rgba(156, 107, 52, 0.5) !important;
   border-width: 4px !important;
   border-style: solid !important;
   border-color: rgba(156, 107, 52, 0.5) !important;
@@ -41,16 +774,13 @@
   background: rgba(156, 107, 52, 0.02);
   position: relative;
   transform: rotate(-0.1deg);
-  /* Deep carved effect like second image */
   box-shadow: 
     inset 6px 6px 25px rgba(101, 67, 33, 0.8),
     inset -6px -6px 25px rgba(210, 180, 140, 0.3),
     inset 12px 12px 40px rgba(101, 67, 33, 0.6),
     inset 0px 0px 50px rgba(101, 67, 33, 0.4);
-  /* No filter on main element to keep content clear */
 }
 
-/* Bumpy border overlay using pseudo-element */
 .doodle-border::before {
   content: '';
   position: absolute;
@@ -62,13 +792,9 @@
   border-radius: 6px;
   pointer-events: none;
   z-index: -1;
-  /* EXTREME bumpy effect only on border overlay */
   filter: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg'%3e%3cfilter id='roughen-extreme'%3e%3cfeTurbulence baseFrequency='0.15' numOctaves='6' result='noise'/%3e%3cfeDisplacementMap in='SourceGraphic' in2='noise' scale='5'/%3e%3cfeGaussianBlur stdDeviation='0.6'/%3e%3c/filter%3e%3c/svg%3e#roughen-extreme") blur(0.5px);
 }
 
-/* Removed inner dashed lines that were crossing content */
-
-/* Hand-drawn buttons */
 .doodle-button {
   border: 2px solid #76360C;
   border-radius: 6px;
@@ -81,7 +807,6 @@
   transition: all 0.2s ease;
   padding: 0.75rem 1.5rem;
   font-size: 1rem;
-  /* Slight hand-drawn irregularity */
   transform: rotate(-0.3deg);
 }
 
@@ -96,7 +821,6 @@
   filter: drop-shadow(1px 1px 2px rgba(118, 54, 12, 0.3));
 }
 
-/* Hand-drawn horizontal rules */
 .doodle-hr {
   border: none;
   height: 3px;
@@ -110,7 +834,6 @@
   opacity: 0.7;
 }
 
-/* Sketchy input fields */
 .doodle-input {
   border: 2px solid #76360C;
   border-radius: 4px;
@@ -128,7 +851,6 @@
   background: rgba(253, 247, 241, 1);
 }
 
-/* Transparent white dropdowns */
 [data-radix-select-content] {
   background: rgba(255, 255, 255, 0.3) !important;
   backdrop-filter: blur(10px);
@@ -149,7 +871,6 @@
   background: rgba(255, 255, 255, 0.5) !important;
 }
 
-/* Additional selectors for any other dropdown-like components */
 .bg-popover {
   background: rgba(255, 255, 255, 0.3) !important;
   backdrop-filter: blur(10px);
@@ -159,7 +880,6 @@
   background: rgba(255, 255, 255, 0.3) !important;
 }
 
-/* Wobbly text effects */
 .doodle-text {
   position: relative;
 }
@@ -169,30 +889,24 @@
   position: absolute;
   top: 1px;
   left: 1px;
-  color: rgb(121, 12, 50, 0.1);
+  color: rgba(121, 12, 50, 0.1);
   z-index: -1;
   transform: rotate(-0.5deg) skew(0.2deg);
 }
 
-/* Clean gauge containers without borders */
 .doodle-gauge {
   border: none;
   border-radius: 6px;
   background: transparent;
   position: relative;
-  /* Very subtle hand-drawn rotation only */
   transform: rotate(0.05deg);
 }
 
-/* Removed dotted border that was creating lines */
-
-/* Sketchy shadows */
 .doodle-shadow {
   filter: drop-shadow(2px 3px 0px rgba(118, 54, 12, 0.2))
            drop-shadow(1px 1px 0px rgba(118, 54, 12, 0.1));
 }
 
-/* Hand-drawn tab styling */
 .doodle-tab {
   border: 2px solid transparent;
   border-bottom: none;
@@ -207,7 +921,6 @@
   border-bottom: 2px solid rgba(118, 54, 12, 0.3);
 }
 
-/* Wiggly underlines */
 .doodle-underline {
   text-decoration: none;
   position: relative;
@@ -231,7 +944,6 @@
   transform: scaleY(0.5) translateY(1px);
 }
 
-/* Rough sketch animations */
 @keyframes doodle-wiggle {
   0%, 100% { transform: rotate(0deg) scale(1); }
   25% { transform: rotate(0.5deg) scale(1.01); }
@@ -243,7 +955,6 @@
   animation: doodle-wiggle 0.8s ease-in-out infinite;
 }
 
-/* Hand-drawn focus styles */
 .doodle-focus:focus-visible {
   outline: 2px dashed #76360C;
   outline-offset: 3px;
