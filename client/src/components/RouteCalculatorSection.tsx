@@ -100,7 +100,12 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
   }, [lpData, initialLPPairs]);
 
 
-  const pairs = useMemo(() => pairMap(lpPairs), [lpPairs]);
+  const pairs = useMemo(() => {
+    const pairMapResult = pairMap(lpPairs);
+    console.log('LP Pairs sample:', Array.from(pairMapResult.entries()).slice(0, 5));
+    console.log('Total LP pairs:', pairMapResult.size);
+    return pairMapResult;
+  }, [lpPairs]);
 
   const [ship, setShip] = useState<Ship>("sloop");
   const [legs, setLegs] = useState<Leg[]>([{ from: "", to: "" }]);
@@ -236,7 +241,10 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
   // Helper function to get distance (LP) between two islands
   const distance = (from: string, to: string): number => {
     const key = `${from}→${to}`;
-    return pairs.get(key) || 0;
+    const reverseKey = `${to}→${from}`;
+    
+    // Try both directions since some routes might be bidirectional
+    return pairs.get(key) || pairs.get(reverseKey) || 0;
   };
 
   // Helper function to format island names with archipelago and colonization status
