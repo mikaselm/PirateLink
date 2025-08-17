@@ -128,6 +128,21 @@
   background: rgba(253, 247, 241, 1);
 }
 
+/* Transparent white dropdowns */
+[data-radix-select-content],
+[data-radix-select-trigger] {
+  background: rgba(255, 255, 255, 0.3) !important;
+}
+
+[data-radix-select-item] {
+  background: transparent !important;
+}
+
+[data-radix-select-item]:hover,
+[data-radix-select-item][data-highlighted] {
+  background: rgba(255, 255, 255, 0.5) !important;
+}
+
 /* Wobbly text effects */
 .doodle-text {
   position: relative;
