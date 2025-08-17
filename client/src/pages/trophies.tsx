@@ -6,11 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { type TrophyData } from "@shared/schema";
-import { RefreshCw } from "lucide-react";
-import { Download } from "lucide-react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"; // Import FontAwesomeIcon
-import { faTrophy } from "@fortawesome/free-solid-svg-icons"; // Import trophy icon (adjust if duotone is separate)
-import { faTrophy as faTrophyDuotone } from "@fortawesome/pro-duotone-svg-icons"; // Import duotone trophy icon
+
 
 // Define piracy skills trophy structure based on the table
 const PIRACY_SKILLS = [
@@ -263,7 +259,6 @@ export default function TrophiesPage() {
             disabled={isLoading}
             className="bg-blue-50 border-blue-200 hover:bg-blue-100"
           >
-            <RefreshCw className={`w-4 h-4 mr-1 ${isLoading ? 'animate-spin' : ''}`} />
             Refresh
           </Button>
           <Button 
@@ -273,7 +268,6 @@ export default function TrophiesPage() {
             disabled={isExtracting}
             className="bg-yellow-50 border-yellow-200 hover:bg-yellow-100"
           >
-            <Download className={`w-4 h-4 mr-1 ${isExtracting ? 'animate-bounce' : ''}`} />
             {isExtracting ? 'Extracting...' : 'Extract Images'}
           </Button>
         </div>
@@ -440,7 +434,7 @@ export default function TrophiesPage() {
                   {isTrophyEarned(selectedTrophy.name.replace(`${selectedTrophy.level} `, ''), selectedTrophy.level) ? (
                     <div className="mt-4 p-3 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.1)' }}>
                       <p className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
-                        ✓ Trophy Earned!
+                        Trophy Earned!
                       </p>
                     </div>
                   ) : (

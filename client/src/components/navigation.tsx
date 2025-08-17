@@ -1,6 +1,5 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-// Removed lucide-react imports, using Font Awesome duotone icons instead
 
 export default function Navigation() {
   const [location] = useLocation();
@@ -14,7 +13,6 @@ export default function Navigation() {
       <div className="max-w-6xl mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <i className="fa-duotone fa-anchor text-2xl"></i>
             <h1 className="text-xl font-bold">Puzzle Pirates Companion</h1>
           </div>
           
@@ -25,7 +23,6 @@ export default function Navigation() {
                 size="sm"
                 className={isActive("/") ? "bg-white text-ocean-deep" : "text-white hover:bg-ocean-teal"}
               >
-                <i className="fa-duotone fa-house mr-2" style={{ fontSize: '16px' }}></i>
                 Home
               </Button>
             </Link>
@@ -36,7 +33,6 @@ export default function Navigation() {
                 size="sm"
                 className={isActive("/trophies") ? "bg-white text-ocean-deep" : "text-white hover:bg-ocean-teal"}
               >
-                <i className="fa-duotone fa-trophy mr-2" style={{ fontSize: '16px' }}></i>
                 Trophies
               </Button>
             </Link>
@@ -47,7 +43,6 @@ export default function Navigation() {
                 size="sm"
                 className={isActive("/settings") ? "bg-white text-ocean-deep" : "text-white hover:bg-ocean-teal"}
               >
-                <i className="fa-duotone fa-gear mr-2" style={{ fontSize: '16px' }}></i>
                 Settings
               </Button>
             </Link>

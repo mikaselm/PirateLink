@@ -845,7 +845,6 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 </div>
                 {autoFetchPrices && (
                   <div className="mt-2 p-2 bg-white/10 border border-amber-700/20 rounded text-xs font-fell" style={{ color: '#76360C' }}>
-                    <i className="fas fa-chart-bar mr-1"></i>
                     Yarrg updates periodically, not in real-time.
                   </div>
                 )}

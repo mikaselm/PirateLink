@@ -53,10 +53,10 @@ function Calendar({
       }}
       components={{
         IconLeft: ({ className, ...props }) => (
-          <i className={cn("fa-duotone fa-chevron-left h-4 w-4", className)} {...props}></i>
+          <span className={cn("h-4 w-4", className)} {...props}>←</span>
         ),
         IconRight: ({ className, ...props }) => (
-          <i className={cn("fa-duotone fa-chevron-right h-4 w-4", className)} {...props}></i>
+          <span className={cn("h-4 w-4", className)} {...props}>→</span>
         ),
       }}
       {...props}

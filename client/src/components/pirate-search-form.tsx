@@ -145,7 +145,6 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
   return (
     <div className="content-overlay rounded-xl shadow-lg p-6 mb-8">
       <div className="flex items-center space-x-2 mb-6">
-        <i className="fa-duotone fa-magnifying-glass text-ocean-teal text-xl"></i>
         <h2 className="text-xl font-semibold text-slate-dark">Search for a Pirate</h2>
       </div>
 
@@ -158,7 +157,6 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="flex items-center text-slate-dark">
-                  <i className="fa-duotone fa-user text-ocean-teal mr-1" size={16}></i>
                   Pirate Name
                 </FormLabel>
                 <FormControl>
@@ -180,7 +178,6 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="flex items-center text-slate-dark">
-                  <i className="fa-duotone fa-waves text-ocean-teal mr-1" size={16}></i>
                   Ocean
                 </FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
@@ -206,7 +203,6 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
           {showUrl && (
             <div>
               <Label className="flex items-center text-slate-dark mb-2">
-                <i className="fa-duotone fa-link text-ocean-teal mr-1" size={16}></i>
                 Generated URL
               </Label>
               <div className="bg-slate-light p-3 rounded-lg border flex items-center justify-between">
@@ -220,7 +216,6 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
                   onClick={handleCopyUrl}
                   className="text-ocean-teal hover:text-ocean-deep"
                 >
-                  <i className="fa-duotone fa-copy" size={16}></i>
                 </Button>
               </div>
             </div>
@@ -240,7 +235,6 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
                 </div>
               ) : (
                 <div className="flex items-center space-x-2">
-                  <i className="fa-duotone fa-magnifying-glass h-4 w-4"></i>
                   <span>Search Pirate</span>
                 </div>
               )}
@@ -252,7 +246,6 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
               onClick={handleClear}
               className="px-6"
             >
-              <i className="fa-duotone fa-xmark mr-1" size={16}></i>
               Clear
             </Button>
           </div>

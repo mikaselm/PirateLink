@@ -108,7 +108,6 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             }`}
             style={{ color: 'var(--icon-color, white)' }}
           >
-            <i className="fa-duotone fa-house w-5 h-5 icon-nav"></i>
             <span className="text-xs font-medium" style={{ color: 'var(--icon-color, white)' }}>Home</span>
           </Button>
 
@@ -123,7 +122,6 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             }`}
             style={{ color: 'var(--icon-color, white)' }}
           >
-            <i className="fa-duotone fa-ship w-5 h-5 icon-nav"></i>
             <span className="text-xs font-medium" style={{ color: 'var(--icon-color, white)' }}>Pillage</span>
           </Button>
 
@@ -138,7 +136,6 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             }`}
             style={{ color: 'var(--icon-color, white)' }}
           >
-            <i className="fa-duotone fa-trophy w-5 h-5 icon-nav"></i>
             <span className="text-xs font-medium" style={{ color: 'var(--icon-color, white)' }}>Trophies</span>
           </Button>
         </div>
