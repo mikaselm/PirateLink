@@ -6,7 +6,7 @@ import { z } from "zod";
 import * as cheerio from "cheerio";
 import { ObjectStorageService } from "./objectStorage";
 import { Router } from "express";
-import { db } from "db";
+// import { db } from "db"; // Not needed for Yarrg integration
 import { pirateSearches } from "@shared/schema";
 import { desc } from "drizzle-orm";
 import fetch from 'node-fetch';
@@ -534,19 +534,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.log(`Downloaded ${dbFileName} (${buffer.length} bytes)`);
       }
 
-      // Query the SQLite database for commodity prices
+      // Query the SQLite database for commodity prices  
       const db = new Database.Database(localDbPath, Database.OPEN_READONLY);
+      console.log(`Querying prices for ${island} in ocean ${oceanName}`);
       
-      // Query for swill, grog, and fine rum prices on the specified island
-      const commodities = ['Swill', 'Grog', 'Fine rum'];
+      // Query for swill, grog, and fine rum buy prices on the specified island
+      const commodities = [9, 10, 11]; // Swill=9, Grog=10, Fine rum=11
       const priceQuery = `
-        SELECT c.commodname, o.price, o.quantity
-        FROM commodities c
-        JOIN offers o ON c.commodid = o.commodid
-        JOIN islands i ON o.islandid = i.islandid
-        WHERE i.islandname = ? AND c.commodname IN (?, ?, ?)
-        AND o.price > 0
-        ORDER BY c.commodname, o.price ASC
+        SELECT c.commodname, b.price, b.qty
+        FROM commods c
+        JOIN buy b ON c.commodid = b.commodid
+        JOIN islands i ON b.islandid = i.islandid
+        WHERE i.islandname = ? AND c.commodid IN (?, ?, ?)
+        AND b.price > 0
+        ORDER BY c.commodname, b.price ASC
+        LIMIT 3
       `;
 
       const prices: any = {};
@@ -564,7 +566,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             }
             prices[row.commodname].push({
               price: row.price,
-              quantity: row.quantity
+              quantity: row.qty
             });
           });
           

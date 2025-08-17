@@ -320,10 +320,37 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
     return result;
   };
 
-  // Helper function to format island names with colonization status
+  // Load archipelago data
+  const [archipelagoData, setArchipelagoData] = React.useState<Record<string, Array<{name: string, colonized: boolean}>>>({});
+
+  React.useEffect(() => {
+    const loadArchipelagoData = async () => {
+      try {
+        const response = await fetch('/attached_assets/emerald_archipelagos_colonized_1755389589034.json');
+        if (response.ok) {
+          const data = await response.json();
+          setArchipelagoData(data);
+        }
+      } catch (error) {
+        console.error('Failed to load archipelago data:', error);
+      }
+    };
+    loadArchipelagoData();
+  }, []);
+
+  // Helper function to get island info
+  const getIslandInfo = (islandName: string) => {
+    for (const [archipelago, islands] of Object.entries(archipelagoData)) {
+      const island = islands.find(i => i.name === islandName);
+      if (island) {
+        return { archipelago, colonized: island.colonized };
+      }
+    }
+    return null;
+  };
+
+  // Helper function to format island names (just the name for dropdowns)
   const formatIslandDisplay = (islandName: string) => {
-    // For now, just return the island name
-    // Future enhancement: add colonization data integration from emerald colonization data
     return islandName;
   };
 
@@ -375,6 +402,21 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                       ))}
                     </SelectContent>
                   </Select>
+                  {l.from && (
+                    <div className="mt-1 text-xs text-gray-600">
+                      {(() => {
+                        const info = getIslandInfo(l.from);
+                        if (info) {
+                          return (
+                            <span>
+                              {info.archipelago} {info.colonized ? "🏘️" : "🌴"}
+                            </span>
+                          );
+                        }
+                        return null;
+                      })()}
+                    </div>
+                  )}
                 </div>
 
                 <div className="text-lg" style={{ color: '#76360C' }}>→</div>
@@ -394,6 +436,21 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                       ))}
                     </SelectContent>
                   </Select>
+                  {l.to && (
+                    <div className="mt-1 text-xs text-gray-600">
+                      {(() => {
+                        const info = getIslandInfo(l.to);
+                        if (info) {
+                          return (
+                            <span>
+                              {info.archipelago} {info.colonized ? "🏘️" : "🌴"}
+                            </span>
+                          );
+                        }
+                        return null;
+                      })()}
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex flex-col gap-2">
@@ -667,6 +724,20 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
               <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
                 <div className="text-sm text-blue-800">
                   <strong>Selected Island:</strong> {formatIslandDisplay(selectedIslandForPrices)}
+                  {(() => {
+                    const info = getIslandInfo(selectedIslandForPrices);
+                    if (info) {
+                      return (
+                        <span className="ml-2">
+                          <span className="text-gray-600">({info.archipelago})</span>
+                          <span className="ml-1">
+                            {info.colonized ? "🏘️" : "🌴"}
+                          </span>
+                        </span>
+                      );
+                    }
+                    return null;
+                  })()}
                 </div>
                 <div className="text-xs text-blue-600 mt-1">
                   {autoFetchPrices ? "Real-time prices from Yarrg database" : "Manual price entry mode"}
@@ -675,39 +746,28 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
             )}
           </div>
 
+          {/* Show current prices fetched from Yarrg */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-            <div>
-              <Label htmlFor="rum-price" style={{ color: '#76360C' }}>Rum Price</Label>
-              <Input
-                id="rum-price"
-                placeholder="Enter rum price"
-                value={prices.rum}
-                onChange={(e) => setPrices(p => ({ ...p, rum: e.target.value }))}
-                type="number"
-                className="mt-1"
-              />
+            <div className="p-3 border border-gray-200 rounded-lg">
+              <div className="text-sm font-medium" style={{ color: '#76360C' }}>Fine Rum</div>
+              <div className="text-lg font-bold" style={{ color: '#76360C' }}>
+                {prices.rum ? `${prices.rum} PoE` : "No data"}
+              </div>
+              <div className="text-xs text-gray-500">per unit</div>
             </div>
-            <div>
-              <Label htmlFor="grog-price" style={{ color: '#76360C' }}>Grog Price</Label>
-              <Input
-                id="grog-price"
-                placeholder="Enter grog price"
-                value={prices.grog}
-                onChange={(e) => setPrices(p => ({ ...p, grog: e.target.value }))}
-                type="number"
-                className="mt-1"
-              />
+            <div className="p-3 border border-gray-200 rounded-lg">
+              <div className="text-sm font-medium" style={{ color: '#76360C' }}>Grog</div>
+              <div className="text-lg font-bold" style={{ color: '#76360C' }}>
+                {prices.grog ? `${prices.grog} PoE` : "No data"}
+              </div>
+              <div className="text-xs text-gray-500">per unit</div>
             </div>
-            <div>
-              <Label htmlFor="swill-price" style={{ color: '#76360C' }}>Swill Price</Label>
-              <Input
-                id="swill-price"
-                placeholder="Enter swill price"
-                value={prices.swill}
-                onChange={(e) => setPrices(p => ({ ...p, swill: e.target.value }))}
-                type="number"
-                className="mt-1"
-              />
+            <div className="p-3 border border-gray-200 rounded-lg">
+              <div className="text-sm font-medium" style={{ color: '#76360C' }}>Swill</div>
+              <div className="text-lg font-bold" style={{ color: '#76360C' }}>
+                {prices.swill ? `${prices.swill} PoE` : "No data"}
+              </div>
+              <div className="text-xs text-gray-500">per unit</div>
             </div>
           </div>
 
