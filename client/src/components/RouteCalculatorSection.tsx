@@ -164,6 +164,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
   const [swabbiePercent, setSwabbiePercent] = useState<number>(100);
   const [mercenaryPercent, setMercenaryPercent] = useState<number>(0);
   const [rumDisplayType, setRumDisplayType] = useState<"Fine Rum" | "Grog" | "Swill">("Fine Rum");
+  const [userSelectedRumType, setUserSelectedRumType] = useState<boolean>(false);
 
   const addLeg = () => {
     const last = legs[legs.length - 1];
@@ -259,6 +260,11 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
     }
   }, [legs, selectedIslandForPrices]);
 
+  // Reset user selection when island changes to allow auto-selection for new island
+  React.useEffect(() => {
+    setUserSelectedRumType(false);
+  }, [selectedIslandForPrices]);
+
   // Fetch real prices from Yarrg database
   const fetchPricesForIsland = async (island: string) => {
     if (!island || !autoFetchPrices || !selectedOcean) return;
@@ -343,6 +349,19 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
       fetchArchipelagoPrices(selectedIslandForPrices);
     }
   }, [selectedIslandForPrices, autoFetchPrices]);
+
+  // Auto-select cheapest rum type when prices are loaded, but only if user hasn't manually selected
+  React.useEffect(() => {
+    if (!userSelectedRumType && drinkAnalysis.winner && prices.rum && prices.grog && prices.swill) {
+      if (drinkAnalysis.winner === 'rum') {
+        setRumDisplayType("Fine Rum");
+      } else if (drinkAnalysis.winner === 'grog') {
+        setRumDisplayType("Grog");
+      } else if (drinkAnalysis.winner === 'swill') {
+        setRumDisplayType("Swill");
+      }
+    }
+  }, [drinkAnalysis.winner, prices.rum, prices.grog, prices.swill, userSelectedRumType]);
 
   // Get current ship capacities
   const maxSwabbies = cfg.maxSwabbiesByShip[ship];
@@ -749,7 +768,10 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                     <div className="flex flex-col items-center gap-1">
                       <div className="flex items-center gap-2">
                         <span className="text-sm opacity-80" style={{ color: '#76360C' }}>Total</span>
-                        <Select value={rumDisplayType} onValueChange={(value) => setRumDisplayType(value as "Fine Rum" | "Grog" | "Swill")}>
+                        <Select value={rumDisplayType} onValueChange={(value) => {
+                          setRumDisplayType(value as "Fine Rum" | "Grog" | "Swill");
+                          setUserSelectedRumType(true);
+                        }}>
                           <SelectTrigger className="w-24 h-6 text-xs custom-dd-1">
                             <SelectValue />
                           </SelectTrigger>
