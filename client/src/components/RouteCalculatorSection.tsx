@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Trash2, Plus, Ship as ShipIcon, Clock, Zap, Package } from "lucide-react";
+import { Trash2, Plus, Ship as ShipIcon, Clock, Zap, Package, Home, TreePine } from "lucide-react";
 import { useQuery } from '@tanstack/react-query';
 import FullWidthHeader from "@/components/full-width-header";
 import SubHeaderBanner from "@/components/subheader-banner";
@@ -614,8 +614,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                             const info = getIslandInfo(l.from);
                             if (info) {
                               return (
-                                <span>
-                                  {info.archipelago} {info.colonized ? "🏘️" : "🌴"}
+                                <span className="flex items-center gap-1">
+                                  {info.archipelago} 
+                                  {info.colonized ? <Home className="w-3 h-3" /> : <TreePine className="w-3 h-3" />}
                                 </span>
                               );
                             }
@@ -648,8 +649,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                             const info = getIslandInfo(l.to);
                             if (info) {
                               return (
-                                <span>
-                                  {info.archipelago} {info.colonized ? "🏘️" : "🌴"}
+                                <span className="flex items-center gap-1">
+                                  {info.archipelago} 
+                                  {info.colonized ? <Home className="w-3 h-3" /> : <TreePine className="w-3 h-3" />}
                                 </span>
                               );
                             }
@@ -841,11 +843,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                     const info = getIslandInfo(selectedIslandForPrices);
                     if (info) {
                       return (
-                        <span className="ml-2">
+                        <span className="ml-2 flex items-center gap-1">
                           <span className="opacity-75">({info.archipelago})</span>
-                          <span className="ml-1">
-                            {info.colonized ? "🏘️" : "🌴"}
-                          </span>
+                          {info.colonized ? <Home className="w-3 h-3" /> : <TreePine className="w-3 h-3" />}
                         </span>
                       );
                     }
