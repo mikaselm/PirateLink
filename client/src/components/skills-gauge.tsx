@@ -86,7 +86,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
       </div>
 
       {/* Experience rope gauge - matching gauge width */}
-      {skill.experience ? (
+      {skill.experience && skill.experience.level > 0 ? (
         <div className="mt-1 mb-2" style={{ width: `${size}px`, margin: '0 auto' }}>
           <div 
             className="relative"
