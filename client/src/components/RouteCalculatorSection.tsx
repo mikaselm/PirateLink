@@ -112,6 +112,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
   const [prices, setPrices] = useState({ rum: "", grog: "", swill: "" });
   const [swabbiePercent, setSwabbiePercent] = useState<number>(100);
   const [mercenaryPercent, setMercenaryPercent] = useState<number>(0);
+  const [rumDisplayType, setRumDisplayType] = useState<"Fine Rum" | "Grog" | "Swill">("Fine Rum");
 
   const addLeg = () => {
     const last = legs[legs.length - 1];
@@ -237,6 +238,21 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
   }
 
   totalCrew = (currentPirates || 0) + (currentSwabbies || 0) + (currentMercenaries || 0);
+
+  // Helper function to convert fine rum to other drink types
+  const convertRumAmount = (fineRumAmount: number, toType: "Fine Rum" | "Grog" | "Swill"): number => {
+    // YPPedia equivalencies: 15 swill = 10 grog = 6 fine rum
+    switch (toType) {
+      case "Fine Rum":
+        return fineRumAmount;
+      case "Grog":
+        return Math.ceil((fineRumAmount * 10) / 6); // 6 fine rum = 10 grog
+      case "Swill":
+        return Math.ceil((fineRumAmount * 15) / 6); // 6 fine rum = 15 swill
+      default:
+        return fineRumAmount;
+    }
+  };
 
   // Helper function to get distance (LP) between two islands
   const distance = (from: string, to: string): number => {
@@ -521,11 +537,26 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
                 <div className="flex items-center gap-3 p-4 bg-white/10 rounded-lg">
                   <i className="fas fa-wine-bottle text-2xl" style={{ color: '#76360C' }}></i>
-                  <div>
-                    <div className="text-sm opacity-80" style={{ color: '#76360C' }}>Total Rum Needed</div>
-                    <div className="text-xl font-bold" style={{ color: '#76360C' }}>{result.supplies.rumUnits}</div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-sm opacity-80" style={{ color: '#76360C' }}>Total</span>
+                      <Select value={rumDisplayType} onValueChange={(value) => setRumDisplayType(value as "Fine Rum" | "Grog" | "Swill")}>
+                        <SelectTrigger className="w-24 h-6 text-xs">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Fine Rum">Fine Rum</SelectItem>
+                          <SelectItem value="Grog">Grog</SelectItem>
+                          <SelectItem value="Swill">Swill</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <span className="text-sm opacity-80" style={{ color: '#76360C' }}>Needed</span>
+                    </div>
+                    <div className="text-xl font-bold" style={{ color: '#76360C' }}>
+                      {convertRumAmount(result.supplies.rumUnits, rumDisplayType)}
+                    </div>
                     <div className="text-xs opacity-60" style={{ color: '#76360C' }}>
-                      Players: {result.crew.playerRumConsumption} + Swabbies: {result.crew.swabbieRumConsumption} + Mercs: {result.crew.mercenaryRumConsumption}
+                      Players: {convertRumAmount(result.crew.playerRumConsumption, rumDisplayType)} + Swabbies: {convertRumAmount(result.crew.swabbieRumConsumption, rumDisplayType)} + Mercs: {convertRumAmount(result.crew.mercenaryRumConsumption, rumDisplayType)}
                     </div>
                   </div>
                 </div>
