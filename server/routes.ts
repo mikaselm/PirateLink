@@ -645,22 +645,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Add cannonball prices if requested - try multiple naming variants
       if (includeCannonballs === 'true') {
+        // Based on console logs, the actual names in Yarrg are "Small cannon balls", etc.
         bestPrices.smallCannonballs = findPriceByNameVariants([
-          'Small cannonball', 'Small cannonballs', 'Small cannon balls', 'Small cannon ball'
+          'Small cannon balls', 'Small cannonballs', 'Small cannonball', 'Small cannon ball'
         ]);
         bestPrices.mediumCannonballs = findPriceByNameVariants([
-          'Medium cannonball', 'Medium cannonballs', 'Medium cannon balls', 'Medium cannon ball'
+          'Medium cannon balls', 'Medium cannonballs', 'Medium cannonball', 'Medium cannon ball'
         ]);
         bestPrices.largeCannonballs = findPriceByNameVariants([
-          'Large cannonball', 'Large cannonballs', 'Large cannon balls', 'Large cannon ball'
+          'Large cannon balls', 'Large cannonballs', 'Large cannonball', 'Large cannon ball'
         ]);
+        
+        console.log('Cannonball price lookup results:', {
+          small: bestPrices.smallCannonballs,
+          medium: bestPrices.mediumCannonballs,
+          large: bestPrices.largeCannonballs
+        });
       }
 
       // Add rum spice price if requested - try multiple naming variants
       if (includeRumSpice === 'true') {
+        // Check if rum spice is available by looking through all commodity names
+        const rumSpiceVariants = allCommodNames.filter(name => 
+          name.toLowerCase().includes('rum') && name.toLowerCase().includes('spice')
+        );
+        console.log('Found rum spice variants in database:', rumSpiceVariants);
+        
         bestPrices.rumSpice = findPriceByNameVariants([
-          'Rum spice', 'Rumspice', 'Rum Spice'
+          'Rum spice', 'Rumspice', 'Rum Spice', ...rumSpiceVariants
         ]);
+        
+        console.log('Rum spice price lookup result:', bestPrices.rumSpice);
       }
 
       const availableCommodities = Object.keys(prices);
