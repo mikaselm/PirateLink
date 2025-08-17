@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Home, Trophy, Swords } from "lucide-react";
-import { usePirate } from "@/context/pirate-context";
+// Removed lucide-react imports, using Font Awesome duotone icons instead
 import SettingsContent from "./settings-content";
 
 interface MobileLayoutProps {
@@ -106,10 +105,10 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
                 ? 'active text-aged-paper bg-parchment-medium/20' 
                 : 'text-aged-paper hover:bg-parchment-medium/10'
             }`}
-            style={{ color: 'white' }}
+            style={{ color: 'var(--icon-color, white)' }}
           >
-            <Home size={20} style={{ color: 'white' }} />
-            <span className="text-xs font-medium" style={{ color: 'white' }}>Home</span>
+            <i className="fa-duotone fa-house w-5 h-5 icon-nav"></i>
+            <span className="text-xs font-medium" style={{ color: 'var(--icon-color, white)' }}>Home</span>
           </Button>
 
           <Button
@@ -121,10 +120,10 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
                 ? 'active text-aged-paper bg-parchment-medium/20' 
                 : 'text-aged-paper hover:bg-parchment-medium/10'
             }`}
-            style={{ color: 'white' }}
+            style={{ color: 'var(--icon-color, white)' }}
           >
-            <Swords size={20} style={{ color: 'white' }} />
-            <span className="text-xs font-medium" style={{ color: 'white' }}>Pillage</span>
+            <i className="fa-duotone fa-ship w-5 h-5 icon-nav"></i>
+            <span className="text-xs font-medium" style={{ color: 'var(--icon-color, white)' }}>Pillage</span>
           </Button>
 
           <Button
@@ -136,10 +135,10 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
                 ? 'active text-aged-paper bg-parchment-medium/20' 
                 : 'text-aged-paper hover:bg-parchment-medium/10'
             }`}
-            style={{ color: 'white !important' }}
+            style={{ color: 'var(--icon-color, white)' }}
           >
-            <Trophy size={20} style={{ color: 'white !important' }} />
-            <span className="text-xs font-medium" style={{ color: 'white !important' }}>Trophies</span>
+            <i className="fa-duotone fa-trophy w-5 h-5 icon-nav"></i>
+            <span className="text-xs font-medium" style={{ color: 'var(--icon-color, white)' }}>Trophies</span>
           </Button>
         </div>
       </nav>

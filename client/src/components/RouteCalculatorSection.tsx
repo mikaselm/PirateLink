@@ -513,7 +513,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                       </div>
                     ))}
                   </div>
-                  
+
                   {/* Selected Ship Name */}
                   <div className="text-center">
                     <span className="text-xl font-semibold" style={{ color: '#76360C' }}>
@@ -591,7 +591,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
               {/* Route Planning Section */}
               <div className="space-y-4">
                 <h4 className="text-lg font-semibold flex items-center gap-2" style={{ color: '#76360C' }}>
-                  <i className="fas fa-map w-5 h-5"></i>
+                  <i className="fa-duotone fa-map w-5 h-5"></i>
                   Route Planning
                 </h4>
 
@@ -616,7 +616,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                               return (
                                 <span className="flex items-center gap-1">
                                   {info.archipelago} 
-                                  {info.colonized ? <Home className="w-3 h-3" /> : <TreePine className="w-3 h-3" />}
+                                  {info.colonized ? <i className="fa-duotone fa-house w-3 h-3"></i> : <i className="fa-duotone fa-tree w-3 h-3"></i>}
                                 </span>
                               );
                             }
@@ -651,7 +651,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                               return (
                                 <span className="flex items-center gap-1">
                                   {info.archipelago} 
-                                  {info.colonized ? <Home className="w-3 h-3" /> : <TreePine className="w-3 h-3" />}
+                                  {info.colonized ? <i className="fa-duotone fa-house w-3 h-3"></i> : <i className="fa-duotone fa-tree w-3 h-3"></i>}
                                 </span>
                               );
                             }
@@ -833,7 +833,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                       return (
                         <span className="ml-2 flex items-center gap-1">
                           <span className="opacity-75">({info.archipelago})</span>
-                          {info.colonized ? <Home className="w-3 h-3" /> : <TreePine className="w-3 h-3" />}
+                          {info.colonized ? <i className="fa-duotone fa-house w-3 h-3"></i> : <i className="fa-duotone fa-tree w-3 h-3"></i>}
                         </span>
                       );
                     }

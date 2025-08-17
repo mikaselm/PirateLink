@@ -17,7 +17,7 @@ export default function RecentSearches({ onSearchSelect }: RecentSearchesProps) 
     return (
       <div className="mt-8 content-overlay rounded-xl shadow-lg p-6">
         <h3 className="font-semibold text-slate-dark mb-4 flex items-center">
-          <History className="text-ocean-teal mr-2" />
+          <i className="fa-duotone fa-history w-4 h-4 mr-2 text-ocean-teal"></i>
           Recent Searches
         </h3>
         <div className="animate-pulse space-y-2">
@@ -33,7 +33,7 @@ export default function RecentSearches({ onSearchSelect }: RecentSearchesProps) 
     return (
       <div className="mt-8 content-overlay rounded-xl shadow-lg p-6">
         <h3 className="font-semibold text-slate-dark mb-4 flex items-center">
-          <History className="text-ocean-teal mr-2" />
+          <i className="fa-duotone fa-history w-4 h-4 mr-2 text-ocean-teal"></i>
           Recent Searches
         </h3>
         <div className="text-center py-6 text-slate-medium">
@@ -48,7 +48,7 @@ export default function RecentSearches({ onSearchSelect }: RecentSearchesProps) 
   return (
     <div className="mt-8 content-overlay rounded-xl shadow-lg p-6">
       <h3 className="font-semibold text-slate-dark mb-4 flex items-center">
-        <History className="text-ocean-teal mr-2" />
+        <i className="fa-duotone fa-history w-4 h-4 mr-2 text-ocean-teal"></i>
         Recent Searches
       </h3>
 
@@ -56,14 +56,14 @@ export default function RecentSearches({ onSearchSelect }: RecentSearchesProps) 
         <div className="space-y-2">
           {recentSearches.map((search) => {
             const oceanLabel = PUZZLE_PIRATES_OCEANS.find(o => o.value === search.ocean)?.label || search.ocean;
-            
+
             return (
               <div
                 key={search.id}
                 className="flex items-center justify-between p-3 bg-slate-light rounded-lg hover:bg-gray-100 transition duration-200"
               >
                 <div className="flex items-center space-x-3">
-                  <User className="text-slate-medium" size={16} />
+                  <i className="fa-duotone fa-user text-slate-medium w-4 h-4"></i>
                   <div>
                     <span className="font-medium text-slate-dark">{search.pirateName}</span>
                     <span className="text-slate-medium text-sm ml-2">{oceanLabel}</span>
@@ -75,7 +75,7 @@ export default function RecentSearches({ onSearchSelect }: RecentSearchesProps) 
                   onClick={() => onSearchSelect(search.pirateName, search.ocean)}
                   className="text-ocean-teal hover:text-ocean-deep"
                 >
-                  <RotateCcw size={16} />
+                  <i className="fa-duotone fa-rotate-left w-4 h-4"></i>
                 </Button>
               </div>
             );
@@ -83,7 +83,7 @@ export default function RecentSearches({ onSearchSelect }: RecentSearchesProps) 
         </div>
       ) : (
         <div className="text-center py-6 text-slate-medium">
-          <Search className="text-2xl mb-2 mx-auto" />
+          <i className="fa-duotone fa-search text-2xl mb-2 mx-auto"></i>
           <p>No recent searches yet</p>
         </div>
       )}

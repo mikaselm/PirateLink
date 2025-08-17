@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { User, Anchor, Save, Search } from "lucide-react";
+// Removed lucide-react imports, using Font Awesome duotone icons instead
 import { useToast } from "@/hooks/use-toast";
 import { PUZZLE_PIRATES_OCEANS } from "@shared/schema";
 import { usePirate } from "@/context/pirate-context";
@@ -40,12 +40,12 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
     setIsLoading(true);
     try {
       setDefaults(data.defaultPirateName, data.defaultOcean);
-      
+
       toast({
         title: "Settings Saved",
         description: "Your default pirate settings have been updated successfully!",
       });
-      
+
       if (onClose) {
         onClose();
       }
@@ -75,11 +75,11 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
     try {
       // First save the settings
       setDefaults(formData.defaultPirateName, formData.defaultOcean);
-      
+
       // Then search for and load the pirate
       const response = await fetch(`/api/pirate-profile?pirateName=${encodeURIComponent(formData.defaultPirateName)}&ocean=${formData.defaultOcean}`);
       const data = await response.json();
-      
+
       setCurrentPirate({
         html: data.html,
         profileUrl: data.profileUrl,
@@ -93,7 +93,7 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
         title: "Success",
         description: `Loaded ${formData.defaultPirateName} from ${formData.defaultOcean}!`,
       });
-      
+
       if (onClose) {
         onClose();
       }
@@ -118,7 +118,7 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
           render={({ field }) => (
             <FormItem>
               <FormLabel className="flex items-center text-slate-dark">
-                <User className="text-ocean-teal mr-1" size={16} />
+                <i className="fa-duotone fa-user mr-1" size={16}></i>
                 Default Pirate Name
               </FormLabel>
               <FormControl>
@@ -140,7 +140,7 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
           render={({ field }) => (
             <FormItem>
               <FormLabel className="flex items-center text-slate-dark">
-                <Anchor className="text-ocean-teal mr-1" size={16} />
+                <i className="fa-duotone fa-anchor mr-1" size={16}></i>
                 Default Ocean
               </FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
@@ -169,17 +169,17 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
             className="w-full bg-ocean-deep hover:bg-ocean-teal text-white"
             disabled={isSearching || isLoading}
           >
-            <Search className="mr-2" size={16} />
+            <i className="fa-duotone fa-search mr-2" size={16}></i>
             {isSearching ? "Loading Pirate..." : "Save & Load Pirate"}
           </Button>
-          
+
           <Button 
             type="submit" 
             variant="outline"
             className="w-full"
             disabled={isLoading || isSearching}
           >
-            <Save className="mr-2" size={16} />
+            <i className="fa-duotone fa-save mr-2" size={16}></i>
             {isLoading ? "Saving..." : "Save Settings Only"}
           </Button>
         </div>

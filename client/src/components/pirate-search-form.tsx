@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Search, User, Waves, Link, Copy, X } from "lucide-react";
+// Removed lucide-react imports, using Font Awesome duotone icons instead
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -84,10 +84,10 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
     mutationFn: async (data: PirateSearchForm) => {
       // First save the search
       await apiRequest("POST", "/api/pirate-searches", data);
-      
+
       // Then fetch the profile
       const response = await apiRequest(
-        "GET", 
+        "GET",
         `/api/pirate-profile?pirateName=${encodeURIComponent(data.pirateName)}&ocean=${data.ocean}`
       );
       return response.json();
@@ -145,7 +145,7 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
   return (
     <div className="content-overlay rounded-xl shadow-lg p-6 mb-8">
       <div className="flex items-center space-x-2 mb-6">
-        <Search className="text-ocean-teal text-xl" />
+        <i className="fa-duotone fa-magnifying-glass text-ocean-teal text-xl"></i>
         <h2 className="text-xl font-semibold text-slate-dark">Search for a Pirate</h2>
       </div>
 
@@ -158,7 +158,7 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="flex items-center text-slate-dark">
-                  <User className="text-ocean-teal mr-1" size={16} />
+                  <i className="fa-duotone fa-user text-ocean-teal mr-1" size={16}></i>
                   Pirate Name
                 </FormLabel>
                 <FormControl>
@@ -180,7 +180,7 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="flex items-center text-slate-dark">
-                  <Waves className="text-ocean-teal mr-1" size={16} />
+                  <i className="fa-duotone fa-waves text-ocean-teal mr-1" size={16}></i>
                   Ocean
                 </FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
@@ -206,7 +206,7 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
           {showUrl && (
             <div>
               <Label className="flex items-center text-slate-dark mb-2">
-                <Link className="text-ocean-teal mr-1" size={16} />
+                <i className="fa-duotone fa-link text-ocean-teal mr-1" size={16}></i>
                 Generated URL
               </Label>
               <div className="bg-slate-light p-3 rounded-lg border flex items-center justify-between">
@@ -220,7 +220,7 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
                   onClick={handleCopyUrl}
                   className="text-ocean-teal hover:text-ocean-deep"
                 >
-                  <Copy size={16} />
+                  <i className="fa-duotone fa-copy" size={16}></i>
                 </Button>
               </div>
             </div>
@@ -240,7 +240,7 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
                 </div>
               ) : (
                 <div className="flex items-center space-x-2">
-                  <Search size={16} />
+                  <i className="fa-duotone fa-magnifying-glass h-4 w-4"></i>
                   <span>Search Pirate</span>
                 </div>
               )}
@@ -252,7 +252,7 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
               onClick={handleClear}
               className="px-6"
             >
-              <X className="mr-1" size={16} />
+              <i className="fa-duotone fa-xmark mr-1" size={16}></i>
               Clear
             </Button>
           </div>

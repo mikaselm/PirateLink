@@ -45,6 +45,19 @@ html {
   --weathered-brown: hsl(30, 40%, 30%);
   --aged-paper: hsl(40, 35%, 85%);
   --vibrant-text: rgb(118, 54, 12);
+
+  /* Font Awesome Duotone Icon Colors */
+  --fa-primary-color: #76360C;
+  --fa-secondary-color: rgba(118, 54, 12, 0.4);
+  --fa-primary-opacity: 1.0;
+  --fa-secondary-opacity: 0.4;
+  
+  /* Icon color variants */
+  --icon-primary: var(--vibrant-text);
+  --icon-secondary: rgba(118, 54, 12, 0.6);
+  --icon-muted: rgba(118, 54, 12, 0.5);
+  --icon-accent: #8B4513;
+  --icon-nav: #ffffff;
 }
 
 .dark {
@@ -945,6 +958,41 @@ div[role="listbox"] {
   white-space: nowrap;
   border-width: 0;
 }
+
+/* Font Awesome Duotone Icon Styling */
+.fa-duotone {
+  --fa-primary-color: var(--icon-primary);
+  --fa-secondary-color: var(--icon-secondary);
+  --fa-primary-opacity: 1.0;
+  --fa-secondary-opacity: 0.4;
+}
+
+/* Icon color variants */
+.icon-primary {
+  --fa-primary-color: var(--icon-primary);
+  --fa-secondary-color: var(--icon-secondary);
+}
+
+.icon-muted {
+  --fa-primary-color: var(--icon-muted);
+  --fa-secondary-color: rgba(118, 54, 12, 0.2);
+}
+
+.icon-accent {
+  --fa-primary-color: var(--icon-accent);
+  --fa-secondary-color: rgba(139, 69, 19, 0.3);
+}
+
+.icon-nav {
+  --fa-primary-color: var(--icon-nav);
+  --fa-secondary-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Ensure nav icons stay white */
+nav .fa-duotone {
+  --fa-primary-color: #ffffff;
+  --fa-secondary-color: rgba(255, 255, 255, 0.6);
+}
 .p-4 {border:dotted 1px rgba(110,55,0,.4)!important}
 
 /* Remove border from CardContent on home page only */
@@ -982,8 +1030,11 @@ nav svg {color:#ffffff!important}
   min-width: fit-content !important;
   white-space: nowrap !important;
 }
-.custom-dd-1 path {color: #76360C; 
-stroke-width:4px;}
+.custom-dd-1 svg,
+.custom-dd-1 path {
+  color: #76360C !important; 
+  stroke-width: 4px;
+}
 
 .voyage-calcs {color: #76360C; 
 font-size:3em!important;
