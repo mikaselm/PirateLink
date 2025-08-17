@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Trash2, Plus, Ship as ShipIcon, Clock, Zap, Package } from "lucide-react";
 import { useQuery } from '@tanstack/react-query';
+import { getIslandInfo } from '@shared/schema';
 
 type Props = {
   islands: string[];
@@ -49,7 +50,7 @@ const SHIP_OPTIONS = SHIP_TYPES.map(ship => ({
 
 export default function RouteCalculatorSection({ islands, graph, lpPairs: initialLPPairs, defaultConfig, selectedOcean }: Props) {
   const cfg = { ...DEFAULTS, ...defaultConfig };
-  
+
   // Load LP data for the selected ocean
   const { data: lpData, isLoading: lpLoading } = useQuery({
     queryKey: ['lp-data', selectedOcean],
@@ -147,11 +148,11 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
       // Convert the real graph data to the format we need
       Object.entries(lpData.graph).forEach(([island, connections]: [string, any]) => {
         const displayName = formatIslandName(island);
-        
+
         const connectedIslands = (connections as any[]).map(conn => {
           return formatIslandName(conn.to);
         });
-        
+
         graph[displayName] = connectedIslands;
       });
 
@@ -231,6 +232,22 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
   totalCrew = (currentPirates || 0) + (currentSwabbies || 0) + (currentMercenaries || 0);
 
+  // Helper function to get distance (LP) between two islands
+  const distance = (from: string, to: string): number => {
+    const pair = pairs.find(p => p.from === from && p.to === to);
+    return pair ? pair.lp : 0;
+  };
+
+  // Helper function to format island names with archipelago and colonization status
+  const formatIslandDisplay = (islandName: string) => {
+    const islandInfo = getIslandInfo(islandName);
+    if (!islandInfo) return islandName; // Fallback if info not found
+
+    const { archipelago, colonized } = islandInfo;
+    const status = colonized ? " (Colonized)" : "";
+    return `${islandName} ${archipelago ? `[${archipelago}]` : ''}${status}`;
+  };
+
   return (
     <div className="space-y-6">
       {/* Ship Selection */}
@@ -275,7 +292,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                     </SelectTrigger>
                     <SelectContent>
                       {islands.map(island => (
-                        <SelectItem key={island} value={island}>{island}</SelectItem>
+                        <SelectItem key={island} value={island}>{formatIslandDisplay(island)}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
@@ -294,20 +311,28 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                     </SelectTrigger>
                     <SelectContent>
                       {(l.from ? connected(l.from) : []).map(island => (
-                        <SelectItem key={island} value={island}>{island}</SelectItem>
+                        <SelectItem key={island} value={island}>{formatIslandDisplay(island)}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                 </div>
 
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => removeLeg(i)}
-                  className="text-red-600 hover:text-red-700"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </Button>
+                <div className="flex flex-col gap-2">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => removeLeg(i)}
+                    disabled={legs.length <= 1}
+                    className="h-8 w-8 p-0"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                  {l.from && l.to && (
+                    <Badge variant="outline" className="text-xs">
+                      {distance(l.from, l.to)} LP
+                    </Badge>
+                  )}
+                </div>
               </div>
             ))}
 

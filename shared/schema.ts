@@ -87,6 +87,153 @@ export const SHIP_TYPES = [
   { name: 'Grand Frigate', pirates: 159, sails: 30, carp: 24, bilge: 16, guns: 6, gunSize: 'large', shots: 24, mass: 540000, volume: 810000, maxMercs: 75, minSpeedLP: 1.67, maxSpeedLP: 5.0 }
 ] as const;
 
+// Emerald Ocean archipelago and colonization data
+export const EMERALD_ARCHIPELAGOS = {
+  "Canis Archipelago": [
+    { "name": "Armstrong Island", "colonized": true },
+    { "name": "Atchafalaya Island", "colonized": false },
+    { "name": "Immokalee Island", "colonized": false },
+    { "name": "Moultrie Island", "colonized": true },
+    { "name": "Sho-ke Island", "colonized": true },
+    { "name": "Sirius Island", "colonized": true },
+    { "name": "Tumult Island", "colonized": true }
+  ],
+  "Crab Archipelago": [
+    { "name": "The Beaufort Islands", "colonized": false },
+    { "name": "Messier's Crown", "colonized": true },
+    { "name": "Nunataq Island", "colonized": true },
+    { "name": "Paollu Island", "colonized": true },
+    { "name": "Qaniit Island", "colonized": true }
+  ],
+  "Dodo Archipelago": [
+    { "name": "Ancoraggio Island", "colonized": false },
+    { "name": "Fluke Island", "colonized": false },
+    { "name": "Kakraphoon Island", "colonized": true }
+  ],
+  "Eagle Archipelago": [
+    { "name": "Cambium Island", "colonized": false },
+    { "name": "Hubble's Eye", "colonized": true },
+    { "name": "Ilha da Aguia", "colonized": true },
+    { "name": "Ix Chel", "colonized": true },
+    { "name": "Manu Island", "colonized": true }
+  ],
+  "Gull Archipelago": [
+    { "name": "Admiral Island", "colonized": true },
+    { "name": "Basset Island", "colonized": true },
+    { "name": "Bryher Island", "colonized": false },
+    { "name": "Cromwell Island", "colonized": true },
+    { "name": "Hook Shelf", "colonized": false },
+    { "name": "Isle of Kent", "colonized": true },
+    { "name": "Lincoln Island", "colonized": true },
+    { "name": "Wensleydale", "colonized": true }
+  ],
+  "Horse Head Archipelago": [
+    { "name": "Anegada Island", "colonized": true },
+    { "name": "Barnard Island", "colonized": false },
+    { "name": "The Lowland Hundred", "colonized": true },
+    { "name": "Lyonesse Island", "colonized": false },
+    { "name": "Myvatn Island", "colonized": true }
+  ],
+  "Ibis Archipelago": [
+    { "name": "Arakoua Island", "colonized": true },
+    { "name": "Aten Island", "colonized": false },
+    { "name": "Barbary Island", "colonized": true },
+    { "name": "Caravanserai Island", "colonized": true },
+    { "name": "Kasidim Island", "colonized": true },
+    { "name": "Kiwara Island", "colonized": true },
+    { "name": "Terjit Island", "colonized": true },
+    { "name": "Tichka Plateau", "colonized": true }
+  ],
+  "Orion Archipelago": [
+    { "name": "Aimuari Island", "colonized": true },
+    { "name": "Chachapoya Island", "colonized": true },
+    { "name": "Matariki Island", "colonized": true },
+    { "name": "Pukru Island", "colonized": true },
+    { "name": "Quetzal Island", "colonized": true },
+    { "name": "Saiph Island", "colonized": true },
+    { "name": "Toba Island", "colonized": true }
+  ],
+  "Osprey Archipelago": [
+    { "name": "Albatross Island", "colonized": true },
+    { "name": "Ambush Island", "colonized": true },
+    { "name": "Deadlight Dunes", "colonized": false },
+    { "name": "Gauntlet Island", "colonized": true },
+    { "name": "Jack's Last Gift", "colonized": false },
+    { "name": "Mirage Island", "colonized": true },
+    { "name": "Scurvy Reef", "colonized": true }
+  ],
+  "Pelican Archipelago": [
+    { "name": "Blackthorpe Island", "colonized": true },
+    { "name": "Cook Island", "colonized": false },
+    { "name": "Descartes Isle", "colonized": true },
+    { "name": "Fowler Island", "colonized": false },
+    { "name": "Greenwich Island", "colonized": true },
+    { "name": "Halley Island", "colonized": true },
+    { "name": "Spaniel Island", "colonized": true },
+    { "name": "Starfish Island", "colonized": true },
+    { "name": "Ventress Island", "colonized": true }
+  ],
+  "Pleiades Archipelago": [
+    { "name": "Accompong Island", "colonized": true },
+    { "name": "Gallows Island", "colonized": true },
+    { "name": "Iocane Island", "colonized": true },
+    { "name": "Maia Island", "colonized": false },
+    { "name": "Morgana Island", "colonized": true },
+    { "name": "Paihia Island", "colonized": true },
+    { "name": "Umbarten Island", "colonized": true }
+  ],
+  "Puffin Archipelago": [
+    { "name": "Auk Island", "colonized": false },
+    { "name": "Cryo Island", "colonized": true },
+    { "name": "Hoarfrost Island", "colonized": false }
+  ],
+  "Stork Archipelago": [
+    { "name": "Amity Island", "colonized": true },
+    { "name": "Bowditch Island", "colonized": true },
+    { "name": "Hinga Island", "colonized": false },
+    { "name": "Penobscot Island", "colonized": true },
+    { "name": "Rowes Island", "colonized": true },
+    { "name": "Scrimshaw Island", "colonized": true },
+    { "name": "Squibnocket Island", "colonized": true },
+    { "name": "Wissahickon Island", "colonized": true }
+  ],
+  "Tern Archipelago": [
+    { "name": "Ashkelon Arch", "colonized": true },
+    { "name": "Kashgar Island", "colonized": true },
+    { "name": "Morannon Island", "colonized": true }
+  ],
+  "Ursa Archipelago": [
+    { "name": "Alkaid Island", "colonized": true },
+    { "name": "Doyle Island", "colonized": true },
+    { "name": "Edgar's Choice", "colonized": false },
+    { "name": "Isle of Keris", "colonized": false },
+    { "name": "Marlowe Island", "colonized": true },
+    { "name": "McGuffin's Isle", "colonized": true },
+    { "name": "Sayers Rock", "colonized": true }
+  ]
+} as const;
+
+// Helper function to get island info
+export interface IslandInfo {
+  name: string;
+  archipelago: string;
+  colonized: boolean;
+}
+
+export function getIslandInfo(islandName: string): IslandInfo | null {
+  for (const [archipelago, islands] of Object.entries(EMERALD_ARCHIPELAGOS)) {
+    const island = islands.find(i => i.name === islandName);
+    if (island) {
+      return {
+        name: island.name,
+        archipelago,
+        colonized: island.colonized
+      };
+    }
+  }
+  return null;
+}
+
 // Sample islands for each ocean
 export const OCEAN_ISLANDS = {
   'emerald': [

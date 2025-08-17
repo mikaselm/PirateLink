@@ -8,7 +8,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { SHIP_TYPES, type PillageCalculation } from "@shared/schema";
+import { Badge } from "@/components/ui/badge";
+import { SHIP_TYPES, type PillageCalculation, getIslandInfo } from "@shared/schema";
 import { usePirate } from "@/context/pirate-context";
 import SubHeaderBanner from "@/components/subheader-banner";
 import DataCredits from "@/components/data-credits";
@@ -61,14 +62,20 @@ export default function PillagePlanner() {
 
   const watchedShipType = form.watch("shipType");
   const watchedMercPercentage = form.watch("mercenaryPercentage");
+  const watchedStartIsland = form.watch("startIsland");
+  const watchedEndIsland = form.watch("endIsland");
+
   const selectedShip = SHIP_TYPES.find(ship => ship.name === watchedShipType);
+  const startIslandInfo = watchedStartIsland ? getIslandInfo(watchedStartIsland) : null;
+  const endIslandInfo = watchedEndIsland ? getIslandInfo(watchedEndIsland) : null;
+
   const mercenariesHired = selectedShip ? Math.floor((watchedMercPercentage / 100) * selectedShip.maxMercs) : 0;
 
   const calculatePillage = (data: PillageForm) => {
     const ship = SHIP_TYPES.find(s => s.name === data.shipType);
     if (!ship) return;
 
-    // More realistic league point calculation (8-25 league points for typical routes)
+    // More realistic league point calculation (8-25 league points)
     const baseLeaguePoints = Math.floor(Math.random() * 18) + 8; // 8-25 league points
 
     // Better time calculation: average between min and max speed based on crew efficiency
@@ -104,7 +111,7 @@ export default function PillagePlanner() {
 
   // Use emerald islands directly to bypass any function issues
   const islands = emeraldIslands;
-  
+
   console.log('Using emerald islands directly:', islands.length, 'islands');
   console.log('First 10 islands:', islands.slice(0, 10));
 
@@ -183,6 +190,21 @@ export default function PillagePlanner() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel className="font-fell text-base" style={{ color: '#76360C' }}>Starting Island</FormLabel>
+                      {startIslandInfo && (
+                        <div className="mb-2 space-y-1">
+                          <div className="text-sm font-fell" style={{ color: '#76360C' }}>
+                            <span className="font-semibold">Archipelago:</span> {startIslandInfo.archipelago}
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Badge
+                              variant={startIslandInfo.colonized ? "default" : "secondary"}
+                              className={startIslandInfo.colonized ? "bg-green-100 text-green-800 border-green-300" : "bg-red-100 text-red-800 border-red-300"}
+                            >
+                              {startIslandInfo.colonized ? "Colonized" : "Uncolonized"}
+                            </Badge>
+                          </div>
+                        </div>
+                      )}
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger className="doodle-input">
@@ -209,11 +231,26 @@ export default function PillagePlanner() {
                   name="endIsland"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="font-fell text-base" style={{ color: '#76360C' }}>Target Island</FormLabel>
+                      <FormLabel className="font-fell text-base" style={{ color: '#76360C' }}>Destination Island</FormLabel>
+                      {endIslandInfo && (
+                        <div className="mb-2 space-y-1">
+                          <div className="text-sm font-fell" style={{ color: '#76360C' }}>
+                            <span className="font-semibold">Archipelago:</span> {endIslandInfo.archipelago}
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Badge
+                              variant={endIslandInfo.colonized ? "default" : "secondary"}
+                              className={endIslandInfo.colonized ? "bg-green-100 text-green-800 border-green-300" : "bg-red-100 text-red-800 border-red-300"}
+                            >
+                              {endIslandInfo.colonized ? "Colonized" : "Uncolonized"}
+                            </Badge>
+                          </div>
+                        </div>
+                      )}
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger className="doodle-input">
-                            <SelectValue placeholder="Select target island" />
+                            <SelectValue placeholder="Select destination island" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
