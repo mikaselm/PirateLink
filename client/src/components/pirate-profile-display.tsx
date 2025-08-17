@@ -78,7 +78,7 @@ export default function PirateProfileDisplay({ profileData, onClose }: PiratePro
           <div className="flex items-center space-x-3">
             <UserCircle className="text-sand-gold text-2xl" />
             <div>
-              <h3 className="font-semibold text-lg">{profileData.pirateName}</h3>
+              <h3 className="page-title font-semibold text-lg">{profileData.pirateName}</h3>
               <p className="text-blue-200 text-sm">{oceanLabel}</p>
             </div>
           </div>

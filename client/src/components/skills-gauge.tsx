@@ -82,7 +82,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
   return (
     <div className="doodle-gauge p-2 text-center min-h-[140px] flex flex-col justify-center">
       {/* Skill name label with icon */}
-      <div className="text-xs font-medium mb-1 truncate flex items-center justify-center" style={{ color: '#76360C' }}>
+      <div className="skill-names text-xs font-medium mb-1 truncate flex items-center justify-center" style={{ color: '#76360C' }}>
         <i className={`${skillIcon} mr-1 text-xs`}></i>
         <span className="truncate">{skillName}</span>
       </div>
@@ -166,7 +166,7 @@ function IndividualSkillGauge({ skillName, skill }: IndividualSkillGaugeProps) {
             )}
           </div>
           <div
-            className="text-xs font-medium mt-1 truncate"
+            className="exp-logo text-xs font-medium mt-1 truncate"
             style={{ color: '#76360C' }}
           >
             {skill.experience.name}
@@ -200,7 +200,7 @@ function SingleSkillGauge({ skillCategory, category }: SingleSkillGaugeProps) {
 
   return (
     <div className="bg-transparent rounded-lg p-3 mb-3">
-      <h4 className="pirate-subheader-text mb-4 text-center" style={{ color: '#76360C' }}>
+      <h4 className="pirate-subheader-text subheader mb-4 text-center" style={{ color: '#76360C' }}>
         <i className={`${categoryInfo?.icon || 'fas fa-cog'} mr-2 text-lg`}></i>
         {category.label.toUpperCase()}
       </h4>

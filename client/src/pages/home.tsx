@@ -59,7 +59,7 @@ export default function Home() {
       {/* Reputation Section */}
       {currentPirate.reputations && Object.keys(currentPirate.reputations).length > 0 && (
         <div>
-          <SubHeaderBanner title="Reputation" />
+          <SubHeaderBanner title="Reputation" className="section-title" />
           <Card className="bg-transparent doodle-border">
             <CardContent className="pt-8 p-4">
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 justify-items-center">
@@ -80,7 +80,7 @@ export default function Home() {
       {/* Skills Section */}
       {currentPirate.skills && (
         <div>
-          <SubHeaderBanner title="Skills" />
+          <SubHeaderBanner title="Skills" className="section-title" />
           <Card className="bg-transparent doodle-border">
             <CardContent className="pt-8 p-4">
               <SkillsGauge skills={currentPirate.skills} />
