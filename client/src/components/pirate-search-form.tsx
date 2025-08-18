@@ -143,13 +143,11 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
   const isLoading = generateUrlMutation.isPending || searchMutation.isPending;
 
   return (
-    <div className="content-overlay rounded-xl shadow-lg p-6 mb-8">
-      <div className="flex items-center space-x-2 mb-6">
-        <h2 className="text-xl font-semibold text-slate-dark">Search for a Pirate</h2>
-      </div>
+    <div className="space-y-4">
+      {/* Remove header when used in dialog */}
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
           {/* Pirate Name Input */}
           <FormField
             control={form.control}
@@ -252,13 +250,6 @@ export default function PirateSearchForm({ onProfileFound }: PirateSearchFormPro
         </form>
       </Form>
 
-      {/* Loading State */}
-      {isLoading && (
-        <div className="text-center py-8">
-          <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-ocean-teal mb-4"></div>
-          <p className="text-slate-medium">Fetching pirate data...</p>
-        </div>
-      )}
-    </div>
+      </div>
   );
 }
