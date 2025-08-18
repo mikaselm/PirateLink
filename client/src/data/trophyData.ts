@@ -6,38 +6,14 @@ export interface TrophyInfo {
   imageUrl: string;
 }
 
-// Utility function to get trophy image path (local first, YPPedia fallback)
+// Utility function to get trophy image path - ready for your uploaded images
 export function getTrophyImagePath(trophyName: string): string {
-  // Convert trophy name to expected filename format
+  // Convert trophy name to expected filename format for your uploads
   const fileName = `Trophy-${trophyName.replace(/\s+/g, '_')}.png`;
   
-  // Check if we have a local image first
-  const localPath = `/attached_assets/${fileName}`;
-  
-  // For now, we'll use local paths for special achievements and YPPedia for experience trophies
-  // You can copy any additional trophy images to attached_assets/ with this naming format
-  const specialAchievements = [
-    'Atlantean_Explorer', 'Atlantean_Tablet', 'Battered_Hat', 'Briny_Mask',
-    'Bronze_Citadel', 'Bronze_Ghost_Sloop', 'Bronze_Ship_Graveyard', 'Bronze_Triketos',
-    'Color_Guard', 'Cursed_Banner', 'Cursed_Forager', 'Deck_Hand', 'Driftwood',
-    'Enlightened_Forager', 'Flag_Bearer', 'Frenetic_Forager', 'Glittering_Chest',
-    'Golden_Citadel', 'Golden_Ghost_Sloop', 'Golden_Ship_Graveyard', 'Golden_Triketos',
-    'Hexed_Forager', 'Iron_Coils', 'Iron_Hammer', 'Iron_Pump', 'Iron_Tackle',
-    'Mariner', 'Oaken_Token_of_Bilge', 'Old_Glory', 'Overflowing_Chest',
-    'Pillars_of_Bilge', 'Seafarer', 'Seal_of_Bilge', 'Seal_of_the_Pump',
-    'Silver_Citadel', 'Silver_Ghost_Sloop', 'Silver_Ship_Graveyard', 'Silver_Triketos',
-    'Soggy_Chest', 'Spires_of_the_Pump', 'Steel_Coils', 'Steel_Hammer',
-    'Steel_Pump', 'Steel_Tackle', 'Token_of_Water', 'Token_of_the_Pump',
-    'Towers_of_Water', 'Valuable_Chest', 'Victory_Banner', 'Water_Marble', 'Weathered_Helm'
-  ];
-  
-  const fileNameWithoutExtension = fileName.replace('.png', '').replace('Trophy-', '');
-  if (specialAchievements.includes(fileNameWithoutExtension)) {
-    return localPath;
-  }
-  
-  // Fallback to YPPedia URL for experience trophies
-  return `https://yppedia.puzzlepirates.com/images/${getYPPediaImagePath(trophyName)}`;
+  // When you upload your trophy images to attached_assets/ with this naming format,
+  // they'll be automatically used. No code changes needed!
+  return `/attached_assets/${fileName}`;
 }
 
 // Helper function to get YPPedia image path
@@ -61,73 +37,73 @@ function getYPPediaImagePath(trophyName: string): string {
   return yppediaMap[trophyName] || `Trophy-${trophyName.replace(/\s+/g, '_')}.png`;
 }
 
-// Ultimate Trophies (Golden Cups) - using the working URLs from the original structure
+// Ultimate Trophies (Golden Cups) - ready for local images
 export const ULTIMATE_TROPHIES: Record<string, TrophyInfo> = {
   'Battle Navigator': {
     name: 'Ultimate Battle Navigator',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Battle Navigation',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/f/fd/Trophy-Ultimate_Battle_Navigator.png'
+    imageUrl: getTrophyImagePath('Ultimate Battle Navigator')
   },
   'Bilger': {
     name: 'Ultimate Bilger',
     type: 'Ultimate Achievement', 
     requirements: 'Achieve the highest level of mastery in Bilging',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/2/28/Trophy-Ultimate_Bilger.png'
+    imageUrl: getTrophyImagePath('Ultimate Bilger')
   },
   'Carpenter': {
     name: 'Ultimate Carpenter',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Carpentry',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/0/01/Trophy-Ultimate_Carpenter.png'
+    imageUrl: getTrophyImagePath('Ultimate Carpenter')
   },
   'Gunner': {
     name: 'Ultimate Gunner',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Gunnery',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/9/95/Trophy-Ultimate_Gunner.png'
+    imageUrl: getTrophyImagePath('Ultimate Gunner')
   },
   'Navigator': {
     name: 'Ultimate Navigator',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Navigation',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/d/df/Trophy-Ultimate_Navigator.png'
+    imageUrl: getTrophyImagePath('Ultimate Navigator')
   },
   'Rigger': {
     name: 'Ultimate Rigger',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Rigging',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/1/18/Trophy-Ultimate_Rigger.png'
+    imageUrl: getTrophyImagePath('Ultimate Rigger')
   },
   'Sailor': {
     name: 'Ultimate Sailor',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Sailing',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/e/e1/Trophy-Ultimate_Sailor.png'
+    imageUrl: getTrophyImagePath('Ultimate Sailor')
   },
   'Swordfighter': {
     name: 'Ultimate Swordfighter',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Sword Fighting',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/3/3f/Trophy-Ultimate_Swordfighter.png'
+    imageUrl: getTrophyImagePath('Ultimate Swordfighter')
   },
   'Treasure Hauler': {
     name: 'Ultimate Treasure Hauler',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Treasure Hauling',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/f/fe/Trophy-Ultimate_Treasure_Hauler.png'
+    imageUrl: getTrophyImagePath('Ultimate Treasure Hauler')
   },
   'Forager': {
     name: 'Ultimate Forager',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Foraging',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/2/24/Trophy-Ultimate_Forager.png'
+    imageUrl: getTrophyImagePath('Ultimate Forager')
   },
   'Weaver': {
     name: 'Ultimate Weaver',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Weaving',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/e/ea/Trophy-Ultimate_Weaver.png'
+    imageUrl: getTrophyImagePath('Ultimate Weaver')
   }
 };
 
@@ -138,13 +114,13 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       name: 'Broad Battle Navigator',
       type: 'Experience Achievement',
       requirements: 'Achieve Broad experience level in Battle Navigation',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/8/82/Trophy-Broad_Battle_Navigator.png'
+      imageUrl: getTrophyImagePath('Broad Battle Navigator')
     },
     'Bilger': {
       name: 'Broad Bilger',
       type: 'Experience Achievement',
       requirements: 'Achieve Broad experience level in Bilging',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/0/0a/Trophy-Broad_Bilger.png'
+      imageUrl: getTrophyImagePath('Broad Bilger')
     },
     'Carpenter': {
       name: 'Broad Carpenter',
@@ -576,31 +552,31 @@ export const INCREDIBLE_TROPHIES: Record<string, TrophyInfo> = {
   }
 };
 
-// Special Achievement Trophies from your zip file data
+// Special Achievement Trophies - ready for local images
 export const SPECIAL_ACHIEVEMENT_TROPHIES: Record<string, TrophyInfo> = {
   'Atlantean Explorer': {
     name: 'Atlantean Explorer',
     type: 'Sea Monster Hunts, Atlantis, firsts',
     requirements: 'First journey to Atlantis.',
-    imageUrl: '/attached_assets/Trophy-Atlantean_Explorer.png'
+    imageUrl: getTrophyImagePath('Atlantean Explorer')
   },
   'Cursed Forager': {
     name: 'Cursed Forager',
     type: 'Cursed Isles foraging',
     requirements: '500 kg of chests foraged.',
-    imageUrl: '/attached_assets/Trophy-Cursed_Forager.png'
+    imageUrl: getTrophyImagePath('Cursed Forager')
   },
   'Frenetic Forager': {
     name: 'Frenetic Forager',
     type: 'Cursed Isles foraging',
     requirements: 'Scoring a Frenetic at foraging.',
-    imageUrl: '/attached_assets/Trophy-Frenetic_Forager.png'
+    imageUrl: getTrophyImagePath('Frenetic Forager')
   },
   'Driftwood': {
     name: 'Driftwood',
     type: 'Sinking',
     requirements: 'First sink.',
-    imageUrl: '/attached_assets/Trophy-Driftwood.png'
+    imageUrl: getTrophyImagePath('Driftwood')
   },
   'Battered Hat': {
     name: 'Battered Hat',
@@ -654,7 +630,7 @@ export const SPECIAL_ACHIEVEMENT_TROPHIES: Record<string, TrophyInfo> = {
     name: 'Greedy Poker',
     type: 'Poker',
     requirements: 'Win a significant poker tournament or achieve remarkable poker success.',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/7/74/Trophy-Greedy_Poker.png'
+    imageUrl: getTrophyImagePath('Greedy Poker')
   }
 };
 
