@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { type TrophyPageData, type RecentTrophy } from "@shared/schema";
+import { type TrophyPageData, type RecentTrophy, getYPPediaTrophyImageUrl, normalizeTrophyName } from "@shared/schema";
 import { RefreshCw, Trophy, Star, Calendar, TrendingUp } from "lucide-react";
 
 // Assuming DataCredits component is defined elsewhere and imported
@@ -200,24 +200,32 @@ export default function EnhancedTrophiesPage() {
                     onClick={() => setSelectedTrophy(trophy)}
                   >
                     <div className="w-12 h-12 mx-auto mb-1 bg-parchment border border-wood-dark rounded flex items-center justify-center overflow-hidden">
-                      <img 
-                        src={trophy.imageUrl} 
-                        alt={trophy.name}
-                        className="w-full h-full object-cover"
-                        onError={(e) => {
-                          // Fallback to a colored circle if image fails to load
-                          const target = e.target as HTMLImageElement;
-                          target.style.display = 'none';
-                          const parent = target.parentElement;
-                          if (parent) {
-                            parent.innerHTML = `
-                              <div class="w-8 h-8 rounded-full bg-pirate-gold flex items-center justify-center">
-                                <span class="text-xs font-bold text-ink">${trophy.name.charAt(0)}</span>
-                              </div>
-                            `;
-                          }
-                        }}
-                      />
+                      {(() => {
+                        // Try to get YPPedia image URL first
+                        const yppediaUrl = getYPPediaTrophyImageUrl(trophy.name);
+                        const displayUrl = yppediaUrl || trophy.imageUrl;
+                        
+                        return (
+                          <img 
+                            src={displayUrl} 
+                            alt={trophy.name}
+                            className="w-full h-full object-cover"
+                            onError={(e) => {
+                              // Fallback to a colored circle if image fails to load
+                              const target = e.target as HTMLImageElement;
+                              target.style.display = 'none';
+                              const parent = target.parentElement;
+                              if (parent) {
+                                parent.innerHTML = `
+                                  <div class="w-8 h-8 rounded-full bg-pirate-gold flex items-center justify-center">
+                                    <span class="text-xs font-bold text-ink">${trophy.name.charAt(0)}</span>
+                                  </div>
+                                `;
+                              }
+                            }}
+                          />
+                        );
+                      })()}
                     </div>
                     <div className="text-[10px] text-gray-600 leading-tight">
                       {trophy.name.length > 12 ? `${trophy.name.substring(0, 12)}...` : trophy.name}
@@ -265,23 +273,31 @@ export default function EnhancedTrophiesPage() {
             <div className="space-y-4">
               <div className="flex items-center gap-4">
                 <div className="w-16 h-16 bg-parchment border border-wood-dark rounded flex items-center justify-center overflow-hidden">
-                  <img 
-                    src={selectedTrophy.imageUrl} 
-                    alt={selectedTrophy.name}
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      target.style.display = 'none';
-                      const parent = target.parentElement;
-                      if (parent) {
-                        parent.innerHTML = `
-                          <div class="w-12 h-12 rounded-full bg-pirate-gold flex items-center justify-center">
-                            <span class="text-lg font-bold text-ink">${selectedTrophy.name.charAt(0)}</span>
-                          </div>
-                        `;
-                      }
-                    }}
-                  />
+                  {(() => {
+                    // Try to get YPPedia image URL first
+                    const yppediaUrl = getYPPediaTrophyImageUrl(selectedTrophy.name);
+                    const displayUrl = yppediaUrl || selectedTrophy.imageUrl;
+                    
+                    return (
+                      <img 
+                        src={displayUrl} 
+                        alt={selectedTrophy.name}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.style.display = 'none';
+                          const parent = target.parentElement;
+                          if (parent) {
+                            parent.innerHTML = `
+                              <div class="w-12 h-12 rounded-full bg-pirate-gold flex items-center justify-center">
+                                <span class="text-lg font-bold text-ink">${selectedTrophy.name.charAt(0)}</span>
+                              </div>
+                            `;
+                          }
+                        }}
+                      />
+                    );
+                  })()}
                 </div>
 
                 <div>

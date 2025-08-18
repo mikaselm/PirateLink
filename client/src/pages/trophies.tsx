@@ -5,7 +5,7 @@ import SubHeaderBanner from "@/components/subheader-banner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { type TrophyData } from "@shared/schema";
+import { type TrophyData, getYPPediaTrophyImageUrl, normalizeTrophyName } from "@shared/schema";
 
 
 // Define piracy skills trophy structure based on the table
@@ -132,17 +132,24 @@ export default function TrophiesPage() {
     );
   };
 
-  // Get trophy image URL - only return real images, no placeholders
-  const getTrophyImageUrl = (skillName: string, level: string): string => {
+  // Get trophy image URL using YPPedia data
+  const getTrophyImageUrl = (skillName: string, level: string): string | null => {
     const trophyName = `${level} ${skillName}`;
-    // Only return real extracted trophy image path, no fallbacks
-    return `/public-objects/Trophy-${trophyName.replace(/\s+/g, '_')}.png`;
+    return getYPPediaTrophyImageUrl(trophyName);
   };
 
   // Check if we have a real trophy image for this trophy
-  const hasRealTrophyImage = (trophyName: string): boolean => {
+  const hasRealTrophyImage = (skillName: string, level: string): boolean => {
     const earnedTrophies = trophyData?.earnedTrophies || [];
-    return earnedTrophies.some((trophy: any) => trophy.name === trophyName);
+    const isEarned = earnedTrophies.some((trophy: TrophyData) => 
+      normalizeTrophyName(trophy.name).toLowerCase().includes(`${level.toLowerCase()} ${skillName.toLowerCase()}`) ||
+      `${level.toLowerCase()} ${skillName.toLowerCase()}`.includes(normalizeTrophyName(trophy.name).toLowerCase())
+    );
+    
+    // Also check if YPPedia has an image for this trophy
+    const hasYPPediaImage = getTrophyImageUrl(skillName, level) !== null;
+    
+    return isEarned && hasYPPediaImage;
   };
 
   // Create a simple SVG trophy representation
@@ -304,35 +311,47 @@ export default function TrophiesPage() {
 
                   {/* Ultimate Trophy */}
                   <div className="p-2 border-r border-[#76360C] flex items-center justify-center">
-                    {isTrophyEarned(skill.name, 'Ultimate') && hasRealTrophyImage(`Ultimate ${skill.name}`) ? (
-                      <img
-                        src={getTrophyImageUrl(skill.name, 'Ultimate')}
-                        alt={`Ultimate ${skill.name}`}
-                        className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform"
-                        onClick={() => setSelectedTrophy({ name: `Ultimate ${skill.name}`, skill: skill.skill, level: 'Ultimate' })}
-                      />
-                    ) : (
-                      <div 
-                        className="w-12 h-12 flex items-center justify-center cursor-pointer"
-                        onClick={() => setSelectedTrophy({ name: `Ultimate ${skill.name}`, skill: skill.skill, level: 'Ultimate' })}
-                      >
-                        <span className="text-gray-400 text-xs">No Image</span>
-                      </div>
-                    )}
+                    {(() => {
+                      const imageUrl = getTrophyImageUrl(skill.name, 'Ultimate');
+                      const isEarned = isTrophyEarned(skill.name, 'Ultimate');
+                      
+                      return imageUrl ? (
+                        <img
+                          src={imageUrl}
+                          alt={`Ultimate ${skill.name}`}
+                          className={`w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform ${!isEarned ? 'opacity-30 grayscale' : ''}`}
+                          onClick={() => setSelectedTrophy({ name: `Ultimate ${skill.name}`, skill: skill.skill, level: 'Ultimate' })}
+                        />
+                      ) : (
+                        <div 
+                          className="w-12 h-12 flex items-center justify-center cursor-pointer"
+                          onClick={() => setSelectedTrophy({ name: `Ultimate ${skill.name}`, skill: skill.skill, level: 'Ultimate' })}
+                        >
+                          <span className="text-gray-400 text-xs">No Image</span>
+                        </div>
+                      );
+                    })()}
                   </div>
 
                   {/* Highest Standing Trophy (Experience) */}
                   <div className="p-2 border-r border-[#76360C] flex items-center justify-center">
                     {(() => {
                       const standingTrophy = getHighestStandingTrophy(skill.name);
-                      return standingTrophy && hasRealTrophyImage(`${standingTrophy.level} ${skill.name}`) ? (
-                        <img
-                          src={standingTrophy.imageUrl}
-                          alt={`${standingTrophy.level} ${skill.name}`}
-                          className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform"
-                          onClick={() => setSelectedTrophy({ name: `${standingTrophy.level} ${skill.name}`, skill: skill.skill, level: standingTrophy.level })}
-                        />
-                      ) : (
+                      if (standingTrophy) {
+                        const imageUrl = getTrophyImageUrl(skill.name, standingTrophy.level);
+                        const isEarned = isTrophyEarned(skill.name, standingTrophy.level);
+                        
+                        return imageUrl ? (
+                          <img
+                            src={imageUrl}
+                            alt={`${standingTrophy.level} ${skill.name}`}
+                            className={`w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform ${!isEarned ? 'opacity-30 grayscale' : ''}`}
+                            onClick={() => setSelectedTrophy({ name: `${standingTrophy.level} ${skill.name}`, skill: skill.skill, level: standingTrophy.level })}
+                          />
+                        ) : null;
+                      }
+                      
+                      return (
                         <div 
                           className="w-12 h-12 flex items-center justify-center cursor-pointer"
                           onClick={() => setSelectedTrophy({ name: `Broad ${skill.name}`, skill: skill.skill, level: 'Broad' })}
@@ -345,21 +364,26 @@ export default function TrophiesPage() {
 
                   {/* Incredible Trophy */}
                   <div className="p-2 flex items-center justify-center">
-                    {isTrophyEarned(skill.name, 'Incredible') && hasRealTrophyImage(`Incredible ${skill.name}`) ? (
-                      <img
-                        src={getTrophyImageUrl(skill.name, 'Incredible')}
-                        alt={`Incredible ${skill.name}`}
-                        className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform"
-                        onClick={() => setSelectedTrophy({ name: `Incredible ${skill.name}`, skill: skill.skill, level: 'Incredible' })}
-                      />
-                    ) : (
-                      <div 
-                        className="w-12 h-12 flex items-center justify-center cursor-pointer"
-                        onClick={() => setSelectedTrophy({ name: `Incredible ${skill.name}`, skill: skill.skill, level: 'Incredible' })}
-                      >
-                        <span className="text-gray-400 text-xs">No Image</span>
-                      </div>
-                    )}
+                    {(() => {
+                      const imageUrl = getTrophyImageUrl(skill.name, 'Incredible');
+                      const isEarned = isTrophyEarned(skill.name, 'Incredible');
+                      
+                      return imageUrl ? (
+                        <img
+                          src={imageUrl}
+                          alt={`Incredible ${skill.name}`}
+                          className={`w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform ${!isEarned ? 'opacity-30 grayscale' : ''}`}
+                          onClick={() => setSelectedTrophy({ name: `Incredible ${skill.name}`, skill: skill.skill, level: 'Incredible' })}
+                        />
+                      ) : (
+                        <div 
+                          className="w-12 h-12 flex items-center justify-center cursor-pointer"
+                          onClick={() => setSelectedTrophy({ name: `Incredible ${skill.name}`, skill: skill.skill, level: 'Incredible' })}
+                        >
+                          <span className="text-gray-400 text-xs">No Image</span>
+                        </div>
+                      );
+                    })()}
                   </div>
                 </div>
               ))}
@@ -382,17 +406,23 @@ export default function TrophiesPage() {
                 <div className="flex gap-4 items-center mb-6">
                   {/* Current trophy (earned or target) */}
                   <div className="text-center">
-                    {isTrophyEarned(selectedTrophy.name.replace(`${selectedTrophy.level} `, ''), selectedTrophy.level) ? (
-                      <img
-                        src={getTrophyImageUrl(selectedTrophy.name.replace(`${selectedTrophy.level} `, ''), selectedTrophy.level)}
-                        alt={selectedTrophy.name}
-                        className="w-20 h-20 mb-2 object-contain"
-                      />
-                    ) : (
-                      <div className="w-20 h-20 mb-2 flex items-center justify-center bg-gray-100 border border-gray-300 rounded">
-                        <span className="text-gray-400 text-xs">No Image</span>
-                      </div>
-                    )}
+                    {(() => {
+                      const skillName = selectedTrophy.name.replace(`${selectedTrophy.level} `, '');
+                      const imageUrl = getTrophyImageUrl(skillName, selectedTrophy.level);
+                      const isEarned = isTrophyEarned(skillName, selectedTrophy.level);
+                      
+                      return imageUrl ? (
+                        <img
+                          src={imageUrl}
+                          alt={selectedTrophy.name}
+                          className={`w-20 h-20 mb-2 object-contain ${!isEarned ? 'opacity-40 grayscale' : ''}`}
+                        />
+                      ) : (
+                        <div className="w-20 h-20 mb-2 flex items-center justify-center bg-gray-100 border border-gray-300 rounded">
+                          <span className="text-gray-400 text-xs">No Image</span>
+                        </div>
+                      );
+                    })()}
                     <p className="text-xs font-fell" style={{ color: '#76360C' }}>
                       {isTrophyEarned(selectedTrophy.name.replace(`${selectedTrophy.level} `, ''), selectedTrophy.level) ? 'Earned Trophy' : 'Target Trophy'}
                     </p>
@@ -403,16 +433,22 @@ export default function TrophiesPage() {
                     const skillName = selectedTrophy.name.replace(`${selectedTrophy.level} `, '');
                     const nextTrophy = getNextTrophyLevel(skillName, selectedTrophy.level);
 
-                    return nextTrophy ? (
-                      <div className="text-center">
-                        <img
-                          src={nextTrophy.imageUrl}
-                          alt={`${nextTrophy.level} ${skillName}`}
-                          className="w-20 h-20 mb-2 object-contain opacity-40 grayscale"
-                        />
-                        <p className="text-xs font-fell" style={{ color: '#76360C' }}>Next: {nextTrophy.level}</p>
-                      </div>
-                    ) : null;
+                    if (nextTrophy) {
+                      const imageUrl = getTrophyImageUrl(skillName, nextTrophy.level);
+                      
+                      return imageUrl ? (
+                        <div className="text-center">
+                          <img
+                            src={imageUrl}
+                            alt={`${nextTrophy.level} ${skillName}`}
+                            className="w-20 h-20 mb-2 object-contain opacity-40 grayscale"
+                          />
+                          <p className="text-xs font-fell" style={{ color: '#76360C' }}>Next: {nextTrophy.level}</p>
+                        </div>
+                      ) : null;
+                    }
+                    
+                    return null;
                   })()}
                 </div>
 

@@ -37,13 +37,26 @@ export type InsertPirateSearch = z.infer<typeof insertPirateSearchSchema>;
 export type PirateSearch = typeof pirateSearches.$inferSelect;
 export type PirateSearchForm = z.infer<typeof pirateSearchFormSchema>;
 
-// Enhanced trophy data structure
-export interface TrophyStatistics {
-  obtainable: number;
-  historical: number;  
-  total: number;
-  reputationPercentage: number;
-  lastUpdated: string;
+// Updated interface definitions from the edited snippet
+export interface PirateData {
+  pirateName: string;
+  ocean: string;
+  skills: Record<string, any>;
+  reputation?: {
+    overall: number;
+    explorer: number;
+    conqueror: number;
+    magnate: number;
+  };
+  standing?: string;
+  trophies?: TrophyData[];
+}
+
+export interface TrophyData {
+  name: string;
+  imageUrl: string;
+  isEarned: boolean;
+  earnedDate?: string;
 }
 
 export interface RecentTrophy {
@@ -52,10 +65,18 @@ export interface RecentTrophy {
   earnedDate?: string;
 }
 
+export interface TrophyStatistics {
+  total: number;
+  obtainable: number;
+  historical: number;
+  reputationPercentage: number;
+  lastUpdated: string;
+}
+
 export interface TrophyPageData {
   earnedTrophies: TrophyData[];
-  statistics: TrophyStatistics;
-  recentTrophies: RecentTrophy[];
+  recentTrophies?: RecentTrophy[];
+  statistics?: TrophyStatistics;
 }
 
 export const PUZZLE_PIRATES_OCEANS = [
@@ -355,13 +376,13 @@ export const SKILLS_TROPHY_CATEGORIES = {
         imageUrl: "https://yppedia.puzzlepirates.com/images/5/55/Trophy-Ultimate_Conqueror.png"
       },
       {
-        name: "Ultimate Explorer", 
+        name: "Ultimate Explorer",
         requirement: "Achieve Legendary standing in all Exploration puzzles",
         imageUrl: "https://yppedia.puzzlepirates.com/images/4/4c/Trophy-Ultimate_Explorer.png"
       },
       {
         name: "Ultimate Patron",
-        requirement: "Achieve Legendary standing in all Carousing puzzles", 
+        requirement: "Achieve Legendary standing in all Carousing puzzles",
         imageUrl: "https://yppedia.puzzlepirates.com/images/8/8f/Trophy-Ultimate_Patron.png"
       },
       {
@@ -385,7 +406,7 @@ export const SKILLS_TROPHY_CATEGORIES = {
         imageUrl: "https://yppedia.puzzlepirates.com/images/8/87/Trophy-Ultimate_Rigger.png"
       },
       {
-        name: "Ultimate Carpenter", 
+        name: "Ultimate Carpenter",
         requirement: "Achieve Ultimate standing in Carpentry",
         imageUrl: "https://yppedia.puzzlepirates.com/images/c/c6/Trophy-Ultimate_Carpenter.png"
       },
@@ -435,7 +456,7 @@ export const SKILLS_TROPHY_CATEGORIES = {
         imageUrl: "https://yppedia.puzzlepirates.com/images/5/50/Trophy-Ultimate_Hearts_Player.png"
       },
       {
-        name: "Ultimate Spades Player", 
+        name: "Ultimate Spades Player",
         requirement: "Achieve Ultimate standing in Spades",
         imageUrl: "https://yppedia.puzzlepirates.com/images/8/85/Trophy-Ultimate_Spades_Player.png"
       },
@@ -487,7 +508,7 @@ export const SKILLS_TROPHY_CATEGORIES = {
     ]
   },
   incrediblePuzzles: {
-    name: "Incredible Puzzle Trophies", 
+    name: "Incredible Puzzle Trophies",
     trophies: [
       {
         name: "Incredible Sailor",
@@ -505,7 +526,7 @@ export const SKILLS_TROPHY_CATEGORIES = {
         imageUrl: "https://yppedia.puzzlepirates.com/images/a/a8/Trophy-Incredible_Carpenter.png"
       },
       {
-        name: "Incredible Bilger", 
+        name: "Incredible Bilger",
         requirement: "Achieve Incredible standing in Bilging",
         imageUrl: "https://yppedia.puzzlepirates.com/images/3/39/Trophy-Incredible_Bilger.png"
       },
@@ -543,19 +564,7 @@ export const SKILLS_TROPHY_CATEGORIES = {
   }
 } as const;
 
-export interface TrophyData {
-  name: string;
-  imageUrl: string;
-  isEarned: boolean;
-}
-
-export interface Trophy {
-  name: string;
-  requirement: string;
-  imageUrl: string;
-}
-
-// YPPedia trophy image URLs - these are the standard trophy images
+// Updated YPPedia trophy image URLs from the CSV data
 export const YPPEDIA_TROPHY_IMAGES: Record<string, string> = {
   "Battered Hat": "https://yppedia.puzzlepirates.com/images/2/25/Trophy-Battered_Hat.png",
   "Weathered Helm": "https://yppedia.puzzlepirates.com/images/e/e2/Trophy-Weathered_Helm.png",
@@ -584,8 +593,148 @@ export const YPPEDIA_TROPHY_IMAGES: Record<string, string> = {
   "Ultimate Shipwright": "https://yppedia.puzzlepirates.com/images/6/64/Trophy-Ultimate_Shipwright.png",
   "Ultimate Blacksmith": "https://yppedia.puzzlepirates.com/images/7/79/Trophy-Ultimate_Blacksmith.png",
   "Ultimate Weaver": "https://yppedia.puzzlepirates.com/images/1/1e/Trophy-Ultimate_Weaver.png",
-  "Ultimate Crafter": "https://yppedia.puzzlepirates.com/images/b/b8/Trophy-Ultimate_Crafter.png"
+  "Ultimate Crafter": "https://yppedia.puzzlepirates.com/images/b/b8/Trophy-Ultimate_Crafter.png",
+
+  // New trophy entries from the CSV
+  "Iron Coils": "https://yppedia.puzzlepirates.com/images/6/68/Trophy-Iron_Coils.png",
+  "Steel Coils": "https://yppedia.puzzlepirates.com/images/5/5d/Trophy-Steel_Coils.png",
+  "Oaken Token of Bilge": "https://yppedia.puzzlepirates.com/images/1/1a/Trophy-Oaken_Token_of_Bilge.png",
+  "Token of Water": "https://yppedia.puzzlepirates.com/images/1/1e/Trophy-Token_of_Water.png",
+  "Token of the Pump": "https://yppedia.puzzlepirates.com/images/d/da/Trophy-Token_of_the_Pump.png",
+  "Oaken Token of Carpentry": "https://yppedia.puzzlepirates.com/images/b/b5/Trophy-Oaken_Token_of_Carpentry.png",
+  "Token of Wood": "https://yppedia.puzzlepirates.com/images/3/3f/Trophy-Token_of_Wood.png",
+  "Token of the Hammer": "https://yppedia.puzzlepirates.com/images/c/c9/Trophy-Token_of_the_Hammer.png",
+  "Oaken Token of Patching": "https://yppedia.puzzlepirates.com/images/a/a9/Trophy-Oaken_Token_of_Patching.png",
+  "Token of Thread": "https://yppedia.puzzlepirates.com/images/5/5d/Trophy-Token_of_Thread.png",
+  "Token of the Spool": "https://yppedia.puzzlepirates.com/images/0/02/Trophy-Token_of_the_Spool.png",
+  "Oaken Token of Rigging": "https://yppedia.puzzlepirates.com/images/6/61/Trophy-Oaken_Token_of_Rigging.png",
+  "Token of Rope": "https://yppedia.puzzlepirates.com/images/3/30/Trophy-Token_of_Rope.png",
+  "Token of the Sheets": "https://yppedia.puzzlepirates.com/images/b/b3/Trophy-Token_of_the_Sheets.png",
+  "Oaken Token of Sails": "https://yppedia.puzzlepirates.com/images/a/a2/Trophy-Oaken_Token_of_Sails.png",
+  "Token of Wind": "https://yppedia.puzzlepirates.com/images/a/a8/Trophy-Token_of_Wind.png",
+  "Token of the Tackle": "https://yppedia.puzzlepirates.com/images/4/4a/Trophy-Token_of_the_Tackle.png",
+  "Flotilla Freebooter": "https://yppedia.puzzlepirates.com/images/0/0b/Trophy-Flotilla_Freebooter.png",
+  "Cutter Hunter": "https://yppedia.puzzlepirates.com/images/e/e9/Trophy-Cutter_Hunter.png",
+  "Merchant Brig Hunter": "https://yppedia.puzzlepirates.com/images/2/2b/Trophy-Merchant_Brig_Hunter.png",
+  "Merchant Galleon Hunter": "https://yppedia.puzzlepirates.com/images/2/21/Trophy-Merchant_Galleon_Hunter.png",
+  "Skellie Hunter": "https://yppedia.puzzlepirates.com/images/1/10/Trophy-Skellie_Hunter.png",
+  "Werewolf Hunter": "https://yppedia.puzzlepirates.com/images/5/5e/Trophy-Werewolf_Hunter.png",
+  "Zombie Hunter": "https://yppedia.puzzlepirates.com/images/e/ea/Trophy-Zombie_Hunter.png",
+  "Vampirate Hunter": "https://yppedia.puzzlepirates.com/images/b/b8/Trophy-Vampirate_Hunter.png",
+  "Ghost Hunter": "https://yppedia.puzzlepirates.com/images/c/c8/Trophy-Ghost_Hunter.png",
+  "Bone Head": "https://yppedia.puzzlepirates.com/images/8/8a/Trophy-Bone_Head.png",
+  "Tufted Wolf-Wear": "https://yppedia.puzzlepirates.com/images/6/60/Trophy-Tufted_Wolf-Wear.png",
+  "Fresh Zombie Hand": "https://yppedia.puzzlepirates.com/images/3/37/Trophy-Fresh_Zombie_Hand.png",
+  "Fang Finagler": "https://yppedia.puzzlepirates.com/images/0/0e/Trophy-Fang_Finagler.png",
+  "Bandana Full o' Spirit Slime": "https://yppedia.puzzlepirates.com/images/c/cb/Trophy-Bandana_Full_o%27_Spirit_Slime.png",
+  "Deck Hand": "https://yppedia.puzzlepirates.com/images/9/9b/Trophy-Deck_Hand.png",
+  "Bronze Sloop": "https://yppedia.puzzlepirates.com/images/d/d7/Trophy-Bronze_Sloop.png",
+  "Bronze Cutter": "https://yppedia.puzzlepirates.com/images/4/4d/Trophy-Bronze_Cutter.png",
+  "Bronze Dhow": "https://yppedia.puzzlepirates.com/images/6/62/Trophy-Bronze_Dhow.png",
+  "Bronze Fanchuan": "https://yppedia.puzzlepirates.com/images/7/7b/Trophy-Bronze_Fanchuan.png",
+  "Bronze Longship": "https://yppedia.puzzlepirates.com/images/e/e6/Trophy-Bronze_Longship.png",
+  "Bronze Baghlah": "https://yppedia.puzzlepirates.com/images/6/66/Trophy-Bronze_Baghlah.png",
+  "Bronze Merchant Brig": "https://yppedia.puzzlepirates.com/images/f/f5/Trophy-Bronze_Merchant_Brig.png",
+  "Bronze Junk": "https://yppedia.puzzlepirates.com/images/c/ce/Trophy-Bronze_Junk.png",
+  "Bronze War Brig": "https://yppedia.puzzlepirates.com/images/f/fd/Trophy-Bronze_War_Brig.png",
+  "Bronze Merchant Galleon": "https://yppedia.puzzlepirates.com/images/7/73/Trophy-Bronze_Merchant_Galleon.png",
+  "Bronze Xebec": "https://yppedia.puzzlepirates.com/images/9/9e/Trophy-Bronze_Xebec.png",
+  "Bronze War Frigate": "https://yppedia.puzzlepirates.com/images/9/93/Trophy-Bronze_War_Frigate.png",
+  "Bronze Grand Frigate": "https://yppedia.puzzlepirates.com/images/d/de/Trophy-Bronze_Grand_Frigate.png",
+  "Beach Comber": "https://yppedia.puzzlepirates.com/images/0/0a/Trophy-Beach_Comber.png",
+  "Bronze Spoon": "https://yppedia.puzzlepirates.com/images/d/d5/Trophy-Bronze_Spoon.png",
+  "Oyster": "https://yppedia.puzzlepirates.com/images/3/34/Trophy-Oyster.png",
+  "Pilfered Goods": "https://yppedia.puzzlepirates.com/images/3/3d/Trophy-Pilfered_Goods.png",
+  "Waterlogged Spyglass": "https://yppedia.puzzlepirates.com/images/0/0e/Trophy-Waterlogged_Spyglass.png",
+  "Hasty Sketch": "https://yppedia.puzzlepirates.com/images/3/35/Trophy-Hasty_Sketch.png",
+
+  // Ultimate skill trophies
+  "Ultimate Battle Navigator": "https://yppedia.puzzlepirates.com/images/f/fd/Trophy-Ultimate_Battle_Navigator.png",
+  "Ultimate Bilger": "https://yppedia.puzzlepirates.com/images/2/28/Trophy-Ultimate_Bilger.png",
+  "Ultimate Carpenter": "https://yppedia.puzzlepirates.com/images/0/01/Trophy-Ultimate_Carpenter.png",
+  "Ultimate Gunner": "https://yppedia.puzzlepirates.com/images/9/95/Trophy-Ultimate_Gunner.png",
+  "Ultimate Navigator": "https://yppedia.puzzlepirates.com/images/d/df/Trophy-Ultimate_Navigator.png",
+  "Ultimate Patcher": "https://yppedia.puzzlepirates.com/images/d/db/Trophy-Ultimate_Patcher.png",
+  "Ultimate Rigger": "https://yppedia.puzzlepirates.com/images/1/18/Trophy-Ultimate_Rigger.png",
+  "Ultimate Rumbler": "https://yppedia.puzzlepirates.com/images/9/9a/Trophy-Ultimate_Rumbler.png",
+  "Ultimate Sailor": "https://yppedia.puzzlepirates.com/images/e/e1/Trophy-Ultimate_Sailor.png",
+  "Ultimate Swordfighter": "https://yppedia.puzzlepirates.com/images/3/3f/Trophy-Ultimate_Swordfighter.png",
+  "Ultimate Treasure Hauler": "https://yppedia.puzzlepirates.com/images/f/fe/Trophy-Ultimate_Treasure_Hauler.png",
+  "Ultimate Drinker": "https://yppedia.puzzlepirates.com/images/4/4b/Trophy-Ultimate_Drinker.png",
+  "Ultimate Hearts Player": "https://yppedia.puzzlepirates.com/images/c/c5/Trophy-Ultimate_Hearts_Player.png",
+  "Ultimate Poker Player": "https://yppedia.puzzlepirates.com/images/f/fe/Trophy-Ultimate_Poker_Player.png",
+  "Ultimate Spades Player": "https://yppedia.puzzlepirates.com/images/6/64/Trophy-Ultimate_Spades_Player.png",
+  "Ultimate Treasure Drop Player": "https://yppedia.puzzlepirates.com/images/c/cc/Trophy-Ultimate_Treasure_Drop_Player.png",
+  "Ultimate Alchemist": "https://yppedia.puzzlepirates.com/images/d/df/Trophy-Ultimate_Alchemist.png",
+  "Ultimate Blacksmith": "https://yppedia.puzzlepirates.com/images/f/fe/Trophy-Ultimate_Blacksmith.png",
+  "Ultimate Distiller": "https://yppedia.puzzlepirates.com/images/2/26/Trophy-Ultimate_Distiller.png",
+  "Ultimate Forager": "https://yppedia.puzzlepirates.com/images/7/77/Trophy-Ultimate_Forager.png",
+  "Ultimate Shipwright": "https://yppedia.puzzlepirates.com/images/9/9d/Trophy-Ultimate_Shipwright.png",
+  "Ultimate Weaver": "https://yppedia.puzzlepirates.com/images/7/76/Trophy-Ultimate_Weaver.png",
+
+  // Special trophies
+  "Ultimate Pirate": "https://yppedia.puzzlepirates.com/images/5/56/Trophy-Ultimate_Pirate.png",
+  "Ultimate of Ultimates": "https://yppedia.puzzlepirates.com/images/3/3d/Trophy-Ultimate_of_Ultimates.png",
+  "Silver Crab": "https://yppedia.puzzlepirates.com/images/2/29/Trophy-Silver_Crab.png",
+  "Boots of Bilging": "https://yppedia.puzzlepirates.com/images/a/a3/Trophy-Boots_of_Bilging.png",
+  "An Eye for Grain": "https://yppedia.puzzlepirates.com/images/4/4b/Trophy-An_Eye_for_Grain.png",
+  "Astral Anchor": "https://yppedia.puzzlepirates.com/images/3/30/Trophy-Astral_Anchor.png",
+  "Silver Cannon": "https://yppedia.puzzlepirates.com/images/6/63/Trophy-Silver_Cannon.png",
+  "Bronze Eyelet": "https://yppedia.puzzlepirates.com/images/8/84/Trophy-Bronze_Eyelet.png",
+  "Brass Braid": "https://yppedia.puzzlepirates.com/images/6/68/Trophy-Brass_Braid.png",
+  "Featherweight of Sprinkles": "https://yppedia.puzzlepirates.com/images/f/f2/Trophy-Featherweight_of_Sprinkles.png",
+  "Featherweight of Strikes": "https://yppedia.puzzlepirates.com/images/5/57/Trophy-Featherweight_of_Strikes.png",
+  "Jack-Tar": "https://yppedia.puzzlepirates.com/images/c/c8/Trophy-Jack-Tar.png",
+  "Swordsman of Sprinkles": "https://yppedia.puzzlepirates.com/images/1/12/Trophy-Swordsman_of_Sprinkles.png",
+  "Swordsman of Strikes": "https://yppedia.puzzlepirates.com/images/4/44/Trophy-Swordsman_of_Strikes.png",
+  "First Gold": "https://yppedia.puzzlepirates.com/images/f/fa/Trophy-First_Gold.png",
+  "Jade Monkey": "https://yppedia.puzzlepirates.com/images/7/7d/Trophy-Jade_Monkey.png",
+
+  // Orders of the Jolly Roger
+  "First Order of the Jolly Roger": "https://yppedia.puzzlepirates.com/images/5/55/Trophy-First_Order_of_the_Jolly_Roger.png",
+  "Sixth Order of the Jolly Roger": "https://yppedia.puzzlepirates.com/images/b/b3/Trophy-Sixth_Order_of_the_Jolly_Roger.png",
+  "Eleventh Order of the Jolly Roger": "https://yppedia.puzzlepirates.com/images/5/56/Trophy-Eleventh_Order_of_the_Jolly_Roger.png",
+  "Sixteenth Order of the Jolly Roger": "https://yppedia.puzzlepirates.com/images/6/6f/Trophy-Sixteenth_Order_of_the_Jolly_Roger.png",
+  "Twenty-first Order of the Jolly Roger": "https://yppedia.puzzlepirates.com/images/0/01/Trophy-Twenty-first_Order_of_the_Jolly_Roger.png",
+
+  // Tournament trophies
+  "Bronzed Tourney Board": "https://yppedia.puzzlepirates.com/images/f/fb/Trophy-Bronzed_Tourney_Board.png",
+  "Sterling Tourney Board": "https://yppedia.puzzlepirates.com/images/7/75/Trophy-Sterling_Tourney_Board.png",
+  "Bejeweled Tourney Board": "https://yppedia.puzzlepirates.com/images/e/ea/Trophy-Bejeweled_Tourney_Board.png",
+
+  // Ocean banners
+  "Hunter Banner": "https://yppedia.puzzlepirates.com/images/5/52/Trophy-Hunter_Banner.png",
+  "Viridian Banner": "https://yppedia.puzzlepirates.com/images/a/af/Trophy-Viridian_Banner.png",
+  "Pink Heart": "https://yppedia.puzzlepirates.com/images/4/4a/Trophy-Pink_Heart.png",
+
+  // And many more from the CSV...
+  "Sea Legs": "https://yppedia.puzzlepirates.com/images/9/94/Trophy-Sea_Legs.png",
+  "Barfly": "https://yppedia.puzzlepirates.com/images/c/c9/Trophy-Barfly.png",
+  "Driftwood": "https://yppedia.puzzlepirates.com/images/9/94/Trophy-Driftwood.png",
+  "Hair of the Dog": "https://yppedia.puzzlepirates.com/images/1/1e/Trophy-Hair_of_the_Dog.png",
+  "Quinquennial Seal o' Piracy": "https://yppedia.puzzlepirates.com/images/c/cb/Trophy-Quinquennial_Seal_o%27_Piracy.png"
 };
+
+// Helper function to get YPPedia trophy image URL
+export function getYPPediaTrophyImageUrl(trophyName: string): string | null {
+  // Clean trophy name for lookup
+  const cleanName = trophyName
+    .replace(/^Trophy-/, '') // Remove Trophy- prefix
+    .replace(/\.png$/, '')   // Remove .png suffix
+    .trim();
+
+  return YPPEDIA_TROPHY_IMAGES[cleanName] || null;
+}
+
+// Helper function to normalize trophy names for matching
+export function normalizeTrophyName(name: string): string {
+  return name
+    .replace(/^Trophy-/, '')
+    .replace(/\.png$/, '')
+    .replace(/_/g, ' ')
+    .trim();
+}
+
 
 export const REPUTATION_CATEGORIES = [
   { key: 'conqueror', label: 'Conqueror', icon: '⚔️' },
@@ -595,9 +744,9 @@ export const REPUTATION_CATEGORIES = [
 ] as const;
 
 export const SKILL_CATEGORIES = [
-  { 
-    key: 'piracy', 
-    label: 'Piracy Skills', 
+  {
+    key: 'piracy',
+    label: 'Piracy Skills',
     icon: 'fas fa-skull-crossbones',
     skills: {
       'Sailing': 'fas fa-wind',
@@ -613,9 +762,9 @@ export const SKILL_CATEGORIES = [
       'Rumble': 'fas fa-fist-raised'
     }
   },
-  { 
-    key: 'carousing', 
-    label: 'Carousing Skills', 
+  {
+    key: 'carousing',
+    label: 'Carousing Skills',
     icon: 'fas fa-glass-cheers',
     skills: {
       'Drinking': 'fas fa-wine-bottle',
@@ -625,9 +774,9 @@ export const SKILL_CATEGORIES = [
       'Treasure Drop': 'fas fa-coins'
     }
   },
-  { 
-    key: 'crafting', 
-    label: 'Crafting Skills', 
+  {
+    key: 'crafting',
+    label: 'Crafting Skills',
     icon: 'fas fa-cogs',
     skills: {
       'Distilling': 'fas fa-flask',
