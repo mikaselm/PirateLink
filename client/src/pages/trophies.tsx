@@ -518,7 +518,7 @@ export default function TrophiesPage() {
                   {/* Tokening Column */}
                   <div className="p-2 flex items-center justify-center">
                     {(() => {
-                      // Map skill names to their Oaken Token trophy equivalents
+                      // Map skill names to their Oaken Token trophy base names
                       const tokenMap: Record<string, string> = {
                         'Battle Navigator': 'Oaken Token of Battle Navigation',
                         'Bilger': 'Oaken Token of Bilge',
@@ -532,8 +532,8 @@ export default function TrophiesPage() {
                         'Treasure Hauler': 'Oaken Token of Treasure Hauling'
                       };
 
-                      const tokenName = tokenMap[skill.name];
-                      if (!tokenName) {
+                      const baseTokenName = tokenMap[skill.name];
+                      if (!baseTokenName) {
                         return (
                           <div className="w-12 h-12 flex items-center justify-center">
                             <span className="text-gray-400 text-xs">No Token</span>
@@ -541,19 +541,49 @@ export default function TrophiesPage() {
                         );
                       }
 
-                      // Construct the image path
-                      const safeName = tokenName.replace(/\s+/g, '_');
+                      // Check for different quantities of tokens (more tokens = better)
+                      // Order by preference: higher quantities first
+                      const tokenQuantities = [
+                        'A Dozen',
+                        'A Fistful o\'',
+                        'A Couple o\'',
+                        'Oaken Token of'
+                      ];
+
+                      const earnedTrophies = trophyData?.earnedTrophies || [];
+                      let bestToken = null;
+                      let isEarned = false;
+
+                      // Check for the highest quantity token first
+                      for (const quantity of tokenQuantities) {
+                        const fullTokenName = baseTokenName.replace('Oaken Token of', quantity);
+                        const hasToken = earnedTrophies.some((earned: TrophyData) => 
+                          earned.name.toLowerCase().includes(fullTokenName.toLowerCase())
+                        );
+                        
+                        if (hasToken) {
+                          bestToken = fullTokenName;
+                          isEarned = true;
+                          break;
+                        }
+                      }
+
+                      // If no token earned, show the basic Oaken Token in greyed out state
+                      const displayTokenName = bestToken || baseTokenName;
+                      const safeName = displayTokenName.replace(/\s+/g, '_').replace(/'/g, '');
                       const imageUrl = `/attached_assets/Trophy Images/Trophy-${safeName}.png`;
 
                       return (
                         <img
                           src={imageUrl}
-                          alt={tokenName}
-                          className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform opacity-30"
+                          alt={displayTokenName}
+                          className={`w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform ${!isEarned ? 'opacity-30' : ''}`}
                           style={{ 
-                            filter: 'sepia(0.8) saturate(0.6) brightness(0.7) grayscale(0.3)' 
+                            filter: isEarned 
+                              ? 'none' 
+                              : 'sepia(0.8) saturate(0.6) brightness(0.7) grayscale(0.3)' 
                           }}
-                          onClick={() => setSelectedTrophy({ name: tokenName, skill: skill.skill, level: 'Oaken Token' })}
+                          onClick={() => setSelectedTrophy({ name: displayTokenName, skill: skill.skill, level: 'Oaken Token' })}
                           onError={(e) => {
                             // If image fails to load, show placeholder
                             const target = e.target as HTMLImageElement;
