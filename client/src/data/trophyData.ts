@@ -684,6 +684,65 @@ export const SKILLS_WITHOUT_INCREDIBLE_TROPHIES = [
   'Battle Navigator' // No Incredible Battle Navigator trophy exists
 ];
 
+// Tokening trophy hierarchy (higher number = better trophy)
+export const TOKENING_TROPHY_HIERARCHY: Record<string, Record<string, number>> = {
+  'Bilging': {
+    "Oaken Token of Bilge": 1,
+    "Seal of Bilge": 2,
+    "Pillars of Bilge": 3,
+    "Token of Water": 4,
+    "Water Marble": 5,
+    "Towers of Water": 6,
+    "Token of the Pump": 7,
+    "Seal of the Pump": 8,
+    "Spires of the Pump": 9
+  },
+  'Carpentry': {
+    "Oaken Token of Carpentry": 1,
+    "Seal of Carpentry": 2,
+    "Pillars of Carpentry": 3,
+    "Token of Wood": 4,
+    "Wooden Stair": 5,
+    "Towers of Wood": 6,
+    "Token of the Hammer": 7,
+    "Seal of the Hammer": 8,
+    "Spires of the Hammer": 9
+  },
+  'Patching': {
+    "Oaken Token of Patching": 1,
+    "Seal of Patching": 2,
+    "Pillars of Patching": 3,
+    "Token of Thread": 4,
+    "Thread Ball": 5,
+    "Towers of Thread": 6,
+    "Token of the Spool": 7,
+    "Seal of the Spool": 8,
+    "Spires of the Spool": 9
+  },
+  'Rigging': {
+    "Oaken Token of Rigging": 1,
+    "Seal of Rigging": 2,
+    "Pillars of Rigging": 3,
+    "Token of Rope": 4,
+    "Rope Knot": 5,
+    "Towers of Rope": 6,
+    "Token of the Sheets": 7,
+    "Seal of the Sheets": 8,
+    "Spires of the Sheets": 9
+  },
+  'Sailing': {
+    "Oaken Token of Sails": 1,
+    "Seal of Sails": 2,
+    "Pillars of Sails": 3,
+    "Token of Wind": 4,
+    "Wind Marble": 5,
+    "Towers of Wind": 6,
+    "Token of the Tackle": 7,
+    "Seal of the Tackle": 8,
+    "Spires of the Tackle": 9
+  }
+};
+
 // Special Achievement Trophies - ready for local images
 export const SPECIAL_ACHIEVEMENT_TROPHIES: Record<string, TrophyInfo> = {
   'Atlantean Explorer': {

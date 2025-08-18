@@ -518,58 +518,84 @@ export default function TrophiesPage() {
                   {/* Tokening Column */}
                   <div className="p-2 flex items-center justify-center">
                     {(() => {
-                      // Map skill names to their Oaken Token trophy base names
-                      const tokenMap: Record<string, string> = {
-                        'Battle Navigator': 'Oaken Token of Battle Navigation',
-                        'Bilger': 'Oaken Token of Bilge',
-                        'Carpenter': 'Oaken Token of Carpentry',
-                        'Gunner': 'Oaken Token of Gunnery',
-                        'Navigator': 'Oaken Token of Navigation',
-                        'Rigger': 'Oaken Token of Rigging',
-                        'Sailor': 'Oaken Token of Sails',
-                        'Swordfighter': 'Oaken Token of Swordfighting',
-                        'Rumble': 'Oaken Token of Rumble',
-                        'Treasure Hauler': 'Oaken Token of Treasure Hauling'
+                      // Tokening trophy hierarchy for each skill (higher rank = better trophy)
+                      const tokeningHierarchy: Record<string, Record<string, number>> = {
+                        'Bilger': {
+                          "Oaken Token of Bilge": 1,
+                          "Seal of Bilge": 2,
+                          "Pillars of Bilge": 3,
+                          "Token of Water": 4,
+                          "Water Marble": 5,
+                          "Towers of Water": 6,
+                          "Token of the Pump": 7,
+                          "Seal of the Pump": 8,
+                          "Spires of the Pump": 9
+                        },
+                        'Carpenter': {
+                          "Oaken Token of Carpentry": 1,
+                          "Seal of Carpentry": 2,
+                          "Pillars of Carpentry": 3,
+                          "Token of Wood": 4,
+                          "Wooden Stair": 5,
+                          "Towers of Wood": 6,
+                          "Token of the Hammer": 7,
+                          "Seal of the Hammer": 8,
+                          "Spires of the Hammer": 9
+                        },
+                        'Rigger': {
+                          "Oaken Token of Rigging": 1,
+                          "Seal of Rigging": 2,
+                          "Pillars of Rigging": 3,
+                          "Token of Rope": 4,
+                          "Rope Knot": 5,
+                          "Towers of Rope": 6,
+                          "Token of the Sheets": 7,
+                          "Seal of the Sheets": 8,
+                          "Spires of the Sheets": 9
+                        },
+                        'Sailor': {
+                          "Oaken Token of Sails": 1,
+                          "Seal of Sails": 2,
+                          "Pillars of Sails": 3,
+                          "Token of Wind": 4,
+                          "Wind Marble": 5,
+                          "Towers of Wind": 6,
+                          "Token of the Tackle": 7,
+                          "Seal of the Tackle": 8,
+                          "Spires of the Tackle": 9
+                        }
                       };
 
-                      const baseTokenName = tokenMap[skill.name];
-                      if (!baseTokenName) {
+                      // Check if this skill has tokening trophies
+                      const skillTokens = tokeningHierarchy[skill.name];
+                      if (!skillTokens) {
                         return (
                           <div className="w-12 h-12 flex items-center justify-center">
-                            <span className="text-gray-400 text-xs">No Token</span>
+                            <span className="text-gray-400 text-xs text-center">No Token Available</span>
                           </div>
                         );
                       }
 
-                      // Check for different quantities of tokens (more tokens = better)
-                      // Order by preference: higher quantities first
-                      const tokenQuantities = [
-                        'A Dozen',
-                        'A Fistful o\'',
-                        'A Couple o\'',
-                        'Oaken Token of'
-                      ];
-
                       const earnedTrophies = trophyData?.earnedTrophies || [];
                       let bestToken = null;
+                      let bestRank = 0;
                       let isEarned = false;
 
-                      // Check for the highest quantity token first
-                      for (const quantity of tokenQuantities) {
-                        const fullTokenName = baseTokenName.replace('Oaken Token of', quantity);
+                      // Find the highest-ranked tokening trophy earned for this skill
+                      for (const [trophyName, rank] of Object.entries(skillTokens)) {
                         const hasToken = earnedTrophies.some((earned: TrophyData) => 
-                          earned.name.toLowerCase().includes(fullTokenName.toLowerCase())
+                          earned.name.toLowerCase().includes(trophyName.toLowerCase())
                         );
                         
-                        if (hasToken) {
-                          bestToken = fullTokenName;
+                        if (hasToken && rank > bestRank) {
+                          bestToken = trophyName;
+                          bestRank = rank;
                           isEarned = true;
-                          break;
                         }
                       }
 
-                      // If no token earned, show the basic Oaken Token in greyed out state
-                      const displayTokenName = bestToken || baseTokenName;
+                      // If no token earned, show the lowest-rank token (Oaken Token) in greyed out state
+                      const displayTokenName = bestToken || Object.keys(skillTokens)[0];
                       const safeName = displayTokenName.replace(/\s+/g, '_').replace(/'/g, '');
                       const imageUrl = `/attached_assets/Trophy Images/Trophy-${safeName}.png`;
 
@@ -583,7 +609,7 @@ export default function TrophiesPage() {
                               ? 'none' 
                               : 'sepia(0.8) saturate(0.6) brightness(0.7) grayscale(0.3)' 
                           }}
-                          onClick={() => setSelectedTrophy({ name: displayTokenName, skill: skill.skill, level: 'Oaken Token' })}
+                          onClick={() => setSelectedTrophy({ name: displayTokenName, skill: skill.skill, level: 'Tokening' })}
                           onError={(e) => {
                             // If image fails to load, show placeholder
                             const target = e.target as HTMLImageElement;
