@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { type TrophyData, getYPPediaTrophyImageUrl, normalizeTrophyName } from "@shared/schema";
-import { getTrophyInfo, ULTIMATE_TROPHIES, EXPERIENCE_TROPHIES, INCREDIBLE_TROPHIES } from "@/data/trophyData";
+import { getTrophyInfo, ULTIMATE_TROPHIES, EXPERIENCE_TROPHIES, INCREDIBLE_TROPHIES, SKILLS_WITHOUT_INCREDIBLE_TROPHIES } from "@/data/trophyData";
 
 
 // Define piracy skills trophy structure based on the table
@@ -19,6 +19,7 @@ const PIRACY_SKILLS = [
   { name: 'Rigger', skill: 'Rigging' },
   { name: 'Sailor', skill: 'Sailing' },
   { name: 'Swordfighter', skill: 'Sword Fighting' },
+  { name: 'Rumble', skill: 'Rumble' }, // Added Rumble
   { name: 'Treasure Hauler', skill: 'Treasure Haul' },
 ];
 
@@ -33,6 +34,7 @@ const TROPHY_URLS: Record<string, Record<string, string>> = {
     'Rigger': 'https://yppedia.puzzlepirates.com/images/1/18/Trophy-Ultimate_Rigger.png',
     'Sailor': 'https://yppedia.puzzlepirates.com/images/e/e1/Trophy-Ultimate_Sailor.png',
     'Swordfighter': 'https://yppedia.puzzlepirates.com/images/3/3f/Trophy-Ultimate_Swordfighter.png',
+    'Rumble': 'https://yppedia.puzzlepirates.com/images/3/3f/Trophy-Ultimate_Swordfighter.png', // Placeholder for Rumble
     'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/f/fe/Trophy-Ultimate_Treasure_Hauler.png',
   },
   'Incredible': {
@@ -43,7 +45,8 @@ const TROPHY_URLS: Record<string, Record<string, string>> = {
     'Navigator': 'https://yppedia.puzzlepirates.com/images/d/df/Trophy-Ultimate_Navigator.png',
     'Rigger': 'https://yppedia.puzzlepirates.com/images/6/61/Trophy-Oaken_Token_of_Rigging.png',
     'Sailor': 'https://yppedia.puzzlepirates.com/images/a/a2/Trophy-Oaken_Token_of_Sails.png',
-    'Swordfighter': 'https://yppedia.puzzlepirates.com/images/3/3f/Trophy-Ultimate_Swordfighter.png',
+    'Swordfighter': 'https://yppedia.puzzlepirates.com/images/3/3f/Trophy-Ultimate_Swordfighter.png', // Placeholder for Swordfighter
+    'Rumble': 'https://yppedia.puzzlepirates.com/images/3/3f/Trophy-Ultimate_Swordfighter.png', // Placeholder for Rumble
     'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/7/71/Trophy-Coffin_Carpenter.png',
   },
   'Broad': {
@@ -55,6 +58,7 @@ const TROPHY_URLS: Record<string, Record<string, string>> = {
     'Rigger': 'https://yppedia.puzzlepirates.com/images/b/b4/Trophy-Broad_Rigger.png',
     'Sailor': 'https://yppedia.puzzlepirates.com/images/a/a7/Trophy-Broad_Sailor.png',
     'Swordfighter': 'https://yppedia.puzzlepirates.com/images/f/f3/Trophy-Broad_Swordfighter.png',
+    'Rumble': 'https://yppedia.puzzlepirates.com/images/f/f3/Trophy-Broad_Swordfighter.png', // Placeholder for Rumble
     'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/d/d6/Trophy-Broad_Treasure_Hauler.png',
   },
   'Expert': {
@@ -66,6 +70,7 @@ const TROPHY_URLS: Record<string, Record<string, string>> = {
     'Rigger': 'https://yppedia.puzzlepirates.com/images/3/38/Trophy-Expert_Rigger.png',
     'Sailor': 'https://yppedia.puzzlepirates.com/images/9/91/Trophy-Expert_Sailor.png',
     'Swordfighter': 'https://yppedia.puzzlepirates.com/images/e/e5/Trophy-Expert_Swordfighter.png',
+    'Rumble': 'https://yppedia.puzzlepirates.com/images/e/e5/Trophy-Expert_Swordfighter.png', // Placeholder for Rumble
     'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/b/b0/Trophy-Expert_Treasure_Hauler.png',
   },
   'Sublime': {
@@ -77,6 +82,7 @@ const TROPHY_URLS: Record<string, Record<string, string>> = {
     'Rigger': 'https://yppedia.puzzlepirates.com/images/7/73/Trophy-Sublime_Rigger.png',
     'Sailor': 'https://yppedia.puzzlepirates.com/images/5/56/Trophy-Sublime_Sailor.png',
     'Swordfighter': 'https://yppedia.puzzlepirates.com/images/2/27/Trophy-Sublime_Swordfighter.png',
+    'Rumble': 'https://yppedia.puzzlepirates.com/images/2/27/Trophy-Sublime_Swordfighter.png', // Placeholder for Rumble
     'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/e/ea/Trophy-Sublime_Treasure_Hauler.png',
   },
   'Revered': {
@@ -88,6 +94,7 @@ const TROPHY_URLS: Record<string, Record<string, string>> = {
     'Rigger': 'https://yppedia.puzzlepirates.com/images/a/a0/Trophy-Revered_Rigger.png',
     'Sailor': 'https://yppedia.puzzlepirates.com/images/f/f8/Trophy-Revered_Sailor.png',
     'Swordfighter': 'https://yppedia.puzzlepirates.com/images/6/68/Trophy-Revered_Swordfighter.png',
+    'Rumble': 'https://yppedia.puzzlepirates.com/images/6/68/Trophy-Revered_Swordfighter.png', // Placeholder for Rumble
     'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/2/25/Trophy-Revered_Treasure_Hauler.png',
   },
   'Exalted': {
@@ -99,6 +106,7 @@ const TROPHY_URLS: Record<string, Record<string, string>> = {
     'Rigger': 'https://yppedia.puzzlepirates.com/images/d/d3/Trophy-Exalted_Rigger.png',
     'Sailor': 'https://yppedia.puzzlepirates.com/images/8/8f/Trophy-Exalted_Sailor.png',
     'Swordfighter': 'https://yppedia.puzzlepirates.com/images/1/1a/Trophy-Exalted_Swordfighter.png',
+    'Rumble': 'https://yppedia.puzzlepirates.com/images/1/1a/Trophy-Exalted_Swordfighter.png', // Placeholder for Rumble
     'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/f/fb/Trophy-Exalted_Treasure_Hauler.png',
   },
   'Transcendent': {
@@ -110,6 +118,7 @@ const TROPHY_URLS: Record<string, Record<string, string>> = {
     'Rigger': 'https://yppedia.puzzlepirates.com/images/9/94/Trophy-Transcendent_Rigger.png',
     'Sailor': 'https://yppedia.puzzlepirates.com/images/b/bb/Trophy-Transcendent_Sailor.png',
     'Swordfighter': 'https://yppedia.puzzlepirates.com/images/4/44/Trophy-Transcendent_Swordfighter.png',
+    'Rumble': 'https://yppedia.puzzlepirates.com/images/4/44/Trophy-Transcendent_Swordfighter.png', // Placeholder for Rumble
     'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/6/60/Trophy-Transcendent_Treasure_Hauler.png',
   }
 };
@@ -178,14 +187,14 @@ export default function TrophiesPage() {
   // Check if a specific trophy level is earned for a skill
   const isTrophyEarned = (skillName: string, level: string): boolean => {
     const earnedTrophies = trophyData?.earnedTrophies || [];
-    
+
     if (level === '#1') {
       // For #1 trophies, look for the exact pattern
       return earnedTrophies.some((earned: TrophyData) => 
         earned.name === `#1 ${skillName}`
       );
     }
-    
+
     const trophyName = `${level} ${skillName}`;
     return earnedTrophies.some((earned: TrophyData) => 
       earned.name.toLowerCase().includes(trophyName.toLowerCase()) ||
@@ -204,7 +213,8 @@ export default function TrophiesPage() {
       return ULTIMATE_TROPHIES[skillName]?.imageUrl || null;
     }
     if (level === 'Incredible') {
-      return INCREDIBLE_TROPHIES[skillName]?.imageUrl || null;
+      // Check if an Incredible trophy exists for this skill
+      return !SKILLS_WITHOUT_INCREDIBLE_TROPHIES.includes(skillName) ? (INCREDIBLE_TROPHIES[skillName]?.imageUrl || null) : null;
     }
     if (EXPERIENCE_TROPHIES[level]) {
       return EXPERIENCE_TROPHIES[level][skillName]?.imageUrl || null;
@@ -326,6 +336,7 @@ export default function TrophiesPage() {
   }
 
   const earnedTrophies = trophyData?.earnedTrophies || [];
+  const earnedTrophyNames = earnedTrophies.map((t: TrophyData) => t.name);
 
   return (
     <div className="container mx-auto px-4 py-6 space-y-6">
@@ -426,7 +437,7 @@ export default function TrophiesPage() {
                   <div className="p-2 border-r border-[#76360C] flex items-center justify-center">
                     {(() => {
                       const highestTrophy = getHighestExperienceTrophy(skill.name);
-                      
+
                       if (highestTrophy) {
                         return (
                           <img

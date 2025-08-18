@@ -103,6 +103,12 @@ export const ULTIMATE_TROPHIES: Record<string, TrophyInfo> = {
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Weaving',
     imageUrl: '/attached_assets/Trophy Images/Trophy-Ultimate_Weaver.png'
+  },
+  'Rumble': {
+    name: 'Ultimate Rumbler',
+    type: 'Ultimate Achievement', 
+    requirements: 'Achieve the highest level of mastery in Rumble',
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Ultimate_Rumbler.png'
   }
 };
 
@@ -180,6 +186,12 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       type: 'Experience Achievement',
       requirements: 'Achieve Broad experience level in Poker',
       imageUrl: '/attached_assets/Trophy Images/Trophy-Broad_Poker_Player.png'
+    },
+    'Rumble': {
+      name: 'Broad Rumbler',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Broad experience level in Rumble',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Broad_Rumbler.png'
     }
   },
   // Expert level trophies
@@ -255,6 +267,12 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       type: 'Experience Achievement',
       requirements: 'Achieve Expert experience level in Poker',
       imageUrl: '/attached_assets/Trophy Images/Trophy-Expert_Poker_Player.png'
+    },
+    'Rumble': {
+      name: 'Expert Rumbler',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Expert experience level in Rumble',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Expert_Rumbler.png'
     }
   },
   // Add Sublime level experience trophies
@@ -330,6 +348,12 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       type: 'Experience Achievement',
       requirements: 'Achieve Sublime experience level in Poker',
       imageUrl: '/attached_assets/Trophy Images/Trophy-Sublime_Poker_Player.png'
+    },
+    'Rumble': {
+      name: 'Sublime Rumbler',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Sublime experience level in Rumble',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Sublime_Rumbler.png'
     }
   },
   // Add Revered level experience trophies
@@ -405,6 +429,12 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       type: 'Experience Achievement',
       requirements: 'Achieve Revered experience level in Poker',
       imageUrl: '/attached_assets/Trophy Images/Trophy-Revered_Poker_Player.png'
+    },
+    'Rumble': {
+      name: 'Revered Rumbler',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Revered experience level in Rumble',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Revered_Rumbler.png'
     }
   },
   // Add Exalted level experience trophies
@@ -480,6 +510,12 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       type: 'Experience Achievement',
       requirements: 'Achieve Exalted experience level in Poker',
       imageUrl: '/attached_assets/Trophy Images/Trophy-Exalted_Poker_Player.png'
+    },
+    'Rumble': {
+      name: 'Exalted Rumbler',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Exalted experience level in Rumble',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Exalted_Rumbler.png'
     }
   },
   // Add Transcendent level experience trophies
@@ -555,6 +591,12 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       type: 'Experience Achievement',
       requirements: 'Achieve Transcendent experience level in Poker',
       imageUrl: '/attached_assets/Trophy Images/Trophy-Transcendent_Poker_Player.png'
+    },
+    'Rumble': {
+      name: 'Transcendent Rumbler',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Transcendent experience level in Rumble',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Transcendent_Rumbler.png'
     }
   }
 };
@@ -626,8 +668,20 @@ export const INCREDIBLE_TROPHIES: Record<string, TrophyInfo> = {
     type: 'Incredible Achievement',
     requirements: 'Achieve Incredible performance in Weaving',
     imageUrl: '/attached_assets/Trophy Images/Trophy-Incredible_Weaver.png'
+  },
+  'Rumble': {
+    name: 'Incredible Rumbler',
+    type: 'Incredible Achievement',
+    requirements: 'Achieve Incredible performance in Rumble',
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Incredible_Rumbler.png'
   }
 };
+
+// Skills that don't have Incredible trophies available
+export const SKILLS_WITHOUT_INCREDIBLE_TROPHIES = [
+  'Swordfighter', // No Incredible Swordfighter trophy exists
+  // Battle Navigator and Rumble do have Incredible trophies
+];
 
 // Special Achievement Trophies - ready for local images
 export const SPECIAL_ACHIEVEMENT_TROPHIES: Record<string, TrophyInfo> = {
