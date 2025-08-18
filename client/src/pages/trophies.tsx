@@ -319,8 +319,12 @@ export default function TrophiesPage() {
                         <img
                           src={imageUrl}
                           alt={`Ultimate ${skill.name}`}
-                          className={`w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform ${!isEarned ? 'opacity-30 grayscale' : ''}`}
-                          style={{ filter: 'sepia(0.3) saturate(0.8) brightness(0.9)' }}
+                          className={`w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform ${!isEarned ? 'opacity-30' : ''}`}
+                          style={{ 
+                            filter: isEarned 
+                              ? 'sepia(0.3) saturate(0.8) brightness(0.9)' 
+                              : 'sepia(0.8) saturate(0.6) brightness(0.7) grayscale(0.3)' 
+                          }}
                           onClick={() => setSelectedTrophy({ name: `Ultimate ${skill.name}`, skill: skill.skill, level: 'Ultimate' })}
                         />
                       ) : (
@@ -416,11 +420,13 @@ export default function TrophiesPage() {
                         <img
                           src={imageUrl}
                           alt={selectedTrophy.name}
-                          className={`w-20 h-20 mb-2 object-contain ${!isEarned ? 'opacity-40 grayscale' : ''}`}
+                          className={`w-20 h-20 mb-2 object-contain ${!isEarned ? 'opacity-40' : ''}`}
                           style={{ 
                             filter: selectedTrophy.level === 'Ultimate' 
-                              ? 'sepia(0.3) saturate(0.8) brightness(0.9)' 
-                              : 'none' 
+                              ? (isEarned 
+                                ? 'sepia(0.3) saturate(0.8) brightness(0.9)' 
+                                : 'sepia(0.8) saturate(0.6) brightness(0.7) grayscale(0.3)')
+                              : (isEarned ? 'none' : 'grayscale(1)')
                           }}
                         />
                       ) : (
@@ -450,7 +456,7 @@ export default function TrophiesPage() {
                             className="w-20 h-20 mb-2 object-contain opacity-40 grayscale"
                             style={{ 
                               filter: nextTrophy.level === 'Ultimate' 
-                                ? 'sepia(0.3) saturate(0.8) brightness(0.9) grayscale(1) opacity(0.4)' 
+                                ? 'sepia(0.8) saturate(0.6) brightness(0.7) grayscale(0.3) opacity(0.4)' 
                                 : 'grayscale(1) opacity(0.4)' 
                             }}
                           />
