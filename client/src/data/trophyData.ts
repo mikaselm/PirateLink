@@ -10,7 +10,7 @@ export interface TrophyInfo {
 export function getTrophyImagePath(trophyName: string): string {
   // Convert trophy name to expected filename format for your uploads
   const fileName = `Trophy-${trophyName.replace(/\s+/g, '_')}.png`;
-  
+
   // Use the Trophy Images folder where all trophy images are stored
   return `/attached_assets/Trophy Images/${fileName}`;
 }
@@ -32,7 +32,7 @@ function getYPPediaImagePath(trophyName: string): string {
     'Ultimate Weaver': 'e/ea/Trophy-Ultimate_Weaver.png',
     // Add more mappings as needed
   };
-  
+
   return yppediaMap[trophyName] || `Trophy-${trophyName.replace(/\s+/g, '_')}.png`;
 }
 
@@ -46,7 +46,7 @@ export const ULTIMATE_TROPHIES: Record<string, TrophyInfo> = {
   },
   'Bilger': {
     name: 'Ultimate Bilger',
-    type: 'Ultimate Achievement', 
+    type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Bilging',
     imageUrl: '/attached_assets/Trophy Images/Trophy-Ultimate_Bilger.png'
   },
@@ -565,67 +565,67 @@ export const INCREDIBLE_TROPHIES: Record<string, TrophyInfo> = {
     name: 'Incredible Battle Navigator',
     type: 'Incredible Achievement',
     requirements: 'Achieve Incredible performance in Battle Navigation',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/1/11/Trophy-Incredible_Battle_Navigator.png'
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Incredible_Battle_Navigator.png'
   },
   'Bilger': {
     name: 'Incredible Bilger',
     type: 'Incredible Achievement',
     requirements: 'Achieve Incredible performance in Bilging',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/f/f1/Trophy-Incredible_Bilger.png'
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Incredible_Bilger.png'
   },
   'Carpenter': {
     name: 'Incredible Carpenter',
     type: 'Incredible Achievement',
     requirements: 'Achieve Incredible performance in Carpentry',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/a/a5/Trophy-Incredible_Carpenter.png'
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Incredible_Carpenter.png'
   },
   'Gunner': {
     name: 'Incredible Gunner',
     type: 'Incredible Achievement',
     requirements: 'Achieve Incredible performance in Gunnery',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/b/b8/Trophy-Incredible_Gunner.png'
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Incredible_Gunner.png'
   },
   'Navigator': {
     name: 'Incredible Navigator',
     type: 'Incredible Achievement',
     requirements: 'Achieve Incredible performance in Navigation',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/8/84/Trophy-Incredible_Navigator.png'
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Incredible_Navigator.png'
   },
   'Rigger': {
     name: 'Incredible Rigger',
     type: 'Incredible Achievement',
     requirements: 'Achieve Incredible performance in Rigging',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/c/ca/Trophy-Incredible_Rigger.png'
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Incredible_Rigger.png'
   },
   'Sailor': {
     name: 'Incredible Sailor',
     type: 'Incredible Achievement',
     requirements: 'Achieve Incredible performance in Sailing',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/0/02/Trophy-Incredible_Sailor.png'
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Incredible_Sailor.png'
   },
   'Swordfighter': {
     name: 'Incredible Swordfighter',
     type: 'Incredible Achievement',
     requirements: 'Achieve Incredible performance in Sword Fighting',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/6/63/Trophy-Incredible_Swordfighter.png'
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Incredible_Swordfighter.png'
   },
   'Treasure Hauler': {
     name: 'Incredible Treasure Hauler',
     type: 'Incredible Achievement',
     requirements: 'Achieve Incredible performance in Treasure Hauling',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/a/a1/Trophy-Incredible_Treasure_Hauler.png'
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Incredible_Treasure_Hauler.png'
   },
   'Forager': {
     name: 'Incredible Forager',
     type: 'Incredible Achievement',
     requirements: 'Achieve Incredible performance in Foraging',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/d/da/Trophy-Incredible_Forager.png'
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Incredible_Forager.png'
   },
   'Weaver': {
     name: 'Incredible Weaver',
     type: 'Incredible Achievement',
     requirements: 'Achieve Incredible performance in Weaving',
-    imageUrl: 'https://yppedia.puzzlepirates.com/images/9/97/Trophy-Incredible_Weaver.png'
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Incredible_Weaver.png'
   }
 };
 
