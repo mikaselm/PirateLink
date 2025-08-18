@@ -1,22 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { usePirate } from "@/context/pirate-context";
 import SubHeaderBanner from "@/components/subheader-banner";
 import SkillsGauge from "@/components/skills-gauge";
 import ReputationGauge from "@/components/reputation-gauge";
-import PirateSearchForm from "@/components/pirate-search-form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import MapStainCard from "@/components/map-stain-card"; // Assuming MapStainCard is imported
 
 export default function Home() {
   const { currentPirate, setCurrentPirate, defaultPirateName, defaultOcean } = usePirate();
-  const [isSearchDialogOpen, setIsSearchDialogOpen] = useState(false);
-
-  const handleProfileFound = (data: any) => {
-    setCurrentPirate(data);
-    setIsSearchDialogOpen(false);
-  };
+  const navigate = useNavigate();
 
   // Auto-load default pirate on mount
   useEffect(() => {
@@ -66,32 +59,18 @@ export default function Home() {
   return (
     <div className="space-y-6 piracy-skills-page-container">
       {/* Pirate Header */}
-      <Card className="bg-transparent doodle-border">
-        <CardContent className="pt-6 p-4 text-center">
-          <Dialog open={isSearchDialogOpen} onOpenChange={setIsSearchDialogOpen}>
-            <DialogTrigger asChild>
-              <Button 
-                variant="ghost" 
-                className="text-2xl font-bold hover:bg-parchment-light/20 transition-colors"
-              >
-                <div className="flex flex-col items-center space-y-1">
-                  <span className="pirate-header-text">{currentPirate.pirateName}</span>
-                  <span className="pirate-small-text text-sm opacity-70">
-                    {currentPirate.ocean} ocean
-                  </span>
-                  <span className="text-xs opacity-50">Click to change pirate</span>
-                </div>
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-md">
-              <DialogHeader>
-                <DialogTitle>Search for a Different Pirate</DialogTitle>
-              </DialogHeader>
-              <PirateSearchForm onProfileFound={handleProfileFound} />
-            </DialogContent>
-          </Dialog>
-        </CardContent>
-      </Card>
+      <div className="profile-header">
+        <div 
+          className="pirate-header-text cursor-pointer hover:opacity-80 transition-opacity"
+          onClick={() => navigate('/settings')}
+          title="Click to change pirate"
+        >
+          {currentPirate.pirateName}
+        </div>
+        <div className="ocean-info">
+          {currentPirate.ocean} ocean
+        </div>
+      </div>
 
       {/* Reputation Section */}
       {currentPirate.reputations && Object.keys(currentPirate.reputations).length > 0 && (
