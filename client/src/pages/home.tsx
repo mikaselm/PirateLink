@@ -59,7 +59,9 @@ export default function Home() {
       {/* Pirate Header */}
       <div 
         className="pirate-header-text cursor-pointer hover:opacity-80 transition-opacity text-center mb-4"
-        onClick={() => alert('Settings functionality coming soon!')}
+        onClick={() => {
+          // This will be handled by the mobile layout settings dialog
+        }}
         title="Click to change pirate"
       >
         {currentPirate.pirateName}

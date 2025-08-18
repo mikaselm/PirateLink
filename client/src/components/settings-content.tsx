@@ -162,27 +162,27 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
           )}
         />
 
-        <div className="space-y-3">
-          <Button 
-            type="button"
-            onClick={searchAndLoad}
-            className="w-full bg-ocean-deep hover:bg-ocean-teal text-white"
-            disabled={isSearching || isLoading}
-          >
-            <i className="fa-duotone fa-search mr-2" size={16}></i>
-            {isSearching ? "Loading Pirate..." : "Save & Load Pirate"}
-          </Button>
+        <div className="flex gap-2">
+            <Button 
+              type="button"
+              onClick={searchAndLoad}
+              disabled={isSearching || isLoading}
+              className="flex-1 bg-ocean-deep hover:bg-ocean-teal text-white"
+            >
+              <i className="fa-duotone fa-search mr-2" size={16}></i>
+              {isSearching ? "Loading Pirate..." : "Save & Load Pirate"}
+            </Button>
 
-          <Button 
-            type="submit" 
-            variant="outline"
-            className="w-full"
-            disabled={isLoading || isSearching}
-          >
-            <i className="fa-duotone fa-save mr-2" size={16}></i>
-            {isLoading ? "Saving..." : "Save Settings Only"}
-          </Button>
-        </div>
+            <Button 
+              type="submit" 
+              variant="outline"
+              className="flex-1"
+              disabled={isLoading || isSearching}
+            >
+              <i className="fa-duotone fa-save mr-2" size={16}></i>
+              {isLoading ? "Saving..." : "Save Settings Only"}
+            </Button>
+          </div>
       </form>
     </Form>
   );
