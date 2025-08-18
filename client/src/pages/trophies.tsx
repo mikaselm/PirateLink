@@ -45,16 +45,71 @@ const TROPHY_URLS: Record<string, Record<string, string>> = {
     'Swordfighter': 'https://yppedia.puzzlepirates.com/images/3/3f/Trophy-Ultimate_Swordfighter.png',
     'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/7/71/Trophy-Coffin_Carpenter.png',
   },
-  'Experience': {
-    'Battle Navigator': 'https://yppedia.puzzlepirates.com/images/9/9b/Trophy-Deck_Hand.png', // Medal-style trophies
-    'Bilger': 'https://yppedia.puzzlepirates.com/images/1/1e/Trophy-Token_of_Water.png',
-    'Carpenter': 'https://yppedia.puzzlepirates.com/images/3/3f/Trophy-Token_of_Wood.png',
-    'Gunner': 'https://yppedia.puzzlepirates.com/images/d/d5/Trophy-Bronze_Spoon.png',
-    'Navigator': 'https://yppedia.puzzlepirates.com/images/0/0e/Trophy-Waterlogged_Spyglass.png',
-    'Rigger': 'https://yppedia.puzzlepirates.com/images/3/30/Trophy-Token_of_Rope.png',
-    'Sailor': 'https://yppedia.puzzlepirates.com/images/a/a8/Trophy-Token_of_Wind.png',
-    'Swordfighter': 'https://yppedia.puzzlepirates.com/images/2/27/Trophy-Greedy_Poker.png',
-    'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/9/92/Trophy-Greedy_Handful.png',
+  'Broad': {
+    'Battle Navigator': 'https://yppedia.puzzlepirates.com/images/8/82/Trophy-Broad_Battle_Navigator.png',
+    'Bilger': 'https://yppedia.puzzlepirates.com/images/0/0a/Trophy-Broad_Bilger.png',
+    'Carpenter': 'https://yppedia.puzzlepirates.com/images/c/ce/Trophy-Broad_Carpenter.png',
+    'Gunner': 'https://yppedia.puzzlepirates.com/images/4/45/Trophy-Broad_Gunner.png',
+    'Navigator': 'https://yppedia.puzzlepirates.com/images/e/e4/Trophy-Broad_Navigator.png',
+    'Rigger': 'https://yppedia.puzzlepirates.com/images/b/b4/Trophy-Broad_Rigger.png',
+    'Sailor': 'https://yppedia.puzzlepirates.com/images/a/a7/Trophy-Broad_Sailor.png',
+    'Swordfighter': 'https://yppedia.puzzlepirates.com/images/f/f3/Trophy-Broad_Swordfighter.png',
+    'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/d/d6/Trophy-Broad_Treasure_Hauler.png',
+  },
+  'Expert': {
+    'Battle Navigator': 'https://yppedia.puzzlepirates.com/images/7/7c/Trophy-Expert_Battle_Navigator.png',
+    'Bilger': 'https://yppedia.puzzlepirates.com/images/d/dc/Trophy-Expert_Bilger.png',
+    'Carpenter': 'https://yppedia.puzzlepirates.com/images/5/5f/Trophy-Expert_Carpenter.png',
+    'Gunner': 'https://yppedia.puzzlepirates.com/images/1/13/Trophy-Expert_Gunner.png',
+    'Navigator': 'https://yppedia.puzzlepirates.com/images/c/c2/Trophy-Expert_Navigator.png',
+    'Rigger': 'https://yppedia.puzzlepirates.com/images/3/38/Trophy-Expert_Rigger.png',
+    'Sailor': 'https://yppedia.puzzlepirates.com/images/9/91/Trophy-Expert_Sailor.png',
+    'Swordfighter': 'https://yppedia.puzzlepirates.com/images/e/e5/Trophy-Expert_Swordfighter.png',
+    'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/b/b0/Trophy-Expert_Treasure_Hauler.png',
+  },
+  'Sublime': {
+    'Battle Navigator': 'https://yppedia.puzzlepirates.com/images/a/a3/Trophy-Sublime_Battle_Navigator.png',
+    'Bilger': 'https://yppedia.puzzlepirates.com/images/0/07/Trophy-Sublime_Bilger.png',
+    'Carpenter': 'https://yppedia.puzzlepirates.com/images/6/63/Trophy-Sublime_Carpenter.png',
+    'Gunner': 'https://yppedia.puzzlepirates.com/images/f/f0/Trophy-Sublime_Gunner.png',
+    'Navigator': 'https://yppedia.puzzlepirates.com/images/1/1e/Trophy-Sublime_Navigator.png',
+    'Rigger': 'https://yppedia.puzzlepirates.com/images/7/73/Trophy-Sublime_Rigger.png',
+    'Sailor': 'https://yppedia.puzzlepirates.com/images/5/56/Trophy-Sublime_Sailor.png',
+    'Swordfighter': 'https://yppedia.puzzlepirates.com/images/2/27/Trophy-Sublime_Swordfighter.png',
+    'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/e/ea/Trophy-Sublime_Treasure_Hauler.png',
+  },
+  'Revered': {
+    'Battle Navigator': 'https://yppedia.puzzlepirates.com/images/4/4b/Trophy-Revered_Battle_Navigator.png',
+    'Bilger': 'https://yppedia.puzzlepirates.com/images/c/c1/Trophy-Revered_Bilger.png',
+    'Carpenter': 'https://yppedia.puzzlepirates.com/images/9/9b/Trophy-Revered_Carpenter.png',
+    'Gunner': 'https://yppedia.puzzlepirates.com/images/8/8c/Trophy-Revered_Gunner.png',
+    'Navigator': 'https://yppedia.puzzlepirates.com/images/b/be/Trophy-Revered_Navigator.png',
+    'Rigger': 'https://yppedia.puzzlepirates.com/images/a/a0/Trophy-Revered_Rigger.png',
+    'Sailor': 'https://yppedia.puzzlepirates.com/images/f/f8/Trophy-Revered_Sailor.png',
+    'Swordfighter': 'https://yppedia.puzzlepirates.com/images/6/68/Trophy-Revered_Swordfighter.png',
+    'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/2/25/Trophy-Revered_Treasure_Hauler.png',
+  },
+  'Exalted': {
+    'Battle Navigator': 'https://yppedia.puzzlepirates.com/images/7/7f/Trophy-Exalted_Battle_Navigator.png',
+    'Bilger': 'https://yppedia.puzzlepirates.com/images/4/4f/Trophy-Exalted_Bilger.png',
+    'Carpenter': 'https://yppedia.puzzlepirates.com/images/c/c0/Trophy-Exalted_Carpenter.png',
+    'Gunner': 'https://yppedia.puzzlepirates.com/images/5/51/Trophy-Exalted_Gunner.png',
+    'Navigator': 'https://yppedia.puzzlepirates.com/images/e/e8/Trophy-Exalted_Navigator.png',
+    'Rigger': 'https://yppedia.puzzlepirates.com/images/d/d3/Trophy-Exalted_Rigger.png',
+    'Sailor': 'https://yppedia.puzzlepirates.com/images/8/8f/Trophy-Exalted_Sailor.png',
+    'Swordfighter': 'https://yppedia.puzzlepirates.com/images/1/1a/Trophy-Exalted_Swordfighter.png',
+    'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/f/fb/Trophy-Exalted_Treasure_Hauler.png',
+  },
+  'Transcendent': {
+    'Battle Navigator': 'https://yppedia.puzzlepirates.com/images/0/03/Trophy-Transcendent_Battle_Navigator.png',
+    'Bilger': 'https://yppedia.puzzlepirates.com/images/2/22/Trophy-Transcendent_Bilger.png',
+    'Carpenter': 'https://yppedia.puzzlepirates.com/images/3/33/Trophy-Transcendent_Carpenter.png',
+    'Gunner': 'https://yppedia.puzzlepirates.com/images/e/ec/Trophy-Transcendent_Gunner.png',
+    'Navigator': 'https://yppedia.puzzlepirates.com/images/a/ab/Trophy-Transcendent_Navigator.png',
+    'Rigger': 'https://yppedia.puzzlepirates.com/images/9/94/Trophy-Transcendent_Rigger.png',
+    'Sailor': 'https://yppedia.puzzlepirates.com/images/b/bb/Trophy-Transcendent_Sailor.png',
+    'Swordfighter': 'https://yppedia.puzzlepirates.com/images/4/44/Trophy-Transcendent_Swordfighter.png',
+    'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/6/60/Trophy-Transcendent_Treasure_Hauler.png',
   }
 };
 
@@ -175,14 +230,14 @@ export default function TrophiesPage() {
     `)}`;
   };
 
-  // Get the highest standing trophy earned for this skill (for the "Experience" column)
-  const getHighestStandingTrophy = (skillName: string): { imageUrl: string; level: string } | null => {
+  // Get the highest experience trophy earned for this skill (medal-style ribbons)
+  const getHighestExperienceTrophy = (skillName: string): { imageUrl: string; level: string } | null => {
     const earnedTrophies = trophyData?.earnedTrophies || [];
 
-    // Standing trophy levels in order of preference (highest to lowest)
-    const standingLevels = ['Transcendent', 'Exalted', 'Revered', 'Sublime', 'Expert', 'Broad'];
+    // Experience trophy levels in order of preference (highest to lowest)
+    const experienceLevels = ['Transcendent', 'Exalted', 'Revered', 'Sublime', 'Expert', 'Broad'];
 
-    for (const level of standingLevels) {
+    for (const level of experienceLevels) {
       const isEarned = earnedTrophies.some((earned: TrophyData) => 
         earned.name.toLowerCase().includes(level.toLowerCase()) && 
         earned.name.toLowerCase().includes(skillName.toLowerCase())
@@ -294,7 +349,7 @@ export default function TrophiesPage() {
                   Ultimate
                 </div>
                 <div className="p-2 font-fell-sc text-xs text-center border-r border-[#76360C]" style={{ color: '#76360C' }}>
-                  Experience
+                  Highest Experience
                 </div>
                 <div className="p-2 font-fell-sc text-xs text-center border-r border-[#76360C]" style={{ color: '#76360C' }}>
                   Standing
@@ -341,33 +396,43 @@ export default function TrophiesPage() {
                     })()}
                   </div>
 
-                  {/* Experience Trophy */}
+                  {/* Highest Experience Trophy */}
                   <div className="p-2 border-r border-[#76360C] flex items-center justify-center">
                     {(() => {
-                      const imageUrl = getTrophyImageUrl(skill.name, 'Experience');
-                      const isEarned = earnedTrophies.some((earned: TrophyData) => 
-                        earned.name.toLowerCase().includes('broad') && 
-                        earned.name.toLowerCase().includes(skill.name.toLowerCase())
-                      );
+                      const highestTrophy = getHighestExperienceTrophy(skill.name);
+                      
+                      if (highestTrophy) {
+                        return (
+                          <img
+                            src={highestTrophy.imageUrl}
+                            alt={`${highestTrophy.level} ${skill.name}`}
+                            className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform"
+                            style={{ 
+                              filter: 'sepia(0.3) saturate(0.8) brightness(0.9)' 
+                            }}
+                            onClick={() => setSelectedTrophy({ name: `${highestTrophy.level} ${skill.name}`, skill: skill.skill, level: highestTrophy.level })}
+                          />
+                        );
+                      }
 
-                      return imageUrl ? (
+                      // Show a Broad trophy in faded state if no experience trophies earned
+                      const broadImageUrl = getTrophyImageUrl(skill.name, 'Broad');
+                      return broadImageUrl ? (
                         <img
-                          src={imageUrl}
-                          alt={`Experience ${skill.name}`}
-                          className={`w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform ${!isEarned ? 'opacity-30' : ''}`}
+                          src={broadImageUrl}
+                          alt={`Broad ${skill.name}`}
+                          className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform opacity-30"
                           style={{ 
-                            filter: isEarned 
-                              ? 'sepia(0.3) saturate(0.8) brightness(0.9)' 
-                              : 'sepia(0.8) saturate(0.6) brightness(0.7) grayscale(0.3)' 
+                            filter: 'sepia(0.8) saturate(0.6) brightness(0.7) grayscale(0.3)' 
                           }}
-                          onClick={() => setSelectedTrophy({ name: `Experience ${skill.name}`, skill: skill.skill, level: 'Experience' })}
+                          onClick={() => setSelectedTrophy({ name: `Broad ${skill.name}`, skill: skill.skill, level: 'Broad' })}
                         />
                       ) : (
                         <div 
                           className="w-12 h-12 flex items-center justify-center cursor-pointer"
-                          onClick={() => setSelectedTrophy({ name: `Experience ${skill.name}`, skill: skill.skill, level: 'Experience' })}
+                          onClick={() => setSelectedTrophy({ name: `Broad ${skill.name}`, skill: skill.skill, level: 'Broad' })}
                         >
-                          <span className="text-gray-400 text-xs">No Image</span>
+                          <span className="text-gray-400 text-xs">No Trophy</span>
                         </div>
                       );
                     })()}
