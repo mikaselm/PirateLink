@@ -263,55 +263,73 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       name: 'Sublime Battle Navigator',
       type: 'Experience Achievement',
       requirements: 'Achieve Sublime experience level in Battle Navigation',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/4/42/Trophy-Sublime_Battle_Navigator.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Sublime_Battle_Navigator.png'
     },
     'Bilger': {
       name: 'Sublime Bilger',
       type: 'Experience Achievement',
       requirements: 'Achieve Sublime experience level in Bilging',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/7/77/Trophy-Sublime_Bilger.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Sublime_Bilger.png'
     },
     'Carpenter': {
       name: 'Sublime Carpenter',
       type: 'Experience Achievement',
       requirements: 'Achieve Sublime experience level in Carpentry',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/a/a6/Trophy-Sublime_Carpenter.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Sublime_Carpenter.png'
     },
     'Gunner': {
       name: 'Sublime Gunner',
       type: 'Experience Achievement',
       requirements: 'Achieve Sublime experience level in Gunnery',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/0/0e/Trophy-Sublime_Gunner.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Sublime_Gunner.png'
     },
     'Navigator': {
       name: 'Sublime Navigator',
       type: 'Experience Achievement',
       requirements: 'Achieve Sublime experience level in Navigation',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/b/bc/Trophy-Sublime_Navigator.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Sublime_Navigator.png'
     },
     'Rigger': {
       name: 'Sublime Rigger',
       type: 'Experience Achievement',
       requirements: 'Achieve Sublime experience level in Rigging',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/8/88/Trophy-Sublime_Rigger.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Sublime_Rigger.png'
     },
     'Sailor': {
       name: 'Sublime Sailor',
       type: 'Experience Achievement',
       requirements: 'Achieve Sublime experience level in Sailing',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/d/d1/Trophy-Sublime_Sailor.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Sublime_Sailor.png'
     },
     'Swordfighter': {
       name: 'Sublime Swordfighter',
       type: 'Experience Achievement',
       requirements: 'Achieve Sublime experience level in Sword Fighting',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/6/6a/Trophy-Sublime_Swordfighter.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Sublime_Swordfighter.png'
     },
     'Treasure Hauler': {
       name: 'Sublime Treasure Hauler',
       type: 'Experience Achievement',
       requirements: 'Achieve Sublime experience level in Treasure Hauling',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/5/52/Trophy-Sublime_Treasure_Hauler.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Sublime_Treasure_Hauler.png'
+    },
+    'Forager': {
+      name: 'Sublime Forager',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Sublime experience level in Foraging',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Sublime_Forager.png'
+    },
+    'Weaver': {
+      name: 'Sublime Weaver',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Sublime experience level in Weaving',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Sublime_Weaver.png'
+    },
+    'Poker Player': {
+      name: 'Sublime Poker Player',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Sublime experience level in Poker',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Sublime_Poker_Player.png'
     }
   },
   // Add Revered level experience trophies
@@ -320,55 +338,73 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       name: 'Revered Battle Navigator',
       type: 'Experience Achievement',
       requirements: 'Achieve Revered experience level in Battle Navigation',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/0/0f/Trophy-Revered_Battle_Navigator.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Revered_Battle_Navigator.png'
     },
     'Bilger': {
       name: 'Revered Bilger',
       type: 'Experience Achievement',
       requirements: 'Achieve Revered experience level in Bilging',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/1/17/Trophy-Revered_Bilger.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Revered_Bilger.png'
     },
     'Carpenter': {
       name: 'Revered Carpenter',
       type: 'Experience Achievement',
       requirements: 'Achieve Revered experience level in Carpentry',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/9/99/Trophy-Revered_Carpenter.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Revered_Carpenter.png'
     },
     'Gunner': {
       name: 'Revered Gunner',
       type: 'Experience Achievement',
       requirements: 'Achieve Revered experience level in Gunnery',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/7/71/Trophy-Revered_Gunner.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Revered_Gunner.png'
     },
     'Navigator': {
       name: 'Revered Navigator',
       type: 'Experience Achievement',
       requirements: 'Achieve Revered experience level in Navigation',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/2/27/Trophy-Revered_Navigator.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Revered_Navigator.png'
     },
     'Rigger': {
       name: 'Revered Rigger',
       type: 'Experience Achievement',
       requirements: 'Achieve Revered experience level in Rigging',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/e/e6/Trophy-Revered_Rigger.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Revered_Rigger.png'
     },
     'Sailor': {
       name: 'Revered Sailor',
       type: 'Experience Achievement',
       requirements: 'Achieve Revered experience level in Sailing',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/9/93/Trophy-Revered_Sailor.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Revered_Sailor.png'
     },
     'Swordfighter': {
       name: 'Revered Swordfighter',
       type: 'Experience Achievement',
       requirements: 'Achieve Revered experience level in Sword Fighting',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/5/5a/Trophy-Revered_Swordfighter.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Revered_Swordfighter.png'
     },
     'Treasure Hauler': {
       name: 'Revered Treasure Hauler',
       type: 'Experience Achievement',
       requirements: 'Achieve Revered experience level in Treasure Hauling',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/4/46/Trophy-Revered_Treasure_Hauler.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Revered_Treasure_Hauler.png'
+    },
+    'Forager': {
+      name: 'Revered Forager',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Revered experience level in Foraging',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Revered_Forager.png'
+    },
+    'Weaver': {
+      name: 'Revered Weaver',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Revered experience level in Weaving',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Revered_Weaver.png'
+    },
+    'Poker Player': {
+      name: 'Revered Poker Player',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Revered experience level in Poker',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Revered_Poker_Player.png'
     }
   },
   // Add Exalted level experience trophies
@@ -377,55 +413,73 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       name: 'Exalted Battle Navigator',
       type: 'Experience Achievement',
       requirements: 'Achieve Exalted experience level in Battle Navigation',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/3/3b/Trophy-Exalted_Battle_Navigator.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Exalted_Battle_Navigator.png'
     },
     'Bilger': {
       name: 'Exalted Bilger',
       type: 'Experience Achievement',
       requirements: 'Achieve Exalted experience level in Bilging',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/5/58/Trophy-Exalted_Bilger.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Exalted_Bilger.png'
     },
     'Carpenter': {
       name: 'Exalted Carpenter',
       type: 'Experience Achievement',
       requirements: 'Achieve Exalted experience level in Carpentry',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/7/76/Trophy-Exalted_Carpenter.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Exalted_Carpenter.png'
     },
     'Gunner': {
       name: 'Exalted Gunner',
       type: 'Experience Achievement',
       requirements: 'Achieve Exalted experience level in Gunnery',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/a/a8/Trophy-Exalted_Gunner.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Exalted_Gunner.png'
     },
     'Navigator': {
       name: 'Exalted Navigator',
       type: 'Experience Achievement',
       requirements: 'Achieve Exalted experience level in Navigation',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/a/a9/Trophy-Exalted_Navigator.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Exalted_Navigator.png'
     },
     'Rigger': {
       name: 'Exalted Rigger',
       type: 'Experience Achievement',
       requirements: 'Achieve Exalted experience level in Rigging',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/f/ff/Trophy-Exalted_Rigger.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Exalted_Rigger.png'
     },
     'Sailor': {
       name: 'Exalted Sailor',
       type: 'Experience Achievement',
       requirements: 'Achieve Exalted experience level in Sailing',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/1/13/Trophy-Exalted_Sailor.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Exalted_Sailor.png'
     },
     'Swordfighter': {
       name: 'Exalted Swordfighter',
       type: 'Experience Achievement',
       requirements: 'Achieve Exalted experience level in Sword Fighting',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/c/c6/Trophy-Exalted_Swordfighter.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Exalted_Swordfighter.png'
     },
     'Treasure Hauler': {
       name: 'Exalted Treasure Hauler',
       type: 'Experience Achievement',
       requirements: 'Achieve Exalted experience level in Treasure Hauling',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/b/b2/Trophy-Exalted_Treasure_Hauler.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Exalted_Treasure_Hauler.png'
+    },
+    'Forager': {
+      name: 'Exalted Forager',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Exalted experience level in Foraging',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Exalted_Forager.png'
+    },
+    'Weaver': {
+      name: 'Exalted Weaver',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Exalted experience level in Weaving',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Exalted_Weaver.png'
+    },
+    'Poker Player': {
+      name: 'Exalted Poker Player',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Exalted experience level in Poker',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Exalted_Poker_Player.png'
     }
   },
   // Add Transcendent level experience trophies
@@ -434,55 +488,73 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       name: 'Transcendent Battle Navigator',
       type: 'Experience Achievement',
       requirements: 'Achieve Transcendent experience level in Battle Navigation',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/5/51/Trophy-Transcendent_Battle_Navigator.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Transcendent_Battle_Navigator.png'
     },
     'Bilger': {
       name: 'Transcendent Bilger',
       type: 'Experience Achievement',
       requirements: 'Achieve Transcendent experience level in Bilging',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/b/b7/Trophy-Transcendent_Bilger.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Transcendent_Bilger.png'
     },
     'Carpenter': {
       name: 'Transcendent Carpenter',
       type: 'Experience Achievement',
       requirements: 'Achieve Transcendent experience level in Carpentry',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/2/21/Trophy-Transcendent_Carpenter.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Transcendent_Carpenter.png'
     },
     'Gunner': {
       name: 'Transcendent Gunner',
       type: 'Experience Achievement',
       requirements: 'Achieve Transcendent experience level in Gunnery',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/7/70/Trophy-Transcendent_Gunner.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Transcendent_Gunner.png'
     },
     'Navigator': {
       name: 'Transcendent Navigator',
       type: 'Experience Achievement',
       requirements: 'Achieve Transcendent experience level in Navigation',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/f/f9/Trophy-Transcendent_Navigator.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Transcendent_Navigator.png'
     },
     'Rigger': {
       name: 'Transcendent Rigger',
       type: 'Experience Achievement',
       requirements: 'Achieve Transcendent experience level in Rigging',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/6/6d/Trophy-Transcendent_Rigger.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Transcendent_Rigger.png'
     },
     'Sailor': {
       name: 'Transcendent Sailor',
       type: 'Experience Achievement',
       requirements: 'Achieve Transcendent experience level in Sailing',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/1/1c/Trophy-Transcendent_Sailor.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Transcendent_Sailor.png'
     },
     'Swordfighter': {
       name: 'Transcendent Swordfighter',
       type: 'Experience Achievement',
       requirements: 'Achieve Transcendent experience level in Sword Fighting',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/c/c8/Trophy-Transcendent_Swordfighter.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Transcendent_Swordfighter.png'
     },
     'Treasure Hauler': {
       name: 'Transcendent Treasure Hauler',
       type: 'Experience Achievement',
       requirements: 'Achieve Transcendent experience level in Treasure Hauling',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/f/f4/Trophy-Transcendent_Treasure_Hauler.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Transcendent_Treasure_Hauler.png'
+    },
+    'Forager': {
+      name: 'Transcendent Forager',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Transcendent experience level in Foraging',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Transcendent_Forager.png'
+    },
+    'Weaver': {
+      name: 'Transcendent Weaver',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Transcendent experience level in Weaving',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Transcendent_Weaver.png'
+    },
+    'Poker Player': {
+      name: 'Transcendent Poker Player',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Transcendent experience level in Poker',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Transcendent_Poker_Player.png'
     }
   }
 };
