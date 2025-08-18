@@ -62,9 +62,9 @@ export default function Home() {
           <SubHeaderBanner title="Reputation" className="section-title" />
           <Card className="bg-transparent doodle-border">
             <CardContent className="pt-8 p-4">
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 justify-items-center">
+              <div className="flex flex-wrap justify-center gap-4">
                 {Object.entries(currentPirate.reputations).map(([skillName, skillData]) => (
-                  <div key={skillName} className="w-full max-w-[150px] min-w-[120px]">
+                  <div key={skillName} className="w-[150px] min-w-[120px]">
                     <ReputationGauge
                       skillName={skillName}
                       skill={skillData}
