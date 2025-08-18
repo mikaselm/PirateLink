@@ -406,10 +406,11 @@ export default function TrophiesPage() {
                   <div className="p-2 border-r border-[#76360C] flex items-center justify-center">
                     {(() => {
                       // Check for #1 trophy first, then fall back to Ultimate
-                      const hasNumber1 = isTrophyEarned(skill.name, '#1');
+                      const hasNumber1 = earnedTrophies.some((earned: TrophyData) => earned.name === `#1 ${skill.name}`);
+                      const hasUltimate = earnedTrophies.some((earned: TrophyData) => earned.name === `Ultimate ${skill.name}`);
                       const displayLevel = hasNumber1 ? '#1' : 'Ultimate';
                       const imageUrl = getTrophyImageUrl(skill.name, displayLevel);
-                      const isEarned = hasNumber1 || isTrophyEarned(skill.name, 'Ultimate');
+                      const isEarned = hasNumber1 || hasUltimate;
 
                       return imageUrl ? (
                         <img
@@ -481,7 +482,7 @@ export default function TrophiesPage() {
                     {(() => {
                       // Check if this skill has an Incredible trophy available
                       const hasIncredibleTrophy = !SKILLS_WITHOUT_INCREDIBLE_TROPHIES.includes(skill.name);
-                      
+
                       if (!hasIncredibleTrophy) {
                         return (
                           <div className="w-12 h-12 flex items-center justify-center">
@@ -491,7 +492,7 @@ export default function TrophiesPage() {
                       }
 
                       const imageUrl = getTrophyImageUrl(skill.name, 'Incredible');
-                      const isEarned = isTrophyEarned(skill.name, 'Incredible');
+                      const isEarned = earnedTrophies.some((earned: TrophyData) => earned.name === `Incredible ${skill.name}`);
 
                       return imageUrl ? (
                         <img
@@ -520,7 +521,7 @@ export default function TrophiesPage() {
                   <div className="p-2 flex items-center justify-center">
                     {(() => {
                       // Use the imported tokening hierarchy
-                      
+
                       // Map skill names to tokening categories
                       const skillToTokeningMap: Record<string, string> = {
                         'Bilger': 'Bilging',
@@ -550,7 +551,7 @@ export default function TrophiesPage() {
                         const hasToken = earnedTrophies.some((earned: TrophyData) => 
                           earned.name.toLowerCase().includes(trophyName.toLowerCase())
                         );
-                        
+
                         if (hasToken && rank > bestRank) {
                           bestToken = trophyName;
                           bestRank = rank;
