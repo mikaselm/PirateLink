@@ -6,14 +6,13 @@ export interface TrophyInfo {
   imageUrl: string;
 }
 
-// Utility function to get trophy image path - ready for your uploaded images
+// Utility function to get trophy image path - using uploaded trophy images
 export function getTrophyImagePath(trophyName: string): string {
   // Convert trophy name to expected filename format for your uploads
   const fileName = `Trophy-${trophyName.replace(/\s+/g, '_')}.png`;
   
-  // When you upload your trophy images to attached_assets/ with this naming format,
-  // they'll be automatically used. No code changes needed!
-  return `/attached_assets/${fileName}`;
+  // Use the Trophy Images folder where all trophy images are stored
+  return `/attached_assets/Trophy Images/${fileName}`;
 }
 
 // Helper function to get YPPedia image path
