@@ -11,17 +11,17 @@ import { getTrophyInfo, ULTIMATE_TROPHIES, EXPERIENCE_TROPHIES, INCREDIBLE_TROPH
 
 // Define piracy skills trophy structure based on the table
 const PIRACY_SKILLS = [
-  { name: 'Battle Navigator', skill: 'Battle Nav' },
-  { name: 'Bilger', skill: 'Bilging' },
-  { name: 'Carpenter', skill: 'Carpentry' },
-  { name: 'Gunner', skill: 'Gunnery' },
-  { name: 'Navigator', skill: 'Duty Nav' },
-  { name: 'Patcher', skill: 'Patching' },
-  { name: 'Rigger', skill: 'Rigging' },
   { name: 'Sailor', skill: 'Sailing' },
+  { name: 'Rigger', skill: 'Rigging' },
+  { name: 'Carpenter', skill: 'Carpentry' },
+  { name: 'Patcher', skill: 'Patching' },
+  { name: 'Bilger', skill: 'Bilging' },
+  { name: 'Treasure Hauler', skill: 'Treasure Haul' },
+  { name: 'Navigator', skill: 'Duty Nav' },
+  { name: 'Gunner', skill: 'Gunnery' },
+  { name: 'Battle Navigator', skill: 'Battle Nav' },
   { name: 'Swordfighter', skill: 'Sword Fighting' },
   { name: 'Rumble', skill: 'Rumble' },
-  { name: 'Treasure Hauler', skill: 'Treasure Haul' },
 ];
 
 // Trophy URLs mapping from YPPedia CSV data
