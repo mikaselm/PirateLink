@@ -517,9 +517,59 @@ export default function TrophiesPage() {
 
                   {/* Tokening Column */}
                   <div className="p-2 flex items-center justify-center">
-                    <div className="w-12 h-12 flex items-center justify-center">
-                      <span className="text-gray-400 text-xs">Coming Soon</span>
-                    </div>
+                    {(() => {
+                      // Map skill names to their Oaken Token trophy equivalents
+                      const tokenMap: Record<string, string> = {
+                        'Battle Navigator': 'Oaken Token of Battle Navigation',
+                        'Bilger': 'Oaken Token of Bilge',
+                        'Carpenter': 'Oaken Token of Carpentry',
+                        'Gunner': 'Oaken Token of Gunnery',
+                        'Navigator': 'Oaken Token of Navigation',
+                        'Rigger': 'Oaken Token of Rigging',
+                        'Sailor': 'Oaken Token of Sails',
+                        'Swordfighter': 'Oaken Token of Swordfighting',
+                        'Rumble': 'Oaken Token of Rumble',
+                        'Treasure Hauler': 'Oaken Token of Treasure Hauling'
+                      };
+
+                      const tokenName = tokenMap[skill.name];
+                      if (!tokenName) {
+                        return (
+                          <div className="w-12 h-12 flex items-center justify-center">
+                            <span className="text-gray-400 text-xs">No Token</span>
+                          </div>
+                        );
+                      }
+
+                      // Construct the image path
+                      const safeName = tokenName.replace(/\s+/g, '_');
+                      const imageUrl = `/attached_assets/Trophy Images/Trophy-${safeName}.png`;
+
+                      return (
+                        <img
+                          src={imageUrl}
+                          alt={tokenName}
+                          className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform opacity-30"
+                          style={{ 
+                            filter: 'sepia(0.8) saturate(0.6) brightness(0.7) grayscale(0.3)' 
+                          }}
+                          onClick={() => setSelectedTrophy({ name: tokenName, skill: skill.skill, level: 'Oaken Token' })}
+                          onError={(e) => {
+                            // If image fails to load, show placeholder
+                            const target = e.target as HTMLImageElement;
+                            target.style.display = 'none';
+                            const parent = target.parentElement;
+                            if (parent) {
+                              parent.innerHTML = `
+                                <div class="w-12 h-12 flex items-center justify-center">
+                                  <span class="text-gray-400 text-xs">No Image</span>
+                                </div>
+                              `;
+                            }
+                          }}
+                        />
+                      );
+                    })()}
                   </div>
                 </div>
               ))}
