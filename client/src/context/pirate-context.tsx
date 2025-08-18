@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { type PirateReputations, type PirateSkills } from "@shared/schema";
+import { queryClient } from "@/lib/queryClient";
 
 interface PirateProfileData {
   html: string;
@@ -16,6 +17,7 @@ interface PirateContextType {
   defaultPirateName: string;
   defaultOcean: string;
   setDefaults: (name: string, ocean: string) => void;
+  refreshAppForNewPirate: () => void;
 }
 
 const PirateContext = createContext<PirateContextType | undefined>(undefined);
@@ -34,6 +36,23 @@ export function PirateProvider({ children }: { children: ReactNode }) {
     setDefaultOcean(ocean);
     localStorage.setItem("defaultPirateName", name);
     localStorage.setItem("defaultOcean", ocean);
+    
+    // Clear the current pirate when defaults change to force refresh
+    setCurrentPirate(null);
+    
+    // Invalidate all cached data to force fresh fetches for new pirate
+    queryClient.invalidateQueries();
+  };
+
+  const refreshAppForNewPirate = () => {
+    // Clear current pirate data
+    setCurrentPirate(null);
+    
+    // Invalidate all React Query cache to force fresh data fetches
+    queryClient.invalidateQueries();
+    
+    // Clear any other cached data
+    queryClient.clear();
   };
 
   useEffect(() => {
@@ -49,7 +68,8 @@ export function PirateProvider({ children }: { children: ReactNode }) {
       setCurrentPirate,
       defaultPirateName,
       defaultOcean,
-      setDefaults
+      setDefaults,
+      refreshAppForNewPirate
     }}>
       {children}
     </PirateContext.Provider>

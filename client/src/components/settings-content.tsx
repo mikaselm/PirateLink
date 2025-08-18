@@ -26,7 +26,7 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [isSearching, setIsSearching] = useState(false);
-  const { defaultPirateName, defaultOcean, setDefaults, setCurrentPirate } = usePirate();
+  const { defaultPirateName, defaultOcean, setDefaults, setCurrentPirate, refreshAppForNewPirate } = usePirate();
 
   const form = useForm<SettingsForm>({
     resolver: zodResolver(settingsSchema),
@@ -39,7 +39,15 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
   const onSubmit = async (data: SettingsForm) => {
     setIsLoading(true);
     try {
+      // Check if pirate name or ocean changed
+      const pirateChanged = data.defaultPirateName !== defaultPirateName || data.defaultOcean !== defaultOcean;
+      
       setDefaults(data.defaultPirateName, data.defaultOcean);
+
+      // If pirate changed, also refresh the entire app
+      if (pirateChanged) {
+        refreshAppForNewPirate();
+      }
 
       toast({
         title: "Settings Saved",
@@ -73,7 +81,10 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
 
     setIsSearching(true);
     try {
-      // First save the settings
+      // First refresh the app to clear all cached data
+      refreshAppForNewPirate();
+      
+      // Save the new settings (this will also trigger cache invalidation)
       setDefaults(formData.defaultPirateName, formData.defaultOcean);
 
       // Then search for and load the pirate
@@ -91,7 +102,7 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
 
       toast({
         title: "Success",
-        description: `Loaded ${formData.defaultPirateName} from ${formData.defaultOcean}!`,
+        description: `Loaded ${formData.defaultPirateName} from ${formData.defaultOcean}! App refreshed with new pirate data.`,
       });
 
       if (onClose) {
@@ -118,7 +129,7 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
           render={({ field }) => (
             <FormItem>
               <FormLabel className="flex items-center text-slate-dark">
-                <i className="fa-duotone fa-user mr-1" size={16}></i>
+                <i className="fa-duotone fa-user mr-1"></i>
                 Default Pirate Name
               </FormLabel>
               <FormControl>
@@ -140,7 +151,7 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
           render={({ field }) => (
             <FormItem>
               <FormLabel className="flex items-center text-slate-dark">
-                <i className="fa-duotone fa-anchor mr-1" size={16}></i>
+                <i className="fa-duotone fa-anchor mr-1"></i>
                 Default Ocean
               </FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
@@ -169,7 +180,7 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
               disabled={isSearching || isLoading}
               className="flex-1 bg-ocean-deep hover:bg-ocean-teal text-white"
             >
-              <i className="fa-duotone fa-search mr-2" size={16}></i>
+              <i className="fa-duotone fa-search mr-2"></i>
               {isSearching ? "Loading Pirate..." : "Save & Load Pirate"}
             </Button>
 
@@ -179,7 +190,7 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
               className="flex-1"
               disabled={isLoading || isSearching}
             >
-              <i className="fa-duotone fa-save mr-2" size={16}></i>
+              <i className="fa-duotone fa-save mr-2"></i>
               {isLoading ? "Saving..." : "Save Settings Only"}
             </Button>
           </div>
