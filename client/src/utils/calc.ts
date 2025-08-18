@@ -24,6 +24,9 @@ export type Config = {
   mercenaryRumPerHour: number;
   mercenaryRumSpicePerHour: number;
   mercenaryRumSpiceMinimum: number; // 5 rum spice per mercenary to hire
+  // Safety margins
+  rumSafetyMargin: number; // 30% extra for losses
+  cannonballSafetyMargin: number; // 30% extra for losses
 };
 
 // Define ComputeResult type if it's not defined elsewhere
@@ -31,7 +34,11 @@ type ComputeResult = {
   totalLP: number;
   time: { base: number; battles: number; total: number; hours: number };
   battles: { expected: number; rounded: number };
-  ammo: { cannonballs: number };
+  ammo: { 
+    cannonballs: number;
+    baseCannonballs: number;
+    safetyMargin: number;
+  };
   crew: {
     total: number;
     players: number;
@@ -42,7 +49,9 @@ type ComputeResult = {
     mercenaryRumConsumption: number;
   };
   supplies: { 
-    rumUnits: number; 
+    rumUnits: number;
+    baseRumUnits: number;
+    rumSafetyMargin: number;
     rumSpiceUnits: number;
     mercenaryRumSpiceMinimum: number;
   };
@@ -109,7 +118,15 @@ export function computeTotals(
   const totalMinutes = Math.ceil(baseMinutes + battleMinutes);
   const totalHours = totalMinutes / 60;
 
-  const ammo = Math.ceil(roundedBattles * cfg.cannonballsPerBattle[ship] + totalLP * cfg.cannonballsPerLP);
+  // Determine cannonballs per battle based on ship gun configuration
+  // Single shot ships: 35 cannonballs per battle
+  // Double shot ships: 60 cannonballs per battle
+  const singleShotShips: Ship[] = ["sloop", "cutter", "dhow", "fanchuan", "longship", "baghlah", "junk"];
+  const cannonballsPerBattle = singleShotShips.includes(ship) ? 35 : 60;
+  
+  const baseAmmo = Math.ceil(roundedBattles * cannonballsPerBattle + totalLP * cfg.cannonballsPerLP);
+  const ammoSafetyMargin = Math.ceil(baseAmmo * cfg.cannonballSafetyMargin);
+  const totalAmmo = baseAmmo + ammoSafetyMargin;
 
   // Calculate desired bot counts from percentages
   const desiredSwabbies = Math.floor((swabbiePercent / 100) * cfg.maxSwabbiesByShip[ship]);
@@ -144,8 +161,12 @@ export function computeTotals(
   const mercenaryRumSpiceConsumption = Math.ceil(mercenaries * cfg.mercenaryRumSpicePerHour * totalHours);
   const mercenaryRumSpiceMinimum = mercenaries * cfg.mercenaryRumSpiceMinimum;
 
-  // Total consumption
-  const totalRumUnits = playerRumConsumption + swabbieRumConsumption + mercenaryRumConsumption;
+  // Base rum consumption
+  const baseRumUnits = playerRumConsumption + swabbieRumConsumption + mercenaryRumConsumption;
+  // Add 30% safety margin for rum losses
+  const rumSafetyMargin = Math.ceil(baseRumUnits * cfg.rumSafetyMargin);
+  const totalRumUnits = baseRumUnits + rumSafetyMargin;
+  
   // Total rum spice needed = consumption during voyage + minimum required at end
   const totalRumSpiceUnits = mercenaryRumSpiceConsumption + mercenaryRumSpiceMinimum;
 
@@ -157,7 +178,11 @@ export function computeTotals(
     totalLP,
     time: { base: Math.ceil(baseMinutes), battles: battleMinutes, total: totalMinutes, hours: +totalHours.toFixed(1) },
     battles: { expected: +expectedBattles.toFixed(2), rounded: roundedBattles },
-    ammo: { cannonballs: ammo },
+    ammo: { 
+      cannonballs: totalAmmo,
+      baseCannonballs: baseAmmo,
+      safetyMargin: ammoSafetyMargin
+    },
     crew: {
       total: players + swabbies + mercenaries,
       players,
@@ -168,7 +193,9 @@ export function computeTotals(
       mercenaryRumConsumption
     },
     supplies: { 
-      rumUnits: minimumRumForCrew, 
+      rumUnits: minimumRumForCrew,
+      baseRumUnits: baseRumUnits,
+      rumSafetyMargin: rumSafetyMargin,
       rumSpiceUnits: totalRumSpiceUnits,
       mercenaryRumSpiceMinimum
     }

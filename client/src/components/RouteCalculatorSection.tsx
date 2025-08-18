@@ -80,7 +80,9 @@ const DEFAULTS: Config = {
   // YPPedia exact rates: 1 fine rum + 1.6 rum spice per mercenary per hour
   mercenaryRumPerHour: 1.0,
   mercenaryRumSpicePerHour: 1.6,
-  mercenaryRumSpiceMinimum: 5 // 5 rum spice per mercenary to hire
+  mercenaryRumSpiceMinimum: 5, // 5 rum spice per mercenary to hire
+  rumSafetyMargin: 0.30, // 30% extra for losses
+  cannonballSafetyMargin: 0.30 // 30% extra for losses
 };
 
 // Create ship options from the shared schema with proper mapping
@@ -494,216 +496,213 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   Ship Type
                 </h4>
 
-                {/* Ship Selection */}
-                <div>
-                  {/* Ship Grid */}
-                  <div className="flex flex-wrap gap-2 mb-3 justify-center">
-                    {[
-                      { value: 'sloop', image: sloopImage, name: 'Sloop' },
-                      { value: 'cutter', image: cutterImage, name: 'Cutter' },
-                      { value: 'dhow', image: dhowImage, name: 'Dhow' },
-                      { value: 'fanchuan', image: fanchuanImage, name: 'Fanchuan' },
-                      { value: 'longship', image: longshipImage, name: 'Longship' },
-                      { value: 'baghlah', image: baghlaImage, name: 'Baghlah' },
-                      { value: 'junk', image: junkImage, name: 'Junk' },
-                      { value: 'merchantbrig', image: merchantBrigImage, name: 'Merchant Brig' },
-                      { value: 'warbrig', image: warBrigImage, name: 'War Brig' },
-                      { value: 'merchantgalleon', image: merchantGalleonImage, name: 'Merchant Galleon' },
-                      { value: 'wargalleon', image: warGalleonImage, name: 'War Galleon' },
-                      { value: 'xebec', image: xebecImage, name: 'Xebec' },
-                      { value: 'warfrigate', image: warFrigateImage, name: 'War Frigate' },
-                      { value: 'grandfrigate', image: grandFrigateImage, name: 'Grand Frigate' },
-                    ].map(({ value, image, name }) => (
-                      <div 
-                        key={value}
-                        className={`cursor-pointer p-2 rounded-lg transition-all duration-200 flex items-end ${
-                          ship === value 
-                            ? 'bg-amber-100/20 shadow-lg' 
-                            : 'hover:bg-amber-50/10'
-                        }`}
-                        onClick={() => setShip(value as Ship)}
-                        data-testid={`ship-select-${value}`}
-                      >
-                        <img 
-                          src={image} 
-                          alt={name}
-                          style={{ imageRendering: 'pixelated' }}
-                        />
-                      </div>
-                    ))}
-                  </div>
+                {/* Ship Grid */}
+                <div className="flex flex-wrap gap-2 mb-3 justify-center">
+                  {[
+                    { value: 'sloop', image: sloopImage, name: 'Sloop' },
+                    { value: 'cutter', image: cutterImage, name: 'Cutter' },
+                    { value: 'dhow', image: dhowImage, name: 'Dhow' },
+                    { value: 'fanchuan', image: fanchuanImage, name: 'Fanchuan' },
+                    { value: 'longship', image: longshipImage, name: 'Longship' },
+                    { value: 'baghlah', image: baghlaImage, name: 'Baghlah' },
+                    { value: 'junk', image: junkImage, name: 'Junk' },
+                    { value: 'merchantbrig', image: merchantBrigImage, name: 'Merchant Brig' },
+                    { value: 'warbrig', image: warBrigImage, name: 'War Brig' },
+                    { value: 'merchantgalleon', image: merchantGalleonImage, name: 'Merchant Galleon' },
+                    { value: 'wargalleon', image: warGalleonImage, name: 'War Galleon' },
+                    { value: 'xebec', image: xebecImage, name: 'Xebec' },
+                    { value: 'warfrigate', image: warFrigateImage, name: 'War Frigate' },
+                    { value: 'grandfrigate', image: grandFrigateImage, name: 'Grand Frigate' },
+                  ].map(({ value, image, name }) => (
+                    <div 
+                      key={value}
+                      className={`cursor-pointer p-2 rounded-lg transition-all duration-200 flex items-end ${
+                        ship === value 
+                          ? 'bg-amber-100/20 shadow-lg' 
+                          : 'hover:bg-amber-50/10'
+                      }`}
+                      onClick={() => setShip(value as Ship)}
+                      data-testid={`ship-select-${value}`}
+                    >
+                      <img 
+                        src={image} 
+                        alt={name}
+                        style={{ imageRendering: 'pixelated' }}
+                      />
+                    </div>
+                  ))}
+                </div>
 
-                  {/* Selected Ship Name */}
-                  <div className="text-center">
-                    <span className="text-xl font-semibold" style={{ color: '#76360C' }}>
-                      {SHIP_OPTIONS.find(option => option.value === ship)?.label || 'No ship selected'}
+                {/* Selected Ship Name */}
+                <div className="text-center">
+                  <span className="text-xl font-semibold" style={{ color: '#76360C' }}>
+                    {SHIP_OPTIONS.find(option => option.value === ship)?.label || 'No ship selected'}
+                  </span>
+                </div>
+              </div>
+
+              {/* Crew Configuration */}
+              <div className="space-y-4">
+                {/* Swabbies Slider */}
+                <div>
+                  <div className="flex justify-between items-center mb-2">
+                    <Label className="text-sm font-medium" style={{ color: '#76360C' }}>
+                      Swabbies: {swabbiePercent}%
+                    </Label>
+                    <span className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                      {desiredSwabbies || 0}/{maxSwabbies || 0}
                     </span>
                   </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value={swabbiePercent}
+                    onChange={(e) => setSwabbiePercent(parseInt(e.target.value))}
+                    className="w-full h-2 bg-amber-200 rounded-lg appearance-none cursor-pointer"
+                    style={{
+                      background: `linear-gradient(to right, #8B4513 0%, #8B4513 ${swabbiePercent}%, #F5DEB3 ${swabbiePercent}%, #F5DEB3 100%)`
+                    }}
+                  />
                 </div>
 
-                {/* Crew Configuration */}
-                <div className="space-y-4">
-                  {/* Swabbies Slider */}
-                  <div>
-                    <div className="flex justify-between items-center mb-2">
-                      <Label className="text-sm font-medium" style={{ color: '#76360C' }}>
-                        Swabbies: {swabbiePercent}%
-                      </Label>
-                      <span className="text-xs opacity-75" style={{ color: '#76360C' }}>
-                        {desiredSwabbies || 0}/{maxSwabbies || 0}
-                      </span>
-                    </div>
-                    <input
-                      type="range"
-                      min="0"
-                      max="100"
-                      value={swabbiePercent}
-                      onChange={(e) => setSwabbiePercent(parseInt(e.target.value))}
-                      className="w-full h-2 bg-amber-200 rounded-lg appearance-none cursor-pointer"
-                      style={{
-                        background: `linear-gradient(to right, #8B4513 0%, #8B4513 ${swabbiePercent}%, #F5DEB3 ${swabbiePercent}%, #F5DEB3 100%)`
-                      }}
-                    />
+                {/* Mercenaries Slider */}
+                <div>
+                  <div className="flex justify-between items-center mb-2">
+                    <Label className="text-sm font-medium" style={{ color: '#76360C' }}>
+                      Mercenaries: {mercenaryPercent}%
+                    </Label>
+                    <span className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                      {desiredMercenaries || 0}/{maxMercenaries || 0}
+                    </span>
                   </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    step={1}
+                    value={mercenaryPercent}
+                    onChange={(e) => {
+                      const rawValue = parseInt(e.target.value);
+                      const mercenaryCount = Math.round((rawValue / 100) * maxMercenaries);
+                      const snappedValue = Math.round((mercenaryCount / maxMercenaries) * 100);
+                      setMercenaryPercent(snappedValue);
+                    }}
+                    className="w-full h-2 bg-red-200 rounded-lg appearance-none cursor-pointer"
+                    style={{
+                      background: `linear-gradient(to right, #DC143C 0%, #DC143C ${mercenaryPercent}%, #F5DEB3 ${mercenaryPercent}%, #F5DEB3 100%)`
+                    }}
+                  />
+                </div>
 
-                  {/* Mercenaries Slider */}
-                  <div>
-                    <div className="flex justify-between items-center mb-2">
-                      <Label className="text-sm font-medium" style={{ color: '#76360C' }}>
-                        Mercenaries: {mercenaryPercent}%
-                      </Label>
-                      <span className="text-xs opacity-75" style={{ color: '#76360C' }}>
-                        {desiredMercenaries || 0}/{maxMercenaries || 0}
-                      </span>
-                    </div>
-                    <input
-                      type="range"
-                      min="0"
-                      max="100"
-                      step={1}
-                      value={mercenaryPercent}
-                      onChange={(e) => {
-                        const rawValue = parseInt(e.target.value);
-                        const mercenaryCount = Math.round((rawValue / 100) * maxMercenaries);
-                        const snappedValue = Math.round((mercenaryCount / maxMercenaries) * 100);
-                        setMercenaryPercent(snappedValue);
-                      }}
-                      className="w-full h-2 bg-red-200 rounded-lg appearance-none cursor-pointer"
-                      style={{
-                        background: `linear-gradient(to right, #DC143C 0%, #DC143C ${mercenaryPercent}%, #F5DEB3 ${mercenaryPercent}%, #F5DEB3 100%)`
-                      }}
-                    />
+                {/* Crew Summary */}
+                <div className="p-3 bg-white/10 rounded-lg">
+                  <div className="text-sm font-medium mb-1" style={{ color: '#76360C' }}>
+                    Total Crew: {totalCrew || 0}/{maxCrew || 0}
                   </div>
-
-                  {/* Crew Summary */}
-                  <div className="p-3 bg-white/10 rounded-lg">
-                    <div className="text-sm font-medium mb-1" style={{ color: '#76360C' }}>
-                      Total Crew: {totalCrew || 0}/{maxCrew || 0}
-                    </div>
-                    <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
-                      {currentPirates || 0} pirates + {currentSwabbies || 0} swabbies + {currentMercenaries || 0} mercenaries
-                    </div>
+                  <div className="text-xs opacity-75" style={{ color: '#76360C' }}>
+                    {currentPirates || 0} pirates + {currentSwabbies || 0} swabbies + {currentMercenaries || 0} mercenaries
                   </div>
                 </div>
               </div>
+            </div>
 
-              {/* Route Planning Section */}
-              <div className="space-y-4">
-                <h4 className="text-lg font-semibold flex items-center gap-2" style={{ color: '#76360C' }}>
-                  <i className="fa-duotone fa-map fa-fw w-5 h-5"></i>
-                  Route Planning
-                </h4>
+            {/* Route Planning Section */}
+            <div className="space-y-4">
+              <h4 className="text-lg font-semibold flex items-center gap-2" style={{ color: '#76360C' }}>
+                <i className="fa-duotone fa-map fa-fw w-5 h-5"></i>
+                Route Planning
+              </h4>
 
-                {legs.map((l, i) => (
-                  <div key={i} className="flex items-center gap-3 p-3 bg-white/20 rounded-lg">
-                    <div className="flex-1">
-                      <Select value={l.from} onValueChange={(value) => updateLeg(i, { from: value, to: "" })}>
-                        <SelectTrigger>
-                          <SelectValue placeholder="From island" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {islands.map(island => (
-                            <SelectItem key={island} value={island}>{formatIslandDisplay(island)}</SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      {l.from && (
-                        <div className="mt-1 text-xs text-gray-600">
-                          {(() => {
-                            const info = getIslandInfo(l.from);
-                            if (info) {
-                              return (
-                                <span className="flex items-center gap-1">
-                                  {info.archipelago} 
-                                  {info.colonized ? <i className="fa-duotone fa-house w-3 h-3"></i> : <i className="fa-duotone fa-tree w-3 h-3"></i>}
-                                </span>
-                              );
-                            }
-                            return null;
-                          })()}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="text-lg" style={{ color: '#76360C' }}>→</div>
-
-                    <div className="flex-1">
-                      <Select
-                        value={l.to}
-                        onValueChange={(value) => updateLeg(i, { to: value })}
-                        disabled={!l.from}
-                      >
-                        <SelectTrigger>
-                          <SelectValue placeholder="To island" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {(l.from ? connected(l.from) : []).map(island => (
-                            <SelectItem key={island} value={island}>{formatIslandDisplay(island)}</SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      {l.to && (
-                        <div className="mt-1 text-xs text-gray-600">
-                          {(() => {
-                            const info = getIslandInfo(l.to);
-                            if (info) {
-                              return (
-                                <span className="flex items-center gap-1">
-                                  {info.archipelago} 
-                                  {info.colonized ? <i className="fa-duotone fa-house w-3 h-3"></i> : <i className="fa-duotone fa-tree w-3 h-3"></i>}
-                                </span>
-                              );
-                            }
-                            return null;
-                          })()}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="flex flex-col gap-2">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => removeLeg(i)}
-                        disabled={legs.length <= 1}
-                        className="h-8 w-8 p-0"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                      {l.from && l.to && (
-                        <Badge variant="outline" className="text-xs">
-                          {distance(l.from, l.to)} LP
-                        </Badge>
-                      )}
-                    </div>
+              {legs.map((l, i) => (
+                <div key={i} className="flex items-center gap-3 p-3 bg-white/20 rounded-lg">
+                  <div className="flex-1">
+                    <Select value={l.from} onValueChange={(value) => updateLeg(i, { from: value, to: "" })}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="From island" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {islands.map(island => (
+                          <SelectItem key={island} value={island}>{formatIslandDisplay(island)}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    {l.from && (
+                      <div className="mt-1 text-xs text-gray-600">
+                        {(() => {
+                          const info = getIslandInfo(l.from);
+                          if (info) {
+                            return (
+                              <span className="flex items-center gap-1">
+                                {info.archipelago} 
+                                {info.colonized ? <i className="fa-duotone fa-house w-3 h-3"></i> : <i className="fa-duotone fa-tree w-3 h-3"></i>}
+                              </span>
+                            );
+                          }
+                          return null;
+                        })()}
+                      </div>
+                    )}
                   </div>
-                ))}
 
-                <Button onClick={addLeg} variant="outline" className="w-full">
-                  <Plus className="w-4 h-4 mr-2" />
-                  Add Leg
-                </Button>
-              </div>
+                  <div className="text-lg" style={{ color: '#76360C' }}>→</div>
+
+                  <div className="flex-1">
+                    <Select
+                      value={l.to}
+                      onValueChange={(value) => updateLeg(i, { to: value })}
+                      disabled={!l.from}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="To island" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {(l.from ? connected(l.from) : []).map(island => (
+                          <SelectItem key={island} value={island}>{formatIslandDisplay(island)}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    {l.to && (
+                      <div className="mt-1 text-xs text-gray-600">
+                        {(() => {
+                          const info = getIslandInfo(l.to);
+                          if (info) {
+                            return (
+                              <span className="flex items-center gap-1">
+                                {info.archipelago} 
+                                {info.colonized ? <i className="fa-duotone fa-house w-3 h-3"></i> : <i className="fa-duotone fa-tree w-3 h-3"></i>}
+                              </span>
+                            );
+                          }
+                          return null;
+                        })()}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-2">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => removeLeg(i)}
+                      disabled={legs.length <= 1}
+                      className="h-8 w-8 p-0"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                    {l.from && l.to && (
+                      <Badge variant="outline" className="text-xs">
+                        {distance(l.from, l.to)} LP
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+              ))}
+
+              <Button onClick={addLeg} variant="outline" className="w-full">
+                <Plus className="w-4 h-4 mr-2" />
+                Add Leg
+              </Button>
             </div>
           </div>
           </CardContent>
