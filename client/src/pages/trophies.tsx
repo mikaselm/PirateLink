@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { type TrophyData, getYPPediaTrophyImageUrl, normalizeTrophyName } from "@shared/schema";
-import { getTrophyInfo, ULTIMATE_TROPHIES, EXPERIENCE_TROPHIES, INCREDIBLE_TROPHIES, SKILLS_WITHOUT_INCREDIBLE_TROPHIES } from "@/data/trophyData";
+import { getTrophyInfo, ULTIMATE_TROPHIES, EXPERIENCE_TROPHIES, INCREDIBLE_TROPHIES, SKILLS_WITHOUT_INCREDIBLE_TROPHIES, TOKENING_TROPHY_HIERARCHY } from "@/data/trophyData";
 
 
 // Define piracy skills trophy structure based on the table
@@ -518,57 +518,18 @@ export default function TrophiesPage() {
                   {/* Tokening Column */}
                   <div className="p-2 flex items-center justify-center">
                     {(() => {
-                      // Tokening trophy hierarchy for each skill (higher rank = better trophy)
-                      const tokeningHierarchy: Record<string, Record<string, number>> = {
-                        'Bilger': {
-                          "Oaken Token of Bilge": 1,
-                          "Seal of Bilge": 2,
-                          "Pillars of Bilge": 3,
-                          "Token of Water": 4,
-                          "Water Marble": 5,
-                          "Towers of Water": 6,
-                          "Token of the Pump": 7,
-                          "Seal of the Pump": 8,
-                          "Spires of the Pump": 9
-                        },
-                        'Carpenter': {
-                          "Oaken Token of Carpentry": 1,
-                          "Seal of Carpentry": 2,
-                          "Pillars of Carpentry": 3,
-                          "Token of Wood": 4,
-                          "Wooden Stair": 5,
-                          "Towers of Wood": 6,
-                          "Token of the Hammer": 7,
-                          "Seal of the Hammer": 8,
-                          "Spires of the Hammer": 9
-                        },
-                        'Rigger': {
-                          "Oaken Token of Rigging": 1,
-                          "Seal of Rigging": 2,
-                          "Pillars of Rigging": 3,
-                          "Token of Rope": 4,
-                          "Rope Knot": 5,
-                          "Towers of Rope": 6,
-                          "Token of the Sheets": 7,
-                          "Seal of the Sheets": 8,
-                          "Spires of the Sheets": 9
-                        },
-                        'Sailor': {
-                          "Oaken Token of Sails": 1,
-                          "Seal of Sails": 2,
-                          "Pillars of Sails": 3,
-                          "Token of Wind": 4,
-                          "Wind Marble": 5,
-                          "Towers of Wind": 6,
-                          "Token of the Tackle": 7,
-                          "Seal of the Tackle": 8,
-                          "Spires of the Tackle": 9
-                        }
+                      // Use the imported tokening hierarchy
+                      
+                      // Map skill names to tokening categories
+                      const skillToTokeningMap: Record<string, string> = {
+                        'Bilger': 'Bilging',
+                        'Carpenter': 'Carpentry', 
+                        'Rigger': 'Rigging',
+                        'Sailor': 'Sailing'
                       };
 
-                      // Check if this skill has tokening trophies
-                      const skillTokens = tokeningHierarchy[skill.name];
-                      if (!skillTokens) {
+                      const tokeningCategory = skillToTokeningMap[skill.name];
+                      if (!tokeningCategory || !TOKENING_TROPHY_HIERARCHY[tokeningCategory]) {
                         return (
                           <div className="w-12 h-12 flex items-center justify-center">
                             <span className="text-gray-400 text-xs text-center">No Token Available</span>
@@ -576,6 +537,7 @@ export default function TrophiesPage() {
                         );
                       }
 
+                      const skillTokens = TOKENING_TROPHY_HIERARCHY[tokeningCategory];
                       const earnedTrophies = trophyData?.earnedTrophies || [];
                       let bestToken = null;
                       let bestRank = 0;
