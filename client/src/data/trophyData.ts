@@ -36,73 +36,73 @@ function getYPPediaImagePath(trophyName: string): string {
   return yppediaMap[trophyName] || `Trophy-${trophyName.replace(/\s+/g, '_')}.png`;
 }
 
-// Ultimate Trophies (Golden Cups) - ready for local images
+// Ultimate Trophies (Golden Cups) - using uploaded local images
 export const ULTIMATE_TROPHIES: Record<string, TrophyInfo> = {
   'Battle Navigator': {
     name: 'Ultimate Battle Navigator',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Battle Navigation',
-    imageUrl: getTrophyImagePath('Ultimate Battle Navigator')
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Ultimate_Battle_Navigator.png'
   },
   'Bilger': {
     name: 'Ultimate Bilger',
     type: 'Ultimate Achievement', 
     requirements: 'Achieve the highest level of mastery in Bilging',
-    imageUrl: getTrophyImagePath('Ultimate Bilger')
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Ultimate_Bilger.png'
   },
   'Carpenter': {
     name: 'Ultimate Carpenter',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Carpentry',
-    imageUrl: getTrophyImagePath('Ultimate Carpenter')
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Ultimate_Carpenter.png'
   },
   'Gunner': {
     name: 'Ultimate Gunner',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Gunnery',
-    imageUrl: getTrophyImagePath('Ultimate Gunner')
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Ultimate_Gunner.png'
   },
   'Navigator': {
     name: 'Ultimate Navigator',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Navigation',
-    imageUrl: getTrophyImagePath('Ultimate Navigator')
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Ultimate_Navigator.png'
   },
   'Rigger': {
     name: 'Ultimate Rigger',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Rigging',
-    imageUrl: getTrophyImagePath('Ultimate Rigger')
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Ultimate_Rigger.png'
   },
   'Sailor': {
     name: 'Ultimate Sailor',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Sailing',
-    imageUrl: getTrophyImagePath('Ultimate Sailor')
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Ultimate_Sailor.png'
   },
   'Swordfighter': {
     name: 'Ultimate Swordfighter',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Sword Fighting',
-    imageUrl: getTrophyImagePath('Ultimate Swordfighter')
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Ultimate_Swordfighter.png'
   },
   'Treasure Hauler': {
     name: 'Ultimate Treasure Hauler',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Treasure Hauling',
-    imageUrl: getTrophyImagePath('Ultimate Treasure Hauler')
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Ultimate_Treasure_Hauler.png'
   },
   'Forager': {
     name: 'Ultimate Forager',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Foraging',
-    imageUrl: getTrophyImagePath('Ultimate Forager')
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Ultimate_Forager.png'
   },
   'Weaver': {
     name: 'Ultimate Weaver',
     type: 'Ultimate Achievement',
     requirements: 'Achieve the highest level of mastery in Weaving',
-    imageUrl: getTrophyImagePath('Ultimate Weaver')
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Ultimate_Weaver.png'
   }
 };
 
