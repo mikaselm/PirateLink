@@ -279,9 +279,11 @@ export default function TrophiesPage() {
     const experienceLevels = ['Transcendent', 'Exalted', 'Revered', 'Sublime', 'Expert', 'Broad'];
 
     for (const level of experienceLevels) {
+      // For experience trophies, the pattern is usually "Level SkillName" (e.g., "Expert Patcher")
+      const expectedTrophyName = `${level} ${skillName}`;
       const isEarned = earnedTrophies.some((earned: TrophyData) => 
-        earned.name.toLowerCase().includes(level.toLowerCase()) && 
-        earned.name.toLowerCase().includes(skillName.toLowerCase())
+        earned.name.toLowerCase() === expectedTrophyName.toLowerCase() ||
+        earned.name.toLowerCase().includes(`${level.toLowerCase()} ${skillName.toLowerCase()}`)
       );
       if (isEarned) {
         const imageUrl = getTrophyImageUrl(skillName, level);
