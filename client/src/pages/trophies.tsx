@@ -320,6 +320,7 @@ export default function TrophiesPage() {
                           src={imageUrl}
                           alt={`Ultimate ${skill.name}`}
                           className={`w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform ${!isEarned ? 'opacity-30 grayscale' : ''}`}
+                          style={{ filter: 'sepia(0.3) saturate(0.8) brightness(0.9)' }}
                           onClick={() => setSelectedTrophy({ name: `Ultimate ${skill.name}`, skill: skill.skill, level: 'Ultimate' })}
                         />
                       ) : (
@@ -416,6 +417,11 @@ export default function TrophiesPage() {
                           src={imageUrl}
                           alt={selectedTrophy.name}
                           className={`w-20 h-20 mb-2 object-contain ${!isEarned ? 'opacity-40 grayscale' : ''}`}
+                          style={{ 
+                            filter: selectedTrophy.level === 'Ultimate' 
+                              ? 'sepia(0.3) saturate(0.8) brightness(0.9)' 
+                              : 'none' 
+                          }}
                         />
                       ) : (
                         <div className="w-20 h-20 mb-2 flex items-center justify-center bg-gray-100 border border-gray-300 rounded">
@@ -442,6 +448,11 @@ export default function TrophiesPage() {
                             src={imageUrl}
                             alt={`${nextTrophy.level} ${skillName}`}
                             className="w-20 h-20 mb-2 object-contain opacity-40 grayscale"
+                            style={{ 
+                              filter: nextTrophy.level === 'Ultimate' 
+                                ? 'sepia(0.3) saturate(0.8) brightness(0.9) grayscale(1) opacity(0.4)' 
+                                : 'grayscale(1) opacity(0.4)' 
+                            }}
                           />
                           <p className="text-xs font-fell" style={{ color: '#76360C' }}>Next: {nextTrophy.level}</p>
                         </div>
