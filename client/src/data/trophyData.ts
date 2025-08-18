@@ -109,6 +109,12 @@ export const ULTIMATE_TROPHIES: Record<string, TrophyInfo> = {
     type: 'Ultimate Achievement', 
     requirements: 'Achieve the highest level of mastery in Rumble',
     imageUrl: '/attached_assets/Trophy Images/Trophy-Ultimate_Rumbler.png'
+  },
+  'Patcher': {
+    name: 'Ultimate Patcher',
+    type: 'Ultimate Achievement',
+    requirements: 'Achieve the highest level of mastery in Patching',
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Ultimate_Patcher.png'
   }
 };
 
@@ -192,6 +198,12 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       type: 'Experience Achievement',
       requirements: 'Achieve Broad experience level in Rumble',
       imageUrl: '/attached_assets/Trophy Images/Trophy-Broad_Rumbler.png'
+    },
+    'Patcher': {
+      name: 'Broad Patcher',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Broad experience level in Patching',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Broad_Patcher.png'
     }
   },
   // Expert level trophies
@@ -273,6 +285,12 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       type: 'Experience Achievement',
       requirements: 'Achieve Expert experience level in Rumble',
       imageUrl: '/attached_assets/Trophy Images/Trophy-Expert_Rumbler.png'
+    },
+    'Patcher': {
+      name: 'Expert Patcher',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Expert experience level in Patching',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Expert_Patcher.png'
     }
   },
   // Add Sublime level experience trophies
@@ -354,6 +372,12 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       type: 'Experience Achievement',
       requirements: 'Achieve Sublime experience level in Rumble',
       imageUrl: '/attached_assets/Trophy Images/Trophy-Sublime_Rumbler.png'
+    },
+    'Patcher': {
+      name: 'Sublime Patcher',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Sublime experience level in Patching',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Sublime_Patcher.png'
     }
   },
   // Add Revered level experience trophies
@@ -435,6 +459,12 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       type: 'Experience Achievement',
       requirements: 'Achieve Revered experience level in Rumble',
       imageUrl: '/attached_assets/Trophy Images/Trophy-Revered_Rumbler.png'
+    },
+    'Patcher': {
+      name: 'Revered Patcher',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Revered experience level in Patching',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Revered_Patcher.png'
     }
   },
   // Add Exalted level experience trophies
@@ -516,6 +546,12 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       type: 'Experience Achievement',
       requirements: 'Achieve Exalted experience level in Rumble',
       imageUrl: '/attached_assets/Trophy Images/Trophy-Exalted_Rumbler.png'
+    },
+    'Patcher': {
+      name: 'Exalted Patcher',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Exalted experience level in Patching',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Exalted_Patcher.png'
     }
   },
   // Add Transcendent level experience trophies
@@ -597,6 +633,12 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       type: 'Experience Achievement',
       requirements: 'Achieve Transcendent experience level in Rumble',
       imageUrl: '/attached_assets/Trophy Images/Trophy-Transcendent_Rumbler.png'
+    },
+    'Patcher': {
+      name: 'Transcendent Patcher',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Transcendent experience level in Patching',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Transcendent_Patcher.png'
     }
   }
 };
@@ -674,6 +716,12 @@ export const INCREDIBLE_TROPHIES: Record<string, TrophyInfo> = {
     type: 'Incredible Achievement',
     requirements: 'Achieve Incredible performance in Rumble',
     imageUrl: '/attached_assets/Trophy Images/Trophy-Incredible_Rumbler.png'
+  },
+  'Patcher': {
+    name: 'Incredible Patcher',
+    type: 'Incredible Achievement',
+    requirements: 'Achieve Incredible performance in Patching',
+    imageUrl: '/attached_assets/Trophy Images/Trophy-Incredible_Patcher.png'
   }
 };
 

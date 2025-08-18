@@ -37,6 +37,7 @@ const TROPHY_URLS: Record<string, Record<string, string>> = {
     'Swordfighter': 'https://yppedia.puzzlepirates.com/images/3/3f/Trophy-Ultimate_Swordfighter.png',
     'Rumble': 'https://yppedia.puzzlepirates.com/images/3/3f/Trophy-Ultimate_Swordfighter.png', // Placeholder for Rumble
     'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/f/fe/Trophy-Ultimate_Treasure_Hauler.png',
+    'Patcher': 'https://yppedia.puzzlepirates.com/images/d/d4/Trophy-Ultimate_Patcher.png',
   },
   'Incredible': {
     'Battle Navigator': 'https://yppedia.puzzlepirates.com/images/6/68/Trophy-Iron_Coils.png', // Using similar style trophies
@@ -61,6 +62,7 @@ const TROPHY_URLS: Record<string, Record<string, string>> = {
     'Swordfighter': 'https://yppedia.puzzlepirates.com/images/f/f3/Trophy-Broad_Swordfighter.png',
     'Rumble': 'https://yppedia.puzzlepirates.com/images/f/f3/Trophy-Broad_Swordfighter.png', // Placeholder for Rumble
     'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/d/d6/Trophy-Broad_Treasure_Hauler.png',
+    'Patcher': 'https://yppedia.puzzlepirates.com/images/6/6b/Trophy-Broad_Patcher.png',
   },
   'Expert': {
     'Battle Navigator': 'https://yppedia.puzzlepirates.com/images/7/7c/Trophy-Expert_Battle_Navigator.png',
@@ -73,6 +75,7 @@ const TROPHY_URLS: Record<string, Record<string, string>> = {
     'Swordfighter': 'https://yppedia.puzzlepirates.com/images/e/e5/Trophy-Expert_Swordfighter.png',
     'Rumble': 'https://yppedia.puzzlepirates.com/images/e/e5/Trophy-Expert_Swordfighter.png', // Placeholder for Rumble
     'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/b/b0/Trophy-Expert_Treasure_Hauler.png',
+    'Patcher': 'https://yppedia.puzzlepirates.com/images/f/f4/Trophy-Expert_Patcher.png',
   },
   'Sublime': {
     'Battle Navigator': 'https://yppedia.puzzlepirates.com/images/a/a3/Trophy-Sublime_Battle_Navigator.png',
@@ -85,6 +88,7 @@ const TROPHY_URLS: Record<string, Record<string, string>> = {
     'Swordfighter': 'https://yppedia.puzzlepirates.com/images/2/27/Trophy-Sublime_Swordfighter.png',
     'Rumble': 'https://yppedia.puzzlepirates.com/images/2/27/Trophy-Sublime_Swordfighter.png', // Placeholder for Rumble
     'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/e/ea/Trophy-Sublime_Treasure_Hauler.png',
+    'Patcher': 'https://yppedia.puzzlepirates.com/images/9/92/Trophy-Sublime_Patcher.png',
   },
   'Revered': {
     'Battle Navigator': 'https://yppedia.puzzlepirates.com/images/4/4b/Trophy-Revered_Battle_Navigator.png',
@@ -97,6 +101,7 @@ const TROPHY_URLS: Record<string, Record<string, string>> = {
     'Swordfighter': 'https://yppedia.puzzlepirates.com/images/6/68/Trophy-Revered_Swordfighter.png',
     'Rumble': 'https://yppedia.puzzlepirates.com/images/6/68/Trophy-Revered_Swordfighter.png', // Placeholder for Rumble
     'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/2/25/Trophy-Revered_Treasure_Hauler.png',
+    'Patcher': 'https://yppedia.puzzlepirates.com/images/3/3e/Trophy-Revered_Patcher.png',
   },
   'Exalted': {
     'Battle Navigator': 'https://yppedia.puzzlepirates.com/images/7/7f/Trophy-Exalted_Battle_Navigator.png',
@@ -109,6 +114,7 @@ const TROPHY_URLS: Record<string, Record<string, string>> = {
     'Swordfighter': 'https://yppedia.puzzlepirates.com/images/1/1a/Trophy-Exalted_Swordfighter.png',
     'Rumble': 'https://yppedia.puzzlepirates.com/images/1/1a/Trophy-Exalted_Swordfighter.png', // Placeholder for Rumble
     'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/f/fb/Trophy-Exalted_Treasure_Hauler.png',
+    'Patcher': 'https://yppedia.puzzlepirates.com/images/a/ae/Trophy-Exalted_Patcher.png',
   },
   'Transcendent': {
     'Battle Navigator': 'https://yppedia.puzzlepirates.com/images/0/03/Trophy-Transcendent_Battle_Navigator.png',
@@ -121,6 +127,7 @@ const TROPHY_URLS: Record<string, Record<string, string>> = {
     'Swordfighter': 'https://yppedia.puzzlepirates.com/images/4/44/Trophy-Transcendent_Swordfighter.png',
     'Rumble': 'https://yppedia.puzzlepirates.com/images/4/44/Trophy-Transcendent_Swordfighter.png', // Placeholder for Rumble
     'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/6/60/Trophy-Transcendent_Treasure_Hauler.png',
+    'Patcher': 'https://yppedia.puzzlepirates.com/images/b/be/Trophy-Transcendent_Patcher.png',
   }
 };
 
