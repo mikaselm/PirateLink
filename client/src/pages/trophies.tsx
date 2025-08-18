@@ -145,10 +145,10 @@ export default function TrophiesPage() {
       normalizeTrophyName(trophy.name).toLowerCase().includes(`${level.toLowerCase()} ${skillName.toLowerCase()}`) ||
       `${level.toLowerCase()} ${skillName.toLowerCase()}`.includes(normalizeTrophyName(trophy.name).toLowerCase())
     );
-    
+
     // Also check if YPPedia has an image for this trophy
     const hasYPPediaImage = getTrophyImageUrl(skillName, level) !== null;
-    
+
     return isEarned && hasYPPediaImage;
   };
 
@@ -314,7 +314,7 @@ export default function TrophiesPage() {
                     {(() => {
                       const imageUrl = getTrophyImageUrl(skill.name, 'Ultimate');
                       const isEarned = isTrophyEarned(skill.name, 'Ultimate');
-                      
+
                       return imageUrl ? (
                         <img
                           src={imageUrl}
@@ -345,17 +345,22 @@ export default function TrophiesPage() {
                       if (standingTrophy) {
                         const imageUrl = getTrophyImageUrl(skill.name, standingTrophy.level);
                         const isEarned = isTrophyEarned(skill.name, standingTrophy.level);
-                        
+
                         return imageUrl ? (
                           <img
                             src={imageUrl}
                             alt={`${standingTrophy.level} ${skill.name}`}
-                            className={`w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform ${!isEarned ? 'opacity-30 grayscale' : ''}`}
+                            className={`w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform ${!isEarned ? 'opacity-30' : ''}`}
+                            style={{ 
+                              filter: isEarned 
+                                ? 'none' 
+                                : 'sepia(1.2) saturate(0.4) brightness(0.6) hue-rotate(30deg)' 
+                            }}
                             onClick={() => setSelectedTrophy({ name: `${standingTrophy.level} ${skill.name}`, skill: skill.skill, level: standingTrophy.level })}
                           />
                         ) : null;
                       }
-                      
+
                       return (
                         <div 
                           className="w-12 h-12 flex items-center justify-center cursor-pointer"
@@ -372,12 +377,17 @@ export default function TrophiesPage() {
                     {(() => {
                       const imageUrl = getTrophyImageUrl(skill.name, 'Incredible');
                       const isEarned = isTrophyEarned(skill.name, 'Incredible');
-                      
+
                       return imageUrl ? (
                         <img
                           src={imageUrl}
                           alt={`Incredible ${skill.name}`}
-                          className={`w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform ${!isEarned ? 'opacity-30 grayscale' : ''}`}
+                          className={`w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform ${!isEarned ? 'opacity-30' : ''}`}
+                          style={{ 
+                            filter: isEarned 
+                              ? 'none' 
+                              : 'sepia(1.2) saturate(0.4) brightness(0.6) hue-rotate(30deg)' 
+                          }}
                           onClick={() => setSelectedTrophy({ name: `Incredible ${skill.name}`, skill: skill.skill, level: 'Incredible' })}
                         />
                       ) : (
@@ -415,7 +425,7 @@ export default function TrophiesPage() {
                       const skillName = selectedTrophy.name.replace(`${selectedTrophy.level} `, '');
                       const imageUrl = getTrophyImageUrl(skillName, selectedTrophy.level);
                       const isEarned = isTrophyEarned(skillName, selectedTrophy.level);
-                      
+
                       return imageUrl ? (
                         <img
                           src={imageUrl}
@@ -447,7 +457,7 @@ export default function TrophiesPage() {
 
                     if (nextTrophy) {
                       const imageUrl = getTrophyImageUrl(skillName, nextTrophy.level);
-                      
+
                       return imageUrl ? (
                         <div className="text-center">
                           <img
@@ -464,7 +474,7 @@ export default function TrophiesPage() {
                         </div>
                       ) : null;
                     }
-                    
+
                     return null;
                   })()}
                 </div>
