@@ -478,6 +478,17 @@ export default function TrophiesPage() {
                   {/* Incredible Trophy */}
                   <div className="p-2 border-r border-[#76360C] flex items-center justify-center">
                     {(() => {
+                      // Check if this skill has an Incredible trophy available
+                      const hasIncredibleTrophy = !SKILLS_WITHOUT_INCREDIBLE_TROPHIES.includes(skill.name);
+                      
+                      if (!hasIncredibleTrophy) {
+                        return (
+                          <div className="w-12 h-12 flex items-center justify-center">
+                            <span className="text-gray-400 text-xs text-center">No Trophy Available</span>
+                          </div>
+                        );
+                      }
+
                       const imageUrl = getTrophyImageUrl(skill.name, 'Incredible');
                       const isEarned = isTrophyEarned(skill.name, 'Incredible');
 

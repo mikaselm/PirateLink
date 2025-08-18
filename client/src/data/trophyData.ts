@@ -680,7 +680,8 @@ export const INCREDIBLE_TROPHIES: Record<string, TrophyInfo> = {
 // Skills that don't have Incredible trophies available
 export const SKILLS_WITHOUT_INCREDIBLE_TROPHIES = [
   'Swordfighter', // No Incredible Swordfighter trophy exists
-  // Battle Navigator and Rumble do have Incredible trophies
+  'Rumble', // No Incredible Rumbler trophy exists
+  'Battle Navigator' // No Incredible Battle Navigator trophy exists
 ];
 
 // Special Achievement Trophies - ready for local images
