@@ -65,9 +65,7 @@ export default function Home() {
         >
           {currentPirate.pirateName}
         </div>
-        <div className="ocean-info">
-          {currentPirate.ocean} ocean
-        </div>
+        
       </div>
 
       {/* Reputation Section */}
