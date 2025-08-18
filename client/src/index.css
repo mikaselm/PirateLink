@@ -997,3 +997,5 @@ font-size:3em!important;
  margin-bottom:.3rem!important;}
 
 nav {z-index: 99999;}
+
+.settings-panel {background: rgba(255, 255, 255, 0.3)!important}
