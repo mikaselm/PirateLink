@@ -288,7 +288,7 @@ export default function TrophiesPage() {
           <div className="overflow-x-auto">
             <div className="min-w-full">
               {/* Header Row */}
-              <div className="grid grid-cols-4 bg-[#E8D5B7] border-b-2 border-[#76360C]">
+              <div className="grid grid-cols-5 bg-[#E8D5B7] border-b-2 border-[#76360C]">
                 <div className="p-2 font-fell-sc text-xs text-center border-r border-[#76360C]" style={{ color: '#76360C' }}>
                   Skill
                 </div>
@@ -298,6 +298,9 @@ export default function TrophiesPage() {
                 <div className="p-2 font-fell-sc text-xs text-center border-r border-[#76360C]" style={{ color: '#76360C' }}>
                   Experience
                 </div>
+                <div className="p-2 font-fell-sc text-xs text-center border-r border-[#76360C]" style={{ color: '#76360C' }}>
+                  Standing
+                </div>
                 <div className="p-2 font-fell-sc text-xs text-center" style={{ color: '#76360C' }}>
                   Incredible
                 </div>
@@ -305,7 +308,7 @@ export default function TrophiesPage() {
 
               {/* Skill Rows */}
               {PIRACY_SKILLS.map((skill) => (
-                <div key={skill.name} className="grid grid-cols-4 border-b border-[#76360C] hover:bg-[#F5E6D3]">
+                <div key={skill.name} className="grid grid-cols-5 border-b border-[#76360C] hover:bg-[#F5E6D3]">
                   {/* Skill Name */}
                   <div className="p-3 font-fell text-sm text-center border-r border-[#76360C] flex items-center justify-center" style={{ color: '#76360C' }}>
                     {skill.name}
@@ -340,7 +343,42 @@ export default function TrophiesPage() {
                     })()}
                   </div>
 
-                  {/* Highest Standing Trophy (Experience) */}
+                  {/* Experience Trophy (medal-like, earned for experience above Broad) */}
+                  <div className="p-2 border-r border-[#76360C] flex items-center justify-center">
+                    {(() => {
+                      // Check for experience-based "Broad" trophies which look like medals
+                      const isBroadEarned = earnedTrophies.some((earned: TrophyData) => 
+                        earned.name.toLowerCase().includes('broad') && 
+                        earned.name.toLowerCase().includes(skill.name.toLowerCase())
+                      );
+
+                      if (isBroadEarned) {
+                        const imageUrl = getTrophyImageUrl(skill.name, 'Broad');
+                        return imageUrl ? (
+                          <img
+                            src={imageUrl}
+                            alt={`Broad ${skill.name}`}
+                            className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform"
+                            onClick={() => setSelectedTrophy({ name: `Broad ${skill.name}`, skill: skill.skill, level: 'Broad' })}
+                          />
+                        ) : (
+                          <div className="w-12 h-12 flex items-center justify-center">
+                            <div className="w-8 h-8 rounded-full bg-yellow-400 border-2 border-yellow-600 flex items-center justify-center text-xs font-bold">
+                              B
+                            </div>
+                          </div>
+                        );
+                      }
+
+                      return (
+                        <div className="w-12 h-12 flex items-center justify-center cursor-pointer">
+                          <span className="text-gray-400 text-xs">None</span>
+                        </div>
+                      );
+                    })()}
+                  </div>
+
+                  {/* Standing Trophy (highest standing achievement) */}
                   <div className="p-2 border-r border-[#76360C] flex items-center justify-center">
                     {(() => {
                       const standingTrophy = getHighestStandingTrophy(skill.name);
@@ -358,7 +396,7 @@ export default function TrophiesPage() {
                       return (
                         <div 
                           className="w-12 h-12 flex items-center justify-center cursor-pointer"
-                          onClick={() => setSelectedTrophy({ name: `Broad ${skill.name}`, skill: skill.skill, level: 'Broad' })}
+                          onClick={() => setSelectedTrophy({ name: `Expert ${skill.name}`, skill: skill.skill, level: 'Expert' })}
                         >
                           <span className="text-gray-400 text-xs">None</span>
                         </div>
