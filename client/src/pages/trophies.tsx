@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { type TrophyData, getYPPediaTrophyImageUrl, normalizeTrophyName } from "@shared/schema";
+import { getTrophyInfo, ULTIMATE_TROPHIES, EXPERIENCE_TROPHIES, INCREDIBLE_TROPHIES } from "@/data/trophyData";
 
 
 // Define piracy skills trophy structure based on the table
@@ -185,8 +186,18 @@ export default function TrophiesPage() {
     );
   };
 
-  // Get trophy image URL from our curated collection
+  // Get trophy image URL from our comprehensive data structure
   const getTrophyImageUrl = (skillName: string, level: string): string | null => {
+    if (level === 'Ultimate') {
+      return ULTIMATE_TROPHIES[skillName]?.imageUrl || null;
+    }
+    if (level === 'Incredible') {
+      return INCREDIBLE_TROPHIES[skillName]?.imageUrl || null;
+    }
+    if (EXPERIENCE_TROPHIES[level]) {
+      return EXPERIENCE_TROPHIES[level][skillName]?.imageUrl || null;
+    }
+    // Fallback to old URLs structure if exists
     return TROPHY_URLS[level]?.[skillName] || null;
   };
 
@@ -590,7 +601,10 @@ export default function TrophiesPage() {
                     Requirements:
                   </h3>
                   <p className="font-fell text-sm mb-4" style={{ color: '#76360C' }}>
-                    {`Achieve ${selectedTrophy.level} standing in ${selectedTrophy.skill}`}
+                    {(() => {
+                      const trophyInfo = getTrophyInfo(selectedTrophy.name);
+                      return trophyInfo?.requirements || `Achieve ${selectedTrophy.level} standing in ${selectedTrophy.skill}`;
+                    })()}
                   </p>
 
                   <div className="bg-[#E8D5B7] border border-[#76360C] rounded-lg p-3 mb-4">

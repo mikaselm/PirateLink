@@ -1,0 +1,308 @@
+[
+  {
+    "file_name": "Trophy-Battered_Hat.png",
+    "name": "Battered Hat",
+    "type": "Blockade",
+    "requirements": "Do sailing, rigging, carpentry, patching, and bilging for at least 15 minutes on four stations and at least 10 minutes on the fifth within one blockade. Ship must be on the board and able to influence buoys."
+  },
+  {
+    "file_name": "Trophy-Weathered_Helm.png",
+    "name": "Weathered Helm",
+    "type": "Blockade",
+    "requirements": "Be at the helm for 50% of a blockade round, whether on the sea battle board or doing other duties while at the helm. Ship must be on the board and able to influence buoys."
+  },
+  {
+    "file_name": "Trophy-Flag_Bearer.png",
+    "name": "Flag Bearer",
+    "type": "Blockade",
+    "requirements": "Influence 100 blockade buoys. Any combination of turns and buoys counts."
+  },
+  {
+    "file_name": "Trophy-Color_Guard.png",
+    "name": "Color Guard",
+    "type": "Blockade",
+    "requirements": "Influence 500 blockade buoys."
+  },
+  {
+    "file_name": "Trophy-Old_Glory.png",
+    "name": "Old Glory",
+    "type": "Blockade",
+    "requirements": "Influence 1,000 blockade buoys."
+  },
+  {
+    "file_name": "Trophy-Victory_Banner.png",
+    "name": "Victory Banner",
+    "type": "Blockade",
+    "requirements": "Influence 5,000 blockade buoys."
+  },
+  {
+    "file_name": "Trophy-Iron_Coils.png",
+    "name": "Iron Coils",
+    "type": "Blockade performance",
+    "requirements": "Excellent Rigging on every duty report while on station for the vast majority of a non event blockade."
+  },
+  {
+    "file_name": "Trophy-Iron_Hammer.png",
+    "name": "Iron Hammer",
+    "type": "Blockade performance",
+    "requirements": "Excellent Carpentry on every duty report while on station for the vast majority of a non event blockade."
+  },
+  {
+    "file_name": "Trophy-Iron_Pump.png",
+    "name": "Iron Pump",
+    "type": "Blockade performance",
+    "requirements": "Excellent Bilging on every duty report while on station for the vast majority of a non event blockade."
+  },
+  {
+    "file_name": "Trophy-Iron_Tackle.png",
+    "name": "Iron Tackle",
+    "type": "Blockade performance",
+    "requirements": "Excellent Sailing on every duty report while on station for the vast majority of a non event blockade."
+  },
+  {
+    "file_name": "Trophy-Steel_Coils.png",
+    "name": "Steel Coils",
+    "type": "Blockade performance",
+    "requirements": "Incredible Rigging on every duty report while on station for the vast majority of a non event blockade."
+  },
+  {
+    "file_name": "Trophy-Steel_Hammer.png",
+    "name": "Steel Hammer",
+    "type": "Blockade performance",
+    "requirements": "Incredible Carpentry on every duty report while on station for the vast majority of a non event blockade."
+  },
+  {
+    "file_name": "Trophy-Steel_Pump.png",
+    "name": "Steel Pump",
+    "type": "Blockade performance",
+    "requirements": "Incredible Bilging on every duty report while on station for the vast majority of a non event blockade."
+  },
+  {
+    "file_name": "Trophy-Steel_Tackle.png",
+    "name": "Steel Tackle",
+    "type": "Blockade performance",
+    "requirements": "Incredible Sailing on every duty report while on station for the vast majority of a non event blockade."
+  },
+  {
+    "file_name": "Trophy-Oaken_Token_of_Bilge.png",
+    "name": "Oaken Token of Bilge",
+    "type": "Maneuver tokens, Bilging",
+    "requirements": "Earn 100 maneuver tokens with Fine or Good bilging in a blockade, flotilla, or Sea Monster Hunt."
+  },
+  {
+    "file_name": "Trophy-Seal_of_Bilge.png",
+    "name": "Seal of Bilge",
+    "type": "Maneuver tokens, Bilging",
+    "requirements": "Earn 100 maneuver tokens with Excellent bilging in a blockade, flotilla, or Sea Monster Hunt."
+  },
+  {
+    "file_name": "Trophy-Pillars_of_Bilge.png",
+    "name": "Pillars of Bilge",
+    "type": "Maneuver tokens, Bilging",
+    "requirements": "Earn 100 maneuver tokens with Incredible bilging in a blockade, flotilla, or Sea Monster Hunt."
+  },
+  {
+    "file_name": "Trophy-Token_of_Water.png",
+    "name": "Token of Water",
+    "type": "Maneuver tokens, Bilging",
+    "requirements": "Earn 5,000 maneuver tokens with Fine or Good bilging in a blockade, flotilla, or Sea Monster Hunt."
+  },
+  {
+    "file_name": "Trophy-Water_Marble.png",
+    "name": "Water Marble",
+    "type": "Maneuver tokens, Bilging",
+    "requirements": "Earn 5,000 maneuver tokens with Excellent bilging in a blockade, flotilla, or Sea Monster Hunt."
+  },
+  {
+    "file_name": "Trophy-Towers_of_Water.png",
+    "name": "Towers of Water",
+    "type": "Maneuver tokens, Bilging",
+    "requirements": "Earn 5,000 maneuver tokens with Incredible bilging in a blockade, flotilla, or Sea Monster Hunt."
+  },
+  {
+    "file_name": "Trophy-Token_of_the_Pump.png",
+    "name": "Token of the Pump",
+    "type": "Maneuver tokens, Bilging",
+    "requirements": "Earn 17,250 maneuver tokens with Fine or Good bilging in a blockade, flotilla, or Sea Monster Hunt."
+  },
+  {
+    "file_name": "Trophy-Seal_of_the_Pump.png",
+    "name": "Seal of the Pump",
+    "type": "Maneuver tokens, Bilging",
+    "requirements": "Earn 17,250 maneuver tokens with Excellent bilging in a blockade, flotilla, or Sea Monster Hunt."
+  },
+  {
+    "file_name": "Trophy-Spires_of_the_Pump.png",
+    "name": "Spires of the Pump",
+    "type": "Maneuver tokens, Bilging",
+    "requirements": "Earn 17,250 maneuver tokens with Incredible bilging in a blockade, flotilla, or Sea Monster Hunt."
+  },
+  {
+    "file_name": "Trophy-Atlantean_Explorer.png",
+    "name": "Atlantean Explorer",
+    "type": "Sea Monster Hunts, Atlantis, firsts",
+    "requirements": "First journey to Atlantis."
+  },
+  {
+    "file_name": "Trophy-Atlantean_Tablet.png",
+    "name": "Atlantean Tablet",
+    "type": "Sea Monster Hunts, Atlantis, firsts",
+    "requirements": "First sink in Atlantis."
+  },
+  {
+    "file_name": "Trophy-Soggy_Chest.png",
+    "name": "Soggy Chest",
+    "type": "Sea Monster Hunts, Atlantis, chests",
+    "requirements": "Haul 50 chests in Atlantis."
+  },
+  {
+    "file_name": "Trophy-Valuable_Chest.png",
+    "name": "Valuable Chest",
+    "type": "Sea Monster Hunts, Atlantis, chests",
+    "requirements": "Haul 250 chests in Atlantis."
+  },
+  {
+    "file_name": "Trophy-Glittering_Chest.png",
+    "name": "Glittering Chest",
+    "type": "Sea Monster Hunts, Atlantis, chests",
+    "requirements": "Haul 1,250 chests in Atlantis."
+  },
+  {
+    "file_name": "Trophy-Overflowing_Chest.png",
+    "name": "Overflowing Chest",
+    "type": "Sea Monster Hunts, Atlantis, chests",
+    "requirements": "Haul 6,250 chests in Atlantis."
+  },
+  {
+    "file_name": "Trophy-Bronze_Triketos.png",
+    "name": "Bronze Triketos",
+    "type": "Sea Monster Hunts, Atlantis, sinks",
+    "requirements": "Sink 5 sea monsters in Atlantis."
+  },
+  {
+    "file_name": "Trophy-Silver_Triketos.png",
+    "name": "Silver Triketos",
+    "type": "Sea Monster Hunts, Atlantis, sinks",
+    "requirements": "Sink 200 sea monsters in Atlantis."
+  },
+  {
+    "file_name": "Trophy-Golden_Triketos.png",
+    "name": "Golden Triketos",
+    "type": "Sea Monster Hunts, Atlantis, sinks",
+    "requirements": "Sink 1,000 sea monsters in Atlantis."
+  },
+  {
+    "file_name": "Trophy-Deck_Hand.png",
+    "name": "Deck Hand",
+    "type": "Pillaging (league points)",
+    "requirements": "15 league points traveled (since 2013-08-21, not on a navy ship)."
+  },
+  {
+    "file_name": "Trophy-Seafarer.png",
+    "name": "Seafarer",
+    "type": "Pillaging (league points)",
+    "requirements": "30 league points traveled (same conditions)."
+  },
+  {
+    "file_name": "Trophy-Mariner.png",
+    "name": "Mariner",
+    "type": "Pillaging (league points)",
+    "requirements": "500 league points traveled (same conditions)."
+  },
+  {
+    "file_name": "Trophy-Driftwood.png",
+    "name": "Driftwood",
+    "type": "Sinking",
+    "requirements": "First sink."
+  },
+  {
+    "file_name": "Trophy-Bronze_Citadel.png",
+    "name": "Bronze Citadel",
+    "type": "Atlantis citadels",
+    "requirements": "First citadel won (Atlantis)."
+  },
+  {
+    "file_name": "Trophy-Silver_Citadel.png",
+    "name": "Silver Citadel",
+    "type": "Atlantis citadels",
+    "requirements": "25 citadels won."
+  },
+  {
+    "file_name": "Trophy-Golden_Citadel.png",
+    "name": "Golden Citadel",
+    "type": "Atlantis citadels",
+    "requirements": "100 citadels won."
+  },
+  {
+    "file_name": "Trophy-Cursed_Banner.png",
+    "name": "Cursed Banner",
+    "type": "Cursed Isles participation",
+    "requirements": "Must reach the island (Cursed Isles)."
+  },
+  {
+    "file_name": "Trophy-Briny_Mask.png",
+    "name": "Briny Mask",
+    "type": "Cursed Isles participation",
+    "requirements": "First sink in Cursed Isles."
+  },
+  {
+    "file_name": "Trophy-Cursed_Forager.png",
+    "name": "Cursed Forager",
+    "type": "Cursed Isles foraging",
+    "requirements": "500 kg of chests foraged."
+  },
+  {
+    "file_name": "Trophy-Hexed_Forager.png",
+    "name": "Hexed Forager",
+    "type": "Cursed Isles foraging",
+    "requirements": "5 000 kg of chests foraged."
+  },
+  {
+    "file_name": "Trophy-Enlightened_Forager.png",
+    "name": "Enlightened Forager",
+    "type": "Cursed Isles foraging",
+    "requirements": "50 000 kg of chests foraged."
+  },
+  {
+    "file_name": "Trophy-Frenetic_Forager.png",
+    "name": "Frenetic Forager",
+    "type": "Cursed Isles foraging",
+    "requirements": "Scoring a Frenetic at foraging."
+  },
+  {
+    "file_name": "Trophy-Bronze_Ghost_Sloop.png",
+    "name": "Bronze Ghost Sloop",
+    "type": "Haunted Seas sinkings",
+    "requirements": "5 ghost ships sunk."
+  },
+  {
+    "file_name": "Trophy-Silver_Ghost_Sloop.png",
+    "name": "Silver Ghost Sloop",
+    "type": "Haunted Seas sinkings",
+    "requirements": "200 ghost ships sunk."
+  },
+  {
+    "file_name": "Trophy-Golden_Ghost_Sloop.png",
+    "name": "Golden Ghost Sloop",
+    "type": "Haunted Seas sinkings",
+    "requirements": "1 000 ghost ships sunk."
+  },
+  {
+    "file_name": "Trophy-Bronze_Ship_Graveyard.png",
+    "name": "Bronze Ship Graveyard",
+    "type": "Haunted Seas graveyards",
+    "requirements": "First graveyard won."
+  },
+  {
+    "file_name": "Trophy-Silver_Ship_Graveyard.png",
+    "name": "Silver Ship Graveyard",
+    "type": "Haunted Seas graveyards",
+    "requirements": "50 graveyards won."
+  },
+  {
+    "file_name": "Trophy-Golden_Ship_Graveyard.png",
+    "name": "Golden Ship Graveyard",
+    "type": "Haunted Seas graveyards",
+    "requirements": "500 graveyards won."
+  }
+]
