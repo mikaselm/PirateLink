@@ -188,67 +188,73 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       name: 'Expert Battle Navigator',
       type: 'Experience Achievement',
       requirements: 'Achieve Expert experience level in Battle Navigation',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/7/7c/Trophy-Expert_Battle_Navigator.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Expert_Battle_Navigator.png'
     },
     'Bilger': {
       name: 'Expert Bilger',
       type: 'Experience Achievement',
       requirements: 'Achieve Expert experience level in Bilging',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/d/dc/Trophy-Expert_Bilger.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Expert_Bilger.png'
     },
     'Carpenter': {
       name: 'Expert Carpenter',
       type: 'Experience Achievement',
       requirements: 'Achieve Expert experience level in Carpentry',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/5/5f/Trophy-Expert_Carpenter.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Expert_Carpenter.png'
     },
     'Gunner': {
       name: 'Expert Gunner',
       type: 'Experience Achievement',
       requirements: 'Achieve Expert experience level in Gunnery',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/1/13/Trophy-Expert_Gunner.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Expert_Gunner.png'
     },
     'Navigator': {
       name: 'Expert Navigator',
       type: 'Experience Achievement',
       requirements: 'Achieve Expert experience level in Navigation',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/c/c2/Trophy-Expert_Navigator.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Expert_Navigator.png'
     },
     'Rigger': {
       name: 'Expert Rigger',
       type: 'Experience Achievement',
       requirements: 'Achieve Expert experience level in Rigging',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/3/38/Trophy-Expert_Rigger.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Expert_Rigger.png'
     },
     'Sailor': {
       name: 'Expert Sailor',
       type: 'Experience Achievement',
       requirements: 'Achieve Expert experience level in Sailing',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/9/91/Trophy-Expert_Sailor.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Expert_Sailor.png'
     },
     'Swordfighter': {
       name: 'Expert Swordfighter',
       type: 'Experience Achievement',
       requirements: 'Achieve Expert experience level in Sword Fighting',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/e/e5/Trophy-Expert_Swordfighter.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Expert_Swordfighter.png'
     },
     'Treasure Hauler': {
       name: 'Expert Treasure Hauler',
       type: 'Experience Achievement',
       requirements: 'Achieve Expert experience level in Treasure Hauling',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/b/b0/Trophy-Expert_Treasure_Hauler.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Expert_Treasure_Hauler.png'
     },
     'Forager': {
       name: 'Expert Forager',
       type: 'Experience Achievement',
       requirements: 'Achieve Expert experience level in Foraging',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/3/36/Trophy-Expert_Forager.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Expert_Forager.png'
     },
     'Weaver': {
       name: 'Expert Weaver',
       type: 'Experience Achievement',
       requirements: 'Achieve Expert experience level in Weaving',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/8/88/Trophy-Expert_Weaver.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Expert_Weaver.png'
+    },
+    'Poker Player': {
+      name: 'Expert Poker Player',
+      type: 'Experience Achievement',
+      requirements: 'Achieve Expert experience level in Poker',
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Expert_Poker_Player.png'
     }
   },
   // Add Sublime level experience trophies

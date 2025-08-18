@@ -255,6 +255,7 @@ export default function TrophiesPage() {
       );
       if (isEarned) {
         const imageUrl = getTrophyImageUrl(skillName, level);
+        console.log(`Found ${level} ${skillName} trophy, imageUrl:`, imageUrl);
         if (imageUrl) {
           return { imageUrl, level };
         }
