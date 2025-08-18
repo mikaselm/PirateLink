@@ -81,9 +81,13 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             backgroundRepeat: 'no-repeat'
           }}
         >
-          <h1 className="font-fell-sc text-3xl font-bold tracking-wider absolute inset-0 flex items-center justify-center doodle-text" 
-              style={{ color: '#76360C', transform: 'translateY(-3px)' }}
-              data-text={displayName.toUpperCase()}>
+          <h1 
+            className="font-fell-sc text-3xl font-bold tracking-wider absolute inset-0 flex items-center justify-center doodle-text cursor-pointer hover:opacity-80 transition-opacity" 
+            style={{ color: '#76360C', transform: 'translateY(-3px)' }}
+            data-text={displayName.toUpperCase()}
+            onClick={() => setSettingsOpen(true)}
+            title="Click to change pirate"
+          >
             {displayName.toUpperCase()}
           </h1>
         </div>
