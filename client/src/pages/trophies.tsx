@@ -275,24 +275,36 @@ export default function TrophiesPage() {
   const getHighestExperienceTrophy = (skillName: string): { imageUrl: string; level: string } | null => {
     const earnedTrophies = trophyData?.earnedTrophies || [];
 
+    // Debug logging
+    console.log(`Checking experience trophies for ${skillName}:`);
+    console.log('Earned trophies:', earnedTrophies.map(t => t.name));
+
     // Experience trophy levels in order of preference (highest to lowest)
     const experienceLevels = ['Transcendent', 'Exalted', 'Revered', 'Sublime', 'Expert', 'Broad'];
 
     for (const level of experienceLevels) {
       // For experience trophies, the pattern is usually "Level SkillName" (e.g., "Expert Patcher")
       const expectedTrophyName = `${level} ${skillName}`;
-      const isEarned = earnedTrophies.some((earned: TrophyData) => 
-        earned.name.toLowerCase() === expectedTrophyName.toLowerCase() ||
-        earned.name.toLowerCase().includes(`${level.toLowerCase()} ${skillName.toLowerCase()}`)
-      );
+      console.log(`Looking for: "${expectedTrophyName}"`);
+      
+      const isEarned = earnedTrophies.some((earned: TrophyData) => {
+        const match = earned.name.toLowerCase() === expectedTrophyName.toLowerCase();
+        if (match) {
+          console.log(`Found exact match: ${earned.name}`);
+        }
+        return match;
+      });
+      
       if (isEarned) {
         const imageUrl = getTrophyImageUrl(skillName, level);
         if (imageUrl) {
+          console.log(`Returning ${level} ${skillName} with image: ${imageUrl}`);
           return { imageUrl, level };
         }
       }
     }
 
+    console.log(`No experience trophy found for ${skillName}`);
     return null;
   };
 
