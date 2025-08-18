@@ -1,9 +1,64 @@
-// Comprehensive trophy data combining YPPedia URLs with detailed requirements
+// Comprehensive trophy data combining local images with YPPedia URLs and detailed requirements
 export interface TrophyInfo {
   name: string;
   type: string;
   requirements: string;
   imageUrl: string;
+}
+
+// Utility function to get trophy image path (local first, YPPedia fallback)
+export function getTrophyImagePath(trophyName: string): string {
+  // Convert trophy name to expected filename format
+  const fileName = `Trophy-${trophyName.replace(/\s+/g, '_')}.png`;
+  
+  // Check if we have a local image first
+  const localPath = `/attached_assets/${fileName}`;
+  
+  // For now, we'll use local paths for special achievements and YPPedia for experience trophies
+  // You can copy any additional trophy images to attached_assets/ with this naming format
+  const specialAchievements = [
+    'Atlantean_Explorer', 'Atlantean_Tablet', 'Battered_Hat', 'Briny_Mask',
+    'Bronze_Citadel', 'Bronze_Ghost_Sloop', 'Bronze_Ship_Graveyard', 'Bronze_Triketos',
+    'Color_Guard', 'Cursed_Banner', 'Cursed_Forager', 'Deck_Hand', 'Driftwood',
+    'Enlightened_Forager', 'Flag_Bearer', 'Frenetic_Forager', 'Glittering_Chest',
+    'Golden_Citadel', 'Golden_Ghost_Sloop', 'Golden_Ship_Graveyard', 'Golden_Triketos',
+    'Hexed_Forager', 'Iron_Coils', 'Iron_Hammer', 'Iron_Pump', 'Iron_Tackle',
+    'Mariner', 'Oaken_Token_of_Bilge', 'Old_Glory', 'Overflowing_Chest',
+    'Pillars_of_Bilge', 'Seafarer', 'Seal_of_Bilge', 'Seal_of_the_Pump',
+    'Silver_Citadel', 'Silver_Ghost_Sloop', 'Silver_Ship_Graveyard', 'Silver_Triketos',
+    'Soggy_Chest', 'Spires_of_the_Pump', 'Steel_Coils', 'Steel_Hammer',
+    'Steel_Pump', 'Steel_Tackle', 'Token_of_Water', 'Token_of_the_Pump',
+    'Towers_of_Water', 'Valuable_Chest', 'Victory_Banner', 'Water_Marble', 'Weathered_Helm'
+  ];
+  
+  const fileNameWithoutExtension = fileName.replace('.png', '').replace('Trophy-', '');
+  if (specialAchievements.includes(fileNameWithoutExtension)) {
+    return localPath;
+  }
+  
+  // Fallback to YPPedia URL for experience trophies
+  return `https://yppedia.puzzlepirates.com/images/${getYPPediaImagePath(trophyName)}`;
+}
+
+// Helper function to get YPPedia image path
+function getYPPediaImagePath(trophyName: string): string {
+  // This maps trophy names to their YPPedia image paths
+  const yppediaMap: Record<string, string> = {
+    'Ultimate Battle Navigator': 'f/fd/Trophy-Ultimate_Battle_Navigator.png',
+    'Ultimate Bilger': '2/28/Trophy-Ultimate_Bilger.png',
+    'Ultimate Carpenter': '0/01/Trophy-Ultimate_Carpenter.png',
+    'Ultimate Gunner': '9/95/Trophy-Ultimate_Gunner.png',
+    'Ultimate Navigator': 'd/df/Trophy-Ultimate_Navigator.png',
+    'Ultimate Rigger': '1/18/Trophy-Ultimate_Rigger.png',
+    'Ultimate Sailor': 'e/e1/Trophy-Ultimate_Sailor.png',
+    'Ultimate Swordfighter': '3/3f/Trophy-Ultimate_Swordfighter.png',
+    'Ultimate Treasure Hauler': 'f/fe/Trophy-Ultimate_Treasure_Hauler.png',
+    'Ultimate Forager': '2/24/Trophy-Ultimate_Forager.png',
+    'Ultimate Weaver': 'e/ea/Trophy-Ultimate_Weaver.png',
+    // Add more mappings as needed
+  };
+  
+  return yppediaMap[trophyName] || `Trophy-${trophyName.replace(/\s+/g, '_')}.png`;
 }
 
 // Ultimate Trophies (Golden Cups) - using the working URLs from the original structure
