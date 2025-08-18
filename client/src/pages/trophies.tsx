@@ -375,10 +375,10 @@ export default function TrophiesPage() {
                   Highest Experience
                 </div>
                 <div className="p-2 font-fell-sc text-xs text-center border-r border-[#76360C]" style={{ color: '#76360C' }}>
-                  Standing
+                  Incredible
                 </div>
                 <div className="p-2 font-fell-sc text-xs text-center" style={{ color: '#76360C' }}>
-                  Incredible
+                  Tokening
                 </div>
               </div>
 
@@ -464,48 +464,8 @@ export default function TrophiesPage() {
                     })()}
                   </div>
 
-                  {/* Standing Trophy (visual representation of current standing) */}
-                  <div className="p-2 border-r border-[#76360C] flex items-center justify-center">
-                    {(() => {
-                      // Get pirate's current standing for this skill from currentPirate data
-                      const skillMapping: Record<string, string> = {
-                        'Battle Navigator': 'Battle Nav',
-                        'Bilger': 'Bilging',
-                        'Carpenter': 'Carpentry',
-                        'Gunner': 'Gunnery',
-                        'Navigator': 'Duty Nav',
-                        'Rigger': 'Rigging',
-                        'Sailor': 'Sailing',
-                        'Swordfighter': 'Sword Fighting',
-                        'Treasure Hauler': 'Treasure Haul'
-                      };
-                      
-                      const skillKey = skillMapping[skill.name];
-                      const pirateSkills = (currentPirate?.skills as any)?.seamanship;
-                      const currentLevel = pirateSkills?.[skillKey]?.standing?.level || 0;
-                      const currentLevelName = pirateSkills?.[skillKey]?.standing?.name || 'Able';
-                      const currentColor = pirateSkills?.[skillKey]?.standing?.color || '#D16B6B';
-                      
-                      return (
-                        <div className="w-12 h-12 flex items-center justify-center cursor-pointer">
-                          <div 
-                            className="w-10 h-10 rounded-full border-2 flex items-center justify-center text-xs font-bold text-white shadow-md"
-                            style={{ 
-                              backgroundColor: currentColor,
-                              borderColor: currentColor,
-                              filter: 'brightness(0.9)'
-                            }}
-                            onClick={() => setSelectedTrophy({ name: `${currentLevelName} ${skill.name}`, skill: skill.skill, level: currentLevelName })}
-                          >
-                            {currentLevel}
-                          </div>
-                        </div>
-                      );
-                    })()}
-                  </div>
-
                   {/* Incredible Trophy */}
-                  <div className="p-2 flex items-center justify-center">
+                  <div className="p-2 border-r border-[#76360C] flex items-center justify-center">
                     {(() => {
                       const imageUrl = getTrophyImageUrl(skill.name, 'Incredible');
                       const isEarned = isTrophyEarned(skill.name, 'Incredible');
@@ -518,7 +478,7 @@ export default function TrophiesPage() {
                           style={{ 
                             filter: isEarned 
                               ? 'none' 
-                              : 'sepia(1.2) saturate(0.4) brightness(0.6) hue-rotate(30deg)' 
+                              : 'sepia(0.8) saturate(0.6) brightness(0.7) grayscale(0.3)' 
                           }}
                           onClick={() => setSelectedTrophy({ name: `Incredible ${skill.name}`, skill: skill.skill, level: 'Incredible' })}
                         />
@@ -531,6 +491,13 @@ export default function TrophiesPage() {
                         </div>
                       );
                     })()}
+                  </div>
+
+                  {/* Tokening Column */}
+                  <div className="p-2 flex items-center justify-center">
+                    <div className="w-12 h-12 flex items-center justify-center">
+                      <span className="text-gray-400 text-xs">Coming Soon</span>
+                    </div>
                   </div>
                 </div>
               ))}
