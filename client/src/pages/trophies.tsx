@@ -178,8 +178,15 @@ export default function TrophiesPage() {
   // Check if a specific trophy level is earned for a skill
   const isTrophyEarned = (skillName: string, level: string): boolean => {
     const earnedTrophies = trophyData?.earnedTrophies || [];
+    
+    if (level === '#1') {
+      // For #1 trophies, look for the exact pattern
+      return earnedTrophies.some((earned: TrophyData) => 
+        earned.name === `#1 ${skillName}`
+      );
+    }
+    
     const trophyName = `${level} ${skillName}`;
-
     return earnedTrophies.some((earned: TrophyData) => 
       earned.name.toLowerCase().includes(trophyName.toLowerCase()) ||
       trophyName.toLowerCase().includes(earned.name.toLowerCase())
@@ -188,6 +195,11 @@ export default function TrophiesPage() {
 
   // Get trophy image URL from our comprehensive data structure
   const getTrophyImageUrl = (skillName: string, level: string): string | null => {
+    if (level === '#1') {
+      // For #1 trophies, construct the image path
+      const safeName = skillName.replace(/\s+/g, '_');
+      return `/attached_assets/Trophy Images/Trophy-1_${safeName}.png`;
+    }
     if (level === 'Ultimate') {
       return ULTIMATE_TROPHIES[skillName]?.imageUrl || null;
     }
@@ -381,25 +393,28 @@ export default function TrophiesPage() {
                   {/* Ultimate Trophy */}
                   <div className="p-2 border-r border-[#76360C] flex items-center justify-center">
                     {(() => {
-                      const imageUrl = getTrophyImageUrl(skill.name, 'Ultimate');
-                      const isEarned = isTrophyEarned(skill.name, 'Ultimate');
+                      // Check for #1 trophy first, then fall back to Ultimate
+                      const hasNumber1 = isTrophyEarned(skill.name, '#1');
+                      const displayLevel = hasNumber1 ? '#1' : 'Ultimate';
+                      const imageUrl = getTrophyImageUrl(skill.name, displayLevel);
+                      const isEarned = hasNumber1 || isTrophyEarned(skill.name, 'Ultimate');
 
                       return imageUrl ? (
                         <img
                           src={imageUrl}
-                          alt={`Ultimate ${skill.name}`}
+                          alt={`${displayLevel} ${skill.name}`}
                           className={`w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform ${!isEarned ? 'opacity-30' : ''}`}
                           style={{ 
                             filter: isEarned 
-                              ? 'sepia(0.3) saturate(0.8) brightness(0.9)' 
+                              ? (hasNumber1 ? 'sepia(0.1) saturate(1.2) brightness(1.1) hue-rotate(10deg)' : 'sepia(0.3) saturate(0.8) brightness(0.9)')
                               : 'sepia(0.8) saturate(0.6) brightness(0.7) grayscale(0.3)' 
                           }}
-                          onClick={() => setSelectedTrophy({ name: `Ultimate ${skill.name}`, skill: skill.skill, level: 'Ultimate' })}
+                          onClick={() => setSelectedTrophy({ name: `${displayLevel} ${skill.name}`, skill: skill.skill, level: displayLevel })}
                         />
                       ) : (
                         <div 
                           className="w-12 h-12 flex items-center justify-center cursor-pointer"
-                          onClick={() => setSelectedTrophy({ name: `Ultimate ${skill.name}`, skill: skill.skill, level: 'Ultimate' })}
+                          onClick={() => setSelectedTrophy({ name: `${displayLevel} ${skill.name}`, skill: skill.skill, level: displayLevel })}
                         >
                           <span className="text-gray-400 text-xs">No Image</span>
                         </div>
@@ -602,6 +617,9 @@ export default function TrophiesPage() {
                   </h3>
                   <p className="font-fell text-sm mb-4" style={{ color: '#76360C' }}>
                     {(() => {
+                      if (selectedTrophy.level === '#1') {
+                        return `Achieve #1 ranking on the ocean in ${selectedTrophy.skill}`;
+                      }
                       const trophyInfo = getTrophyInfo(selectedTrophy.name);
                       return trophyInfo?.requirements || `Achieve ${selectedTrophy.level} standing in ${selectedTrophy.skill}`;
                     })()}
@@ -615,10 +633,15 @@ export default function TrophiesPage() {
                   </div>
 
                   {isTrophyEarned(selectedTrophy.name.replace(`${selectedTrophy.level} `, ''), selectedTrophy.level) ? (
-                    <div className="mt-4 p-3 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.1)' }}>
-                      <p className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
-                        Trophy Earned!
+                    <div className="mt-4 p-3 rounded-lg" style={{ backgroundColor: selectedTrophy.level === '#1' ? 'rgba(255, 215, 0, 0.2)' : 'rgba(118, 54, 12, 0.1)' }}>
+                      <p className="font-fell font-bold text-sm" style={{ color: selectedTrophy.level === '#1' ? '#DAA520' : '#76360C' }}>
+                        {selectedTrophy.level === '#1' ? '🏆 #1 Trophy Earned!' : 'Trophy Earned!'}
                       </p>
+                      {selectedTrophy.level === '#1' && (
+                        <p className="font-fell text-xs mt-1" style={{ color: '#B8860B' }}>
+                          You are ranked #1 on the ocean for this skill!
+                        </p>
+                      )}
                     </div>
                   ) : (
                     <div className="mt-4 p-3 rounded-lg border-2 border-dashed border-[#76360C]" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
@@ -626,7 +649,10 @@ export default function TrophiesPage() {
                         Trophy Not Yet Earned
                       </p>
                       <p className="font-fell text-xs mt-1" style={{ color: '#666' }}>
-                        Work on improving your {selectedTrophy.skill} skills to earn this trophy!
+                        {selectedTrophy.level === '#1' 
+                          ? `Achieve #1 ranking on the ocean in ${selectedTrophy.skill} to earn this trophy!`
+                          : `Work on improving your ${selectedTrophy.skill} skills to earn this trophy!`
+                        }
                       </p>
                     </div>
                   )}
