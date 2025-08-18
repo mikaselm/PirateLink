@@ -129,20 +129,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             <span className="text-xs font-medium" style={{ color: 'var(--icon-color, white)' }}>Pillage</span>
           </Button>
 
-          <Button
-            variant="ghost"
-            size="lg"
-            onClick={() => onTabChange('trophies')}
-            className={`doodle-tab flex flex-col items-center space-y-1 px-4 py-3 ${
-              activeTab === 'trophies' 
-                ? 'active text-aged-paper bg-parchment-medium/20' 
-                : 'text-aged-paper hover:bg-parchment-medium/10'
-            }`}
-            style={{ color: 'var(--icon-color, white)' }}
-          >
-            <span className="text-xs font-medium" style={{ color: 'var(--icon-color, white)' }}>Trophies</span>
-          </Button>
-        </div>
+          </div>
       </nav>
     </div>
   );
