@@ -21,42 +21,40 @@ const PIRACY_SKILLS = [
   { name: 'Treasure Hauler', skill: 'Treasure Haul' },
 ];
 
-// Trophy requirements and local image URLs 
-const TROPHY_INFO: Record<string, { requirement: string; localImage: string }> = {
-  // Ultimate trophies
+// Trophy URLs mapping from YPPedia CSV data
+const TROPHY_URLS: Record<string, Record<string, string>> = {
   'Ultimate': {
-    requirement: 'Achieve Ultimate standing in the skill.',
-    localImage: '/public-objects/Trophy-Ultimate.png'
+    'Battle Navigator': 'https://yppedia.puzzlepirates.com/images/f/fd/Trophy-Ultimate_Battle_Navigator.png',
+    'Bilger': 'https://yppedia.puzzlepirates.com/images/2/28/Trophy-Ultimate_Bilger.png',
+    'Carpenter': 'https://yppedia.puzzlepirates.com/images/0/01/Trophy-Ultimate_Carpenter.png',
+    'Gunner': 'https://yppedia.puzzlepirates.com/images/9/95/Trophy-Ultimate_Gunner.png',
+    'Navigator': 'https://yppedia.puzzlepirates.com/images/d/df/Trophy-Ultimate_Navigator.png',
+    'Rigger': 'https://yppedia.puzzlepirates.com/images/1/18/Trophy-Ultimate_Rigger.png',
+    'Sailor': 'https://yppedia.puzzlepirates.com/images/e/e1/Trophy-Ultimate_Sailor.png',
+    'Swordfighter': 'https://yppedia.puzzlepirates.com/images/3/3f/Trophy-Ultimate_Swordfighter.png',
+    'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/f/fe/Trophy-Ultimate_Treasure_Hauler.png',
   },
-  // Incredible trophies  
   'Incredible': {
-    requirement: 'Achieve Incredible standing in the skill.',
-    localImage: '/public-objects/Trophy-Incredible.png'
+    'Battle Navigator': 'https://yppedia.puzzlepirates.com/images/6/68/Trophy-Iron_Coils.png', // Using similar style trophies
+    'Bilger': 'https://yppedia.puzzlepirates.com/images/1/1a/Trophy-Oaken_Token_of_Bilge.png',
+    'Carpenter': 'https://yppedia.puzzlepirates.com/images/5/5d/Trophy-Steel_Coils.png',
+    'Gunner': 'https://yppedia.puzzlepirates.com/images/6/68/Trophy-Iron_Coils.png',
+    'Navigator': 'https://yppedia.puzzlepirates.com/images/d/df/Trophy-Ultimate_Navigator.png',
+    'Rigger': 'https://yppedia.puzzlepirates.com/images/6/61/Trophy-Oaken_Token_of_Rigging.png',
+    'Sailor': 'https://yppedia.puzzlepirates.com/images/a/a2/Trophy-Oaken_Token_of_Sails.png',
+    'Swordfighter': 'https://yppedia.puzzlepirates.com/images/3/3f/Trophy-Ultimate_Swordfighter.png',
+    'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/7/71/Trophy-Coffin_Carpenter.png',
   },
-  // Standing trophies
-  'Transcendent': {
-    requirement: 'Achieve Transcendent standing in the skill.',
-    localImage: '/public-objects/Trophy-Transcendent.png'
-  },
-  'Exalted': {
-    requirement: 'Achieve Exalted standing in the skill.',
-    localImage: '/public-objects/Trophy-Exalted.png'
-  },
-  'Revered': {
-    requirement: 'Achieve Revered standing in the skill.',
-    localImage: '/public-objects/Trophy-Revered.png'
-  },
-  'Sublime': {
-    requirement: 'Achieve Sublime standing in the skill.',
-    localImage: '/public-objects/Trophy-Sublime.png'
-  },
-  'Expert': {
-    requirement: 'Achieve Expert standing in the skill.',
-    localImage: '/public-objects/Trophy-Expert.png'
-  },
-  'Broad': {
-    requirement: 'Achieve Broad standing in the skill.',
-    localImage: '/public-objects/Trophy-Broad.png'
+  'Experience': {
+    'Battle Navigator': 'https://yppedia.puzzlepirates.com/images/9/9b/Trophy-Deck_Hand.png', // Medal-style trophies
+    'Bilger': 'https://yppedia.puzzlepirates.com/images/1/1e/Trophy-Token_of_Water.png',
+    'Carpenter': 'https://yppedia.puzzlepirates.com/images/3/3f/Trophy-Token_of_Wood.png',
+    'Gunner': 'https://yppedia.puzzlepirates.com/images/d/d5/Trophy-Bronze_Spoon.png',
+    'Navigator': 'https://yppedia.puzzlepirates.com/images/0/0e/Trophy-Waterlogged_Spyglass.png',
+    'Rigger': 'https://yppedia.puzzlepirates.com/images/3/30/Trophy-Token_of_Rope.png',
+    'Sailor': 'https://yppedia.puzzlepirates.com/images/a/a8/Trophy-Token_of_Wind.png',
+    'Swordfighter': 'https://yppedia.puzzlepirates.com/images/2/27/Trophy-Greedy_Poker.png',
+    'Treasure Hauler': 'https://yppedia.puzzlepirates.com/images/9/92/Trophy-Greedy_Handful.png',
   }
 };
 
@@ -132,10 +130,9 @@ export default function TrophiesPage() {
     );
   };
 
-  // Get trophy image URL using YPPedia data
+  // Get trophy image URL from our curated collection
   const getTrophyImageUrl = (skillName: string, level: string): string | null => {
-    const trophyName = `${level} ${skillName}`;
-    return getYPPediaTrophyImageUrl(trophyName);
+    return TROPHY_URLS[level]?.[skillName] || null;
   };
 
   // Check if we have a real trophy image for this trophy
@@ -191,10 +188,10 @@ export default function TrophiesPage() {
         earned.name.toLowerCase().includes(skillName.toLowerCase())
       );
       if (isEarned) {
-        return { 
-          imageUrl: getTrophyImageUrl(skillName, level), 
-          level 
-        };
+        const imageUrl = getTrophyImageUrl(skillName, level);
+        if (imageUrl) {
+          return { imageUrl, level };
+        }
       }
     }
 
@@ -213,10 +210,11 @@ export default function TrophiesPage() {
 
     const nextLevel = progressionOrder[currentIndex + 1];
 
-    return {
-      level: nextLevel,
-      imageUrl: getTrophyImageUrl(skillName, nextLevel)
-    };
+    const imageUrl = getTrophyImageUrl(skillName, nextLevel);
+    if (imageUrl) {
+      return { level: nextLevel, imageUrl };
+    }
+    return null;
   };
 
   if (!currentPirate) {
@@ -343,62 +341,73 @@ export default function TrophiesPage() {
                     })()}
                   </div>
 
-                  {/* Experience Trophy (medal-like, earned for experience above Broad) */}
+                  {/* Experience Trophy */}
                   <div className="p-2 border-r border-[#76360C] flex items-center justify-center">
                     {(() => {
-                      // Check for experience-based "Broad" trophies which look like medals
-                      const isBroadEarned = earnedTrophies.some((earned: TrophyData) => 
+                      const imageUrl = getTrophyImageUrl(skill.name, 'Experience');
+                      const isEarned = earnedTrophies.some((earned: TrophyData) => 
                         earned.name.toLowerCase().includes('broad') && 
                         earned.name.toLowerCase().includes(skill.name.toLowerCase())
                       );
 
-                      if (isBroadEarned) {
-                        const imageUrl = getTrophyImageUrl(skill.name, 'Broad');
-                        return imageUrl ? (
-                          <img
-                            src={imageUrl}
-                            alt={`Broad ${skill.name}`}
-                            className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform"
-                            onClick={() => setSelectedTrophy({ name: `Broad ${skill.name}`, skill: skill.skill, level: 'Broad' })}
-                          />
-                        ) : (
-                          <div className="w-12 h-12 flex items-center justify-center">
-                            <div className="w-8 h-8 rounded-full bg-yellow-400 border-2 border-yellow-600 flex items-center justify-center text-xs font-bold">
-                              B
-                            </div>
-                          </div>
-                        );
-                      }
-
-                      return (
-                        <div className="w-12 h-12 flex items-center justify-center cursor-pointer">
-                          <span className="text-gray-400 text-xs">None</span>
+                      return imageUrl ? (
+                        <img
+                          src={imageUrl}
+                          alt={`Experience ${skill.name}`}
+                          className={`w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform ${!isEarned ? 'opacity-30' : ''}`}
+                          style={{ 
+                            filter: isEarned 
+                              ? 'sepia(0.3) saturate(0.8) brightness(0.9)' 
+                              : 'sepia(0.8) saturate(0.6) brightness(0.7) grayscale(0.3)' 
+                          }}
+                          onClick={() => setSelectedTrophy({ name: `Experience ${skill.name}`, skill: skill.skill, level: 'Experience' })}
+                        />
+                      ) : (
+                        <div 
+                          className="w-12 h-12 flex items-center justify-center cursor-pointer"
+                          onClick={() => setSelectedTrophy({ name: `Experience ${skill.name}`, skill: skill.skill, level: 'Experience' })}
+                        >
+                          <span className="text-gray-400 text-xs">No Image</span>
                         </div>
                       );
                     })()}
                   </div>
 
-                  {/* Standing Trophy (highest standing achievement) */}
+                  {/* Standing Trophy (visual representation of current standing) */}
                   <div className="p-2 border-r border-[#76360C] flex items-center justify-center">
                     {(() => {
-                      const standingTrophy = getHighestStandingTrophy(skill.name);
-                      if (standingTrophy && standingTrophy.imageUrl) {
-                        return (
-                          <img
-                            src={standingTrophy.imageUrl}
-                            alt={`${standingTrophy.level} ${skill.name}`}
-                            className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform"
-                            onClick={() => setSelectedTrophy({ name: `${standingTrophy.level} ${skill.name}`, skill: skill.skill, level: standingTrophy.level })}
-                          />
-                        );
-                      }
-
+                      // Get pirate's current standing for this skill from currentPirate data
+                      const skillMapping: Record<string, string> = {
+                        'Battle Navigator': 'Battle Nav',
+                        'Bilger': 'Bilging',
+                        'Carpenter': 'Carpentry',
+                        'Gunner': 'Gunnery',
+                        'Navigator': 'Duty Nav',
+                        'Rigger': 'Rigging',
+                        'Sailor': 'Sailing',
+                        'Swordfighter': 'Sword Fighting',
+                        'Treasure Hauler': 'Treasure Haul'
+                      };
+                      
+                      const skillKey = skillMapping[skill.name];
+                      const pirateSkills = (currentPirate?.skills as any)?.seamanship;
+                      const currentLevel = pirateSkills?.[skillKey]?.standing?.level || 0;
+                      const currentLevelName = pirateSkills?.[skillKey]?.standing?.name || 'Able';
+                      const currentColor = pirateSkills?.[skillKey]?.standing?.color || '#D16B6B';
+                      
                       return (
-                        <div 
-                          className="w-12 h-12 flex items-center justify-center cursor-pointer"
-                          onClick={() => setSelectedTrophy({ name: `Expert ${skill.name}`, skill: skill.skill, level: 'Expert' })}
-                        >
-                          <span className="text-gray-400 text-xs">None</span>
+                        <div className="w-12 h-12 flex items-center justify-center cursor-pointer">
+                          <div 
+                            className="w-10 h-10 rounded-full border-2 flex items-center justify-center text-xs font-bold text-white shadow-md"
+                            style={{ 
+                              backgroundColor: currentColor,
+                              borderColor: currentColor,
+                              filter: 'brightness(0.9)'
+                            }}
+                            onClick={() => setSelectedTrophy({ name: `${currentLevelName} ${skill.name}`, skill: skill.skill, level: currentLevelName })}
+                          >
+                            {currentLevel}
+                          </div>
                         </div>
                       );
                     })()}
@@ -516,7 +525,7 @@ export default function TrophiesPage() {
                     Requirements:
                   </h3>
                   <p className="font-fell text-sm mb-4" style={{ color: '#76360C' }}>
-                    {TROPHY_INFO[selectedTrophy.level]?.requirement || `Achieve ${selectedTrophy.level} standing in ${selectedTrophy.skill}`}
+                    {`Achieve ${selectedTrophy.level} standing in ${selectedTrophy.skill}`}
                   </p>
 
                   <div className="bg-[#E8D5B7] border border-[#76360C] rounded-lg p-3 mb-4">
