@@ -113,73 +113,73 @@ export const EXPERIENCE_TROPHIES: Record<string, Record<string, TrophyInfo>> = {
       name: 'Broad Battle Navigator',
       type: 'Experience Achievement',
       requirements: 'Achieve Broad experience level in Battle Navigation',
-      imageUrl: getTrophyImagePath('Broad Battle Navigator')
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Broad_Battle_Navigator.png'
     },
     'Bilger': {
       name: 'Broad Bilger',
       type: 'Experience Achievement',
       requirements: 'Achieve Broad experience level in Bilging',
-      imageUrl: getTrophyImagePath('Broad Bilger')
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Broad_Bilger.png'
     },
     'Carpenter': {
       name: 'Broad Carpenter',
       type: 'Experience Achievement',
       requirements: 'Achieve Broad experience level in Carpentry',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/c/ce/Trophy-Broad_Carpenter.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Broad_Carpenter.png'
     },
     'Gunner': {
       name: 'Broad Gunner',
       type: 'Experience Achievement',
       requirements: 'Achieve Broad experience level in Gunnery',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/4/45/Trophy-Broad_Gunner.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Broad_Gunner.png'
     },
     'Navigator': {
       name: 'Broad Navigator',
       type: 'Experience Achievement',
       requirements: 'Achieve Broad experience level in Navigation',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/e/e4/Trophy-Broad_Navigator.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Broad_Navigator.png'
     },
     'Rigger': {
       name: 'Broad Rigger',
       type: 'Experience Achievement',
       requirements: 'Achieve Broad experience level in Rigging',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/b/b4/Trophy-Broad_Rigger.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Broad_Rigger.png'
     },
     'Sailor': {
       name: 'Broad Sailor',
       type: 'Experience Achievement',
       requirements: 'Achieve Broad experience level in Sailing',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/a/a7/Trophy-Broad_Sailor.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Broad_Sailor.png'
     },
     'Swordfighter': {
       name: 'Broad Swordfighter',
       type: 'Experience Achievement',
       requirements: 'Achieve Broad experience level in Sword Fighting',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/f/f3/Trophy-Broad_Swordfighter.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Broad_Swordfighter.png'
     },
     'Treasure Hauler': {
       name: 'Broad Treasure Hauler',
       type: 'Experience Achievement',
       requirements: 'Achieve Broad experience level in Treasure Hauling',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/d/d6/Trophy-Broad_Treasure_Hauler.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Broad_Treasure_Hauler.png'
     },
     'Forager': {
       name: 'Broad Forager',
       type: 'Experience Achievement',
       requirements: 'Achieve Broad experience level in Foraging',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/5/50/Trophy-Broad_Forager.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Broad_Forager.png'
     },
     'Weaver': {
       name: 'Broad Weaver',
       type: 'Experience Achievement',
       requirements: 'Achieve Broad experience level in Weaving',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/6/6d/Trophy-Broad_Weaver.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Broad_Weaver.png'
     },
     'Poker Player': {
       name: 'Broad Poker Player',
       type: 'Experience Achievement',
       requirements: 'Achieve Broad experience level in Poker',
-      imageUrl: 'https://yppedia.puzzlepirates.com/images/e/e8/Trophy-Broad_Poker_Player.png'
+      imageUrl: '/attached_assets/Trophy Images/Trophy-Broad_Poker_Player.png'
     }
   },
   // Expert level trophies
