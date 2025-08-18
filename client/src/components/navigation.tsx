@@ -27,15 +27,7 @@ export default function Navigation() {
               </Button>
             </Link>
             
-            <Link href="/trophies">
-              <Button
-                variant={isActive("/trophies") ? "secondary" : "ghost"}
-                size="sm"
-                className={isActive("/trophies") ? "bg-white text-ocean-deep" : "text-white hover:bg-ocean-teal"}
-              >
-                Trophies
-              </Button>
-            </Link>
+            
             
             <Link href="/settings">
               <Button
