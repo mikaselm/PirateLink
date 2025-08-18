@@ -186,14 +186,16 @@ export default function TrophiesPage() {
     const standingLevels = ['Transcendent', 'Exalted', 'Revered', 'Sublime', 'Expert', 'Broad'];
 
     for (const level of standingLevels) {
-      const found = earnedTrophies.find((earned: TrophyData) => 
+      const isEarned = earnedTrophies.some((earned: TrophyData) => 
         earned.name.toLowerCase().includes(level.toLowerCase()) && 
         earned.name.toLowerCase().includes(skillName.toLowerCase())
       );
-      if (found) return { 
-        imageUrl: getTrophyImageUrl(skillName, level), 
-        level 
-      };
+      if (isEarned) {
+        return { 
+          imageUrl: getTrophyImageUrl(skillName, level), 
+          level 
+        };
+      }
     }
 
     return null;
@@ -342,23 +344,15 @@ export default function TrophiesPage() {
                   <div className="p-2 border-r border-[#76360C] flex items-center justify-center">
                     {(() => {
                       const standingTrophy = getHighestStandingTrophy(skill.name);
-                      if (standingTrophy) {
-                        const imageUrl = getTrophyImageUrl(skill.name, standingTrophy.level);
-                        const isEarned = isTrophyEarned(skill.name, standingTrophy.level);
-
-                        return imageUrl ? (
+                      if (standingTrophy && standingTrophy.imageUrl) {
+                        return (
                           <img
-                            src={imageUrl}
+                            src={standingTrophy.imageUrl}
                             alt={`${standingTrophy.level} ${skill.name}`}
-                            className={`w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform ${!isEarned ? 'opacity-30' : ''}`}
-                            style={{ 
-                              filter: isEarned 
-                                ? 'none' 
-                                : 'sepia(1.2) saturate(0.4) brightness(0.6) hue-rotate(30deg)' 
-                            }}
+                            className="w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform"
                             onClick={() => setSelectedTrophy({ name: `${standingTrophy.level} ${skill.name}`, skill: skill.skill, level: standingTrophy.level })}
                           />
-                        ) : null;
+                        );
                       }
 
                       return (
@@ -366,7 +360,7 @@ export default function TrophiesPage() {
                           className="w-12 h-12 flex items-center justify-center cursor-pointer"
                           onClick={() => setSelectedTrophy({ name: `Broad ${skill.name}`, skill: skill.skill, level: 'Broad' })}
                         >
-                          <span className="text-gray-400 text-xs">No Image</span>
+                          <span className="text-gray-400 text-xs">None</span>
                         </div>
                       );
                     })()}
