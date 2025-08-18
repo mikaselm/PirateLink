@@ -16,10 +16,11 @@ const PIRACY_SKILLS = [
   { name: 'Carpenter', skill: 'Carpentry' },
   { name: 'Gunner', skill: 'Gunnery' },
   { name: 'Navigator', skill: 'Duty Nav' },
+  { name: 'Patcher', skill: 'Patching' },
   { name: 'Rigger', skill: 'Rigging' },
   { name: 'Sailor', skill: 'Sailing' },
   { name: 'Swordfighter', skill: 'Sword Fighting' },
-  { name: 'Rumble', skill: 'Rumble' }, // Added Rumble
+  { name: 'Rumble', skill: 'Rumble' },
   { name: 'Treasure Hauler', skill: 'Treasure Haul' },
 ];
 
@@ -523,7 +524,8 @@ export default function TrophiesPage() {
                       // Map skill names to tokening categories
                       const skillToTokeningMap: Record<string, string> = {
                         'Bilger': 'Bilging',
-                        'Carpenter': 'Carpentry', 
+                        'Carpenter': 'Carpentry',
+                        'Patcher': 'Patching', 
                         'Rigger': 'Rigging',
                         'Sailor': 'Sailing'
                       };
@@ -558,34 +560,36 @@ export default function TrophiesPage() {
 
                       // If no token earned, show the lowest-rank token (Oaken Token) in greyed out state
                       const displayTokenName = bestToken || Object.keys(skillTokens)[0];
-                      const safeName = displayTokenName.replace(/\s+/g, '_').replace(/'/g, '');
+                      const safeName = displayTokenName.replace(/\s+/g, '_').replace(/'/g, '').replace(/'/g, '');
                       const imageUrl = `/attached_assets/Trophy Images/Trophy-${safeName}.png`;
 
                       return (
-                        <img
-                          src={imageUrl}
-                          alt={displayTokenName}
-                          className={`w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform ${!isEarned ? 'opacity-30' : ''}`}
-                          style={{ 
-                            filter: isEarned 
-                              ? 'none' 
-                              : 'sepia(0.8) saturate(0.6) brightness(0.7) grayscale(0.3)' 
-                          }}
-                          onClick={() => setSelectedTrophy({ name: displayTokenName, skill: skill.skill, level: 'Tokening' })}
-                          onError={(e) => {
-                            // If image fails to load, show placeholder
-                            const target = e.target as HTMLImageElement;
-                            target.style.display = 'none';
-                            const parent = target.parentElement;
-                            if (parent) {
-                              parent.innerHTML = `
-                                <div class="w-12 h-12 flex items-center justify-center">
-                                  <span class="text-gray-400 text-xs">No Image</span>
-                                </div>
-                              `;
-                            }
-                          }}
-                        />
+                        <div className="w-12 h-12 flex items-center justify-center">
+                          <img
+                            src={imageUrl}
+                            alt={displayTokenName}
+                            className={`w-12 h-12 object-contain cursor-pointer hover:scale-110 transition-transform ${!isEarned ? 'opacity-30' : ''}`}
+                            style={{ 
+                              filter: isEarned 
+                                ? 'none' 
+                                : 'sepia(0.8) saturate(0.6) brightness(0.7) grayscale(0.3)' 
+                            }}
+                            onClick={() => setSelectedTrophy({ name: displayTokenName, skill: skill.skill, level: 'Tokening' })}
+                            onError={(e) => {
+                              // If image fails to load, show placeholder
+                              const target = e.target as HTMLImageElement;
+                              target.style.display = 'none';
+                              const parent = target.parentElement;
+                              if (parent) {
+                                parent.innerHTML = `
+                                  <div class="w-12 h-12 flex items-center justify-center">
+                                    <span class="text-gray-400 text-xs text-center">No Image</span>
+                                  </div>
+                                `;
+                              }
+                            }}
+                          />
+                        </div>
                       );
                     })()}
                   </div>

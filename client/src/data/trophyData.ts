@@ -740,6 +740,17 @@ export const TOKENING_TROPHY_HIERARCHY: Record<string, Record<string, number>> =
     "Token of the Tackle": 7,
     "Seal of the Tackle": 8,
     "Spires of the Tackle": 9
+  },
+  'Patching': {
+    "Oaken Token of Patching": 1,
+    "Seal of Patching": 2,
+    "Pillars of Patching": 3,
+    "Token of Thread": 4,
+    "Thread Ball": 5,
+    "Towers of Thread": 6,
+    "Token of the Spool": 7,
+    "Seal of the Spool": 8,
+    "Spires of the Spool": 9
   }
 };
 
