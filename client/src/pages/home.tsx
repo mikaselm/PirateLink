@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import { usePirate } from "@/context/pirate-context";
 import SubHeaderBanner from "@/components/subheader-banner";
 import SkillsGauge from "@/components/skills-gauge";
@@ -9,7 +8,6 @@ import MapStainCard from "@/components/map-stain-card"; // Assuming MapStainCard
 
 export default function Home() {
   const { currentPirate, setCurrentPirate, defaultPirateName, defaultOcean } = usePirate();
-  const navigate = useNavigate();
 
   // Auto-load default pirate on mount
   useEffect(() => {
@@ -62,7 +60,7 @@ export default function Home() {
       <div className="profile-header">
         <div 
           className="pirate-header-text cursor-pointer hover:opacity-80 transition-opacity"
-          onClick={() => navigate('/settings')}
+          onClick={() => alert('Settings functionality coming soon!')}
           title="Click to change pirate"
         >
           {currentPirate.pirateName}
