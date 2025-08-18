@@ -56,17 +56,6 @@ export default function Home() {
 
   return (
     <div className="space-y-6 piracy-skills-page-container">
-      {/* Pirate Header */}
-      <div 
-        className="pirate-header-text cursor-pointer hover:opacity-80 transition-opacity text-center mb-4"
-        onClick={() => {
-          // This will be handled by the mobile layout settings dialog
-        }}
-        title="Click to change pirate"
-      >
-        {currentPirate.pirateName}
-      </div>
-
       {/* Reputation Section */}
       {currentPirate.reputations && Object.keys(currentPirate.reputations).length > 0 && (
         <div>
