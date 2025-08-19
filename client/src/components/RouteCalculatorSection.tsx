@@ -243,6 +243,24 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
     result = null;
   }
 
+  // Helper function to format data age
+  const formatDataAge = (dateString: string | null): string => {
+    if (!dateString) return "";
+    
+    try {
+      const date = new Date(dateString);
+      const now = new Date();
+      const diffMs = now.getTime() - date.getTime();
+      const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      
+      if (diffDays === 0) return "today";
+      if (diffDays === 1) return "1 day";
+      return `${diffDays} days`;
+    } catch {
+      return "";
+    }
+  };
+
   // Calculate drink recommendations
   const numPrices = {
     rum: prices.rum ? parseFloat(prices.rum) : undefined,
@@ -283,13 +301,20 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
         setIsPotentiallyStaleData(isUninhabited); // Set flag if uninhabited
 
         setPrices({
-          rum: data.prices.fineRum?.toString() || (isUninhabited ? "Uninhabited" : ""),
-          grog: data.prices.grog?.toString() || (isUninhabited ? "Uninhabited" : ""),
-          swill: data.prices.swill?.toString() || (isUninhabited ? "Uninhabited" : ""),
-          smallCannonballs: data.prices.smallCannonballs?.toString() || (isUninhabited ? "Uninhabited" : ""),
-          mediumCannonballs: data.prices.mediumCannonballs?.toString() || (isUninhabited ? "Uninhabited" : ""),
-          largeCannonballs: data.prices.largeCannonballs?.toString() || (isUninhabited ? "Uninhabited" : ""),
-          rumSpice: data.prices.rumSpice?.toString() || (isUninhabited ? "Uninhabited" : "")
+          rum: data.prices.fineRum?.price?.toString() || (isUninhabited ? "Uninhabited" : ""),
+          rumAge: data.prices.fineRum?.dataAge || null,
+          grog: data.prices.grog?.price?.toString() || (isUninhabited ? "Uninhabited" : ""),
+          grogAge: data.prices.grog?.dataAge || null,
+          swill: data.prices.swill?.price?.toString() || (isUninhabited ? "Uninhabited" : ""),
+          swillAge: data.prices.swill?.dataAge || null,
+          smallCannonballs: data.prices.smallCannonballs?.price?.toString() || (isUninhabited ? "Uninhabited" : ""),
+          smallCannonballsAge: data.prices.smallCannonballs?.dataAge || null,
+          mediumCannonballs: data.prices.mediumCannonballs?.price?.toString() || (isUninhabited ? "Uninhabited" : ""),
+          mediumCannonballsAge: data.prices.mediumCannonballs?.dataAge || null,
+          largeCannonballs: data.prices.largeCannonballs?.price?.toString() || (isUninhabited ? "Uninhabited" : ""),
+          largeCannonballsAge: data.prices.largeCannonballs?.dataAge || null,
+          rumSpice: data.prices.rumSpice?.price?.toString() || (isUninhabited ? "Uninhabited" : ""),
+          rumSpiceAge: data.prices.rumSpice?.dataAge || null
         });
         setLastUpdatedTime(data.lastUpdated);
       } else {
@@ -302,7 +327,14 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
           smallCannonballs: "Uninhabited",
           mediumCannonballs: "Uninhabited", 
           largeCannonballs: "Uninhabited",
-          rumSpice: "Uninhabited"
+          rumSpice: "Uninhabited",
+          rumAge: null,
+          grogAge: null,
+          swillAge: null,
+          smallCannonballsAge: null,
+          mediumCannonballsAge: null,
+          largeCannonballsAge: null,
+          rumSpiceAge: null
         });
         setIsPotentiallyStaleData(true);
         setLastUpdatedTime(null);
@@ -317,7 +349,14 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
         smallCannonballs: "Uninhabited",
         mediumCannonballs: "Uninhabited",
         largeCannonballs: "Uninhabited",
-        rumSpice: "Uninhabited"
+        rumSpice: "Uninhabited",
+        rumAge: null,
+        grogAge: null,
+        swillAge: null,
+        smallCannonballsAge: null,
+        mediumCannonballsAge: null,
+        largeCannonballsAge: null,
+        rumSpiceAge: null
       });
       setIsPotentiallyStaleData(true);
       setLastUpdatedTime(null);
@@ -937,6 +976,11 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   {prices.rum ? `${prices.rum} PoE` : "No data"}
                 </div>
                 <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>per unit</div>
+                {prices.rumAge && (
+                  <div className="text-xs font-fell opacity-50 mt-1" style={{ color: '#8B4513' }}>
+                    {formatDataAge(prices.rumAge)} ago
+                  </div>
+                )}
                 {drinkAnalysis.analysis.rum && !isNaN(drinkAnalysis.analysis.rum.costPerUnit) && (
                   <div className="text-xs font-fell opacity-75 mt-1" style={{ color: '#76360C' }}>
                     {drinkAnalysis.analysis.rum.costPerUnit.toFixed(1)} PoE per fine rum equiv.
@@ -951,6 +995,11 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   {prices.grog ? `${prices.grog} PoE` : "No data"}
                 </div>
                 <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>per unit</div>
+                {prices.grogAge && (
+                  <div className="text-xs font-fell opacity-50 mt-1" style={{ color: '#8B4513' }}>
+                    {formatDataAge(prices.grogAge)} ago
+                  </div>
+                )}
                 {drinkAnalysis.analysis.grog && !isNaN(drinkAnalysis.analysis.grog.costPerUnit) && (
                   <div className="text-xs font-fell opacity-75 mt-1" style={{ color: '#76360C' }}>
                     {drinkAnalysis.analysis.grog.costPerUnit.toFixed(1)} PoE per fine rum equiv.
@@ -965,6 +1014,11 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   {prices.swill ? `${prices.swill} PoE` : "No data"}
                 </div>
                 <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>per unit</div>
+                {prices.swillAge && (
+                  <div className="text-xs font-fell opacity-50 mt-1" style={{ color: '#8B4513' }}>
+                    {formatDataAge(prices.swillAge)} ago
+                  </div>
+                )}
                 {drinkAnalysis.analysis.swill && !isNaN(drinkAnalysis.analysis.swill.costPerUnit) && (
                   <div className="text-xs font-fell opacity-75 mt-1" style={{ color: '#76360C' }}>
                     {drinkAnalysis.analysis.swill.costPerUnit.toFixed(1)} PoE per fine rum equiv.
@@ -993,6 +1047,8 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
                 // Get the price directly from the API response structure
                 const rawPrice = prices[sizeKey];
+                const ageKey = `${sizeKey}Age`;
+                const dataAge = prices[ageKey];
 
                 let displayPrice;
                 if (rawPrice && rawPrice !== "Uninhabited") {
@@ -1014,6 +1070,11 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                     <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>
                       for {currentShipData?.label || ship}
                     </div>
+                    {dataAge && (
+                      <div className="text-xs font-fell opacity-50 mt-1" style={{ color: '#8B4513' }}>
+                        {formatDataAge(dataAge)} ago
+                      </div>
+                    )}
                     {result?.ammo?.cannonballs && (
                       <div className="text-xs font-fell opacity-75 mt-1" style={{ color: '#76360C' }}>
                         Need: {result.ammo.cannonballs} balls
@@ -1041,6 +1102,11 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   })()}
                 </div>
                 <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>per unit</div>
+                {prices.rumSpiceAge && (
+                  <div className="text-xs font-fell opacity-50 mt-1" style={{ color: '#8B4513' }}>
+                    {formatDataAge(prices.rumSpiceAge)} ago
+                  </div>
+                )}
                 {result?.supplies?.rumSpiceUnits && (
                   <div className="text-xs font-fell opacity-75 mt-1" style={{ color: '#76360C' }}>
                     Need: {result.supplies.rumSpiceUnits} units

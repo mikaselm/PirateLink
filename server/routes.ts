@@ -555,9 +555,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Only query sell prices - this is what players pay when buying from shopkeeps
+      // Include timestamp for individual commodity data age
       const placeholders = commodityNames.map(() => '?').join(', ');
       const sellPriceQuery = `
-        SELECT c.commodname, s.price, s.qty
+        SELECT c.commodname, s.price, s.qty, s.timestamp
         FROM commods c
         JOIN sell s ON c.commodid = s.commodid
         JOIN islands i ON s.islandid = i.islandid
@@ -567,7 +568,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const prices: any = {};
 
-      // Get sell prices only
+      // Get sell prices with timestamps
       await new Promise((resolve, reject) => {
         db.all(sellPriceQuery, [island, ...commodityNames], (err, rows: any[]) => {
           if (err) {
@@ -581,7 +582,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
             }
             prices[row.commodname].push({
               price: row.price,
-              quantity: row.qty
+              quantity: row.qty,
+              timestamp: row.timestamp
             });
           });
 
@@ -649,20 +651,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       db.close();
 
-      // Calculate best prices (lowest sell price - what players pay)
-      const getBestPrice = (commodityPrices: any[]) => {
+      // Calculate best prices (lowest sell price - what players pay) and get data age
+      const getBestPriceWithAge = (commodityPrices: any[]) => {
         if (!commodityPrices || commodityPrices.length === 0) return null;
 
-        // Sort by price ascending and return the lowest price
+        // Sort by price ascending and return the lowest price with its timestamp
         commodityPrices.sort((a, b) => a.price - b.price);
-        return commodityPrices[0].price;
+        const bestOffer = commodityPrices[0];
+        
+        return {
+          price: bestOffer.price,
+          dataAge: bestOffer.timestamp ? new Date(bestOffer.timestamp * 1000).toISOString() : null
+        };
       };
 
       // Helper function to find price by trying multiple name variants
-      const findPriceByNameVariants = (nameVariants: string[]) => {
+      const findPriceWithAgeByNameVariants = (nameVariants: string[]) => {
         for (const variant of nameVariants) {
-          const price = getBestPrice(prices[variant]);
-          if (price !== null) return price;
+          const priceData = getBestPriceWithAge(prices[variant]);
+          if (priceData !== null) return priceData;
         }
         return null;
       };
@@ -674,19 +681,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
       );
 
       const bestPrices: any = {
-        swill: availableCommodities.includes('Swill') ? getBestPrice(prices['Swill']) : null,
-        grog: availableCommodities.includes('Grog') ? getBestPrice(prices['Grog']) : null,
-        fineRum: availableCommodities.includes('Fine rum') ? getBestPrice(prices['Fine rum']) : null
+        swill: availableCommodities.includes('Swill') ? getBestPriceWithAge(prices['Swill']) : null,
+        grog: availableCommodities.includes('Grog') ? getBestPriceWithAge(prices['Grog']) : null,
+        fineRum: availableCommodities.includes('Fine rum') ? getBestPriceWithAge(prices['Fine rum']) : null
       };
 
       // Add cannonball prices if requested - but only if actually available
       if (includeCannonballs === 'true') {
         bestPrices.smallCannonballs = availableCommodities.includes('Small cannon balls') ? 
-          findPriceByNameVariants(['Small cannon balls', 'Small cannonballs', 'Small cannonball', 'Small cannon ball']) : null;
+          findPriceWithAgeByNameVariants(['Small cannon balls', 'Small cannonballs', 'Small cannonball', 'Small cannon ball']) : null;
         bestPrices.mediumCannonballs = availableCommodities.includes('Medium cannon balls') ? 
-          findPriceByNameVariants(['Medium cannon balls', 'Medium cannonballs', 'Medium cannonball', 'Medium cannon ball']) : null;
+          findPriceWithAgeByNameVariants(['Medium cannon balls', 'Medium cannonballs', 'Medium cannonball', 'Medium cannon ball']) : null;
         bestPrices.largeCannonballs = availableCommodities.includes('Large cannon balls') ? 
-          findPriceByNameVariants(['Large cannon balls', 'Large cannonballs', 'Large cannonball', 'Large cannon ball']) : null;
+          findPriceWithAgeByNameVariants(['Large cannon balls', 'Large cannonballs', 'Large cannonball', 'Large cannon ball']) : null;
 
         console.log('Cannonball availability check:', {
           smallAvailable: availableCommodities.includes('Small cannon balls'),
@@ -702,7 +709,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         );
 
         bestPrices.rumSpice = availableCommodities.includes('Rum spice') ? 
-          findPriceByNameVariants(['Rum spice', 'Rumspice', 'Rum Spice', ...rumSpiceVariants]) : null;
+          findPriceWithAgeByNameVariants(['Rum spice', 'Rumspice', 'Rum Spice', ...rumSpiceVariants]) : null;
 
         console.log('Rum spice availability check:', {
           available: availableCommodities.includes('Rum spice'),
