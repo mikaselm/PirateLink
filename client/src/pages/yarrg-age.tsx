@@ -32,7 +32,9 @@ export default function YarrgAgePage() {
     setAgeData('');
 
     try {
-      const response = await fetch(`https://yarrg.chiark.net/lookup?submit=Reload&query=age&ocean=${selectedOcean}`);
+      // Capitalize the ocean name for the YARRG API
+      const capitalizedOcean = selectedOcean.charAt(0).toUpperCase() + selectedOcean.slice(1);
+      const response = await fetch(`https://yarrg.chiark.net/lookup?submit=Reload&query=age&ocean=${capitalizedOcean}`);
       
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
