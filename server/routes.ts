@@ -620,34 +620,69 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       console.log(`All available commodity names at ${island}:`, allCommodNames);
 
-      // Use file modification time as data freshness indicator since timestamp column doesn't exist
+      // Query for actual data timestamps from the database
+      const timestampQuery = `
+        SELECT c.commodname, s.timestamp
+        FROM commods c
+        JOIN sell s ON c.commodid = s.commodid
+        JOIN islands i ON s.islandid = i.islandid
+        WHERE i.islandname = ? AND c.commodname IN (${placeholders})
+        AND s.price > 0
+        ORDER BY s.timestamp ASC
+      `;
+
+      const timestamps: any = {};
+      let oldestTimestamp = null;
+
+      await new Promise((resolve, reject) => {
+        db.all(timestampQuery, [island, ...commodityNames], (err, rows: any[]) => {
+          if (err) {
+            console.log('No timestamp column available, using file modification time');
+            resolve([]);
+            return;
+          }
+
+          rows.forEach((row) => {
+            if (!timestamps[row.commodname] || new Date(row.timestamp) < new Date(timestamps[row.commodname])) {
+              timestamps[row.commodname] = row.timestamp;
+            }
+            
+            if (!oldestTimestamp || new Date(row.timestamp) < new Date(oldestTimestamp)) {
+              oldestTimestamp = row.timestamp;
+            }
+          });
+
+          resolve(rows);
+        });
+      });
+
+      // Use file modification time as fallback
       let actualLastUpdated = fs.statSync(localDbPath).mtime;
-      console.log('Using database file modification time as data freshness indicator:', actualLastUpdated.toISOString());
+      if (oldestTimestamp) {
+        actualLastUpdated = new Date(oldestTimestamp);
+      }
+      console.log('Using data freshness indicator:', actualLastUpdated.toISOString());
 
       db.close();
 
       // Calculate best prices (lowest sell price - what players pay)
-      const getBestPrice = (commodityPrices: any[]) => {
+      const getBestPrice = (commodityPrices: any[], commodityName: string) => {
         if (!commodityPrices || commodityPrices.length === 0) return null;
 
         // Sort by price ascending and return the lowest price
         commodityPrices.sort((a, b) => a.price - b.price);
         const bestOffer = commodityPrices[0];
         
+        // Use specific commodity timestamp if available, otherwise use oldest timestamp
+        const dataAge = timestamps[commodityName] || actualLastUpdated.toISOString();
+        
         return {
           price: bestOffer.price,
-          dataAge: actualLastUpdated.toISOString() // Use file modification time for all prices
+          dataAge: dataAge
         };
       };
 
-      // Helper function to find price by trying multiple name variants
-      const findPriceByNameVariants = (nameVariants: string[]) => {
-        for (const variant of nameVariants) {
-          const priceData = getBestPrice(prices[variant]);
-          if (priceData !== null) return priceData;
-        }
-        return null;
-      };
+      
 
       // Check which commodities are actually available for the core items we care about
       const availableCommodities = Object.keys(prices);
@@ -655,10 +690,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         ['Swill', 'Grog', 'Fine rum', 'Small cannon balls', 'Medium cannon balls', 'Large cannon balls', 'Rum spice'].includes(name)
       );
 
+      // Helper function to find price by trying multiple name variants
+      const findPriceByNameVariants = (nameVariants: string[]) => {
+        for (const variant of nameVariants) {
+          const priceData = getBestPrice(prices[variant], variant);
+          if (priceData !== null) return priceData;
+        }
+        return null;
+      };
+
       const bestPrices: any = {
-        swill: availableCommodities.includes('Swill') ? getBestPrice(prices['Swill']) : null,
-        grog: availableCommodities.includes('Grog') ? getBestPrice(prices['Grog']) : null,
-        fineRum: availableCommodities.includes('Fine rum') ? getBestPrice(prices['Fine rum']) : null
+        swill: availableCommodities.includes('Swill') ? getBestPrice(prices['Swill'], 'Swill') : null,
+        grog: availableCommodities.includes('Grog') ? getBestPrice(prices['Grog'], 'Grog') : null,
+        fineRum: availableCommodities.includes('Fine rum') ? getBestPrice(prices['Fine rum'], 'Fine rum') : null
       };
 
       // Add cannonball prices if requested - but only if actually available
