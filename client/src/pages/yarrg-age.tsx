@@ -121,9 +121,7 @@ export default function YarrgAgePage() {
 
   return (
     <div className="doodle-pirate doodle-border">
-      <SubHeaderBanner imageSrc="/attached_assets/SubHeader_1754082223445.png">
-        YARRG Age Lookup
-      </SubHeaderBanner>
+      <SubHeaderBanner title="YARRG Age Lookup" />
 
       <div className="p-6 space-y-6">
         <Card className="bg-white/10">
