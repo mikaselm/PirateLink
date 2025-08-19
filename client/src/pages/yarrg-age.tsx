@@ -43,24 +43,74 @@ export default function YarrgAgePage() {
     setAgeData(null);
 
     try {
+      console.log(`Requesting YARRG age data for ocean: ${selectedOcean}`);
+      
       // Use our backend API to query YARRG
       const response = await fetch(`/api/yarrg-age?ocean=${encodeURIComponent(selectedOcean)}`);
       
+      console.log(`Response status: ${response.status} ${response.statusText}`);
+      console.log(`Response content-type: ${response.headers.get('content-type')}`);
+      
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        // Try to get error details from response
+        let errorMessage = `HTTP error! status: ${response.status}`;
+        try {
+          const errorText = await response.text();
+          if (errorText && errorText.length > 0) {
+            // Check if it's JSON error response
+            try {
+              const errorData = JSON.parse(errorText);
+              errorMessage = errorData.message || errorData.error || errorMessage;
+            } catch {
+              // Not JSON, treat as plain text error
+              errorMessage = errorText.substring(0, 200);
+            }
+          }
+        } catch {
+          // Ignore error when reading response
+        }
+        throw new Error(errorMessage);
       }
 
-      const data = await response.json();
+      // Check content type before parsing
+      const contentType = response.headers.get('content-type');
+      if (!contentType || !contentType.includes('application/json')) {
+        const responseText = await response.text();
+        console.error('Expected JSON but got:', contentType);
+        console.error('Response text preview:', responseText.substring(0, 500));
+        throw new Error(`Server returned ${contentType || 'unknown content type'} instead of JSON`);
+      }
+
+      let data;
+      try {
+        data = await response.json();
+      } catch (parseError) {
+        console.error('JSON parse error:', parseError);
+        throw new Error('Server returned invalid JSON response');
+      }
       
-      // Validate the response
-      if (data.success && data.html && typeof data.html === 'string' && data.html.length > 0) {
+      console.log('Parsed response data:', data);
+      
+      // Validate the response structure
+      if (!data || typeof data !== 'object') {
+        throw new Error('Invalid response format from server');
+      }
+      
+      if (!data.success) {
+        throw new Error(data.message || data.error || 'Request failed');
+      }
+      
+      if (data.html && typeof data.html === 'string' && data.html.length > 0) {
         setAgeData(data.html);
+        console.log(`Successfully received ${data.html.length} characters of age data`);
       } else {
         setAgeData('No data received');
+        console.warn('Response success but no HTML data received');
       }
     } catch (err) {
       console.error('YARRG age query error:', err);
-      setError(err instanceof Error ? err.message : 'Failed to fetch age data');
+      const errorMessage = err instanceof Error ? err.message : 'Failed to fetch age data';
+      setError(errorMessage);
       setAgeData(null);
     } finally {
       setLoading(false);

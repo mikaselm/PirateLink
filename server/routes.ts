@@ -905,6 +905,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { ocean } = req.query;
 
       if (!ocean) {
+        console.log("YARRG age request missing ocean parameter");
         return res.status(400).json({ error: "Ocean is required" });
       }
 
@@ -913,12 +914,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       console.log(`Querying YARRG age API: ${ageApiUrl}`);
       
-      const response = await fetch(ageApiUrl);
+      const response = await fetch(ageApiUrl, {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (compatible; PirateProfile/1.0)',
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+        },
+        timeout: 30000
+      });
+      
+      console.log(`YARRG age API response status: ${response.status} ${response.statusText}`);
+      
       if (!response.ok) {
-        throw new Error(`YARRG API request failed: ${response.status}`);
+        const errorText = await response.text();
+        console.error(`YARRG API error response: ${errorText.substring(0, 500)}`);
+        throw new Error(`YARRG API request failed: ${response.status} ${response.statusText}`);
       }
 
       const html = await response.text();
+      console.log(`YARRG age API response length: ${html.length} characters`);
+      console.log(`YARRG age API response preview: ${html.substring(0, 200)}`);
+      
+      // Validate that we got HTML content, not an error page
+      if (!html || html.length === 0) {
+        throw new Error("Empty response from YARRG API");
+      }
+      
+      // Check if we got an error page instead of the expected content
+      if (html.includes('404 Not Found') || html.includes('500 Internal Server Error') || html.includes('Service Unavailable')) {
+        throw new Error("YARRG API returned an error page");
+      }
       
       res.json({
         ocean: oceanName,
@@ -928,10 +952,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
     } catch (error) {
       console.error("Error fetching YARRG age:", error);
-      res.status(500).json({ 
+      
+      // Ensure we always return valid JSON
+      const errorResponse = { 
         error: "Failed to fetch YARRG age data",
-        message: error instanceof Error ? error.message : "Unknown error"
-      });
+        message: error instanceof Error ? error.message : "Unknown error",
+        success: false
+      };
+      
+      res.status(500).json(errorResponse);
     }
   });
 
