@@ -501,7 +501,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/commodity-prices", async (req, res) => {
     try {
       const { ocean, island, includeCannonballs, includeRumSpice } = req.query;
-      
+
       if (!ocean || !island) {
         return res.status(400).json({ error: "Ocean and island are required" });
       }
@@ -524,7 +524,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (shouldDownload) {
         console.log(`Downloading Yarrg database for ${oceanName}...`);
         const response = await fetch(dbUrl);
-        
+
         if (!response.ok) {
           throw new Error(`Failed to download database: ${response.status}`);
         }
@@ -537,10 +537,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Query the SQLite database for commodity prices  
       const db = new Database.Database(localDbPath, Database.OPEN_READONLY);
       console.log(`Querying prices for ${island} in ocean ${oceanName}`);
-      
+
       // Build commodity name conditions dynamically instead of using hardcoded IDs
       let commodityNames = ['Swill', 'Grog', 'Fine rum'];
-      
+
       // Add cannonballs if requested
       if (includeCannonballs === 'true') {
         commodityNames = commodityNames.concat([
@@ -548,12 +548,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
           'Small cannonballs', 'Medium cannonballs', 'Large cannonballs'
         ]);
       }
-      
+
       // Add rum spice if requested
       if (includeRumSpice === 'true') {
         commodityNames = commodityNames.concat(['Rum spice', 'Rumspice']);
       }
-      
+
       // Only query sell prices - this is what players pay when buying from shopkeeps
       const placeholders = commodityNames.map(() => '?').join(', ');
       const sellPriceQuery = `
@@ -566,7 +566,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       `;
 
       const prices: any = {};
-      
+
       // Get sell prices only
       await new Promise((resolve, reject) => {
         db.all(sellPriceQuery, [island, ...commodityNames], (err, rows: any[]) => {
@@ -574,7 +574,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             reject(err);
             return;
           }
-          
+
           rows.forEach((row) => {
             if (!prices[row.commodname]) {
               prices[row.commodname] = [];
@@ -584,14 +584,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
               quantity: row.qty
             });
           });
-          
+
           resolve(rows);
         });
       });
 
       // Also query for all commodities to see what's available and debug naming
       console.log(`Available commodities at ${island}:`, Object.keys(prices));
-      
+
       // Query all commodities to see exact naming patterns
       const allCommodsQuery = `
         SELECT DISTINCT c.commodname
@@ -601,7 +601,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         WHERE i.islandname = ? AND s.price > 0
         ORDER BY c.commodname
       `;
-      
+
       const allCommodNames: string[] = [];
       await new Promise((resolve, reject) => {
         db.all(allCommodsQuery, [island], (err, rows: any[]) => {
@@ -609,15 +609,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
             reject(err);
             return;
           }
-          
+
           rows.forEach((row) => {
             allCommodNames.push(row.commodname);
           });
-          
+
           resolve(rows);
         });
       });
-      
+
       console.log(`All available commodity names at ${island}:`, allCommodNames);
 
       db.close();
@@ -625,12 +625,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Calculate best prices (lowest sell price - what players pay)
       const getBestPrice = (commodityPrices: any[]) => {
         if (!commodityPrices || commodityPrices.length === 0) return null;
-        
+
         // Sort by price ascending and return the lowest price
         commodityPrices.sort((a, b) => a.price - b.price);
         return commodityPrices[0].price;
       };
-      
+
       // Helper function to find price by trying multiple name variants
       const findPriceByNameVariants = (nameVariants: string[]) => {
         for (const variant of nameVariants) {
@@ -639,12 +639,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
         return null;
       };
-      
+
       // Check which commodities are actually available for the core items we care about
+      const availableCommodities = Object.keys(prices);
       const coreAvailableCommodities = availableCommodities.filter(name => 
         ['Swill', 'Grog', 'Fine rum', 'Small cannon balls', 'Medium cannon balls', 'Large cannon balls', 'Rum spice'].includes(name)
       );
-      
+
       const bestPrices: any = {
         swill: availableCommodities.includes('Swill') ? getBestPrice(prices['Swill']) : null,
         grog: availableCommodities.includes('Grog') ? getBestPrice(prices['Grog']) : null,
@@ -659,7 +660,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           findPriceByNameVariants(['Medium cannon balls', 'Medium cannonballs', 'Medium cannonball', 'Medium cannon ball']) : null;
         bestPrices.largeCannonballs = availableCommodities.includes('Large cannon balls') ? 
           findPriceByNameVariants(['Large cannon balls', 'Large cannonballs', 'Large cannonball', 'Large cannon ball']) : null;
-        
+
         console.log('Cannonball availability check:', {
           smallAvailable: availableCommodities.includes('Small cannon balls'),
           mediumAvailable: availableCommodities.includes('Medium cannon balls'),
@@ -672,17 +673,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         const rumSpiceVariants = allCommodNames.filter(name => 
           name.toLowerCase().includes('rum') && name.toLowerCase().includes('spice')
         );
-        
+
         bestPrices.rumSpice = availableCommodities.includes('Rum spice') ? 
           findPriceByNameVariants(['Rum spice', 'Rumspice', 'Rum Spice', ...rumSpiceVariants]) : null;
-        
+
         console.log('Rum spice availability check:', {
           available: availableCommodities.includes('Rum spice'),
           variants: rumSpiceVariants
         });
       }
 
-      const availableCommodities = Object.keys(prices);
       const isUninhabited = availableCommodities.length === 0;
 
       // Try to cross-reference with our island colonization data
@@ -692,7 +692,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         if (fs.existsSync(archipelagoFile)) {
           const archipelagoContent = fs.readFileSync(archipelagoFile, 'utf8');
           const archipelagoData = JSON.parse(archipelagoContent);
-          
+
           // Find this island in the archipelago data
           for (const [archName, islands] of Object.entries(archipelagoData)) {
             const foundIsland = (islands as any[]).find((islandData: any) => 
@@ -711,7 +711,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Additional check: if we have prices but the island is known to be uncolonized,
       // the data is likely stale
       const isPotentiallyStaleData = !isUninhabited && islandColonizationStatus === false;
-      
+
       if (isPotentiallyStaleData) {
         console.log(`⚠️  Warning: ${island} shows commodity prices in YARRG but is marked as uncolonized in our data. This is likely stale data.`);
       }
@@ -749,7 +749,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/archipelago-prices", async (req, res) => {
     try {
       const { ocean, archipelago } = req.query;
-      
+
       if (!ocean || !archipelago) {
         return res.status(400).json({ error: "Ocean and archipelago are required" });
       }
@@ -766,7 +766,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Get archipelago islands from our JSON data
       const archipelagoFile = path.join(process.cwd(), 'attached_assets', 'emerald_archipelagos_colonized_1755389589034.json');
       let archipelagoData: any = {};
-      
+
       try {
         const archipelagoContent = fs.readFileSync(archipelagoFile, 'utf8');
         archipelagoData = JSON.parse(archipelagoContent);
@@ -791,15 +791,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Query database for prices across all inhabited islands in archipelago
       const db = new Database.Database(localDbPath, Database.OPEN_READONLY);
-      
+
       const commodityNames = [
         'Swill', 'Grog', 'Fine rum', 'Rum spice',
         'Small cannon balls', 'Medium cannon balls', 'Large cannon balls'
       ];
-      
+
       const placeholders = commodityNames.map(() => '?').join(', ');
       const islandPlaceholders = inhabitedIslands.map(() => '?').join(', ');
-      
+
       const archipelagoPriceQuery = `
         SELECT i.islandname, c.commodname, MIN(s.price) as price
         FROM commods c
@@ -813,7 +813,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       `;
 
       const allPrices: any = {};
-      
+
       await new Promise((resolve, reject) => {
         db.all(archipelagoPriceQuery, [...commodityNames, ...inhabitedIslands], (err, rows: any[]) => {
           if (err) {
@@ -821,14 +821,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
             reject(err);
             return;
           }
-          
+
           rows.forEach((row) => {
             if (!allPrices[row.islandname]) {
               allPrices[row.islandname] = {};
             }
             allPrices[row.islandname][row.commodname] = row.price;
           });
-          
+
           resolve(rows);
         });
       });
@@ -856,7 +856,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         lastUpdated: new Date().toISOString(),
         source: "yarrg"
       });
-      
+
     } catch (error) {
       console.error("Error fetching archipelago prices:", error);
       res.status(500).json({ error: "Failed to fetch archipelago prices" });

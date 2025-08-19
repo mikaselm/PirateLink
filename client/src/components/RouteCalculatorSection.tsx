@@ -874,18 +874,25 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   })()}
                 </div>
                 <div className="text-xs opacity-75 mt-1 font-fell" style={{ color: '#76360C' }}>
-                  {autoFetchPrices ? "Yarrg database prices" : "Manual price entry mode"}
+                  {autoFetchPrices ? `Yarrg database prices as of ${new Date(prices.lastUpdated || '').toLocaleDateString()}` : "Manual price entry mode"}
                 </div>
                 {autoFetchPrices && prices.lastUpdated && (
-                  <div className="mt-2 p-2 bg-white/10 border border-amber-700/20 rounded text-xs font-fell" style={{ color: '#76360C' }}>
+                  <div className={`mt-2 p-2 border rounded text-xs font-fell ${(() => {
+                    const hoursAgo = Math.floor((new Date().getTime() - new Date(prices.lastUpdated).getTime()) / (1000 * 60 * 60));
+                    if (hoursAgo >= 24 * 7) return "bg-red-100/20 border-red-700/30"; // 7+ days
+                    if (hoursAgo >= 24) return "bg-yellow-100/20 border-yellow-700/30"; // 1+ days
+                    return "bg-white/10 border-amber-700/20"; // Recent
+                  })()}`} style={{ color: '#76360C' }}>
                     <div>Yarrg data last updated: {new Date(prices.lastUpdated).toLocaleString()}</div>
                     <div className="opacity-75 mt-1">
                       {(() => {
                         const hoursAgo = Math.floor((new Date().getTime() - new Date(prices.lastUpdated).getTime()) / (1000 * 60 * 60));
+                        const daysAgo = Math.floor(hoursAgo / 24);
                         if (hoursAgo < 1) return "Updated recently";
                         if (hoursAgo < 6) return `${hoursAgo} hours ago (fresh)`;
                         if (hoursAgo < 24) return `${hoursAgo} hours ago (moderate)`;
-                        return `${Math.floor(hoursAgo / 24)} days ago (stale)`;
+                        if (daysAgo >= 7) return `${daysAgo} days ago (very stale - prices may be inaccurate)`;
+                        return `${daysAgo} days ago (stale)`;
                       })()}
                     </div>
                   </div>
