@@ -684,6 +684,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const availableCommodities = Object.keys(prices);
       const isUninhabited = availableCommodities.length === 0;
 
+      // Try to cross-reference with our island colonization data
+      let islandColonizationStatus = null;
+      try {
+        const archipelagoFile = path.join(process.cwd(), 'attached_assets', 'emerald_archipelagos_colonized_1755389589034.json');
+        if (fs.existsSync(archipelagoFile)) {
+          const archipelagoContent = fs.readFileSync(archipelagoFile, 'utf8');
+          const archipelagoData = JSON.parse(archipelagoContent);
+          
+          // Find this island in the archipelago data
+          for (const [archName, islands] of Object.entries(archipelagoData)) {
+            const foundIsland = (islands as any[]).find((islandData: any) => 
+              islandData.name === island
+            );
+            if (foundIsland) {
+              islandColonizationStatus = foundIsland.colonized;
+              break;
+            }
+          }
+        }
+      } catch (error) {
+        console.log('Could not check island colonization status:', error);
+      }
+
+      // Additional check: if we have prices but the island is known to be uncolonized,
+      // the data is likely stale
+      const isPotentiallyStaleData = !isUninhabited && islandColonizationStatus === false;
+      
+      if (isPotentiallyStaleData) {
+        console.log(`⚠️  Warning: ${island} shows commodity prices in YARRG but is marked as uncolonized in our data. This is likely stale data.`);
+      }
+
       const lastUpdated = fs.statSync(localDbPath).mtime;
       const now = new Date();
       const hoursSinceUpdate = (now.getTime() - lastUpdated.getTime()) / (1000 * 60 * 60);
@@ -694,6 +725,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         prices: bestPrices,
         available: availableCommodities,
         isUninhabited,
+        isColonized: islandColonizationStatus,
+        isPotentiallyStaleData,
         lastUpdated: lastUpdated.toISOString(),
         hoursSinceUpdate: Math.floor(hoursSinceUpdate),
         dataFreshness: hoursSinceUpdate < 6 ? 'fresh' : hoursSinceUpdate < 24 ? 'moderate' : 'stale',

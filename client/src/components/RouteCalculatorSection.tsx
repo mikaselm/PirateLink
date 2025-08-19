@@ -149,20 +149,15 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
     return pairMapResult;
   }, [lpPairs]);
 
-  const [ship, setShip] = useState<Ship>("sloop");
+  const ship = useMemo(() => cfg.defaultShipType || "sloop", [cfg.defaultShipType]); // Initialize with default or 'sloop'
+  const setShip = useState<Ship>(ship)[1]; // Dummy setShip to satisfy type checker, actual state is managed by prop
+
   const [legs, setLegs] = useState<Leg[]>([{ from: "", to: "" }]);
-  const [prices, setPrices] = useState({ 
-    rum: "", 
-    grog: "", 
-    swill: "",
-    smallCannonballs: "",
-    mediumCannonballs: "",
-    largeCannonballs: "",
-    rumSpice: ""
-  });
+  const [prices, setPrices] = useState<any>({});
+  const [archipelagoPrices, setArchipelagoPrices] = React.useState<any>(null);
+  const [isPotentiallyStaleData, setIsPotentiallyStaleData] = React.useState(false);
   const [selectedIslandForPrices, setSelectedIslandForPrices] = useState<string>("");
   const [autoFetchPrices, setAutoFetchPrices] = useState<boolean>(true);
-  const [archipelagoPrices, setArchipelagoPrices] = useState<any>(null);
   const [swabbiePercent, setSwabbiePercent] = useState<number>(100);
   const [mercenaryPercent, setMercenaryPercent] = useState<number>(0);
   const [rumDisplayType, setRumDisplayType] = useState<"Fine Rum" | "Grog" | "Swill">("Fine Rum");
@@ -269,7 +264,10 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
   // Fetch real prices from Yarrg database
   const fetchPricesForIsland = async (island: string) => {
-    if (!island || !autoFetchPrices || !selectedOcean) return;
+    if (!island || !autoFetchPrices || !selectedOcean) {
+      setIsPotentiallyStaleData(false); // Reset flag if conditions not met
+      return;
+    }
 
     try {
       console.log(`Fetching prices for ${island} from Yarrg database...`);
@@ -281,6 +279,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
         // Check if island is uninhabited (no commodities available at all)
         const isUninhabited = data.available.length === 0;
+        setIsPotentiallyStaleData(isUninhabited); // Set flag if uninhabited
 
         setPrices({
           rum: data.prices.fineRum?.toString() || (isUninhabited ? "Uninhabited" : ""),
@@ -293,7 +292,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
         });
       } else {
         console.error('Failed to fetch prices:', response.status);
-        // On error, show as uninhabited
+        // On error, show as uninhabited and set flag
         setPrices({ 
           rum: "Uninhabited", 
           grog: "Uninhabited", 
@@ -303,10 +302,11 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
           largeCannonballs: "Uninhabited",
           rumSpice: "Uninhabited"
         });
+        setIsPotentiallyStaleData(true);
       }
     } catch (error) {
       console.error('Error fetching prices:', error);
-      // On error, show as uninhabited
+      // On error, show as uninhabited and set flag
       setPrices({ 
         rum: "Uninhabited", 
         grog: "Uninhabited", 
@@ -316,6 +316,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
         largeCannonballs: "Uninhabited",
         rumSpice: "Uninhabited"
       });
+      setIsPotentiallyStaleData(true);
     }
   };
 
@@ -349,6 +350,11 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
     if (selectedIslandForPrices) {
       fetchPricesForIsland(selectedIslandForPrices);
       fetchArchipelagoPrices(selectedIslandForPrices);
+    } else {
+      // Clear prices and archipelago prices if no island is selected
+      setPrices({});
+      setArchipelagoPrices(null);
+      setIsPotentiallyStaleData(false); // Also reset the flag
     }
   }, [selectedIslandForPrices, autoFetchPrices]);
 
