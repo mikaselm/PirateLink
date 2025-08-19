@@ -199,9 +199,10 @@ html {
 /* Hand-drawn main container borders - CLEAN CONTENT */
 .doodle-border {
   border: 0px solid rgb(52, 157, 64, 0.5) !important;
-
+margin-left:auto;
+  margin-right:auto;
   border-radius: 6px;
-
+   max-width: 80vw;
   position: relative;
   transform: rotate(-0.1deg);
   /* Deep carved effect like second image */
