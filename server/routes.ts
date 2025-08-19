@@ -640,45 +640,46 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return null;
       };
       
+      // Check which commodities are actually available for the core items we care about
+      const coreAvailableCommodities = availableCommodities.filter(name => 
+        ['Swill', 'Grog', 'Fine rum', 'Small cannon balls', 'Medium cannon balls', 'Large cannon balls', 'Rum spice'].includes(name)
+      );
+      
       const bestPrices: any = {
-        swill: getBestPrice(prices['Swill']),
-        grog: getBestPrice(prices['Grog']),
-        fineRum: getBestPrice(prices['Fine rum'])
+        swill: availableCommodities.includes('Swill') ? getBestPrice(prices['Swill']) : null,
+        grog: availableCommodities.includes('Grog') ? getBestPrice(prices['Grog']) : null,
+        fineRum: availableCommodities.includes('Fine rum') ? getBestPrice(prices['Fine rum']) : null
       };
 
-      // Add cannonball prices if requested - try multiple naming variants
+      // Add cannonball prices if requested - but only if actually available
       if (includeCannonballs === 'true') {
-        // Based on console logs, the actual names in Yarrg are "Small cannon balls", etc.
-        bestPrices.smallCannonballs = findPriceByNameVariants([
-          'Small cannon balls', 'Small cannonballs', 'Small cannonball', 'Small cannon ball'
-        ]);
-        bestPrices.mediumCannonballs = findPriceByNameVariants([
-          'Medium cannon balls', 'Medium cannonballs', 'Medium cannonball', 'Medium cannon ball'
-        ]);
-        bestPrices.largeCannonballs = findPriceByNameVariants([
-          'Large cannon balls', 'Large cannonballs', 'Large cannonball', 'Large cannon ball'
-        ]);
+        bestPrices.smallCannonballs = availableCommodities.includes('Small cannon balls') ? 
+          findPriceByNameVariants(['Small cannon balls', 'Small cannonballs', 'Small cannonball', 'Small cannon ball']) : null;
+        bestPrices.mediumCannonballs = availableCommodities.includes('Medium cannon balls') ? 
+          findPriceByNameVariants(['Medium cannon balls', 'Medium cannonballs', 'Medium cannonball', 'Medium cannon ball']) : null;
+        bestPrices.largeCannonballs = availableCommodities.includes('Large cannon balls') ? 
+          findPriceByNameVariants(['Large cannon balls', 'Large cannonballs', 'Large cannonball', 'Large cannon ball']) : null;
         
-        console.log('Cannonball price lookup results:', {
-          small: bestPrices.smallCannonballs,
-          medium: bestPrices.mediumCannonballs,
-          large: bestPrices.largeCannonballs
+        console.log('Cannonball availability check:', {
+          smallAvailable: availableCommodities.includes('Small cannon balls'),
+          mediumAvailable: availableCommodities.includes('Medium cannon balls'),
+          largeAvailable: availableCommodities.includes('Large cannon balls')
         });
       }
 
-      // Add rum spice price if requested - try multiple naming variants
+      // Add rum spice price if requested - but only if actually available
       if (includeRumSpice === 'true') {
-        // Check if rum spice is available by looking through all commodity names
         const rumSpiceVariants = allCommodNames.filter(name => 
           name.toLowerCase().includes('rum') && name.toLowerCase().includes('spice')
         );
-        console.log('Found rum spice variants in database:', rumSpiceVariants);
         
-        bestPrices.rumSpice = findPriceByNameVariants([
-          'Rum spice', 'Rumspice', 'Rum Spice', ...rumSpiceVariants
-        ]);
+        bestPrices.rumSpice = availableCommodities.includes('Rum spice') ? 
+          findPriceByNameVariants(['Rum spice', 'Rumspice', 'Rum Spice', ...rumSpiceVariants]) : null;
         
-        console.log('Rum spice price lookup result:', bestPrices.rumSpice);
+        console.log('Rum spice availability check:', {
+          available: availableCommodities.includes('Rum spice'),
+          variants: rumSpiceVariants
+        });
       }
 
       const availableCommodities = Object.keys(prices);
@@ -724,13 +725,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         island,
         prices: bestPrices,
         available: availableCommodities,
+        coreAvailable: coreAvailableCommodities,
         isUninhabited,
         isColonized: islandColonizationStatus,
         isPotentiallyStaleData,
         lastUpdated: lastUpdated.toISOString(),
         hoursSinceUpdate: Math.floor(hoursSinceUpdate),
         dataFreshness: hoursSinceUpdate < 6 ? 'fresh' : hoursSinceUpdate < 24 ? 'moderate' : 'stale',
-        source: 'yarrg'
+        source: 'yarrg',
+        note: coreAvailableCommodities.length === 0 ? 'This island has no shops selling rum, grog, swill, cannonballs, or rum spice' : undefined
       });
 
     } catch (error) {
