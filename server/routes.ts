@@ -621,47 +621,97 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.log(`All available commodity names at ${island}:`, allCommodNames);
 
       // Query for actual data timestamps from the database
-      const timestampQuery = `
-        SELECT c.commodname, s.timestamp
-        FROM commods c
-        JOIN sell s ON c.commodid = s.commodid
-        JOIN islands i ON s.islandid = i.islandid
-        WHERE i.islandname = ? AND c.commodname IN (${placeholders})
-        AND s.price > 0
-        ORDER BY s.timestamp ASC
-      `;
-
-      const timestamps: any = {};
-      let oldestTimestamp = null;
-
+      // First, let's examine the database schema to understand the structure
+      const schemaQuery = `SELECT sql FROM sqlite_master WHERE type='table' AND name IN ('sell', 'commods', 'islands')`;
+      
       await new Promise((resolve, reject) => {
-        db.all(timestampQuery, [island, ...commodityNames], (err, rows: any[]) => {
+        db.all(schemaQuery, [], (err, rows: any[]) => {
           if (err) {
-            console.log('No timestamp column available, using file modification time');
-            resolve([]);
-            return;
+            console.log('Error querying database schema:', err);
+          } else {
+            console.log('Database schema:');
+            rows.forEach(row => console.log(row.sql));
           }
-
-          rows.forEach((row) => {
-            if (!timestamps[row.commodname] || new Date(row.timestamp) < new Date(timestamps[row.commodname])) {
-              timestamps[row.commodname] = row.timestamp;
-            }
-            
-            if (!oldestTimestamp || new Date(row.timestamp) < new Date(oldestTimestamp)) {
-              oldestTimestamp = row.timestamp;
-            }
-          });
-
           resolve(rows);
         });
       });
 
-      // Use file modification time as fallback
+      // Try different possible timestamp column names
+      const possibleTimestampQueries = [
+        // Standard timestamp column
+        `SELECT c.commodname, s.timestamp FROM commods c JOIN sell s ON c.commodid = s.commodid JOIN islands i ON s.islandid = i.islandid WHERE i.islandname = ? AND c.commodname IN (${placeholders}) AND s.price > 0`,
+        // Alternative: updated column
+        `SELECT c.commodname, s.updated FROM commods c JOIN sell s ON c.commodid = s.commodid JOIN islands i ON s.islandid = i.islandid WHERE i.islandname = ? AND c.commodname IN (${placeholders}) AND s.price > 0`,
+        // Alternative: last_updated column  
+        `SELECT c.commodname, s.last_updated FROM commods c JOIN sell s ON c.commodid = s.commodid JOIN islands i ON s.islandid = i.islandid WHERE i.islandname = ? AND c.commodname IN (${placeholders}) AND s.price > 0`,
+        // Alternative: date column
+        `SELECT c.commodname, s.date FROM commods c JOIN sell s ON c.commodid = s.commodid JOIN islands i ON s.islandid = i.islandid WHERE i.islandname = ? AND c.commodname IN (${placeholders}) AND s.price > 0`
+      ];
+
+      const timestamps: any = {};
+      let oldestTimestamp = null;
+      let timestampColumnFound = false;
+
+      // Try each possible timestamp query
+      for (const query of possibleTimestampQueries) {
+        if (timestampColumnFound) break;
+        
+        await new Promise((resolve, reject) => {
+          db.all(query, [island, ...commodityNames], (err, rows: any[]) => {
+            if (err) {
+              console.log('Timestamp query failed:', err.message);
+              resolve([]);
+              return;
+            }
+
+            if (rows && rows.length > 0) {
+              console.log(`Found timestamp data using query: ${query.split('FROM')[0]}...`);
+              timestampColumnFound = true;
+              
+              rows.forEach((row) => {
+                const timestampValue = row.timestamp || row.updated || row.last_updated || row.date;
+                if (timestampValue) {
+                  if (!timestamps[row.commodname] || new Date(timestampValue) < new Date(timestamps[row.commodname])) {
+                    timestamps[row.commodname] = timestampValue;
+                  }
+                  
+                  if (!oldestTimestamp || new Date(timestampValue) < new Date(oldestTimestamp)) {
+                    oldestTimestamp = timestampValue;
+                  }
+                }
+              });
+            }
+
+            resolve(rows);
+          });
+        });
+      }
+
+      // If no timestamp column found, check all columns in sell table to see what's available
+      if (!timestampColumnFound) {
+        console.log('No timestamp columns found. Checking available columns in sell table...');
+        const columnsQuery = `PRAGMA table_info(sell)`;
+        
+        await new Promise((resolve, reject) => {
+          db.all(columnsQuery, [], (err, rows: any[]) => {
+            if (err) {
+              console.log('Error checking sell table columns:', err);
+            } else {
+              console.log('Available columns in sell table:', rows.map(r => r.name));
+            }
+            resolve(rows);
+          });
+        });
+      }
+
+      // Use actual timestamps if found, otherwise use file modification time as fallback
       let actualLastUpdated = fs.statSync(localDbPath).mtime;
       if (oldestTimestamp) {
         actualLastUpdated = new Date(oldestTimestamp);
+        console.log('Using actual data timestamp from database:', actualLastUpdated.toISOString());
+      } else {
+        console.log('No timestamp data found in database, using file modification time:', actualLastUpdated.toISOString());
       }
-      console.log('Using data freshness indicator:', actualLastUpdated.toISOString());
 
       db.close();
 
@@ -673,8 +723,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         commodityPrices.sort((a, b) => a.price - b.price);
         const bestOffer = commodityPrices[0];
         
-        // Use specific commodity timestamp if available, otherwise use oldest timestamp
-        const dataAge = timestamps[commodityName] || actualLastUpdated.toISOString();
+        // Use specific commodity timestamp if available, otherwise use the general timestamp
+        let dataAge;
+        if (timestamps[commodityName]) {
+          dataAge = new Date(timestamps[commodityName]).toISOString();
+          console.log(`Using specific timestamp for ${commodityName}:`, dataAge);
+        } else {
+          dataAge = actualLastUpdated.toISOString();
+          console.log(`Using general timestamp for ${commodityName}:`, dataAge);
+        }
         
         return {
           price: bestOffer.price,
