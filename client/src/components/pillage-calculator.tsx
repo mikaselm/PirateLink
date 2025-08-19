@@ -193,6 +193,15 @@ export default function PillageCalculator({ ocean }: PillageCalculatorProps) {
           </form>
         </Form>
 
+        {/* Data Freshness Info */}
+        {calculation && (
+          <div className="mt-4 p-3 bg-white/10 border border-amber-700/20 rounded text-xs font-fell" style={{ color: '#76360C' }}>
+            <div className="opacity-75">
+              Note: This calculator uses estimated costs. For real-time commodity prices, use the Route Calculator with YARRG data.
+            </div>
+          </div>
+        )}
+
         {calculation && (
           <div className="mt-6 space-y-4">
             <div className="bg-transparent rounded-lg p-4" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>

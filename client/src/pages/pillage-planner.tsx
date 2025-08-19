@@ -366,6 +366,20 @@ export default function PillagePlanner() {
         <SubHeaderBanner title="Commodities" />
         <Card className="bg-transparent">
           <CardContent className="pt-8 p-6 pb-8">
+            {yarrgLastUpdated && (
+              <div className="mb-4 p-3 bg-white/10 border border-amber-700/20 rounded text-xs font-fell" style={{ color: '#76360C' }}>
+                <div>YARRG data last updated: {new Date(yarrgLastUpdated).toLocaleString()}</div>
+                <div className="opacity-75 mt-1">
+                  {(() => {
+                    const hoursAgo = Math.floor((new Date().getTime() - new Date(yarrgLastUpdated).getTime()) / (1000 * 60 * 60));
+                    if (hoursAgo < 1) return "Updated recently";
+                    if (hoursAgo < 6) return `${hoursAgo} hours ago (fresh)`;
+                    if (hoursAgo < 24) return `${hoursAgo} hours ago (moderate)`;
+                    return `${Math.floor(hoursAgo / 24)} days ago (stale)`;
+                  })()}
+                </div>
+              </div>
+            )}
             {calculation ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-3">
