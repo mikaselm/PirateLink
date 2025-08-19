@@ -620,6 +620,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       console.log(`All available commodity names at ${island}:`, allCommodNames);
 
+      // Query the actual last update timestamp from the database BEFORE closing it
+      let actualLastUpdated = new Date();
+      try {
+        const timestampQuery = `SELECT MIN(timestamp) as oldest_timestamp, MAX(timestamp) as newest_timestamp FROM sell WHERE timestamp > 0`;
+        await new Promise((resolve, reject) => {
+          db.get(timestampQuery, [], (err, row: any) => {
+            if (err) {
+              console.log('Could not get actual data timestamp:', err);
+              resolve(row);
+            } else if (row && row.oldest_timestamp) {
+              // YARRG timestamps are in Unix epoch seconds - use the OLDEST timestamp to show true data age
+              actualLastUpdated = new Date(row.oldest_timestamp * 1000);
+              console.log('Found oldest YARRG data timestamp:', actualLastUpdated.toISOString());
+              console.log('Found newest YARRG data timestamp:', new Date(row.newest_timestamp * 1000).toISOString());
+              resolve(row);
+            } else {
+              console.log('No timestamp found in database, using file modification time');
+              resolve(row);
+            }
+          });
+        });
+      } catch (error) {
+        console.log('Error querying timestamp:', error);
+        // Fallback to file modification time
+        actualLastUpdated = fs.statSync(localDbPath).mtime;
+      }
+
       db.close();
 
       // Calculate best prices (lowest sell price - what players pay)
@@ -714,32 +741,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       if (isPotentiallyStaleData) {
         console.log(`⚠️  Warning: ${island} shows commodity prices in YARRG but is marked as uncolonized in our data. This is likely stale data.`);
-      }
-
-      // Query the actual last update timestamp from the database
-      let actualLastUpdated = new Date();
-      try {
-        const timestampQuery = `SELECT MAX(timestamp) as latest_timestamp FROM sell`;
-        await new Promise((resolve, reject) => {
-          db.get(timestampQuery, [], (err, row: any) => {
-            if (err) {
-              console.log('Could not get actual data timestamp:', err);
-              resolve(row);
-            } else if (row && row.latest_timestamp) {
-              // YARRG timestamps are in Unix epoch seconds
-              actualLastUpdated = new Date(row.latest_timestamp * 1000);
-              console.log('Found actual YARRG data timestamp:', actualLastUpdated.toISOString());
-              resolve(row);
-            } else {
-              console.log('No timestamp found in database, using file modification time');
-              resolve(row);
-            }
-          });
-        });
-      } catch (error) {
-        console.log('Error querying timestamp:', error);
-        // Fallback to file modification time
-        actualLastUpdated = fs.statSync(localDbPath).mtime;
       }
 
       const now = new Date();
