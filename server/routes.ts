@@ -704,13 +704,50 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      // Use actual timestamps if found, otherwise use file modification time as fallback
+      // Query YARRG's age API to get actual data freshness
       let actualLastUpdated = fs.statSync(localDbPath).mtime;
-      if (oldestTimestamp) {
-        actualLastUpdated = new Date(oldestTimestamp);
-        console.log('Using actual data timestamp from database:', actualLastUpdated.toISOString());
-      } else {
-        console.log('No timestamp data found in database, using file modification time:', actualLastUpdated.toISOString());
+      let dataAgeHours = 0;
+      
+      try {
+        const ageApiUrl = `https://yarrg.chiark.net/lookup?submit=Reload&query=age&ocean=${oceanName.toLowerCase()}`;
+        console.log(`Querying YARRG age API: ${ageApiUrl}`);
+        
+        const ageResponse = await fetch(ageApiUrl);
+        if (ageResponse.ok) {
+          const ageHtml = await ageResponse.text();
+          
+          // Parse the age information from the HTML response
+          // Look for patterns like "Database updated X hours ago" or similar
+          const ageMatch = ageHtml.match(/updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*ago/i) ||
+                          ageHtml.match(/age.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i) ||
+                          ageHtml.match/(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*old/i);
+          
+          if (ageMatch) {
+            const ageValue = parseFloat(ageMatch[1]);
+            const ageUnit = ageMatch[2].toLowerCase();
+            
+            // Convert to hours
+            if (ageUnit.startsWith('day')) {
+              dataAgeHours = ageValue * 24;
+            } else if (ageUnit.startsWith('minute')) {
+              dataAgeHours = ageValue / 60;
+            } else {
+              dataAgeHours = ageValue; // already in hours
+            }
+            
+            // Calculate actual timestamp based on age
+            actualLastUpdated = new Date(Date.now() - (dataAgeHours * 60 * 60 * 1000));
+            console.log(`YARRG data age: ${ageValue} ${ageUnit} (${dataAgeHours} hours)`);
+            console.log('Calculated actual data timestamp:', actualLastUpdated.toISOString());
+          } else {
+            console.log('Could not parse age from YARRG API response, using file modification time');
+          }
+        } else {
+          console.log('YARRG age API request failed, using file modification time');
+        }
+      } catch (error) {
+        console.log('Error querying YARRG age API:', error.message);
+        console.log('Falling back to file modification time');
       }
 
       db.close();
@@ -723,19 +760,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         commodityPrices.sort((a, b) => a.price - b.price);
         const bestOffer = commodityPrices[0];
         
-        // Use specific commodity timestamp if available, otherwise use the general timestamp
-        let dataAge;
-        if (timestamps[commodityName]) {
-          dataAge = new Date(timestamps[commodityName]).toISOString();
-          console.log(`Using specific timestamp for ${commodityName}:`, dataAge);
-        } else {
-          dataAge = actualLastUpdated.toISOString();
-          console.log(`Using general timestamp for ${commodityName}:`, dataAge);
-        }
-        
         return {
           price: bestOffer.price,
-          dataAge: dataAge
+          dataAge: actualLastUpdated.toISOString()
         };
       };
 
@@ -827,7 +854,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const now = new Date();
-      const hoursSinceUpdate = (now.getTime() - actualLastUpdated.getTime()) / (1000 * 60 * 60);
+      const hoursSinceUpdate = dataAgeHours || (now.getTime() - actualLastUpdated.getTime()) / (1000 * 60 * 60);
 
       res.json({
         ocean: oceanName,
@@ -842,6 +869,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         hoursSinceUpdate: Math.floor(hoursSinceUpdate),
         dataFreshness: hoursSinceUpdate < 6 ? 'fresh' : hoursSinceUpdate < 24 ? 'moderate' : 'stale',
         source: 'yarrg',
+        yarrgDataAge: dataAgeHours > 0 ? `${dataAgeHours} hours` : undefined,
         note: coreAvailableCommodities.length === 0 ? 'This island has no shops selling rum, grog, swill, cannonballs, or rum spice' : undefined
       });
 
