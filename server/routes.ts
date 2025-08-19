@@ -720,7 +720,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           // Look for patterns like "Database updated X hours ago" or similar
           const ageMatch = ageHtml.match(/updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*ago/i) ||
                           ageHtml.match(/age.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i) ||
-                          ageHtml.match/(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*old/i);
+                          ageHtml.match(/(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*old/i);
           
           if (ageMatch) {
             const ageValue = parseFloat(ageMatch[1]);
