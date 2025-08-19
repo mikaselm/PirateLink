@@ -555,10 +555,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Only query sell prices - this is what players pay when buying from shopkeeps
-      // Include timestamp for individual commodity data age
       const placeholders = commodityNames.map(() => '?').join(', ');
       const sellPriceQuery = `
-        SELECT c.commodname, s.price, s.qty, s.timestamp
+        SELECT c.commodname, s.price, s.qty
         FROM commods c
         JOIN sell s ON c.commodid = s.commodid
         JOIN islands i ON s.islandid = i.islandid
@@ -568,7 +567,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const prices: any = {};
 
-      // Get sell prices with timestamps
+      // Get sell prices without timestamps (not available in this schema)
       await new Promise((resolve, reject) => {
         db.all(sellPriceQuery, [island, ...commodityNames], (err, rows: any[]) => {
           if (err) {
@@ -582,8 +581,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             }
             prices[row.commodname].push({
               price: row.price,
-              quantity: row.qty,
-              timestamp: row.timestamp
+              quantity: row.qty
             });
           });
 
@@ -622,53 +620,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       console.log(`All available commodity names at ${island}:`, allCommodNames);
 
-      // Query the actual last update timestamp from the database BEFORE closing it
-      let actualLastUpdated = new Date();
-      try {
-        const timestampQuery = `SELECT MIN(timestamp) as oldest_timestamp, MAX(timestamp) as newest_timestamp FROM sell WHERE timestamp > 0`;
-        await new Promise((resolve, reject) => {
-          db.get(timestampQuery, [], (err, row: any) => {
-            if (err) {
-              console.log('Could not get actual data timestamp:', err);
-              resolve(row);
-            } else if (row && row.oldest_timestamp) {
-              // YARRG timestamps are in Unix epoch seconds - use the OLDEST timestamp to show true data age
-              actualLastUpdated = new Date(row.oldest_timestamp * 1000);
-              console.log('Found oldest YARRG data timestamp:', actualLastUpdated.toISOString());
-              console.log('Found newest YARRG data timestamp:', new Date(row.newest_timestamp * 1000).toISOString());
-              resolve(row);
-            } else {
-              console.log('No timestamp found in database, using file modification time');
-              resolve(row);
-            }
-          });
-        });
-      } catch (error) {
-        console.log('Error querying timestamp:', error);
-        // Fallback to file modification time
-        actualLastUpdated = fs.statSync(localDbPath).mtime;
-      }
+      // Use file modification time as data freshness indicator since timestamp column doesn't exist
+      let actualLastUpdated = fs.statSync(localDbPath).mtime;
+      console.log('Using database file modification time as data freshness indicator:', actualLastUpdated.toISOString());
 
       db.close();
 
-      // Calculate best prices (lowest sell price - what players pay) and get data age
-      const getBestPriceWithAge = (commodityPrices: any[]) => {
+      // Calculate best prices (lowest sell price - what players pay)
+      const getBestPrice = (commodityPrices: any[]) => {
         if (!commodityPrices || commodityPrices.length === 0) return null;
 
-        // Sort by price ascending and return the lowest price with its timestamp
+        // Sort by price ascending and return the lowest price
         commodityPrices.sort((a, b) => a.price - b.price);
         const bestOffer = commodityPrices[0];
         
         return {
           price: bestOffer.price,
-          dataAge: bestOffer.timestamp ? new Date(bestOffer.timestamp * 1000).toISOString() : null
+          dataAge: actualLastUpdated.toISOString() // Use file modification time for all prices
         };
       };
 
       // Helper function to find price by trying multiple name variants
-      const findPriceWithAgeByNameVariants = (nameVariants: string[]) => {
+      const findPriceByNameVariants = (nameVariants: string[]) => {
         for (const variant of nameVariants) {
-          const priceData = getBestPriceWithAge(prices[variant]);
+          const priceData = getBestPrice(prices[variant]);
           if (priceData !== null) return priceData;
         }
         return null;
@@ -681,19 +656,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
       );
 
       const bestPrices: any = {
-        swill: availableCommodities.includes('Swill') ? getBestPriceWithAge(prices['Swill']) : null,
-        grog: availableCommodities.includes('Grog') ? getBestPriceWithAge(prices['Grog']) : null,
-        fineRum: availableCommodities.includes('Fine rum') ? getBestPriceWithAge(prices['Fine rum']) : null
+        swill: availableCommodities.includes('Swill') ? getBestPrice(prices['Swill']) : null,
+        grog: availableCommodities.includes('Grog') ? getBestPrice(prices['Grog']) : null,
+        fineRum: availableCommodities.includes('Fine rum') ? getBestPrice(prices['Fine rum']) : null
       };
 
       // Add cannonball prices if requested - but only if actually available
       if (includeCannonballs === 'true') {
         bestPrices.smallCannonballs = availableCommodities.includes('Small cannon balls') ? 
-          findPriceWithAgeByNameVariants(['Small cannon balls', 'Small cannonballs', 'Small cannonball', 'Small cannon ball']) : null;
+          findPriceByNameVariants(['Small cannon balls', 'Small cannonballs', 'Small cannonball', 'Small cannon ball']) : null;
         bestPrices.mediumCannonballs = availableCommodities.includes('Medium cannon balls') ? 
-          findPriceWithAgeByNameVariants(['Medium cannon balls', 'Medium cannonballs', 'Medium cannonball', 'Medium cannon ball']) : null;
+          findPriceByNameVariants(['Medium cannon balls', 'Medium cannonballs', 'Medium cannonball', 'Medium cannon ball']) : null;
         bestPrices.largeCannonballs = availableCommodities.includes('Large cannon balls') ? 
-          findPriceWithAgeByNameVariants(['Large cannon balls', 'Large cannonballs', 'Large cannonball', 'Large cannon ball']) : null;
+          findPriceByNameVariants(['Large cannon balls', 'Large cannonballs', 'Large cannonball', 'Large cannon ball']) : null;
 
         console.log('Cannonball availability check:', {
           smallAvailable: availableCommodities.includes('Small cannon balls'),
@@ -709,7 +684,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         );
 
         bestPrices.rumSpice = availableCommodities.includes('Rum spice') ? 
-          findPriceWithAgeByNameVariants(['Rum spice', 'Rumspice', 'Rum Spice', ...rumSpiceVariants]) : null;
+          findPriceByNameVariants(['Rum spice', 'Rumspice', 'Rum Spice', ...rumSpiceVariants]) : null;
 
         console.log('Rum spice availability check:', {
           available: availableCommodities.includes('Rum spice'),
@@ -882,12 +857,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         };
       });
 
+      // Get database file modification time for data age
+      const dbLastModified = fs.statSync(localDbPath).mtime;
+      
       res.json({
         ocean: oceanName,
         archipelago,
         islands: normalizedPrices,
-        lastUpdated: new Date().toISOString(),
-        source: "yarrg"
+        lastUpdated: dbLastModified.toISOString(),
+        source: "yarrg",
+        dataAge: dbLastModified.toISOString()
       });
 
     } catch (error) {

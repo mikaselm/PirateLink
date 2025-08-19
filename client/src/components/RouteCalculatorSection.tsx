@@ -1186,6 +1186,11 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
               </div>
               <div className="text-xs font-fell opacity-75 mt-2" style={{ color: '#76360C' }}>
                 <span style={{ color: '#3E2723', fontWeight: 'bold' }}>Dark brown prices</span> are better than the current island
+                {archipelagoPrices.dataAge && (
+                  <div className="mt-1">
+                    Data age: {formatDataAge(archipelagoPrices.dataAge)} ago
+                  </div>
+                )}
               </div>
             </div>
           )}
