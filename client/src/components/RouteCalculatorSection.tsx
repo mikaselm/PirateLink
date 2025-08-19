@@ -162,6 +162,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
   const [mercenaryPercent, setMercenaryPercent] = useState<number>(0);
   const [rumDisplayType, setRumDisplayType] = useState<"Fine Rum" | "Grog" | "Swill">("Fine Rum");
   const [userSelectedRumType, setUserSelectedRumType] = useState<boolean>(false);
+  const [lastUpdatedTime, setLastUpdatedTime] = useState<string | null>(null);
 
   const addLeg = () => {
     const last = legs[legs.length - 1];
@@ -290,6 +291,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
           largeCannonballs: data.prices.largeCannonballs?.toString() || (isUninhabited ? "Uninhabited" : ""),
           rumSpice: data.prices.rumSpice?.toString() || (isUninhabited ? "Uninhabited" : "")
         });
+        setLastUpdatedTime(data.lastUpdated);
       } else {
         console.error('Failed to fetch prices:', response.status);
         // On error, show as uninhabited and set flag
@@ -303,6 +305,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
           rumSpice: "Uninhabited"
         });
         setIsPotentiallyStaleData(true);
+        setLastUpdatedTime(null);
       }
     } catch (error) {
       console.error('Error fetching prices:', error);
@@ -317,6 +320,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
         rumSpice: "Uninhabited"
       });
       setIsPotentiallyStaleData(true);
+      setLastUpdatedTime(null);
     }
   };
 
@@ -355,6 +359,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
       setPrices({});
       setArchipelagoPrices(null);
       setIsPotentiallyStaleData(false); // Also reset the flag
+      setLastUpdatedTime(null);
     }
   }, [selectedIslandForPrices, autoFetchPrices]);
 
@@ -874,19 +879,19 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   })()}
                 </div>
                 <div className="text-xs opacity-75 mt-1 font-fell" style={{ color: '#76360C' }}>
-                  {autoFetchPrices ? `Yarrg database prices as of ${new Date(prices.lastUpdated || '').toLocaleDateString()}` : "Manual price entry mode"}
+                  {autoFetchPrices ? "Yarrg database prices" : "Manual price entry mode"}
                 </div>
-                {autoFetchPrices && prices.lastUpdated && (
+                {autoFetchPrices && lastUpdatedTime && (
                   <div className={`mt-2 p-2 border rounded text-xs font-fell ${(() => {
-                    const hoursAgo = Math.floor((new Date().getTime() - new Date(prices.lastUpdated).getTime()) / (1000 * 60 * 60));
+                    const hoursAgo = Math.floor((new Date().getTime() - new Date(lastUpdatedTime).getTime()) / (1000 * 60 * 60));
                     if (hoursAgo >= 24 * 7) return "bg-red-100/20 border-red-700/30"; // 7+ days
                     if (hoursAgo >= 24) return "bg-yellow-100/20 border-yellow-700/30"; // 1+ days
                     return "bg-white/10 border-amber-700/20"; // Recent
                   })()}`} style={{ color: '#76360C' }}>
-                    <div>Yarrg data last updated: {new Date(prices.lastUpdated).toLocaleString()}</div>
+                    <div>Yarrg data last updated: {new Date(lastUpdatedTime).toLocaleString()}</div>
                     <div className="opacity-75 mt-1">
                       {(() => {
-                        const hoursAgo = Math.floor((new Date().getTime() - new Date(prices.lastUpdated).getTime()) / (1000 * 60 * 60));
+                        const hoursAgo = Math.floor((new Date().getTime() - new Date(lastUpdatedTime).getTime()) / (1000 * 60 * 60));
                         const daysAgo = Math.floor(hoursAgo / 24);
                         if (hoursAgo < 1) return "Updated recently";
                         if (hoursAgo < 6) return `${hoursAgo} hours ago (fresh)`;
