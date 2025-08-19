@@ -716,9 +716,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.log(`⚠️  Warning: ${island} shows commodity prices in YARRG but is marked as uncolonized in our data. This is likely stale data.`);
       }
 
-      const lastUpdated = fs.statSync(localDbPath).mtime;
+      // Query the actual last update timestamp from the database
+      let actualLastUpdated = new Date();
+      try {
+        const timestampQuery = `SELECT MAX(timestamp) as latest_timestamp FROM sell`;
+        await new Promise((resolve, reject) => {
+          db.get(timestampQuery, [], (err, row: any) => {
+            if (err) {
+              console.log('Could not get actual data timestamp:', err);
+              resolve(row);
+            } else if (row && row.latest_timestamp) {
+              // YARRG timestamps are in Unix epoch seconds
+              actualLastUpdated = new Date(row.latest_timestamp * 1000);
+              console.log('Found actual YARRG data timestamp:', actualLastUpdated.toISOString());
+              resolve(row);
+            } else {
+              console.log('No timestamp found in database, using file modification time');
+              resolve(row);
+            }
+          });
+        });
+      } catch (error) {
+        console.log('Error querying timestamp:', error);
+        // Fallback to file modification time
+        actualLastUpdated = fs.statSync(localDbPath).mtime;
+      }
+
       const now = new Date();
-      const hoursSinceUpdate = (now.getTime() - lastUpdated.getTime()) / (1000 * 60 * 60);
+      const hoursSinceUpdate = (now.getTime() - actualLastUpdated.getTime()) / (1000 * 60 * 60);
 
       res.json({
         ocean: oceanName,
@@ -729,7 +754,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         isUninhabited,
         isColonized: islandColonizationStatus,
         isPotentiallyStaleData,
-        lastUpdated: lastUpdated.toISOString(),
+        lastUpdated: actualLastUpdated.toISOString(),
         hoursSinceUpdate: Math.floor(hoursSinceUpdate),
         dataFreshness: hoursSinceUpdate < 6 ? 'fresh' : hoursSinceUpdate < 24 ? 'moderate' : 'stale',
         source: 'yarrg',
