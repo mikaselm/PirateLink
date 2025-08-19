@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -17,9 +17,20 @@ const OCEANS = [
 
 export default function YarrgAgePage() {
   const [selectedOcean, setSelectedOcean] = useState<string>('emerald');
-  const [ageData, setAgeData] = useState<string>('');
+  const [ageData, setAgeData] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>('');
+  const [hasInitialized, setHasInitialized] = useState(false);
+
+  // Safe initialization
+  useEffect(() => {
+    try {
+      setHasInitialized(true);
+    } catch (err) {
+      console.error('Component initialization error:', err);
+      setError('Failed to initialize component');
+    }
+  }, []);
 
   const handleQuery = async () => {
     if (!selectedOcean) {
@@ -29,7 +40,7 @@ export default function YarrgAgePage() {
 
     setLoading(true);
     setError('');
-    setAgeData('');
+    setAgeData(null);
 
     try {
       // Capitalize the ocean name for the YARRG API
@@ -41,18 +52,26 @@ export default function YarrgAgePage() {
       }
 
       const html = await response.text();
-      setAgeData(html);
+      
+      // Validate the response
+      if (typeof html === 'string' && html.length > 0) {
+        setAgeData(html);
+      } else {
+        setAgeData('No data received');
+      }
     } catch (err) {
       console.error('YARRG age query error:', err);
       setError(err instanceof Error ? err.message : 'Failed to fetch age data');
-      setAgeData('');
+      setAgeData(null);
     } finally {
       setLoading(false);
     }
   };
 
-  const parseAgeFromHtml = (html: string | null | undefined) => {
-    if (!html || typeof html !== 'string') return null;
+  const parseAgeFromHtml = (html: string | null | undefined): string | null => {
+    if (!html || typeof html !== 'string' || html.length === 0) {
+      return null;
+    }
     
     try {
       // Try to extract meaningful age information from the HTML
@@ -79,7 +98,26 @@ export default function YarrgAgePage() {
     }
   };
 
-  const parsedAge = parseAgeFromHtml(ageData);
+  // Safe parsing with error handling
+  const parsedAge = (() => {
+    try {
+      return parseAgeFromHtml(ageData);
+    } catch (err) {
+      console.error('Error in parsedAge calculation:', err);
+      return null;
+    }
+  })();
+
+  // Don't render anything until initialized
+  if (!hasInitialized) {
+    return (
+      <div className="doodle-pirate doodle-border">
+        <div className="p-6">
+          <div className="text-center">Loading...</div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="doodle-pirate doodle-border">
@@ -95,7 +133,13 @@ export default function YarrgAgePage() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <label className="pirate-label-text">Ocean:</label>
-              <Select value={selectedOcean} onValueChange={setSelectedOcean}>
+              <Select value={selectedOcean || ''} onValueChange={(value) => {
+                try {
+                  setSelectedOcean(value);
+                } catch (err) {
+                  console.error('Error setting ocean:', err);
+                }
+              }}>
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="Select an ocean" />
                 </SelectTrigger>
@@ -117,13 +161,13 @@ export default function YarrgAgePage() {
               {loading ? 'Querying...' : 'Query Age'}
             </Button>
 
-            {error && (
+            {error && error.length > 0 && (
               <div className="text-red-600 text-sm p-3 bg-red-50 rounded border">
                 Error: {error}
               </div>
             )}
 
-            {parsedAge && typeof parsedAge === 'string' && (
+            {parsedAge && typeof parsedAge === 'string' && parsedAge.length > 0 && (
               <div className="space-y-2">
                 <h3 className="pirate-subtitle-text">Parsed Age:</h3>
                 <div className="p-3 bg-green-50 rounded border text-green-800 font-medium">
@@ -135,10 +179,11 @@ export default function YarrgAgePage() {
             {ageData && typeof ageData === 'string' && ageData.length > 0 && (
               <div className="space-y-2">
                 <h3 className="pirate-subtitle-text">Raw Response:</h3>
-                <div 
-                  className="p-4 bg-gray-50 rounded border text-xs overflow-auto max-h-96"
-                  dangerouslySetInnerHTML={{ __html: ageData }}
-                />
+                <div className="p-4 bg-gray-50 rounded border text-xs overflow-auto max-h-96">
+                  <pre style={{ whiteSpace: 'pre-wrap', wordWrap: 'break-word' }}>
+                    {ageData.substring(0, 2000)}{ageData.length > 2000 ? '...' : ''}
+                  </pre>
+                </div>
               </div>
             )}
           </CardContent>
