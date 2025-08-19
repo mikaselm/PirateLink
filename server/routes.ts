@@ -715,12 +715,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
         const ageResponse = await fetch(ageApiUrl);
         if (ageResponse.ok) {
           const ageHtml = await ageResponse.text();
+          console.log('YARRG age API response preview:', ageHtml.substring(0, 500));
           
-          // Parse the age information from the HTML response
-          // Look for patterns like "Database updated X hours ago" or similar
-          const ageMatch = ageHtml.match(/updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*ago/i) ||
-                          ageHtml.match(/age.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i) ||
-                          ageHtml.match(/(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*old/i);
+          // Try multiple patterns to parse age information
+          const patterns = [
+            /database.*?updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*ago/i,
+            /updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*ago/i,
+            /age.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i,
+            /(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*old/i,
+            /(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*since/i,
+            /last.*?updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i,
+            // Look for any number followed by time unit
+            /(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i
+          ];
+          
+          let ageMatch = null;
+          for (const pattern of patterns) {
+            ageMatch = ageHtml.match(pattern);
+            if (ageMatch) {
+              console.log(`Matched pattern: ${pattern} -> ${ageMatch[0]}`);
+              break;
+            }
+          }
           
           if (ageMatch) {
             const ageValue = parseFloat(ageMatch[1]);
@@ -737,13 +753,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
             
             // Calculate actual timestamp based on age
             actualLastUpdated = new Date(Date.now() - (dataAgeHours * 60 * 60 * 1000));
-            console.log(`YARRG data age: ${ageValue} ${ageUnit} (${dataAgeHours} hours)`);
-            console.log('Calculated actual data timestamp:', actualLastUpdated.toISOString());
+            console.log(`✓ YARRG data age: ${ageValue} ${ageUnit} (${dataAgeHours} hours)`);
+            console.log('✓ Calculated actual data timestamp:', actualLastUpdated.toISOString());
           } else {
-            console.log('Could not parse age from YARRG API response, using file modification time');
+            console.log('✗ Could not parse age from YARRG API response');
+            console.log('Response text preview:', ageHtml.substring(0, 1000));
           }
         } else {
-          console.log('YARRG age API request failed, using file modification time');
+          console.log('YARRG age API request failed, status:', ageResponse.status);
         }
       } catch (error) {
         console.log('Error querying YARRG age API:', error.message);
