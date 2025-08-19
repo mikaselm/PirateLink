@@ -7,8 +7,8 @@ import { usePirate } from "@/context/pirate-context";
 
 interface MobileLayoutProps {
   children: React.ReactNode;
-  activeTab: 'home' | 'trophies' | 'pillage';
-  onTabChange: (tab: 'home' | 'trophies' | 'pillage') => void;
+  activeTab: 'home' | 'trophies' | 'pillage' | 'yarrg-age';
+  onTabChange: (tab: 'home' | 'trophies' | 'pillage' | 'yarrg-age') => void;
 }
 
 export default function MobileLayout({ children, activeTab, onTabChange }: MobileLayoutProps) {
@@ -116,17 +116,23 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
           </Button>
 
           <Button
-            variant="ghost"
-            size="lg"
+            variant={activeTab === 'pillage' ? "default" : "ghost"}
+            size="sm"
             onClick={() => onTabChange('pillage')}
-            className={`doodle-tab flex flex-col items-center space-y-1 px-4 py-3 ${
-              activeTab === 'pillage' 
-                ? 'active text-aged-paper bg-parchment-medium/20' 
-                : 'text-aged-paper hover:bg-parchment-medium/10'
-            }`}
-            style={{ color: 'var(--icon-color, white)' }}
+            className="flex-1 text-xs"
           >
-            <span className="text-xs font-medium" style={{ color: 'var(--icon-color, white)' }}>Pillage</span>
+            <i className="fas fa-calculator mr-1" />
+            Pillage
+          </Button>
+
+          <Button
+            variant={activeTab === 'yarrg-age' ? "default" : "ghost"}
+            size="sm"
+            onClick={() => onTabChange('yarrg-age')}
+            className="flex-1 text-xs"
+          >
+            <i className="fas fa-clock mr-1" />
+            Age
           </Button>
 
           </div>
