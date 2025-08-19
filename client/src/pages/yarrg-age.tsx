@@ -43,33 +43,40 @@ export default function YarrgAgePage() {
       const html = await response.text();
       setAgeData(html);
     } catch (err) {
+      console.error('YARRG age query error:', err);
       setError(err instanceof Error ? err.message : 'Failed to fetch age data');
+      setAgeData('');
     } finally {
       setLoading(false);
     }
   };
 
-  const parseAgeFromHtml = (html: string) => {
-    if (!html) return null;
+  const parseAgeFromHtml = (html: string | null | undefined) => {
+    if (!html || typeof html !== 'string') return null;
     
-    // Try to extract meaningful age information from the HTML
-    const patterns = [
-      /database.*?updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*ago/i,
-      /updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*ago/i,
-      /age.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i,
-      /(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*old/i,
-      /(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*since/i,
-      /last.*?updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i
-    ];
-    
-    for (const pattern of patterns) {
-      const match = html.match(pattern);
-      if (match) {
-        return `${match[1]} ${match[2]}`;
+    try {
+      // Try to extract meaningful age information from the HTML
+      const patterns = [
+        /database.*?updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*ago/i,
+        /updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*ago/i,
+        /age.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i,
+        /(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*old/i,
+        /(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*since/i,
+        /last.*?updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i
+      ];
+      
+      for (const pattern of patterns) {
+        const match = html.match(pattern);
+        if (match && match[1] && match[2]) {
+          return `${match[1]} ${match[2]}`;
+        }
       }
+      
+      return null;
+    } catch (error) {
+      console.error('Error parsing age from HTML:', error);
+      return null;
     }
-    
-    return null;
   };
 
   const parsedAge = parseAgeFromHtml(ageData);
@@ -116,7 +123,7 @@ export default function YarrgAgePage() {
               </div>
             )}
 
-            {parsedAge && (
+            {parsedAge && typeof parsedAge === 'string' && (
               <div className="space-y-2">
                 <h3 className="pirate-subtitle-text">Parsed Age:</h3>
                 <div className="p-3 bg-green-50 rounded border text-green-800 font-medium">
@@ -125,7 +132,7 @@ export default function YarrgAgePage() {
               </div>
             )}
 
-            {ageData && (
+            {ageData && typeof ageData === 'string' && ageData.length > 0 && (
               <div className="space-y-2">
                 <h3 className="pirate-subtitle-text">Raw Response:</h3>
                 <div 
