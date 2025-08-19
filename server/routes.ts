@@ -899,6 +899,42 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // YARRG Age Query endpoint
+  app.get("/api/yarrg-age", async (req, res) => {
+    try {
+      const { ocean } = req.query;
+
+      if (!ocean) {
+        return res.status(400).json({ error: "Ocean is required" });
+      }
+
+      const oceanName = (ocean as string).charAt(0).toUpperCase() + (ocean as string).slice(1).toLowerCase();
+      const ageApiUrl = `https://yarrg.chiark.net/lookup?submit=Reload&query=age&ocean=${oceanName}`;
+      
+      console.log(`Querying YARRG age API: ${ageApiUrl}`);
+      
+      const response = await fetch(ageApiUrl);
+      if (!response.ok) {
+        throw new Error(`YARRG API request failed: ${response.status}`);
+      }
+
+      const html = await response.text();
+      
+      res.json({
+        ocean: oceanName,
+        html: html,
+        success: true
+      });
+
+    } catch (error) {
+      console.error("Error fetching YARRG age:", error);
+      res.status(500).json({ 
+        error: "Failed to fetch YARRG age data",
+        message: error instanceof Error ? error.message : "Unknown error"
+      });
+    }
+  });
+
   // Fetch archipelago-wide commodity prices for comparison
   app.get("/api/archipelago-prices", async (req, res) => {
     try {

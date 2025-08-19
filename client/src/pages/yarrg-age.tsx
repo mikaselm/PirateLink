@@ -43,19 +43,18 @@ export default function YarrgAgePage() {
     setAgeData(null);
 
     try {
-      // Capitalize the ocean name for the YARRG API
-      const capitalizedOcean = selectedOcean.charAt(0).toUpperCase() + selectedOcean.slice(1);
-      const response = await fetch(`https://yarrg.chiark.net/lookup?submit=Reload&query=age&ocean=${capitalizedOcean}`);
+      // Use our backend API to query YARRG
+      const response = await fetch(`/api/yarrg-age?ocean=${encodeURIComponent(selectedOcean)}`);
       
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
-      const html = await response.text();
+      const data = await response.json();
       
       // Validate the response
-      if (typeof html === 'string' && html.length > 0) {
-        setAgeData(html);
+      if (data.success && data.html && typeof data.html === 'string' && data.html.length > 0) {
+        setAgeData(data.html);
       } else {
         setAgeData('No data received');
       }
