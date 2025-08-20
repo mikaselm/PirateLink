@@ -417,30 +417,7 @@ export default function PillagePlanner() {
                       color: '#76360C',
                       border: '1px solid rgba(118, 54, 12, 0.2)'
                     }}>
-                      {(() => {
-                        const ageStr = islandAgeData[selectedIslandForPrices];
-                        // If it's already formatted (contains "day", "hour", "minute"), use as-is
-                        if (ageStr.includes('day') || ageStr.includes('hour') || ageStr.includes('minute')) {
-                          return `${ageStr} ago`;
-                        }
-                        // If it's a timestamp, format it
-                        try {
-                          const ageDate = new Date(ageStr);
-                          const hoursAgo = Math.floor((new Date().getTime() - ageDate.getTime()) / (1000 * 60 * 60));
-                          const daysAgo = Math.floor(hoursAgo / 24);
-                          const minutesAgo = Math.floor((new Date().getTime() - ageDate.getTime()) / (1000 * 60));
-                          
-                          if (daysAgo > 0) {
-                            return `${daysAgo} day${daysAgo !== 1 ? 's' : ''} ago`;
-                          } else if (hoursAgo > 0) {
-                            return `${hoursAgo} hour${hoursAgo !== 1 ? 's' : ''} ago`;
-                          } else {
-                            return `${minutesAgo} minute${minutesAgo !== 1 ? 's' : ''} ago`;
-                          }
-                        } catch {
-                          return ageStr;
-                        }
-                      })()}
+                      {islandAgeData[selectedIslandForPrices]} ago
                     </span>
                   )}
                 </div>
@@ -449,39 +426,7 @@ export default function PillagePlanner() {
                 </div>
                 {autoFetchPrices && islandAgeData[selectedIslandForPrices] && (
                   <div className="text-xs opacity-75 mt-1 font-fell" style={{ color: '#76360C' }}>
-                    Data age: {(() => {
-                      const ageStr = islandAgeData[selectedIslandForPrices];
-                      console.log(`Age data for ${selectedIslandForPrices}:`, ageStr);
-                      
-                      // If it's already a formatted relative time string, use it as-is
-                      if (ageStr && (ageStr.includes('day') || ageStr.includes('hour') || ageStr.includes('minute'))) {
-                        return ageStr;
-                      }
-                      
-                      // If it's a timestamp, format it to relative time
-                      if (ageStr && ageStr.includes('T')) {
-                        try {
-                          const ageDate = new Date(ageStr);
-                          const now = new Date();
-                          const diffMs = now.getTime() - ageDate.getTime();
-                          const diffMinutes = Math.floor(diffMs / (1000 * 60));
-                          const diffHours = Math.floor(diffMinutes / 60);
-                          const diffDays = Math.floor(diffHours / 24);
-                          
-                          if (diffDays > 0) {
-                            return `${diffDays} day${diffDays !== 1 ? 's' : ''} ago`;
-                          } else if (diffHours > 0) {
-                            return `${diffHours} hour${diffHours !== 1 ? 's' : ''} ago`;
-                          } else {
-                            return `${diffMinutes} minute${diffMinutes !== 1 ? 's' : ''} ago`;
-                          }
-                        } catch {
-                          return ageStr;
-                        }
-                      }
-                      
-                      return ageStr || 'Unknown';
-                    })()}
+                    Data age: {islandAgeData[selectedIslandForPrices]}
                   </div>
                 )}
               </div>
