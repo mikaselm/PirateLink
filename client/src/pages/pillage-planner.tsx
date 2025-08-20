@@ -38,6 +38,8 @@ export default function PillagePlanner() {
   const [commodityData, setCommodityData] = useState<any>(null);
   // State for selected island to display prices for
   const [selectedIslandForPrices, setSelectedIslandForPrices] = useState<string | null>(null);
+  // State for island age data
+  const [islandAgeData, setIslandAgeData] = useState<{[key: string]: string}>({});
 
 
   const defaultOcean = currentPirate?.ocean || 'emerald';
@@ -53,20 +55,33 @@ export default function PillagePlanner() {
     }
   });
 
-  // Fetch YARRG commodity data on page load
+  // Fetch YARRG commodity data and age data on page load
   useEffect(() => {
-    const fetchCommodityData = async () => {
+    const fetchData = async () => {
       try {
-        // This would fetch from YARRG API when implemented
-        // For now, just set a placeholder timestamp
+        // Fetch age data for all islands
+        const ageResponse = await fetch(`/api/yarrg-age?ocean=${defaultOcean}`);
+        if (ageResponse.ok) {
+          const ageData = await ageResponse.json();
+          if (ageData.success && ageData.islandAges) {
+            // Convert array to object for easy lookup
+            const ageMap: {[key: string]: string} = {};
+            ageData.islandAges.forEach((island: any) => {
+              ageMap[island.island] = island.age;
+            });
+            setIslandAgeData(ageMap);
+          }
+        }
+        
+        // Set placeholder timestamp for now
         setYarrgLastUpdated(new Date().toISOString());
       } catch (error) {
-        console.error("Failed to fetch YARRG commodity data:", error);
+        console.error("Failed to fetch YARRG data:", error);
       }
     };
 
-    fetchCommodityData();
-  }, []);
+    fetchData();
+  }, [defaultOcean]);
 
   const watchedShipType = form.watch("shipType");
   const watchedMercPercentage = form.watch("mercenaryPercentage");
@@ -376,13 +391,13 @@ export default function PillagePlanner() {
           <CardContent className="pt-8 p-6 pb-8">
             {selectedIslandForPrices && (
               <div className="p-3 bg-white/20 border border-amber-700/30 rounded-lg mb-6" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
-                <div className="text-sm font-fell" style={{ color: '#76360C' }}>
-                  {formatIslandDisplay(selectedIslandForPrices)}
+                <div className="text-sm font-fell flex items-center gap-2" style={{ color: '#76360C' }}>
+                  <span>{formatIslandDisplay(selectedIslandForPrices)}</span>
                   {(() => {
                     const info = getIslandInfo(selectedIslandForPrices);
                     if (info) {
                       return (
-                        <span className="ml-2 flex items-center gap-1">
+                        <span className="flex items-center gap-1">
                           <span className="opacity-75">({info.archipelago})</span>
                           {info.colonized ? <i className="fa-duotone fa-house w-3 h-3"></i> : <i className="fa-duotone fa-tree w-3 h-3"></i>}
                         </span>
@@ -390,19 +405,22 @@ export default function PillagePlanner() {
                     }
                     return null;
                   })()}
+                  {islandAgeData[selectedIslandForPrices] && (
+                    <span className="ml-auto px-2 py-1 rounded text-xs font-medium" style={{
+                      backgroundColor: 'rgba(118, 54, 12, 0.1)',
+                      color: '#76360C',
+                      border: '1px solid rgba(118, 54, 12, 0.2)'
+                    }}>
+                      Age: {islandAgeData[selectedIslandForPrices]}
+                    </span>
+                  )}
                 </div>
                 <div className="text-xs opacity-75 mt-1 font-fell" style={{ color: '#76360C' }}>
                   {autoFetchPrices ? "Yarrg database prices" : "Manual price entry mode"}
                 </div>
                 {autoFetchPrices && yarrgLastUpdated && (
                   <div className="text-xs opacity-75 mt-1 font-fell" style={{ color: '#76360C' }}>
-                    Data age: {(() => {
-                      const hoursAgo = Math.floor((new Date().getTime() - new Date(yarrgLastUpdated).getTime()) / (1000 * 60 * 60));
-                      if (hoursAgo < 1) return "Updated recently";
-                      if (hoursAgo < 6) return `${hoursAgo} hours ago (fresh)`;
-                      if (hoursAgo < 24) return `${hoursAgo} hours ago (moderate)`;
-                      return `${Math.floor(hoursAgo / 24)} days ago (stale)`;
-                    })()}
+                    Database last updated: {new Date(yarrgLastUpdated).toLocaleString()}
                   </div>
                 )}
               </div>
