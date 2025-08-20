@@ -443,15 +443,9 @@ export default function PillagePlanner() {
                 <div className="text-xs opacity-75 mt-1 font-fell" style={{ color: '#76360C' }}>
                   {autoFetchPrices ? "Yarrg database prices" : "Manual price entry mode"}
                 </div>
-                {autoFetchPrices && yarrgLastUpdated && (
+                {autoFetchPrices && islandAgeData[selectedIslandForPrices] && (
                   <div className="text-xs opacity-75 mt-1 font-fell" style={{ color: '#76360C' }}>
-                    Data age: {(() => {
-                      const hoursAgo = Math.floor((new Date().getTime() - new Date(yarrgLastUpdated).getTime()) / (1000 * 60 * 60));
-                      if (hoursAgo < 1) return "Updated recently";
-                      if (hoursAgo < 6) return `${hoursAgo} hours ago (fresh)`;
-                      if (hoursAgo < 24) return `${hoursAgo} hours ago (moderate)`;
-                      return `${Math.floor(hoursAgo / 24)} days ago (stale)`;
-                    })()}
+                    Data age: {islandAgeData[selectedIslandForPrices]}
                   </div>
                 )}
               </div>
