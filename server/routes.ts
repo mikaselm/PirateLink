@@ -949,6 +949,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // First, check all tables to see what's available
       const tablesQuery = `SELECT name FROM sqlite_master WHERE type='table' ORDER BY name`;
+      const allTables: string[] = [];
       
       await new Promise((resolve, reject) => {
         db.all(tablesQuery, [], (err, rows: any[]) => {
@@ -958,10 +959,73 @@ export async function registerRoutes(app: Express): Promise<Server> {
             return;
           }
           
-          console.log('Available tables:', rows.map(r => r.name));
+          rows.forEach((row: any) => {
+            allTables.push(row.name);
+          });
+          
+          console.log('=== ALL YARRG DATABASE TABLES ===');
+          console.log('Available tables:', allTables);
+          console.log('Total tables found:', allTables.length);
           resolve(rows);
         });
       });
+
+      // For each table, show a sample of its structure and data
+      for (const tableName of allTables) {
+        try {
+          console.log(`\n=== TABLE: ${tableName} ===`);
+          
+          // Get table schema
+          const schemaQuery = `PRAGMA table_info(${tableName})`;
+          await new Promise((resolve, reject) => {
+            db.all(schemaQuery, [], (err, schemaRows: any[]) => {
+              if (err) {
+                console.log(`Error getting schema for ${tableName}:`, err);
+                resolve([]);
+                return;
+              }
+              
+              console.log(`${tableName} columns:`, schemaRows.map(r => `${r.name} (${r.type})`));
+              resolve(schemaRows);
+            });
+          });
+
+          // Get row count
+          const countQuery = `SELECT COUNT(*) as count FROM ${tableName}`;
+          await new Promise((resolve, reject) => {
+            db.all(countQuery, [], (err, countRows: any[]) => {
+              if (err) {
+                console.log(`Error counting rows in ${tableName}:`, err);
+                resolve([]);
+                return;
+              }
+              
+              console.log(`${tableName} row count:`, countRows[0]?.count || 0);
+              resolve(countRows);
+            });
+          });
+
+          // Get sample data (first 3 rows)
+          const sampleQuery = `SELECT * FROM ${tableName} LIMIT 3`;
+          await new Promise((resolve, reject) => {
+            db.all(sampleQuery, [], (err, sampleRows: any[]) => {
+              if (err) {
+                console.log(`Error getting sample data from ${tableName}:`, err);
+                resolve([]);
+                return;
+              }
+              
+              if (sampleRows.length > 0) {
+                console.log(`${tableName} sample data:`, sampleRows);
+              }
+              resolve(sampleRows);
+            });
+          });
+
+        } catch (error) {
+          console.log(`Error analyzing table ${tableName}:`, error);
+        }
+      }
 
       // Look for an 'ages' or 'island_ages' table that might contain the age data directly
       const ageTableQuery = `SELECT name FROM sqlite_master WHERE type='table' AND (name LIKE '%age%' OR name LIKE '%time%' OR name LIKE '%update%')`;
