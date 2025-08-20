@@ -697,7 +697,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
             if (err) {
               console.log('Error checking sell table columns:', err);
             } else {
+              console.log('=== SELL TABLE COLUMNS ===');
               console.log('Available columns in sell table:', rows.map(r => r.name));
+              console.log('Full column details:');
+              rows.forEach(col => {
+                console.log(`- ${col.name} (${col.type}) - PK: ${col.pk}, NotNull: ${col.notnull}, Default: ${col.dflt_value}`);
+              });
+              console.log('========================');
             }
             resolve(rows);
           });
