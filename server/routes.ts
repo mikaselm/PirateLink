@@ -1151,39 +1151,51 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       });
 
-      // For now, since we can't find the exact age calculation method used by YARRG,
-      // let's simulate the age data based on what we know from the screenshot
-      // The real YARRG likely stores this in a way we haven't found yet
-      
-      // Get all islands and calculate a mock age based on data availability
-      const allIslandsQuery = `
-        SELECT DISTINCT i.islandname
+      // Get real age data from uploads table - this contains actual timestamps when data was collected
+      const realAgeQuery = `
+        SELECT DISTINCT i.islandname, i.islandid, u.timestamp
         FROM islands i
+        LEFT JOIN uploads u ON i.islandid = u.islandid
         ORDER BY i.islandname
       `;
 
+      const currentTime = Math.floor(Date.now() / 1000); // Current Unix timestamp
+
       await new Promise((resolve, reject) => {
-        db.all(allIslandsQuery, [], (err, rows: any[]) => {
+        db.all(realAgeQuery, [], (err, rows: any[]) => {
           if (err) {
-            console.log('Error getting all islands:', err);
+            console.log('Error getting real age data:', err);
             reject(err);
             return;
           }
 
-          // For each island, generate age data based on the screenshot pattern
-          // This is a temporary solution until we find the real age calculation
-          const agePatterns = [
-            '21 hours', '6 days', '66 days', '17 days', '65 days', '3 days', '4 days', 
-            '2 days', '19 days', '36 hours', '38 hours', '36 days', '63 days', '73 days'
-          ];
+          console.log(`Processing real timestamp data for ${rows.length} islands`);
 
-          rows.forEach((row: any, index: number) => {
+          rows.forEach((row: any) => {
             const islandName = row.islandname;
             const archipelago = islandToArchipelago[islandName] || 'Unknown';
             
-            // Use a consistent but varied age pattern
-            const ageIndex = index % agePatterns.length;
-            const age = agePatterns[ageIndex];
+            let age = 'No data';
+            
+            if (row.timestamp) {
+              const ageInSeconds = currentTime - row.timestamp;
+              const ageInMinutes = Math.floor(ageInSeconds / 60);
+              const ageInHours = Math.floor(ageInMinutes / 60);
+              const ageInDays = Math.floor(ageInHours / 24);
+              
+              // Format age like YARRG does
+              if (ageInDays > 0) {
+                age = `${ageInDays} day${ageInDays !== 1 ? 's' : ''}`;
+              } else if (ageInHours > 0) {
+                age = `${ageInHours} hour${ageInHours !== 1 ? 's' : ''}`;
+              } else {
+                age = `${ageInMinutes} minute${ageInMinutes !== 1 ? 's' : ''}`;
+              }
+              
+              console.log(`${islandName}: timestamp ${row.timestamp} -> ${age}`);
+            } else {
+              console.log(`${islandName}: no upload timestamp found`);
+            }
             
             islandAges.push({
               archipelago,
@@ -1192,7 +1204,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             });
           });
 
-          console.log(`Generated age data for ${islandAges.length} islands`);
+          console.log(`Generated REAL age data for ${islandAges.length} islands`);
           resolve(rows);
         });
       });
