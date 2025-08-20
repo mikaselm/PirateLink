@@ -63,13 +63,17 @@ export default function PillagePlanner() {
         const ageResponse = await fetch(`/api/yarrg-age?ocean=${defaultOcean}`);
         if (ageResponse.ok) {
           const ageData = await ageResponse.json();
+          console.log('YARRG age response:', ageData);
+          
           if (ageData.success && ageData.islandAges) {
             // Convert array to object for easy lookup
             const ageMap: {[key: string]: string} = {};
             ageData.islandAges.forEach((island: any) => {
+              console.log(`Setting age for ${island.island}:`, island.age);
               ageMap[island.island] = island.age;
             });
             setIslandAgeData(ageMap);
+            console.log('Final age map:', ageMap);
             
             // Use the real database timestamp from the age response
             if (ageData.lastUpdated) {
@@ -445,7 +449,39 @@ export default function PillagePlanner() {
                 </div>
                 {autoFetchPrices && islandAgeData[selectedIslandForPrices] && (
                   <div className="text-xs opacity-75 mt-1 font-fell" style={{ color: '#76360C' }}>
-                    Data age: {islandAgeData[selectedIslandForPrices]}
+                    Data age: {(() => {
+                      const ageStr = islandAgeData[selectedIslandForPrices];
+                      console.log(`Age data for ${selectedIslandForPrices}:`, ageStr);
+                      
+                      // If it's already a formatted relative time string, use it as-is
+                      if (ageStr && (ageStr.includes('day') || ageStr.includes('hour') || ageStr.includes('minute'))) {
+                        return ageStr;
+                      }
+                      
+                      // If it's a timestamp, format it to relative time
+                      if (ageStr && ageStr.includes('T')) {
+                        try {
+                          const ageDate = new Date(ageStr);
+                          const now = new Date();
+                          const diffMs = now.getTime() - ageDate.getTime();
+                          const diffMinutes = Math.floor(diffMs / (1000 * 60));
+                          const diffHours = Math.floor(diffMinutes / 60);
+                          const diffDays = Math.floor(diffHours / 24);
+                          
+                          if (diffDays > 0) {
+                            return `${diffDays} day${diffDays !== 1 ? 's' : ''} ago`;
+                          } else if (diffHours > 0) {
+                            return `${diffHours} hour${diffHours !== 1 ? 's' : ''} ago`;
+                          } else {
+                            return `${diffMinutes} minute${diffMinutes !== 1 ? 's' : ''} ago`;
+                          }
+                        } catch {
+                          return ageStr;
+                        }
+                      }
+                      
+                      return ageStr || 'Unknown';
+                    })()}
                   </div>
                 )}
               </div>
