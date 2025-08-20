@@ -413,7 +413,30 @@ export default function PillagePlanner() {
                       color: '#76360C',
                       border: '1px solid rgba(118, 54, 12, 0.2)'
                     }}>
-                      Age: {islandAgeData[selectedIslandForPrices]}
+                      {(() => {
+                        const ageStr = islandAgeData[selectedIslandForPrices];
+                        // If it's already formatted (contains "day", "hour", "minute"), use as-is
+                        if (ageStr.includes('day') || ageStr.includes('hour') || ageStr.includes('minute')) {
+                          return `${ageStr} ago`;
+                        }
+                        // If it's a timestamp, format it
+                        try {
+                          const ageDate = new Date(ageStr);
+                          const hoursAgo = Math.floor((new Date().getTime() - ageDate.getTime()) / (1000 * 60 * 60));
+                          const daysAgo = Math.floor(hoursAgo / 24);
+                          const minutesAgo = Math.floor((new Date().getTime() - ageDate.getTime()) / (1000 * 60));
+                          
+                          if (daysAgo > 0) {
+                            return `${daysAgo} day${daysAgo !== 1 ? 's' : ''} ago`;
+                          } else if (hoursAgo > 0) {
+                            return `${hoursAgo} hour${hoursAgo !== 1 ? 's' : ''} ago`;
+                          } else {
+                            return `${minutesAgo} minute${minutesAgo !== 1 ? 's' : ''} ago`;
+                          }
+                        } catch {
+                          return ageStr;
+                        }
+                      })()}
                     </span>
                   )}
                 </div>
