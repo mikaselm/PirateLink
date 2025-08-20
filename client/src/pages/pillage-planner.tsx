@@ -70,11 +70,13 @@ export default function PillagePlanner() {
               ageMap[island.island] = island.age;
             });
             setIslandAgeData(ageMap);
+            
+            // Use the real database timestamp from the age response
+            if (ageData.lastUpdated) {
+              setYarrgLastUpdated(ageData.lastUpdated);
+            }
           }
         }
-        
-        // Set placeholder timestamp for now
-        setYarrgLastUpdated(new Date().toISOString());
       } catch (error) {
         console.error("Failed to fetch YARRG data:", error);
       }
@@ -420,7 +422,13 @@ export default function PillagePlanner() {
                 </div>
                 {autoFetchPrices && yarrgLastUpdated && (
                   <div className="text-xs opacity-75 mt-1 font-fell" style={{ color: '#76360C' }}>
-                    Database last updated: {new Date(yarrgLastUpdated).toLocaleString()}
+                    Data age: {(() => {
+                      const hoursAgo = Math.floor((new Date().getTime() - new Date(yarrgLastUpdated).getTime()) / (1000 * 60 * 60));
+                      if (hoursAgo < 1) return "Updated recently";
+                      if (hoursAgo < 6) return `${hoursAgo} hours ago (fresh)`;
+                      if (hoursAgo < 24) return `${hoursAgo} hours ago (moderate)`;
+                      return `${Math.floor(hoursAgo / 24)} days ago (stale)`;
+                    })()}
                   </div>
                 )}
               </div>
