@@ -26,11 +26,19 @@ const pillageFormSchema = z.object({
 
 type PillageForm = z.infer<typeof pillageFormSchema>;
 
+// Dummy function to format island display, replace with actual logic if needed
+const formatIslandDisplay = (islandName: string) => islandName;
+// Dummy variable for autoFetchPrices, replace with actual state if needed
+const autoFetchPrices = true;
+
 export default function PillagePlanner() {
   const { currentPirate } = usePirate();
   const [calculation, setCalculation] = useState<PillageCalculation | null>(null);
   const [yarrgLastUpdated, setYarrgLastUpdated] = useState<string | null>(null);
   const [commodityData, setCommodityData] = useState<any>(null);
+  // State for selected island to display prices for
+  const [selectedIslandForPrices, setSelectedIslandForPrices] = useState<string | null>(null);
+
 
   const defaultOcean = currentPirate?.ocean || 'emerald';
 
@@ -193,7 +201,7 @@ export default function PillagePlanner() {
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel className="section-title">Starting Island</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <Select onValueChange={(value) => { field.onChange(value); setSelectedIslandForPrices(value); }} defaultValue={field.value}>
                               <FormControl>
                                 <SelectTrigger className="doodle-input">
                                   <SelectValue placeholder="Select starting island" />
@@ -220,7 +228,7 @@ export default function PillagePlanner() {
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel className="section-title">Ending Island</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <Select onValueChange={(value) => { field.onChange(value); setSelectedIslandForPrices(value); }} defaultValue={field.value}>
                               <FormControl>
                                 <SelectTrigger className="doodle-input">
                                   <SelectValue placeholder="Select ending island" />
@@ -366,20 +374,40 @@ export default function PillagePlanner() {
         <SubHeaderBanner title="Commodities" />
         <Card className="bg-transparent">
           <CardContent className="pt-8 p-6 pb-8">
-            {yarrgLastUpdated && (
-              <div className="mb-4 p-3 bg-white/10 border border-amber-700/20 rounded text-xs font-fell" style={{ color: '#76360C' }}>
-                <div>YARRG data last updated: {new Date(yarrgLastUpdated).toLocaleString()}</div>
-                <div className="opacity-75 mt-1">
+            {selectedIslandForPrices && (
+              <div className="p-3 bg-white/20 border border-amber-700/30 rounded-lg mb-6" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
+                <div className="text-sm font-fell" style={{ color: '#76360C' }}>
+                  {formatIslandDisplay(selectedIslandForPrices)}
                   {(() => {
-                    const hoursAgo = Math.floor((new Date().getTime() - new Date(yarrgLastUpdated).getTime()) / (1000 * 60 * 60));
-                    if (hoursAgo < 1) return "Updated recently";
-                    if (hoursAgo < 6) return `${hoursAgo} hours ago (fresh)`;
-                    if (hoursAgo < 24) return `${hoursAgo} hours ago (moderate)`;
-                    return `${Math.floor(hoursAgo / 24)} days ago (stale)`;
+                    const info = getIslandInfo(selectedIslandForPrices);
+                    if (info) {
+                      return (
+                        <span className="ml-2 flex items-center gap-1">
+                          <span className="opacity-75">({info.archipelago})</span>
+                          {info.colonized ? <i className="fa-duotone fa-house w-3 h-3"></i> : <i className="fa-duotone fa-tree w-3 h-3"></i>}
+                        </span>
+                      );
+                    }
+                    return null;
                   })()}
                 </div>
+                <div className="text-xs opacity-75 mt-1 font-fell" style={{ color: '#76360C' }}>
+                  {autoFetchPrices ? "Yarrg database prices" : "Manual price entry mode"}
+                </div>
+                {autoFetchPrices && yarrgLastUpdated && (
+                  <div className="text-xs opacity-75 mt-1 font-fell" style={{ color: '#76360C' }}>
+                    Data age: {(() => {
+                      const hoursAgo = Math.floor((new Date().getTime() - new Date(yarrgLastUpdated).getTime()) / (1000 * 60 * 60));
+                      if (hoursAgo < 1) return "Updated recently";
+                      if (hoursAgo < 6) return `${hoursAgo} hours ago (fresh)`;
+                      if (hoursAgo < 24) return `${hoursAgo} hours ago (moderate)`;
+                      return `${Math.floor(hoursAgo / 24)} days ago (stale)`;
+                    })()}
+                  </div>
+                )}
               </div>
             )}
+
             {calculation ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-3">
