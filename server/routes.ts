@@ -1003,13 +1003,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
               const timestamp = row.latest_timestamp;
               
               if (timestamp) {
-                // Calculate age from timestamp
-                const dataDate = new Date(timestamp * 1000); // Convert from Unix timestamp if needed
+                // Try different timestamp interpretations
+                let dataDate: Date;
+                
+                // First try: Unix timestamp in seconds
+                if (timestamp > 1000000000 && timestamp < 10000000000) {
+                  dataDate = new Date(timestamp * 1000);
+                }
+                // Second try: Unix timestamp in milliseconds
+                else if (timestamp > 1000000000000) {
+                  dataDate = new Date(timestamp);
+                }
+                // Third try: String date
+                else {
+                  dataDate = new Date(timestamp);
+                }
+
                 const ageMs = now.getTime() - dataDate.getTime();
                 const ageHours = ageMs / (1000 * 60 * 60);
                 
                 let ageDisplay: string;
-                if (ageHours < 1) {
+                if (ageHours < 0) {
+                  ageDisplay = 'Future'; // Invalid timestamp
+                } else if (ageHours < 1) {
                   ageDisplay = `${Math.round(ageHours * 60)} minutes`;
                 } else if (ageHours < 24) {
                   ageDisplay = `${Math.round(ageHours)} hours`;
@@ -1017,6 +1033,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
                   const ageDays = ageHours / 24;
                   ageDisplay = `${Math.round(ageDays)} days`;
                 }
+
+                console.log(`Island ${islandName}: timestamp=${timestamp}, date=${dataDate.toISOString()}, age=${ageDisplay}`);
 
                 const archipelago = islandToArchipelago[islandName] || 'Unknown';
                 
@@ -1032,33 +1050,111 @@ export async function registerRoutes(app: Express): Promise<Server> {
           });
         });
       } else {
-        console.log('No timestamp column found, using database file modification time');
+        console.log('No timestamp column found - checking actual column data');
         
-        // Fallback: use database file modification time for all islands
-        const dbStats = fs.statSync(localDbPath);
-        const dbModified = dbStats.mtime;
-        const now = new Date();
-        const ageMs = now.getTime() - dbModified.getTime();
-        const ageHours = ageMs / (1000 * 60 * 60);
+        // Let's try to find ANY column that might contain timestamp data
+        const dataInspectionQuery = `
+          SELECT i.islandname, s.*
+          FROM islands i
+          JOIN sell s ON i.islandid = s.islandid
+          LIMIT 5
+        `;
         
-        let generalAge: string;
-        if (ageHours < 1) {
-          generalAge = `${Math.round(ageHours * 60)} minutes`;
-        } else if (ageHours < 24) {
-          generalAge = `${Math.round(ageHours)} hours`;
-        } else {
-          const ageDays = ageHours / 24;
-          generalAge = `${Math.round(ageDays)} days`;
-        }
+        await new Promise((resolve, reject) => {
+          db.all(dataInspectionQuery, [], (err, rows: any[]) => {
+            if (err) {
+              console.log('Error inspecting data:', err);
+              resolve([]);
+              return;
+            }
+            
+            console.log('Sample data from sell table:', rows);
+            
+            // Try to find any numeric columns that could be timestamps
+            if (rows.length > 0) {
+              const sampleRow = rows[0];
+              const possibleTimestampColumns = Object.keys(sampleRow).filter(key => {
+                const value = sampleRow[key];
+                return typeof value === 'number' && value > 1000000000;
+              });
+              
+              console.log('Possible timestamp columns found:', possibleTimestampColumns);
+              
+              if (possibleTimestampColumns.length > 0) {
+                // Use the first likely timestamp column we find
+                const detectedColumn = possibleTimestampColumns[0];
+                console.log(`Auto-detected timestamp column: ${detectedColumn}`);
+                
+                // Query using the detected column
+                const detectedTimestampQuery = `
+                  SELECT i.islandname, MAX(s.${detectedColumn}) as latest_timestamp
+                  FROM islands i
+                  LEFT JOIN sell s ON i.islandid = s.islandid
+                  WHERE s.${detectedColumn} IS NOT NULL
+                  GROUP BY i.islandname, i.islandid
+                  ORDER BY i.islandname
+                `;
+                
+                db.all(detectedTimestampQuery, [], (err2, timestampRows: any[]) => {
+                  if (err2) {
+                    console.log('Error with detected timestamp query:', err2);
+                    resolve([]);
+                    return;
+                  }
+                  
+                  const now = new Date();
+                  
+                  timestampRows.forEach((row) => {
+                    const islandName = row.islandname;
+                    const timestamp = row.latest_timestamp;
+                    
+                    if (timestamp) {
+                      let dataDate: Date;
+                      
+                      // Try different timestamp interpretations
+                      if (timestamp > 1000000000 && timestamp < 10000000000) {
+                        dataDate = new Date(timestamp * 1000);
+                      } else if (timestamp > 1000000000000) {
+                        dataDate = new Date(timestamp);
+                      } else {
+                        dataDate = new Date(timestamp);
+                      }
 
-        // Apply general age to all known islands
-        Object.entries(archipelagoData).forEach(([archName, islands]) => {
-          (islands as any[]).forEach((island: any) => {
-            islandAges.push({
-              archipelago: archName,
-              island: island.name,
-              age: generalAge
-            });
+                      const ageMs = now.getTime() - dataDate.getTime();
+                      const ageHours = ageMs / (1000 * 60 * 60);
+                      
+                      let ageDisplay: string;
+                      if (ageHours < 0) {
+                        ageDisplay = 'Future';
+                      } else if (ageHours < 1) {
+                        ageDisplay = `${Math.round(ageHours * 60)} minutes`;
+                      } else if (ageHours < 24) {
+                        ageDisplay = `${Math.round(ageHours)} hours`;
+                      } else {
+                        const ageDays = ageHours / 24;
+                        ageDisplay = `${Math.round(ageDays)} days`;
+                      }
+
+                      const archipelago = islandToArchipelago[islandName] || 'Unknown';
+                      
+                      islandAges.push({
+                        archipelago,
+                        island: islandName,
+                        age: ageDisplay
+                      });
+                    }
+                  });
+                  
+                  resolve(timestampRows);
+                });
+              } else {
+                console.log('No timestamp columns detected in data');
+                resolve([]);
+              }
+            } else {
+              console.log('No data found in sell table');
+              resolve([]);
+            }
           });
         });
       }
