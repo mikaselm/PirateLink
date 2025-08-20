@@ -426,7 +426,7 @@ export default function PillagePlanner() {
                 </div>
                 {autoFetchPrices && islandAgeData[selectedIslandForPrices] && (
                   <div className="text-xs opacity-75 mt-1 font-fell" style={{ color: '#76360C' }}>
-                    Data age: {islandAgeData[selectedIslandForPrices]} ago
+                    Data age: {islandAgeData[selectedIslandForPrices]}
                   </div>
                 )}
               </div>
