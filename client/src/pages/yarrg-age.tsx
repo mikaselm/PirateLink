@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import SubHeaderBanner from "@/components/subheader-banner";
 
 const OCEANS = [
@@ -15,9 +16,24 @@ const OCEANS = [
   'opal'
 ];
 
+interface IslandAgeData {
+  archipelago: string;
+  island: string;
+  age: string;
+}
+
+interface YarrgAgeResponse {
+  ocean: string;
+  islandAges: IslandAgeData[];
+  totalIslands: number;
+  databaseAge: string;
+  lastUpdated: string;
+  success: boolean;
+}
+
 export default function YarrgAgePage() {
   const [selectedOcean, setSelectedOcean] = useState<string>('emerald');
-  const [ageData, setAgeData] = useState<string | null>(null);
+  const [ageData, setAgeData] = useState<YarrgAgeResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>('');
   const [hasInitialized, setHasInitialized] = useState(false);
@@ -45,24 +61,20 @@ export default function YarrgAgePage() {
     try {
       console.log(`Requesting YARRG age data for ocean: ${selectedOcean}`);
       
-      // Use our backend API to query YARRG
+      // Use our backend API to query YARRG database
       const response = await fetch(`/api/yarrg-age?ocean=${encodeURIComponent(selectedOcean)}`);
       
       console.log(`Response status: ${response.status} ${response.statusText}`);
-      console.log(`Response content-type: ${response.headers.get('content-type')}`);
       
       if (!response.ok) {
-        // Try to get error details from response
         let errorMessage = `HTTP error! status: ${response.status}`;
         try {
           const errorText = await response.text();
           if (errorText && errorText.length > 0) {
-            // Check if it's JSON error response
             try {
               const errorData = JSON.parse(errorText);
               errorMessage = errorData.message || errorData.error || errorMessage;
             } catch {
-              // Not JSON, treat as plain text error
               errorMessage = errorText.substring(0, 200);
             }
           }
@@ -72,40 +84,19 @@ export default function YarrgAgePage() {
         throw new Error(errorMessage);
       }
 
-      // Check content type before parsing
-      const contentType = response.headers.get('content-type');
-      if (!contentType || !contentType.includes('application/json')) {
-        const responseText = await response.text();
-        console.error('Expected JSON but got:', contentType);
-        console.error('Response text preview:', responseText.substring(0, 500));
-        throw new Error(`Server returned ${contentType || 'unknown content type'} instead of JSON`);
-      }
-
-      let data;
-      try {
-        data = await response.json();
-      } catch (parseError) {
-        console.error('JSON parse error:', parseError);
-        throw new Error('Server returned invalid JSON response');
-      }
+      const data: YarrgAgeResponse = await response.json();
       
       console.log('Parsed response data:', data);
       
-      // Validate the response structure
-      if (!data || typeof data !== 'object') {
-        throw new Error('Invalid response format from server');
-      }
-      
       if (!data.success) {
-        throw new Error(data.message || data.error || 'Request failed');
+        throw new Error(data.message || 'Request failed');
       }
       
-      if (data.html && typeof data.html === 'string' && data.html.length > 0) {
-        setAgeData(data.html);
-        console.log(`Successfully received ${data.html.length} characters of age data`);
+      if (data.islandAges && Array.isArray(data.islandAges)) {
+        setAgeData(data);
+        console.log(`Successfully received age data for ${data.totalIslands} islands`);
       } else {
-        setAgeData('No data received');
-        console.warn('Response success but no HTML data received');
+        throw new Error('No island age data received');
       }
     } catch (err) {
       console.error('YARRG age query error:', err);
@@ -117,45 +108,14 @@ export default function YarrgAgePage() {
     }
   };
 
-  const parseAgeFromHtml = (html: string | null | undefined): string | null => {
-    if (!html || typeof html !== 'string' || html.length === 0) {
-      return null;
+  // Group islands by archipelago for better organization
+  const groupedData = ageData?.islandAges.reduce((acc, island) => {
+    if (!acc[island.archipelago]) {
+      acc[island.archipelago] = [];
     }
-    
-    try {
-      // Try to extract meaningful age information from the HTML
-      const patterns = [
-        /database.*?updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*ago/i,
-        /updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*ago/i,
-        /age.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i,
-        /(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*old/i,
-        /(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*since/i,
-        /last.*?updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i
-      ];
-      
-      for (const pattern of patterns) {
-        const match = html.match(pattern);
-        if (match && match[1] && match[2]) {
-          return `${match[1]} ${match[2]}`;
-        }
-      }
-      
-      return null;
-    } catch (error) {
-      console.error('Error parsing age from HTML:', error);
-      return null;
-    }
-  };
-
-  // Safe parsing with error handling
-  const parsedAge = (() => {
-    try {
-      return parseAgeFromHtml(ageData);
-    } catch (err) {
-      console.error('Error in parsedAge calculation:', err);
-      return null;
-    }
-  })();
+    acc[island.archipelago].push(island);
+    return acc;
+  }, {} as Record<string, IslandAgeData[]>) || {};
 
   // Don't render anything until initialized
   if (!hasInitialized) {
@@ -214,22 +174,55 @@ export default function YarrgAgePage() {
               </div>
             )}
 
-            {parsedAge && typeof parsedAge === 'string' && parsedAge.length > 0 && (
-              <div className="space-y-2">
-                <h3 className="pirate-subtitle-text">Parsed Age:</h3>
-                <div className="p-3 bg-green-50 rounded border text-green-800 font-medium">
-                  Database updated {parsedAge} ago
+            {ageData && (
+              <div className="space-y-4">
+                <div className="p-3 bg-blue-50 rounded border">
+                  <div className="pirate-subtitle-text">Database Overview</div>
+                  <div className="text-sm space-y-1 mt-2">
+                    <div>Ocean: <span className="font-medium">{ageData.ocean}</span></div>
+                    <div>Total Islands: <span className="font-medium">{ageData.totalIslands}</span></div>
+                    <div>Database Age: <span className="font-medium">{ageData.databaseAge}</span></div>
+                    <div>Last Updated: <span className="font-medium">{new Date(ageData.lastUpdated).toLocaleString()}</span></div>
+                  </div>
                 </div>
-              </div>
-            )}
 
-            {ageData && typeof ageData === 'string' && ageData.length > 0 && (
-              <div className="space-y-2">
-                <h3 className="pirate-subtitle-text">Raw Response:</h3>
-                <div className="p-4 bg-gray-50 rounded border text-xs overflow-auto max-h-96">
-                  <pre style={{ whiteSpace: 'pre-wrap', wordWrap: 'break-word' }}>
-                    {ageData.substring(0, 2000)}{ageData.length > 2000 ? '...' : ''}
-                  </pre>
+                <div className="space-y-4">
+                  <h3 className="pirate-subtitle-text">Island Data Ages by Archipelago</h3>
+                  
+                  {Object.entries(groupedData).map(([archipelago, islands]) => (
+                    <Card key={archipelago} className="bg-white/10">
+                      <CardHeader className="pb-3">
+                        <CardTitle className="pirate-label-text text-base">{archipelago}</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <Table>
+                          <TableHeader>
+                            <TableRow>
+                              <TableHead className="pirate-label-text">Island</TableHead>
+                              <TableHead className="pirate-label-text">Data Age</TableHead>
+                            </TableRow>
+                          </TableHeader>
+                          <TableBody>
+                            {islands.map((island, index) => (
+                              <TableRow key={index}>
+                                <TableCell className="pirate-body-text">{island.island}</TableCell>
+                                <TableCell className="pirate-body-text">
+                                  <span className={`px-2 py-1 rounded text-xs font-medium ${
+                                    island.age === 'Recent' ? 'bg-green-100 text-green-800' :
+                                    island.age === 'Moderate' ? 'bg-yellow-100 text-yellow-800' :
+                                    island.age === 'Stale' ? 'bg-red-100 text-red-800' :
+                                    'bg-gray-100 text-gray-800'
+                                  }`}>
+                                    {island.age}
+                                  </span>
+                                </TableCell>
+                              </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </CardContent>
+                    </Card>
+                  ))}
                 </div>
               </div>
             )}
@@ -242,8 +235,8 @@ export default function YarrgAgePage() {
           </CardHeader>
           <CardContent>
             <p className="pirate-body-text">
-              This page queries the YARRG database to determine when commodity price data was last updated. 
-              This helps you understand how fresh the price information is for trading decisions.
+              This page queries the YARRG database directly to show the data freshness for each island's commodity prices. 
+              Islands are grouped by archipelago and show relative data age to help you understand which islands have the most current pricing information for trading decisions.
             </p>
             <div className="mt-4 space-y-2">
               <h4 className="pirate-subtitle-text">Available Oceans:</h4>
