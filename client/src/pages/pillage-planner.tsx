@@ -74,6 +74,7 @@ export default function PillagePlanner() {
             });
             setIslandAgeData(ageMap);
             console.log('Final age map:', ageMap);
+            console.log('Sample entries:', Object.entries(ageMap).slice(0, 5));
 
             // Use the real database timestamp from the age response
             if (ageData.lastUpdated) {
@@ -424,9 +425,11 @@ export default function PillagePlanner() {
                 <div className="text-xs opacity-75 mt-1 font-fell" style={{ color: '#76360C' }}>
                   {autoFetchPrices ? "Yarrg database prices" : "Manual price entry mode"}
                 </div>
-                {autoFetchPrices && islandAgeData[selectedIslandForPrices] && (
+                {autoFetchPrices && selectedIslandForPrices && (
                   <div className="text-xs opacity-75 mt-1 font-fell" style={{ color: '#76360C' }}>
-                    Data age: {islandAgeData[selectedIslandForPrices]}
+                    Data age: {islandAgeData[selectedIslandForPrices] || 'No age data'}
+                    {console.log(`Age lookup for "${selectedIslandForPrices}":`, islandAgeData[selectedIslandForPrices])}
+                    {console.log('Available age data keys:', Object.keys(islandAgeData).slice(0, 10))}
                   </div>
                 )}
               </div>
