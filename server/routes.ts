@@ -899,7 +899,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // YARRG Age Query endpoint - returns structured island age data from database
+  // YARRG Age Query endpoint - returns structured island age data from YARRG API
   app.get("/api/yarrg-age", async (req, res) => {
     try {
       const { ocean } = req.query;
@@ -910,32 +910,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const oceanName = (ocean as string).charAt(0).toUpperCase() + (ocean as string).slice(1).toLowerCase();
-      const dbFileName = `OCEAN-${oceanName}.db`;
-      const localDbPath = path.join(process.cwd(), 'temp', dbFileName);
-
-      // Check if database exists, if not download it
-      const shouldDownload = !fs.existsSync(localDbPath) || 
-        (Date.now() - fs.statSync(localDbPath).mtime.getTime()) > 3600000; // 1 hour
-
-      if (shouldDownload) {
-        console.log(`Downloading YARRG database for ${oceanName}...`);
-        const dbUrl = `http://yarrg.chiark.net/RSYNC/${dbFileName}`;
-        const response = await fetch(dbUrl);
-
-        if (!response.ok) {
-          throw new Error(`Failed to download database: ${response.status}`);
-        }
-
-        // Ensure temp directory exists
-        const tempDir = path.dirname(localDbPath);
-        if (!fs.existsSync(tempDir)) {
-          fs.mkdirSync(tempDir, { recursive: true });
-        }
-
-        const buffer = Buffer.from(await response.arrayBuffer());
-        fs.writeFileSync(localDbPath, buffer);
-        console.log(`Downloaded ${dbFileName} (${buffer.length} bytes)`);
-      }
 
       // Load our archipelago data to get island groupings
       const archipelagoFile = path.join(process.cwd(), 'attached_assets', 'emerald_archipelagos_colonized_1755389589034.json');
@@ -956,100 +930,137 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.log('Could not load archipelago data:', error);
       }
 
-      // Query the SQLite database for latest commodity data timestamps by island
-      const db = new Database.Database(localDbPath, Database.OPEN_READONLY);
-
-      // First, let's examine what timestamp columns are available
-      const columnsQuery = `PRAGMA table_info(sell)`;
-      const columns: any[] = [];
+      // Query YARRG's age API to get actual data freshness for each island
+      console.log(`Querying YARRG age API for ocean: ${oceanName.toLowerCase()}`);
+      const ageApiUrl = `https://yarrg.chiark.net/lookup?submit=Reload&query=age&ocean=${oceanName.toLowerCase()}`;
       
-      await new Promise((resolve, reject) => {
-        db.all(columnsQuery, [], (err, rows: any[]) => {
-          if (err) {
-            console.log('Error checking sell table columns:', err);
-          } else {
-            columns.push(...rows);
-          }
-          resolve(rows);
-        });
-      });
+      const ageResponse = await fetch(ageApiUrl);
+      if (!ageResponse.ok) {
+        throw new Error(`YARRG age API request failed: ${ageResponse.status}`);
+      }
 
-      console.log('Available columns in sell table:', columns.map(r => r.name));
-
-      // Query for island data ages - get most recent price update per island
-      const ageQuery = `
-        SELECT 
-          i.islandname,
-          MAX(s.rowid) as latest_rowid,
-          COUNT(DISTINCT c.commodid) as commodity_count
-        FROM islands i
-        LEFT JOIN sell s ON i.islandid = s.islandid
-        LEFT JOIN commods c ON s.commodid = c.commodid
-        WHERE s.price > 0
-        GROUP BY i.islandname
-        ORDER BY i.islandname
-      `;
-
+      const ageHtml = await ageResponse.text();
+      console.log('YARRG age API response preview:', ageHtml.substring(0, 500));
+      
+      // Parse the HTML to extract island-specific age data
+      const $ = cheerio.load(ageHtml);
       const islandAges: Array<{
         archipelago: string;
         island: string;
         age: string;
       }> = [];
 
-      await new Promise((resolve, reject) => {
-        db.all(ageQuery, [], (err, rows: any[]) => {
-          if (err) {
-            console.error("Database query error:", err);
-            reject(err);
-            return;
-          }
-
-          console.log(`Found data for ${rows.length} islands`);
-
-          rows.forEach((row) => {
-            const archipelago = islandToArchipelago[row.islandname] || 'Unknown';
+      // Look for table rows containing island names and age data
+      $('tr').each((_, row) => {
+        const cells = $(row).find('td');
+        if (cells.length >= 2) {
+          const islandCell = $(cells[0]).text().trim();
+          const ageCell = $(cells[1]).text().trim();
+          
+          // Check if this looks like an island name (avoid header rows)
+          if (islandCell && ageCell && 
+              islandCell.toLowerCase().includes('island') || 
+              islandCell.toLowerCase().includes('arch') ||
+              islandCell.toLowerCase().includes('isle') ||
+              islandToArchipelago[islandCell]) {
             
-            // Calculate age based on rowid (higher rowid = more recent)
-            // This is an approximation since we don't have actual timestamps
-            const ageIndicator = row.latest_rowid || 0;
-            const commodityCount = row.commodity_count || 0;
+            // Extract numeric age if present
+            const ageMatch = ageCell.match(/(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i);
+            let ageDisplay = ageCell;
             
-            let ageEstimate: string;
-            if (commodityCount === 0) {
-              ageEstimate = "No data";
-            } else if (ageIndicator > 1000000) {
-              ageEstimate = "Recent";
-            } else if (ageIndicator > 500000) {
-              ageEstimate = "Moderate";
-            } else {
-              ageEstimate = "Stale";
+            if (ageMatch) {
+              const ageValue = parseFloat(ageMatch[1]);
+              const ageUnit = ageMatch[2].toLowerCase();
+              
+              // Convert to hours for consistent display
+              let hoursAge: number;
+              if (ageUnit.startsWith('day')) {
+                hoursAge = ageValue * 24;
+                ageDisplay = `${Math.round(hoursAge)} hours`;
+              } else if (ageUnit.startsWith('minute')) {
+                hoursAge = ageValue / 60;
+                ageDisplay = `${Math.round(hoursAge)} hours`;
+              } else {
+                hoursAge = ageValue;
+                ageDisplay = `${Math.round(ageValue)} hours`;
+              }
             }
 
+            const archipelago = islandToArchipelago[islandCell] || 'Unknown';
+            
             islandAges.push({
               archipelago,
-              island: row.islandname,
-              age: ageEstimate
+              island: islandCell,
+              age: ageDisplay
             });
-          });
-
-          resolve(rows);
-        });
+          }
+        }
       });
 
-      // Get database file age for overall freshness
-      const dbStats = fs.statSync(localDbPath);
-      const dbAgeHours = Math.floor((Date.now() - dbStats.mtime.getTime()) / (1000 * 60 * 60));
+      // If we didn't find island-specific data in table format, 
+      // try to parse general age information and apply it to all known islands
+      if (islandAges.length === 0) {
+        console.log('No island-specific age data found, looking for general database age...');
+        
+        // Look for general age patterns in the response
+        const patterns = [
+          /database.*?updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*ago/i,
+          /updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*ago/i,
+          /age.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i,
+          /(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*old/i,
+          /(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*since/i,
+          /(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i
+        ];
+        
+        let generalAge = 'Unknown';
+        for (const pattern of patterns) {
+          const ageMatch = ageHtml.match(pattern);
+          if (ageMatch) {
+            const ageValue = parseFloat(ageMatch[1]);
+            const ageUnit = ageMatch[2].toLowerCase();
+            
+            // Convert to hours for consistent display
+            let hoursAge: number;
+            if (ageUnit.startsWith('day')) {
+              hoursAge = ageValue * 24;
+              generalAge = `${Math.round(hoursAge)} hours`;
+            } else if (ageUnit.startsWith('minute')) {
+              hoursAge = ageValue / 60;
+              generalAge = `${Math.round(hoursAge)} hours`;
+            } else {
+              hoursAge = ageValue;
+              generalAge = `${Math.round(ageValue)} hours`;
+            }
+            
+            console.log(`✓ Found general database age: ${generalAge}`);
+            break;
+          }
+        }
 
-      db.close();
+        // Apply general age to all known islands
+        Object.entries(archipelagoData).forEach(([archName, islands]) => {
+          (islands as any[]).forEach((island: any) => {
+            islandAges.push({
+              archipelago: archName,
+              island: island.name,
+              age: generalAge
+            });
+          });
+        });
+      }
 
       console.log(`Returning ${islandAges.length} island age entries`);
 
+      // Get database age for overall metadata
+      let databaseAge = 'Unknown';
+      const currentTime = new Date();
+      
       res.json({
         ocean: oceanName,
         islandAges,
         totalIslands: islandAges.length,
-        databaseAge: `${dbAgeHours} hours`,
-        lastUpdated: dbStats.mtime.toISOString(),
+        databaseAge: islandAges.length > 0 ? islandAges[0].age : 'Unknown',
+        lastUpdated: currentTime.toISOString(),
         success: true
       });
 
