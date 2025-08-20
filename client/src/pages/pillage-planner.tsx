@@ -64,7 +64,7 @@ export default function PillagePlanner() {
         if (ageResponse.ok) {
           const ageData = await ageResponse.json();
           console.log('YARRG age response:', ageData);
-          
+
           if (ageData.success && ageData.islandAges) {
             // Convert array to object for easy lookup
             const ageMap: {[key: string]: string} = {};
@@ -74,7 +74,7 @@ export default function PillagePlanner() {
             });
             setIslandAgeData(ageMap);
             console.log('Final age map:', ageMap);
-            
+
             // Use the real database timestamp from the age response
             if (ageData.lastUpdated) {
               setYarrgLastUpdated(ageData.lastUpdated);
