@@ -1090,11 +1090,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                     <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>
                       for {currentShipData?.label || ship}
                     </div>
-                    {dataAge && (
-                      <div className="text-xs font-fell opacity-50 mt-1" style={{ color: '#8B4513' }}>
-                        {formatDataAge(dataAge)} ago
-                      </div>
-                    )}
+                    
                     {result?.ammo?.cannonballs && (
                       <div className="text-xs font-fell opacity-75 mt-1" style={{ color: '#76360C' }}>
                         Need: {result.ammo.cannonballs} balls
