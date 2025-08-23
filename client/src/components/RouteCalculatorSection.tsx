@@ -923,7 +923,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                       <div className={`p-2 border rounded ${(() => {
                         const updatedDate = new Date(lastUpdatedTime);
                         const daysAgo = Math.floor((new Date().getTime() - updatedDate.getTime()) / (1000 * 60 * 60 * 24));
-                        if (daysAgo >= 14) return "bg-red-100/20 border-red-700/30"; // 2+ weeks - very stale
+                        if (daysAgo >= 14) return "bg-red-900/20 border-red-900/40"; // 2+ weeks - very stale (pirate red)
                         if (daysAgo >= 1) return "bg-yellow-100/20 border-yellow-700/30"; // 1+ days
                         return "bg-white/10 border-amber-700/20"; // Recent
                       })()}`}>
@@ -954,7 +954,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                             const updatedDate = new Date(lastUpdatedTime);
                             const daysAgo = Math.floor((new Date().getTime() - updatedDate.getTime()) / (1000 * 60 * 60 * 24));
                             if (daysAgo >= 14) {
-                              return <div className="mt-1 font-bold text-red-700">Warning! This data is very stale and may be inaccurate!</div>;
+                              return <div className="mt-1 font-bold" style={{ color: '#8B1538' }}>Warning! This data is very stale and may be inaccurate!</div>;
                             }
                             return null;
                           } catch {
