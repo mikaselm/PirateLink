@@ -543,8 +543,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Ship & Crew Section */}
               <div className="space-y-4">
-                <h4 className="text-lg font-semibold flex items-center gap-2" style={{ color: '#76360C' }}>
-                  <ShipIcon className="w-5 h-5" />
+                <h4 className="text-lg font-semibold" style={{ color: '#76360C' }}>
                   Ship Type
                 </h4>
 
