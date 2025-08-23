@@ -660,8 +660,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
             {/* Route Planning Section */}
             <div className="space-y-4">
-              <h4 className="text-lg font-semibold flex items-center gap-2" style={{ color: '#76360C' }}>
-                <i className="fa-duotone fa-map fa-fw w-5 h-5"></i>
+              <h4 className="text-lg font-semibold" style={{ color: '#76360C' }}>
                 Route Planning
               </h4>
 
