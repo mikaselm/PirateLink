@@ -163,7 +163,6 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
   const [rumDisplayType, setRumDisplayType] = useState<"Fine Rum" | "Grog" | "Swill">("Fine Rum");
   const [userSelectedRumType, setUserSelectedRumType] = useState<boolean>(false);
   const [lastUpdatedTime, setLastUpdatedTime] = useState<string | null>(null);
-  const [islandAgeData, setIslandAgeData] = useState<{[key: string]: string}>({});
 
   const addLeg = () => {
     const last = legs[legs.length - 1];
@@ -390,34 +389,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
     }
   };
 
-  // Fetch island age data from YARRG database
-  const fetchIslandAgeData = async (ocean: string) => {
-    if (!ocean) return;
 
-    try {
-      console.log(`Fetching island age data for ${ocean}...`);
-      const response = await fetch(`/api/yarrg-age?ocean=${encodeURIComponent(ocean)}`);
-
-      if (response.ok) {
-        const data = await response.json();
-        if (data.success && data.islandAges) {
-          // Convert array to object for easy lookup
-          const ageMap: {[key: string]: string} = {};
-          data.islandAges.forEach((item: any) => {
-            ageMap[item.island] = item.age;
-          });
-          setIslandAgeData(ageMap);
-          console.log(`Successfully loaded age data for ${data.totalIslands} islands`);
-        }
-      } else {
-        console.error('Failed to fetch island age data:', response.status);
-        setIslandAgeData({});
-      }
-    } catch (error) {
-      console.error('Error fetching island age data:', error);
-      setIslandAgeData({});
-    }
-  };
 
   React.useEffect(() => {
     if (selectedIslandForPrices) {
@@ -431,13 +403,6 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
       setLastUpdatedTime(null);
     }
   }, [selectedIslandForPrices, autoFetchPrices]);
-
-  // Fetch island age data when ocean changes or auto-fetch is enabled
-  React.useEffect(() => {
-    if (selectedOcean && autoFetchPrices) {
-      fetchIslandAgeData(selectedOcean);
-    }
-  }, [selectedOcean, autoFetchPrices]);
 
   // Auto-select cheapest rum type when prices are loaded, but only if user hasn't manually selected
   React.useEffect(() => {
@@ -923,31 +888,17 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   </SelectContent>
                 </Select>
               </div>
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    id="auto-fetch-prices"
-                    checked={autoFetchPrices}
-                    onChange={(e) => setAutoFetchPrices(e.target.checked)}
-                    className="w-4 h-4"
-                  />
-                  <Label htmlFor="auto-fetch-prices" className="text-sm" style={{ color: '#76360C' }}>
-                    Auto-fetch prices
-                  </Label>
-                </div>
-                {autoFetchPrices && selectedIslandForPrices && islandAgeData[selectedIslandForPrices] && (
-                  <div className="ml-6 text-xs" style={{ color: '#76360C' }}>
-                    Data age: <span className={`px-1 py-0.5 rounded text-xs font-medium ${
-                      islandAgeData[selectedIslandForPrices] === 'Recent' ? 'bg-green-100 text-green-800' :
-                      islandAgeData[selectedIslandForPrices] === 'Moderate' ? 'bg-yellow-100 text-yellow-800' :
-                      islandAgeData[selectedIslandForPrices] === 'Stale' ? 'bg-red-100 text-red-800' :
-                      'bg-gray-100 text-gray-800'
-                    }`}>
-                      {islandAgeData[selectedIslandForPrices]}
-                    </span>
-                  </div>
-                )}
+              <div className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  id="auto-fetch-prices"
+                  checked={autoFetchPrices}
+                  onChange={(e) => setAutoFetchPrices(e.target.checked)}
+                  className="w-4 h-4"
+                />
+                <Label htmlFor="auto-fetch-prices" className="text-sm" style={{ color: '#76360C' }}>
+                  Auto-fetch prices
+                </Label>
               </div>
             </div>
 
