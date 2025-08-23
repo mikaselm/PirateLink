@@ -1030,6 +1030,21 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 )}
               </div>
             </div>
+
+            {/* Fine Rum Equivalency Price Display */}
+            {(drinkAnalysis.analysis.rum?.costPerUnit || drinkAnalysis.analysis.grog?.costPerUnit || drinkAnalysis.analysis.swill?.costPerUnit) && (
+              <div className="mt-3 p-3 bg-white/10 rounded-lg border border-amber-700/20">
+                <div className="flex items-center justify-center gap-4 text-sm font-fell" style={{ color: '#76360C' }}>
+                  <div className="flex items-center gap-1">
+                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-5 h-5" style={{ imageRendering: 'pixelated', imageRendering: 'crisp-edges' }} />
+                    /
+                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="h-5 w-auto" style={{ imageRendering: 'pixelated', imageRendering: 'crisp-edges' }} />
+                  </div>
+                  <span className="opacity-75">-</span>
+                  <span>Fine Rum Equivalency Prices</span>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Additional box for cannonballs and rum spice */}
