@@ -125,16 +125,6 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             Pillage
           </Button>
 
-          <Button
-            variant={activeTab === 'yarrg-age' ? "default" : "ghost"}
-            size="sm"
-            onClick={() => onTabChange('yarrg-age')}
-            className="flex-1 text-xs"
-          >
-            <i className="fas fa-clock mr-1" />
-            Age
-          </Button>
-
           </div>
       </nav>
     </div>
