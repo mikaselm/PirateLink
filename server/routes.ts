@@ -1157,6 +1157,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       });
 
+      // Get data ages for each island from uploads table
+      const allDataAges: any = {};
+      
+      for (const island of inhabitedIslands) {
+        const islandQuery = `
+          SELECT i.islandid, i.islandname
+          FROM islands i
+          WHERE i.islandname = ?
+        `;
+
+        const islandResult: any = await new Promise((resolve, reject) => {
+          db.get(islandQuery, [island], (err, row) => {
+            if (err) reject(err);
+            else resolve(row);
+          });
+        });
+
+        if (islandResult) {
+          const timestampQuery = `
+            SELECT MAX(u.timestamp) as latest_timestamp
+            FROM uploads u
+            WHERE u.islandid = ?
+          `;
+
+          const timestampResult: any = await new Promise((resolve, reject) => {
+            db.get(timestampQuery, [islandResult.islandid], (err, row) => {
+              if (err) reject(err);
+              else resolve(row);
+            });
+          });
+
+          if (timestampResult?.latest_timestamp) {
+            const dataAge = new Date(timestampResult.latest_timestamp * 1000).toISOString();
+            allDataAges[island] = dataAge;
+          }
+        }
+      }
+
       db.close();
 
       // Normalize the data structure
@@ -1169,7 +1207,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           rumSpice: commodities['Rum spice'] || null,
           smallCannonballs: commodities['Small cannon balls'] || null,
           mediumCannonballs: commodities['Medium cannon balls'] || null,
-          largeCannonballs: commodities['Large cannon balls'] || null
+          largeCannonballs: commodities['Large cannon balls'] || null,
+          dataAge: allDataAges[island] || null
         };
       });
 
