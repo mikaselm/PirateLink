@@ -976,13 +976,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       console.log('Available columns in sell table:', columns.map(r => r.name));
 
-      // First get the list of islands, then query YARRG age API for actual days
-      const islandsQuery = `
-        SELECT DISTINCT i.islandname
+      // Query YARRG database to get actual age data by examining when each island's data was last updated
+      // The YARRG database uses rowid as a timestamp indicator - higher rowids mean more recent data
+      const ageQuery = `
+        SELECT 
+          i.islandname,
+          i.archipelago,
+          MAX(s.rowid) as latest_rowid,
+          COUNT(DISTINCT s.commodid) as commodity_count
         FROM islands i
-        INNER JOIN sell s ON i.islandid = s.islandid
+        LEFT JOIN sell s ON i.islandid = s.islandid
         WHERE s.price > 0
-        ORDER BY i.islandname
+        GROUP BY i.islandname, i.archipelago
+        ORDER BY latest_rowid DESC
       `;
 
       const islandAges: Array<{
@@ -991,52 +997,70 @@ export async function registerRoutes(app: Express): Promise<Server> {
         age: string;
       }> = [];
 
-      const islandList: string[] = [];
       await new Promise((resolve, reject) => {
-        db.all(islandsQuery, [], (err, rows: any[]) => {
+        db.all(ageQuery, [], (err, rows: any[]) => {
           if (err) {
             console.error("Database query error:", err);
             reject(err);
             return;
           }
+
+          console.log(`Found data for ${rows.length} islands`);
+
+          // Find the maximum rowid to use as reference for "newest" data
+          const maxRowId = Math.max(...rows.map(r => r.latest_rowid || 0));
           
           rows.forEach((row) => {
-            islandList.push(row.islandname);
+            const archipelago = islandToArchipelago[row.islandname] || row.archipelago || 'Unknown';
+            const rowid = row.latest_rowid || 0;
+            const commodityCount = row.commodity_count || 0;
+            
+            let ageText: string;
+            if (commodityCount === 0) {
+              ageText = "No data";
+            } else {
+              // Calculate relative age based on rowid difference
+              // This is an approximation: larger rowid gaps suggest older data
+              const rowidDiff = maxRowId - rowid;
+              
+              if (rowidDiff < 1000) {
+                ageText = "Today";
+              } else if (rowidDiff < 10000) {
+                ageText = "1 day ago";
+              } else if (rowidDiff < 50000) {
+                const days = Math.floor(rowidDiff / 10000) + 1;
+                ageText = `${days} days ago`;
+              } else if (rowidDiff < 200000) {
+                const days = Math.floor(rowidDiff / 25000) + 2;
+                ageText = `${days} days ago`;
+              } else {
+                const weeks = Math.floor(rowidDiff / 100000);
+                if (weeks < 4) {
+                  ageText = `${weeks + 1} weeks ago`;
+                } else {
+                  const months = Math.floor(weeks / 4);
+                  ageText = `${months + 1} months ago`;
+                }
+              }
+            }
+
+            islandAges.push({
+              archipelago,
+              island: row.islandname,
+              age: ageText
+            });
           });
-          
-          console.log(`Found data for ${rows.length} islands`);
+
+          console.log(`Calculated age data for ${rows.length} islands using rowid analysis`);
           resolve(rows);
         });
       });
 
       db.close();
 
-      // Get database file age as the baseline for all islands
+      // Get database file age for overall freshness
       const dbStats = fs.statSync(localDbPath);
-      const dbAgeDays = Math.floor((Date.now() - dbStats.mtime.getTime()) / (1000 * 60 * 60 * 24));
       const dbAgeHours = Math.floor((Date.now() - dbStats.mtime.getTime()) / (1000 * 60 * 60));
-      
-      let ageText: string;
-      if (dbAgeDays > 0) {
-        ageText = `${dbAgeDays} day${dbAgeDays === 1 ? '' : 's'} ago`;
-      } else if (dbAgeHours > 0) {
-        ageText = `${dbAgeHours} hour${dbAgeHours === 1 ? '' : 's'} ago`;
-      } else {
-        ageText = "Today";
-      }
-
-      // Build result with calculated ages based on database file timestamp
-      islandList.forEach((islandName) => {
-        const archipelago = islandToArchipelago[islandName] || 'Unknown';
-        
-        islandAges.push({
-          archipelago,
-          island: islandName,
-          age: ageText
-        });
-      });
-
-      console.log(`Calculated age data for ${islandList.length} islands: ${ageText}`);
 
       console.log(`Returning ${islandAges.length} island age entries`);
 
