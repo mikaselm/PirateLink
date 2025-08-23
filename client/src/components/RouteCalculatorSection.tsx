@@ -920,67 +920,67 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   })()}
                 </div>
                 <div className="text-xs opacity-75 mt-1 font-fell" style={{ color: '#76360C' }}>
-                  {autoFetchPrices ? "" : "Manual price entry mode"}
+                  {autoFetchPrices ? (
+                    lastUpdatedTime ? (
+                      <div className={`p-2 border rounded ${(() => {
+                        const updatedDate = new Date(lastUpdatedTime);
+                        const hoursAgo = Math.floor((new Date().getTime() - updatedDate.getTime()) / (1000 * 60 * 60));
+                        if (hoursAgo >= 24 * 7) return "bg-red-100/20 border-red-700/30"; // 7+ days
+                        if (hoursAgo >= 24) return "bg-yellow-100/20 border-yellow-700/30"; // 1+ days
+                        return "bg-white/10 border-amber-700/20"; // Recent
+                      })()}`}>
+                        Yarrg prices updated {(() => {
+                          try {
+                            const uploadDate = new Date(lastUpdatedTime);
+                            const now = new Date();
+                            const diffMs = now.getTime() - uploadDate.getTime();
+                            const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                            const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+                            const diffMinutes = Math.floor(diffMs / (1000 * 60));
+                            
+                            if (diffDays > 365) {
+                              const years = Math.floor(diffDays / 365);
+                              return `${years} year${years === 1 ? '' : 's'} ago`;
+                            } else if (diffDays > 30) {
+                              const months = Math.floor(diffDays / 30);
+                              return `${months} month${months === 1 ? '' : 's'} ago`;
+                            } else if (diffDays > 7) {
+                              const weeks = Math.floor(diffDays / 7);
+                              return `${weeks} week${weeks === 1 ? '' : 's'} ago`;
+                            } else if (diffDays > 0) {
+                              return `${diffDays} day${diffDays === 1 ? '' : 's'} ago`;
+                            } else if (diffHours > 0) {
+                              return `${diffHours} hour${diffHours === 1 ? '' : 's'} ago`;
+                            } else if (diffMinutes > 5) {
+                              return `${diffMinutes} minutes ago`;
+                            } else {
+                              return "just now";
+                            }
+                          } catch {
+                            return "unknown time ago";
+                          }
+                        })()} - {(() => {
+                            try {
+                              const updatedDate = new Date(lastUpdatedTime);
+                              const hoursAgo = Math.floor((new Date().getTime() - updatedDate.getTime()) / (1000 * 60 * 60));
+                              const daysAgo = Math.floor(hoursAgo / 24);
+                              if (hoursAgo < 1) return "updated recently";
+                              if (hoursAgo < 6) return "fresh";
+                              if (hoursAgo < 24) return "moderate";
+                              if (daysAgo >= 7) return "very stale - prices may be inaccurate";
+                              return "stale";
+                            } catch {
+                              return "date parsing error";
+                            }
+                          })()} - Yarrg updates periodically, not in real-time.
+                      </div>
+                    ) : (
+                      "Yarrg database prices - updates periodically, not in real-time"
+                    )
+                  ) : (
+                    "Manual price entry mode"
+                  )}
                 </div>
-                {autoFetchPrices && lastUpdatedTime && (
-                  <div className={`mt-2 p-2 border rounded text-xs font-fell ${(() => {
-                    const updatedDate = new Date(lastUpdatedTime);
-                    const hoursAgo = Math.floor((new Date().getTime() - updatedDate.getTime()) / (1000 * 60 * 60));
-                    if (hoursAgo >= 24 * 7) return "bg-red-100/20 border-red-700/30"; // 7+ days
-                    if (hoursAgo >= 24) return "bg-yellow-100/20 border-yellow-700/30"; // 1+ days
-                    return "bg-white/10 border-amber-700/20"; // Recent
-                  })()}`} style={{ color: '#76360C' }}>
-                    <div>Yarrg prices updated {(() => {
-                      try {
-                        const uploadDate = new Date(lastUpdatedTime);
-                        const now = new Date();
-                        const diffMs = now.getTime() - uploadDate.getTime();
-                        const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-                        const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
-                        const diffMinutes = Math.floor(diffMs / (1000 * 60));
-                        
-                        if (diffDays > 365) {
-                          const years = Math.floor(diffDays / 365);
-                          return `${years} year${years === 1 ? '' : 's'} ago`;
-                        } else if (diffDays > 30) {
-                          const months = Math.floor(diffDays / 30);
-                          return `${months} month${months === 1 ? '' : 's'} ago`;
-                        } else if (diffDays > 7) {
-                          const weeks = Math.floor(diffDays / 7);
-                          return `${weeks} week${weeks === 1 ? '' : 's'} ago`;
-                        } else if (diffDays > 0) {
-                          return `${diffDays} day${diffDays === 1 ? '' : 's'} ago`;
-                        } else if (diffHours > 0) {
-                          return `${diffHours} hour${diffHours === 1 ? '' : 's'} ago`;
-                        } else if (diffMinutes > 5) {
-                          return `${diffMinutes} minutes ago`;
-                        } else {
-                          return "just now";
-                        }
-                      } catch {
-                        return "unknown time ago";
-                      }
-                    })()} - {(() => {
-                        try {
-                          const updatedDate = new Date(lastUpdatedTime);
-                          const hoursAgo = Math.floor((new Date().getTime() - updatedDate.getTime()) / (1000 * 60 * 60));
-                          const daysAgo = Math.floor(hoursAgo / 24);
-                          if (hoursAgo < 1) return "updated recently";
-                          if (hoursAgo < 6) return "fresh";
-                          if (hoursAgo < 24) return "moderate";
-                          if (daysAgo >= 7) return "very stale - prices may be inaccurate";
-                          return "stale";
-                        } catch {
-                          return "date parsing error";
-                        }
-                      })()}</div>
-                  </div>
-                )}
-                {autoFetchPrices && !prices.lastUpdated && (
-                  <div className="mt-2 p-2 bg-white/10 border border-amber-700/20 rounded text-xs font-fell" style={{ color: '#76360C' }}>
-                    Yarrg updates periodically, not in real-time.
-                  </div>
-                )}
               </div>
             )}
           </div>
