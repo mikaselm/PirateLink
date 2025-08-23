@@ -1231,7 +1231,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
                       const rowStyle = {
                         ...(isCurrentIsland ? { backgroundColor: 'rgba(118, 54, 12, 0.15)' } : {}),
-                        ...(isDataOld ? { opacity: 0.75 } : {})
+                        ...(isDataOld ? { opacity: 0.5 } : {})
                       };
 
                       return (
