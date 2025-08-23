@@ -1088,7 +1088,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                     <div className="text-xs font-fell opacity-60 mb-1" style={{ color: '#76360C' }}>
                       for {currentShipData?.label || ship}
                     </div>
-                    
+
                     {result?.ammo?.cannonballs && (
                       <div className="text-xs font-fell opacity-75" style={{ color: '#76360C' }}>
                         Need: {result.ammo.cannonballs} balls
@@ -1174,18 +1174,18 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                       // Check if this island's data is more than 2 weeks old using individual island data ages
                       let isDataOld = false;
                       let dataAgeText = "Unknown";
-                      
+
                       try {
                         // Use the individual island's data age from the archipelago response
                         const dataAge = islandPrices.dataAge || (island === selectedIslandForPrices ? (prices.rumAge || prices.grogAge || prices.swillAge) : null);
-                        
+
                         if (dataAge) {
                           const dataDate = new Date(dataAge);
                           const now = new Date();
                           const diffMs = now.getTime() - dataDate.getTime();
                           const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
                           isDataOld = diffDays >= 14;
-                          
+
                           // Format the data age display
                           if (diffDays === 0) {
                             dataAgeText = "Today";
@@ -1208,7 +1208,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                             const diffMs = now.getTime() - dataDate.getTime();
                             const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
                             isDataOld = diffDays >= 14;
-                            
+
                             if (diffDays === 0) {
                               dataAgeText = "Today";
                             } else if (diffDays === 1) {
@@ -1266,11 +1266,6 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
               </div>
               <div className="text-xs font-fell opacity-75 mt-2" style={{ color: '#76360C' }}>
                 <span style={{ color: '#3E2723', fontWeight: 'bold' }}>Dark brown prices</span> are better than the current island
-                {archipelagoPrices.dataAge && (
-                  <div className="mt-1">
-                    Data age: {formatDataAge(archipelagoPrices.dataAge)} ago
-                  </div>
-                )}
               </div>
             </div>
           )}
