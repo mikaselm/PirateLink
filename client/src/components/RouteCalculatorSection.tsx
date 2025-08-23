@@ -1171,36 +1171,70 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                       const currentCannonballs = parseFloat(prices[cannonballKey]) || null;
                       const currentRumSpice = parseFloat(prices.rumSpice) || null;
 
-                      // Check if this island's data is more than 2 weeks old
+                      // Check if this island's data is more than 2 weeks old using the same logic as individual prices
                       let isDataOld = false;
                       let dataAgeText = "Unknown";
-                      try {
-                        if (archipelagoPrices.dataAge) {
-                          const dataDate = new Date(archipelagoPrices.dataAge);
-                          const now = new Date();
-                          const diffMs = now.getTime() - dataDate.getTime();
-                          const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-                          isDataOld = diffDays >= 14;
-                          
-                          // Format the data age display
-                          if (diffDays === 0) {
-                            dataAgeText = "Today";
-                          } else if (diffDays === 1) {
-                            dataAgeText = "1 day";
-                          } else if (diffDays < 7) {
-                            dataAgeText = `${diffDays} days`;
-                          } else if (diffDays < 30) {
-                            const weeks = Math.floor(diffDays / 7);
-                            dataAgeText = weeks === 1 ? "1 week" : `${weeks} weeks`;
-                          } else {
-                            const months = Math.floor(diffDays / 30);
-                            dataAgeText = months === 1 ? "1 month" : `${months} months`;
+                      
+                      // For the current island, use the actual commodity ages we have
+                      if (island === selectedIslandForPrices) {
+                        try {
+                          // Use rum age as representative (since it's most commonly available)
+                          const dataAge = prices.rumAge || prices.grogAge || prices.swillAge;
+                          if (dataAge) {
+                            const dataDate = new Date(dataAge);
+                            const now = new Date();
+                            const diffMs = now.getTime() - dataDate.getTime();
+                            const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                            isDataOld = diffDays >= 14;
+                            
+                            // Format the data age display
+                            if (diffDays === 0) {
+                              dataAgeText = "Today";
+                            } else if (diffDays === 1) {
+                              dataAgeText = "1 day";
+                            } else if (diffDays < 7) {
+                              dataAgeText = `${diffDays} days`;
+                            } else if (diffDays < 30) {
+                              const weeks = Math.floor(diffDays / 7);
+                              dataAgeText = weeks === 1 ? "1 week" : `${weeks} weeks`;
+                            } else {
+                              const months = Math.floor(diffDays / 30);
+                              dataAgeText = months === 1 ? "1 month" : `${months} months`;
+                            }
                           }
+                        } catch {
+                          isDataOld = false;
+                          dataAgeText = "Unknown";
                         }
-                      } catch {
-                        // If we can't parse the date, assume it's not old
-                        isDataOld = false;
-                        dataAgeText = "Unknown";
+                      } else {
+                        // For other islands, use the general archipelago dataAge as fallback
+                        try {
+                          if (archipelagoPrices.dataAge) {
+                            const dataDate = new Date(archipelagoPrices.dataAge);
+                            const now = new Date();
+                            const diffMs = now.getTime() - dataDate.getTime();
+                            const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                            isDataOld = diffDays >= 14;
+                            
+                            // Format the data age display
+                            if (diffDays === 0) {
+                              dataAgeText = "Today";
+                            } else if (diffDays === 1) {
+                              dataAgeText = "1 day";
+                            } else if (diffDays < 7) {
+                              dataAgeText = `${diffDays} days`;
+                            } else if (diffDays < 30) {
+                              const weeks = Math.floor(diffDays / 7);
+                              dataAgeText = weeks === 1 ? "1 week" : `${weeks} weeks`;
+                            } else {
+                              const months = Math.floor(diffDays / 30);
+                              dataAgeText = months === 1 ? "1 month" : `${months} months`;
+                            }
+                          }
+                        } catch {
+                          isDataOld = false;
+                          dataAgeText = "Unknown";
+                        }
                       }
 
                       const rowStyle = {
