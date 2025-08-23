@@ -989,11 +989,11 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   {prices.rum ? `${prices.rum} PoE` : "No data"}
                 </div>
                 {drinkAnalysis.analysis.rum && !isNaN(drinkAnalysis.analysis.rum.costPerUnit) && (
-                  <div className="text-xs font-fell opacity-75 mt-1 flex items-center justify-center gap-1" style={{ color: '#76360C' }}>
+                  <div className="text-sm font-fell opacity-75 mt-1 flex items-center justify-center gap-1" style={{ color: '#76360C' }}>
                     {drinkAnalysis.analysis.rum.costPerUnit.toFixed(1)} 
-                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-4 h-4" style={{ imageRendering: 'pixelated' }} />
+                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-5 h-5" style={{ imageRendering: 'pixelated' }} />
                     /
-                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="w-4 h-4" style={{ imageRendering: 'pixelated' }} />
+                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="h-5" style={{ imageRendering: 'pixelated' }} />
                   </div>
                 )}
               </div>
@@ -1005,11 +1005,11 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   {prices.grog ? `${prices.grog} PoE` : "No data"}
                 </div>
                 {drinkAnalysis.analysis.grog && !isNaN(drinkAnalysis.analysis.grog.costPerUnit) && (
-                  <div className="text-xs font-fell opacity-75 mt-1 flex items-center justify-center gap-1" style={{ color: '#76360C' }}>
+                  <div className="text-sm font-fell opacity-75 mt-1 flex items-center justify-center gap-1" style={{ color: '#76360C' }}>
                     {drinkAnalysis.analysis.grog.costPerUnit.toFixed(1)} 
-                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-4 h-4" style={{ imageRendering: 'pixelated' }} />
+                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-5 h-5" style={{ imageRendering: 'pixelated' }} />
                     /
-                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="w-4 h-4" style={{ imageRendering: 'pixelated' }} />
+                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="h-5" style={{ imageRendering: 'pixelated' }} />
                   </div>
                 )}
               </div>
@@ -1021,11 +1021,11 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   {prices.swill ? `${prices.swill} PoE` : "No data"}
                 </div>
                 {drinkAnalysis.analysis.swill && !isNaN(drinkAnalysis.analysis.swill.costPerUnit) && (
-                  <div className="text-xs font-fell opacity-75 mt-1 flex items-center justify-center gap-1" style={{ color: '#76360C' }}>
+                  <div className="text-sm font-fell opacity-75 mt-1 flex items-center justify-center gap-1" style={{ color: '#76360C' }}>
                     {drinkAnalysis.analysis.swill.costPerUnit.toFixed(1)} 
-                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-4 h-4" style={{ imageRendering: 'pixelated' }} />
+                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-5 h-5" style={{ imageRendering: 'pixelated' }} />
                     /
-                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="w-4 h-4" style={{ imageRendering: 'pixelated' }} />
+                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="h-5" style={{ imageRendering: 'pixelated' }} />
                   </div>
                 )}
               </div>
