@@ -1081,18 +1081,18 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
                 return (
                   <div className="text-center flex-1 min-w-0 p-3 rounded-lg">
-                    <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>
+                    <div className="text-sm font-fell font-medium mb-1" style={{ color: '#76360C' }}>
                       {displaySize}
                     </div>
-                    <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
+                    <div className="text-lg font-fell font-bold mb-1" style={{ color: '#76360C' }}>
                       {displayPrice}
                     </div>
-                    <div className="text-xs font-fell opacity-60" style={{ color: '#76360C' }}>
+                    <div className="text-xs font-fell opacity-60 mb-1" style={{ color: '#76360C' }}>
                       for {currentShipData?.label || ship}
                     </div>
                     
                     {result?.ammo?.cannonballs && (
-                      <div className="text-xs font-fell opacity-75 mt-1" style={{ color: '#76360C' }}>
+                      <div className="text-xs font-fell opacity-75" style={{ color: '#76360C' }}>
                         Need: {result.ammo.cannonballs} balls
                       </div>
                     )}
