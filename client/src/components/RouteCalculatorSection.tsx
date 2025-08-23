@@ -920,7 +920,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   })()}
                 </div>
                 <div className="text-xs opacity-75 mt-1 font-fell" style={{ color: '#76360C' }}>
-                  {autoFetchPrices ? "Yarrg database prices" : "Manual price entry mode"}
+                  {autoFetchPrices ? "" : "Manual price entry mode"}
                 </div>
                 {autoFetchPrices && lastUpdatedTime && (
                   <div className={`mt-2 p-2 border rounded text-xs font-fell ${(() => {
