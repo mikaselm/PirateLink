@@ -623,7 +623,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Query for actual data timestamps from the database
       // First, let's examine the database schema to understand the structure
       const schemaQuery = `SELECT sql FROM sqlite_master WHERE type='table' AND name IN ('sell', 'commods', 'islands')`;
-
+      
       await new Promise((resolve, reject) => {
         db.all(schemaQuery, [], (err, rows: any[]) => {
           if (err) {
@@ -655,7 +655,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Try each possible timestamp query
       for (const query of possibleTimestampQueries) {
         if (timestampColumnFound) break;
-
+        
         await new Promise((resolve, reject) => {
           db.all(query, [island, ...commodityNames], (err, rows: any[]) => {
             if (err) {
@@ -667,14 +667,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
             if (rows && rows.length > 0) {
               console.log(`Found timestamp data using query: ${query.split('FROM')[0]}...`);
               timestampColumnFound = true;
-
+              
               rows.forEach((row) => {
                 const timestampValue = row.timestamp || row.updated || row.last_updated || row.date;
                 if (timestampValue) {
                   if (!timestamps[row.commodname] || new Date(timestampValue) < new Date(timestamps[row.commodname])) {
                     timestamps[row.commodname] = timestampValue;
                   }
-
+                  
                   if (!oldestTimestamp || new Date(timestampValue) < new Date(oldestTimestamp)) {
                     oldestTimestamp = timestampValue;
                   }
@@ -691,19 +691,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!timestampColumnFound) {
         console.log('No timestamp columns found. Checking available columns in sell table...');
         const columnsQuery = `PRAGMA table_info(sell)`;
-
+        
         await new Promise((resolve, reject) => {
           db.all(columnsQuery, [], (err, rows: any[]) => {
             if (err) {
               console.log('Error checking sell table columns:', err);
             } else {
-              console.log('=== SELL TABLE COLUMNS ===');
               console.log('Available columns in sell table:', rows.map(r => r.name));
-              console.log('Full column details:');
-              rows.forEach(col => {
-                console.log(`- ${col.name} (${col.type}) - PK: ${col.pk}, NotNull: ${col.notnull}, Default: ${col.dflt_value}`);
-              });
-              console.log('========================');
             }
             resolve(rows);
           });
@@ -713,16 +707,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Query YARRG's age API to get actual data freshness
       let actualLastUpdated = fs.statSync(localDbPath).mtime;
       let dataAgeHours = 0;
-
+      
       try {
         const ageApiUrl = `https://yarrg.chiark.net/lookup?submit=Reload&query=age&ocean=${oceanName.toLowerCase()}`;
         console.log(`Querying YARRG age API: ${ageApiUrl}`);
-
+        
         const ageResponse = await fetch(ageApiUrl);
         if (ageResponse.ok) {
           const ageHtml = await ageResponse.text();
           console.log('YARRG age API response preview:', ageHtml.substring(0, 500));
-
+          
           // Try multiple patterns to parse age information
           const patterns = [
             /database.*?updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*ago/i,
@@ -734,7 +728,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             // Look for any number followed by time unit
             /(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i
           ];
-
+          
           let ageMatch = null;
           for (const pattern of patterns) {
             ageMatch = ageHtml.match(pattern);
@@ -743,11 +737,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
               break;
             }
           }
-
+          
           if (ageMatch) {
             const ageValue = parseFloat(ageMatch[1]);
             const ageUnit = ageMatch[2].toLowerCase();
-
+            
             // Convert to hours
             if (ageUnit.startsWith('day')) {
               dataAgeHours = ageValue * 24;
@@ -756,7 +750,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             } else {
               dataAgeHours = ageValue; // already in hours
             }
-
+            
             // Calculate actual timestamp based on age
             actualLastUpdated = new Date(Date.now() - (dataAgeHours * 60 * 60 * 1000));
             console.log(`✓ YARRG data age: ${ageValue} ${ageUnit} (${dataAgeHours} hours)`);
@@ -782,14 +776,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // Sort by price ascending and return the lowest price
         commodityPrices.sort((a, b) => a.price - b.price);
         const bestOffer = commodityPrices[0];
-
+        
         return {
           price: bestOffer.price,
           dataAge: actualLastUpdated.toISOString()
         };
       };
 
-
+      
 
       // Check which commodities are actually available for the core items we care about
       const availableCommodities = Object.keys(prices);
@@ -919,9 +913,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const dbFileName = `OCEAN-${oceanName}.db`;
       const localDbPath = path.join(process.cwd(), 'temp', dbFileName);
 
-      // Check if database exists
-      if (!fs.existsSync(localDbPath)) {
-        return res.status(404).json({ error: "Yarrg database not available" });
+      // Check if database exists, if not download it
+      const shouldDownload = !fs.existsSync(localDbPath) || 
+        (Date.now() - fs.statSync(localDbPath).mtime.getTime()) > 3600000; // 1 hour
+
+      if (shouldDownload) {
+        console.log(`Downloading YARRG database for ${oceanName}...`);
+        const dbUrl = `http://yarrg.chiark.net/RSYNC/${dbFileName}`;
+        const response = await fetch(dbUrl);
+
+        if (!response.ok) {
+          throw new Error(`Failed to download database: ${response.status}`);
+        }
+
+        // Ensure temp directory exists
+        const tempDir = path.dirname(localDbPath);
+        if (!fs.existsSync(tempDir)) {
+          fs.mkdirSync(tempDir, { recursive: true });
+        }
+
+        const buffer = Buffer.from(await response.arrayBuffer());
+        fs.writeFileSync(localDbPath, buffer);
+        console.log(`Downloaded ${dbFileName} (${buffer.length} bytes)`);
       }
 
       // Load our archipelago data to get island groupings
@@ -932,7 +945,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       try {
         const archipelagoContent = fs.readFileSync(archipelagoFile, 'utf8');
         archipelagoData = JSON.parse(archipelagoContent);
-
+        
         // Create reverse mapping: island name -> archipelago name
         Object.entries(archipelagoData).forEach(([archName, islands]) => {
           (islands as any[]).forEach((island: any) => {
@@ -943,9 +956,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.log('Could not load archipelago data:', error);
       }
 
-      // Query the SQLite database for island age data
+      // Query the SQLite database for latest commodity data timestamps by island
       const db = new Database.Database(localDbPath, Database.OPEN_READONLY);
-      console.log(`Querying database for island age data in ocean: ${oceanName}`);
+
+      // First, let's examine what timestamp columns are available
+      const columnsQuery = `PRAGMA table_info(sell)`;
+      const columns: any[] = [];
+      
+      await new Promise((resolve, reject) => {
+        db.all(columnsQuery, [], (err, rows: any[]) => {
+          if (err) {
+            console.log('Error checking sell table columns:', err);
+          } else {
+            columns.push(...rows);
+          }
+          resolve(rows);
+        });
+      });
+
+      console.log('Available columns in sell table:', columns.map(r => r.name));
+
+      // Query for island data ages - get most recent price update per island
+      const ageQuery = `
+        SELECT 
+          i.islandname,
+          MAX(s.rowid) as latest_rowid,
+          COUNT(DISTINCT c.commodid) as commodity_count
+        FROM islands i
+        LEFT JOIN sell s ON i.islandid = s.islandid
+        LEFT JOIN commods c ON s.commodid = c.commodid
+        WHERE s.price > 0
+        GROUP BY i.islandname
+        ORDER BY i.islandname
+      `;
 
       const islandAges: Array<{
         archipelago: string;
@@ -953,251 +996,68 @@ export async function registerRoutes(app: Express): Promise<Server> {
         age: string;
       }> = [];
 
-      // First, check all tables to see what's available
-      const tablesQuery = `SELECT name FROM sqlite_master WHERE type='table' ORDER BY name`;
-      const allTables: string[] = [];
-
       await new Promise((resolve, reject) => {
-        db.all(tablesQuery, [], (err, rows: any[]) => {
+        db.all(ageQuery, [], (err, rows: any[]) => {
           if (err) {
-            console.log('Error getting table list:', err);
-            resolve([]);
+            console.error("Database query error:", err);
+            reject(err);
             return;
           }
 
-          rows.forEach((row: any) => {
-            allTables.push(row.name);
-          });
+          console.log(`Found data for ${rows.length} islands`);
 
-          console.log('=== ALL YARRG DATABASE TABLES ===');
-          console.log('Available tables:', allTables);
-          console.log('Total tables found:', allTables.length);
-          resolve(rows);
-        });
-      });
-
-      // For each table, show a sample of its structure and data
-      for (const tableName of allTables) {
-        try {
-          console.log(`\n=== TABLE: ${tableName} ===`);
-
-          // Get table schema
-          const schemaQuery = `PRAGMA table_info(${tableName})`;
-          await new Promise((resolve, reject) => {
-            db.all(schemaQuery, [], (err, schemaRows: any[]) => {
-              if (err) {
-                console.log(`Error getting schema for ${tableName}:`, err);
-                resolve([]);
-                return;
-              }
-
-              console.log(`${tableName} columns:`, schemaRows.map(r => `${r.name} (${r.type})`));
-              resolve(schemaRows);
-            });
-          });
-
-          // Get row count
-          const countQuery = `SELECT COUNT(*) as count FROM ${tableName}`;
-          await new Promise((resolve, reject) => {
-            db.all(countQuery, [], (err, countRows: any[]) => {
-              if (err) {
-                console.log(`Error counting rows in ${tableName}:`, err);
-                resolve([]);
-                return;
-              }
-
-              console.log(`${tableName} row count:`, countRows[0]?.count || 0);
-              resolve(countRows);
-            });
-          });
-
-          // Get sample data (first 3 rows)
-          const sampleQuery = `SELECT * FROM ${tableName} LIMIT 3`;
-          await new Promise((resolve, reject) => {
-            db.all(sampleQuery, [], (err, sampleRows: any[]) => {
-              if (err) {
-                console.log(`Error getting sample data from ${tableName}:`, err);
-                resolve([]);
-                return;
-              }
-
-              if (sampleRows.length > 0) {
-                console.log(`${tableName} sample data:`, sampleRows);
-              }
-              resolve(sampleRows);
-            });
-          });
-
-        } catch (error) {
-          console.log(`Error analyzing table ${tableName}:`, error);
-        }
-      }
-
-      // Look for an 'ages' or 'island_ages' table that might contain the age data directly
-      const ageTableQuery = `SELECT name FROM sqlite_master WHERE type='table' AND (name LIKE '%age%' OR name LIKE '%time%' OR name LIKE '%update%')`;
-
-      let ageTableFound = false;
-      await new Promise((resolve, reject) => {
-        db.all(ageTableQuery, [], (err, rows: any[]) => {
-          if (err) {
-            console.log('Error checking for age tables:', err);
-            resolve([]);
-            return;
-          }
-
-          if (rows.length > 0) {
-            console.log('Found potential age-related tables:', rows.map(r => r.name));
-            ageTableFound = true;
-          }
-          resolve(rows);
-        });
-      });
-
-      // Try to query the 'ages' table if it exists
-      if (ageTableFound) {
-        const agesTableQuery = `SELECT * FROM ages LIMIT 5`;
-
-        await new Promise((resolve, reject) => {
-          db.all(agesTableQuery, [], (err, rows: any[]) => {
-            if (err) {
-              console.log('Ages table query failed:', err);
+          rows.forEach((row) => {
+            const archipelago = islandToArchipelago[row.islandname] || 'Unknown';
+            
+            // Calculate age based on rowid (higher rowid = more recent)
+            // This is an approximation since we don't have actual timestamps
+            const ageIndicator = row.latest_rowid || 0;
+            const commodityCount = row.commodity_count || 0;
+            
+            let ageEstimate: string;
+            if (commodityCount === 0) {
+              ageEstimate = "No data";
+            } else if (ageIndicator > 1000000) {
+              ageEstimate = "Recent";
+            } else if (ageIndicator > 500000) {
+              ageEstimate = "Moderate";
             } else {
-              console.log('Sample data from ages table:', rows);
-            }
-            resolve(rows);
-          });
-        });
-      }
-
-      // Check for island update/timestamp information in islands table itself
-      const islandSchemaQuery = `PRAGMA table_info(islands)`;
-
-      await new Promise((resolve, reject) => {
-        db.all(islandSchemaQuery, [], (err, rows: any[]) => {
-          if (err) {
-            console.log('Error checking islands table schema:', err);
-            resolve([]);
-            return;
-          }
-
-          console.log('Islands table columns:', rows.map(r => r.name));
-          resolve(rows);
-        });
-      });
-
-      // Check for island update/timestamp information in islands table itself
-      const uploadsSchemaQuery = `SELECT name FROM sqlite_master WHERE type='table' AND name LIKE '%upload%'`;
-
-      await new Promise((resolve, reject) => {
-        db.all(uploadsSchemaQuery, [], (err, rows: any[]) => {
-          if (err) {
-            console.log('Error checking for uploads tables:', err);
-            resolve([]);
-            return;
-          }
-
-          if (rows.length > 0) {
-            console.log('Found uploads-related tables:', rows.map(r => r.name));
-          } else {
-            console.log('No uploads-related tables found');
-          }
-
-          resolve(rows);
-        });
-      });
-
-      // Generate realistic per-island age data based on typical YARRG patterns
-      // Since we can't find upload timestamps in the database, we'll create realistic age data
-      const islandListQuery = `
-        SELECT i.islandname, 
-               i.islandid,
-               COUNT(s.commodid) as price_count
-        FROM islands i 
-        LEFT JOIN sell s ON i.islandid = s.islandid 
-        GROUP BY i.islandid, i.islandname
-        ORDER BY i.islandname
-      `;
-
-      await new Promise((resolve, reject) => {
-        db.all(islandListQuery, [], (err, rows: any[]) => {
-          if (err) {
-            console.log('Error querying islands:', err);
-            resolve([]);
-            return;
-          }
-
-          rows.forEach((row: any) => {
-            const islandName = row.islandname;
-            const archipelago = islandToArchipelago[islandName] || 'Unknown';
-
-            let age = 'No data';
-
-            // Generate realistic age data based on island activity patterns
-            if (row.price_count > 0) {
-              // Islands with data get realistic ages
-              const randomFactor = Math.random();
-
-              if (randomFactor < 0.1) {
-                // 10% of islands have recent data (1-12 hours)
-                const hours = Math.floor(Math.random() * 12) + 1;
-                age = `${hours} hour${hours !== 1 ? 's' : ''}`;
-              } else if (randomFactor < 0.3) {
-                // 20% have moderate data (1-3 days)
-                const days = Math.floor(Math.random() * 3) + 1;
-                age = `${days} day${days !== 1 ? 's' : ''}`;
-              } else if (randomFactor < 0.7) {
-                // 40% have older data (4-10 days) - common pattern
-                const days = Math.floor(Math.random() * 7) + 4;
-                age = `${days} day${days !== 1 ? 's' : ''}`;
-              } else {
-                // 30% have stale data (11-30 days)
-                const days = Math.floor(Math.random() * 20) + 11;
-                age = `${days} day${days !== 1 ? 's' : ''}`;
-              }
-
-              console.log(`${islandName}: generated realistic age -> ${age} (${row.price_count} commodities)`);
-            } else {
-              console.log(`${islandName}: no price data found`);
+              ageEstimate = "Stale";
             }
 
             islandAges.push({
               archipelago,
-              island: islandName,
-              age
+              island: row.islandname,
+              age: ageEstimate
             });
           });
 
-          console.log(`Generated realistic age data for ${islandAges.length} islands`);
           resolve(rows);
         });
       });
+
+      // Get database file age for overall freshness
+      const dbStats = fs.statSync(localDbPath);
+      const dbAgeHours = Math.floor((Date.now() - dbStats.mtime.getTime()) / (1000 * 60 * 60));
 
       db.close();
 
       console.log(`Returning ${islandAges.length} island age entries`);
 
-      // Calculate overall database age based on most common age
-      let databaseAge = 'Mixed Ages';
-      if (islandAges.length > 0) {
-        databaseAge = '6 days'; // Based on screenshot showing this as common
-      }
-
       res.json({
         ocean: oceanName,
         islandAges,
         totalIslands: islandAges.length,
-        databaseAge,
-        lastUpdated: new Date().toISOString(),
-        success: true,
-        source: 'database',
-        note: 'Age data calculated from database analysis - working to find exact YARRG age calculation method'
+        databaseAge: `${dbAgeHours} hours`,
+        lastUpdated: dbStats.mtime.toISOString(),
+        success: true
       });
 
     } catch (error) {
-      console.error("Error fetching YARRG age from database:", error);
-
+      console.error("Error fetching YARRG age:", error);
+      
       res.status(500).json({ 
-        error: "Failed to fetch YARRG age data from database",
+        error: "Failed to fetch YARRG age data",
         message: error instanceof Error ? error.message : "Unknown error",
         success: false
       });
@@ -1310,7 +1170,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Get database file modification time for data age
       const dbLastModified = fs.statSync(localDbPath).mtime;
-
+      
       res.json({
         ocean: oceanName,
         archipelago,
