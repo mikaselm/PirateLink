@@ -930,11 +930,35 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                     if (hoursAgo >= 24) return "bg-yellow-100/20 border-yellow-700/30"; // 1+ days
                     return "bg-white/10 border-amber-700/20"; // Recent
                   })()}`} style={{ color: '#76360C' }}>
-                    <div>Yarrg database prices as of {(() => {
+                    <div>Yarrg prices updated {(() => {
                       try {
-                        return new Date(lastUpdatedTime).toLocaleString();
+                        const uploadDate = new Date(lastUpdatedTime);
+                        const now = new Date();
+                        const diffMs = now.getTime() - uploadDate.getTime();
+                        const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                        const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+                        const diffMinutes = Math.floor(diffMs / (1000 * 60));
+                        
+                        if (diffDays > 365) {
+                          const years = Math.floor(diffDays / 365);
+                          return `${years} year${years === 1 ? '' : 's'} ago`;
+                        } else if (diffDays > 30) {
+                          const months = Math.floor(diffDays / 30);
+                          return `${months} month${months === 1 ? '' : 's'} ago`;
+                        } else if (diffDays > 7) {
+                          const weeks = Math.floor(diffDays / 7);
+                          return `${weeks} week${weeks === 1 ? '' : 's'} ago`;
+                        } else if (diffDays > 0) {
+                          return `${diffDays} day${diffDays === 1 ? '' : 's'} ago`;
+                        } else if (diffHours > 0) {
+                          return `${diffHours} hour${diffHours === 1 ? '' : 's'} ago`;
+                        } else if (diffMinutes > 5) {
+                          return `${diffMinutes} minutes ago`;
+                        } else {
+                          return "just now";
+                        }
                       } catch {
-                        return "Invalid date";
+                        return "unknown time ago";
                       }
                     })()}</div>
                     <div className="opacity-75 mt-1">
