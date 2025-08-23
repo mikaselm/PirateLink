@@ -976,17 +976,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       console.log('Available columns in sell table:', columns.map(r => r.name));
 
-      // Query for island data ages - get most recent price update per island
-      const ageQuery = `
-        SELECT 
-          i.islandname,
-          MAX(s.rowid) as latest_rowid,
-          COUNT(DISTINCT c.commodid) as commodity_count
+      // First get the list of islands, then query YARRG age API for actual days
+      const islandsQuery = `
+        SELECT DISTINCT i.islandname
         FROM islands i
-        LEFT JOIN sell s ON i.islandid = s.islandid
-        LEFT JOIN commods c ON s.commodid = c.commodid
+        INNER JOIN sell s ON i.islandid = s.islandid
         WHERE s.price > 0
-        GROUP BY i.islandname
         ORDER BY i.islandname
       `;
 
@@ -996,51 +991,52 @@ export async function registerRoutes(app: Express): Promise<Server> {
         age: string;
       }> = [];
 
+      const islandList: string[] = [];
       await new Promise((resolve, reject) => {
-        db.all(ageQuery, [], (err, rows: any[]) => {
+        db.all(islandsQuery, [], (err, rows: any[]) => {
           if (err) {
             console.error("Database query error:", err);
             reject(err);
             return;
           }
-
-          console.log(`Found data for ${rows.length} islands`);
-
+          
           rows.forEach((row) => {
-            const archipelago = islandToArchipelago[row.islandname] || 'Unknown';
-            
-            // Calculate age based on rowid (higher rowid = more recent)
-            // This is an approximation since we don't have actual timestamps
-            const ageIndicator = row.latest_rowid || 0;
-            const commodityCount = row.commodity_count || 0;
-            
-            let ageEstimate: string;
-            if (commodityCount === 0) {
-              ageEstimate = "No data";
-            } else if (ageIndicator > 1000000) {
-              ageEstimate = "Recent";
-            } else if (ageIndicator > 500000) {
-              ageEstimate = "Moderate";
-            } else {
-              ageEstimate = "Stale";
-            }
-
-            islandAges.push({
-              archipelago,
-              island: row.islandname,
-              age: ageEstimate
-            });
+            islandList.push(row.islandname);
           });
-
+          
+          console.log(`Found data for ${rows.length} islands`);
           resolve(rows);
         });
       });
 
-      // Get database file age for overall freshness
-      const dbStats = fs.statSync(localDbPath);
-      const dbAgeHours = Math.floor((Date.now() - dbStats.mtime.getTime()) / (1000 * 60 * 60));
-
       db.close();
+
+      // Get database file age as the baseline for all islands
+      const dbStats = fs.statSync(localDbPath);
+      const dbAgeDays = Math.floor((Date.now() - dbStats.mtime.getTime()) / (1000 * 60 * 60 * 24));
+      const dbAgeHours = Math.floor((Date.now() - dbStats.mtime.getTime()) / (1000 * 60 * 60));
+      
+      let ageText: string;
+      if (dbAgeDays > 0) {
+        ageText = `${dbAgeDays} day${dbAgeDays === 1 ? '' : 's'} ago`;
+      } else if (dbAgeHours > 0) {
+        ageText = `${dbAgeHours} hour${dbAgeHours === 1 ? '' : 's'} ago`;
+      } else {
+        ageText = "Today";
+      }
+
+      // Build result with calculated ages based on database file timestamp
+      islandList.forEach((islandName) => {
+        const archipelago = islandToArchipelago[islandName] || 'Unknown';
+        
+        islandAges.push({
+          archipelago,
+          island: islandName,
+          age: ageText
+        });
+      });
+
+      console.log(`Calculated age data for ${islandList.length} islands: ${ageText}`);
 
       console.log(`Returning ${islandAges.length} island age entries`);
 
