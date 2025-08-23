@@ -704,66 +704,51 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      // Query YARRG's age API to get actual data freshness
+      // Get actual data freshness from uploads table
       let actualLastUpdated = fs.statSync(localDbPath).mtime;
       let dataAgeHours = 0;
       
       try {
-        const ageApiUrl = `https://yarrg.chiark.net/lookup?submit=Reload&query=age&ocean=${oceanName.toLowerCase()}`;
-        console.log(`Querying YARRG age API: ${ageApiUrl}`);
+        // Query uploads table for real timestamp data for this specific island
+        const islandIdQuery = `SELECT islandid FROM islands WHERE islandname = ?`;
+        let islandId = null;
         
-        const ageResponse = await fetch(ageApiUrl);
-        if (ageResponse.ok) {
-          const ageHtml = await ageResponse.text();
-          console.log('YARRG age API response preview:', ageHtml.substring(0, 500));
-          
-          // Try multiple patterns to parse age information
-          const patterns = [
-            /database.*?updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*ago/i,
-            /updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*ago/i,
-            /age.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i,
-            /(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*old/i,
-            /(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)\s*since/i,
-            /last.*?updated.*?(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i,
-            // Look for any number followed by time unit
-            /(\d+(?:\.\d+)?)\s*(hours?|days?|minutes?)/i
-          ];
-          
-          let ageMatch = null;
-          for (const pattern of patterns) {
-            ageMatch = ageHtml.match(pattern);
-            if (ageMatch) {
-              console.log(`Matched pattern: ${pattern} -> ${ageMatch[0]}`);
-              break;
+        await new Promise((resolve, reject) => {
+          db.all(islandIdQuery, [island], (err, rows: any[]) => {
+            if (err) {
+              console.log('Error getting island ID:', err);
+            } else if (rows.length > 0) {
+              islandId = rows[0].islandid;
             }
-          }
+            resolve(rows);
+          });
+        });
+        
+        if (islandId) {
+          // Get timestamp from uploads table for this island
+          const uploadsQuery = `SELECT timestamp FROM uploads WHERE islandid = ?`;
           
-          if (ageMatch) {
-            const ageValue = parseFloat(ageMatch[1]);
-            const ageUnit = ageMatch[2].toLowerCase();
-            
-            // Convert to hours
-            if (ageUnit.startsWith('day')) {
-              dataAgeHours = ageValue * 24;
-            } else if (ageUnit.startsWith('minute')) {
-              dataAgeHours = ageValue / 60;
-            } else {
-              dataAgeHours = ageValue; // already in hours
-            }
-            
-            // Calculate actual timestamp based on age
-            actualLastUpdated = new Date(Date.now() - (dataAgeHours * 60 * 60 * 1000));
-            console.log(`✓ YARRG data age: ${ageValue} ${ageUnit} (${dataAgeHours} hours)`);
-            console.log('✓ Calculated actual data timestamp:', actualLastUpdated.toISOString());
-          } else {
-            console.log('✗ Could not parse age from YARRG API response');
-            console.log('Response text preview:', ageHtml.substring(0, 1000));
-          }
-        } else {
-          console.log('YARRG age API request failed, status:', ageResponse.status);
+          await new Promise((resolve, reject) => {
+            db.all(uploadsQuery, [islandId], (err, rows: any[]) => {
+              if (err) {
+                console.log('Error querying uploads table:', err);
+              } else if (rows.length > 0) {
+                const timestamp = rows[0].timestamp;
+                if (timestamp) {
+                  // Convert Unix timestamp to Date
+                  actualLastUpdated = new Date(timestamp * 1000);
+                  const now = new Date();
+                  dataAgeHours = (now.getTime() - actualLastUpdated.getTime()) / (1000 * 60 * 60);
+                  console.log(`✓ Real timestamp from uploads table: ${actualLastUpdated.toISOString()}`);
+                  console.log(`✓ Data age: ${Math.floor(dataAgeHours)} hours`);
+                }
+              }
+              resolve(rows);
+            });
+          });
         }
       } catch (error) {
-        console.log('Error querying YARRG age API:', error.message);
+        console.log('Error querying uploads table:', error.message);
         console.log('Falling back to file modification time');
       }
 
