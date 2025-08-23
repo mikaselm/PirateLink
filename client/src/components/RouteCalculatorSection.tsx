@@ -1140,6 +1140,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                   <thead>
                     <tr className="border-b border-amber-700/20">
                       <th className="text-left p-2 font-fell font-medium" style={{ color: '#76360C' }}>Island</th>
+                      <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Data Age</th>
                       <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Rum</th>
                       <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Grog</th>
                       <th className="text-center p-2 font-fell font-medium" style={{ color: '#76360C' }}>Swill</th>
@@ -1172,6 +1173,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
 
                       // Check if this island's data is more than 2 weeks old
                       let isDataOld = false;
+                      let dataAgeText = "Unknown";
                       try {
                         if (archipelagoPrices.dataAge) {
                           const dataDate = new Date(archipelagoPrices.dataAge);
@@ -1179,10 +1181,26 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                           const diffMs = now.getTime() - dataDate.getTime();
                           const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
                           isDataOld = diffDays >= 14;
+                          
+                          // Format the data age display
+                          if (diffDays === 0) {
+                            dataAgeText = "Today";
+                          } else if (diffDays === 1) {
+                            dataAgeText = "1 day";
+                          } else if (diffDays < 7) {
+                            dataAgeText = `${diffDays} days`;
+                          } else if (diffDays < 30) {
+                            const weeks = Math.floor(diffDays / 7);
+                            dataAgeText = weeks === 1 ? "1 week" : `${weeks} weeks`;
+                          } else {
+                            const months = Math.floor(diffDays / 30);
+                            dataAgeText = months === 1 ? "1 month" : `${months} months`;
+                          }
                         }
                       } catch {
                         // If we can't parse the date, assume it's not old
                         isDataOld = false;
+                        dataAgeText = "Unknown";
                       }
 
                       const rowStyle = {
@@ -1195,6 +1213,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                           <td className={`p-2 font-fell ${isCurrentIsland ? 'font-bold' : ''}`} style={{ color: '#76360C' }}>
                             {island}
                             {isCurrentIsland && <span className="ml-1 text-xs opacity-75">(current)</span>}
+                          </td>
+                          <td className={`text-center p-2 font-fell text-xs ${isCurrentIsland ? 'font-bold' : ''}`} style={{ color: isDataOld ? '#8B1538' : '#76360C' }}>
+                            {dataAgeText}
                           </td>
                           <td className={`text-center p-2 font-fell ${isCurrentIsland ? 'font-bold' : ''} ${islandPrices.rum && currentRum && islandPrices.rum < currentRum ? 'font-bold' : ''}`} style={{ color: islandPrices.rum && currentRum && islandPrices.rum < currentRum ? '#3E2723' : '#76360C' }}>
                             {islandPrices.rum ? `${islandPrices.rum}` : '—'}
