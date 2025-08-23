@@ -196,6 +196,14 @@ html {
   display: inline-block;
 }
 
+/* Better pixel art rendering */
+img[style*="pixelated"] {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
 /* Hand-drawn main container borders - CLEAN CONTENT */
 .doodle-border {
   border: 0px solid rgb(52, 157, 64, 0.5) !important;

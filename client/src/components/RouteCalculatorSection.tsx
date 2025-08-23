@@ -246,13 +246,13 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
   // Helper function to format data age
   const formatDataAge = (dateString: string | null): string => {
     if (!dateString) return "";
-    
+
     try {
       const date = new Date(dateString);
       const now = new Date();
       const diffMs = now.getTime() - date.getTime();
       const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-      
+
       if (diffDays === 0) return "today";
       if (diffDays === 1) return "1 day";
       return `${diffDays} days`;
@@ -937,7 +937,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                               const now = new Date();
                               const diffMs = now.getTime() - uploadDate.getTime();
                               const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-                              
+
                               if (diffDays === 0) {
                                 return "Today";
                               } else if (diffDays === 1) {
@@ -991,9 +991,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 {drinkAnalysis.analysis.rum && !isNaN(drinkAnalysis.analysis.rum.costPerUnit) && (
                   <div className="text-sm font-fell opacity-75 mt-1 flex items-center justify-center gap-1" style={{ color: '#76360C' }}>
                     {drinkAnalysis.analysis.rum.costPerUnit.toFixed(1)} 
-                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-5 h-5" style={{ imageRendering: 'pixelated' }} />
+                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-5 h-5" style={{ imageRendering: 'pixelated', imageRendering: 'crisp-edges' }} />
                     /
-                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="h-5" style={{ imageRendering: 'pixelated' }} />
+                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="h-5 w-auto" style={{ imageRendering: 'pixelated', imageRendering: 'crisp-edges' }} />
                   </div>
                 )}
               </div>
@@ -1007,9 +1007,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 {drinkAnalysis.analysis.grog && !isNaN(drinkAnalysis.analysis.grog.costPerUnit) && (
                   <div className="text-sm font-fell opacity-75 mt-1 flex items-center justify-center gap-1" style={{ color: '#76360C' }}>
                     {drinkAnalysis.analysis.grog.costPerUnit.toFixed(1)} 
-                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-5 h-5" style={{ imageRendering: 'pixelated' }} />
+                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-5 h-5" style={{ imageRendering: 'pixelated', imageRendering: 'crisp-edges' }} />
                     /
-                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="h-5" style={{ imageRendering: 'pixelated' }} />
+                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="h-5 w-auto" style={{ imageRendering: 'pixelated', imageRendering: 'crisp-edges' }} />
                   </div>
                 )}
               </div>
@@ -1023,9 +1023,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 {drinkAnalysis.analysis.swill && !isNaN(drinkAnalysis.analysis.swill.costPerUnit) && (
                   <div className="text-sm font-fell opacity-75 mt-1 flex items-center justify-center gap-1" style={{ color: '#76360C' }}>
                     {drinkAnalysis.analysis.swill.costPerUnit.toFixed(1)} 
-                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-5 h-5" style={{ imageRendering: 'pixelated' }} />
+                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-5 h-5" style={{ imageRendering: 'pixelated', imageRendering: 'crisp-edges' }} />
                     /
-                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="h-5" style={{ imageRendering: 'pixelated' }} />
+                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="h-5 w-auto" style={{ imageRendering: 'pixelated', imageRendering: 'crisp-edges' }} />
                   </div>
                 )}
               </div>
@@ -1043,6 +1043,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 const currentShipData = SHIP_OPTIONS.find(s => s.value === ship);
                 const shipType = SHIP_TYPES.find(s => s.name.toLowerCase().replace(/ /g, '') === ship);
                 const cannonballSize = shipType?.gunSize || 'small';
+                const displaySize = cannonballSize.charAt(0).toUpperCase() + cannonballSize.slice(1) + ' Balls';
 
                 // Map the cannonball size to the correct price key and get actual price from API response
                 const sizeKey = cannonballSize === 'small' ? 'smallCannonballs' : 
@@ -1066,7 +1067,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 return (
                   <div className="text-center flex-1 min-w-0 p-3 rounded-lg">
                     <div className="text-sm font-fell font-medium" style={{ color: '#76360C' }}>
-                      {cannonballSize.charAt(0).toUpperCase() + cannonballSize.slice(1)} Cannonballs
+                      {displaySize}
                     </div>
                     <div className="text-lg font-fell font-bold" style={{ color: '#76360C' }}>
                       {displayPrice}
