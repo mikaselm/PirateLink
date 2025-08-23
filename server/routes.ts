@@ -976,19 +976,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       console.log('Available columns in sell table:', columns.map(r => r.name));
 
-      // Query YARRG database to get actual age data by examining when each island's data was last updated
-      // The YARRG database uses rowid as a timestamp indicator - higher rowids mean more recent data
+      // Query YARRG database to get actual age data using the uploads table timestamps
       const ageQuery = `
         SELECT 
           i.islandname,
           i.archipelago,
-          MAX(s.rowid) as latest_rowid,
+          u.timestamp,
           COUNT(DISTINCT s.commodid) as commodity_count
         FROM islands i
+        LEFT JOIN uploads u ON i.islandid = u.islandid
         LEFT JOIN sell s ON i.islandid = s.islandid
         WHERE s.price > 0
-        GROUP BY i.islandname, i.archipelago
-        ORDER BY latest_rowid DESC
+        GROUP BY i.islandname, i.archipelago, u.timestamp
+        ORDER BY u.timestamp DESC
       `;
 
       const islandAges: Array<{
@@ -1006,41 +1006,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
           }
 
           console.log(`Found data for ${rows.length} islands`);
-
-          // Find the maximum rowid to use as reference for "newest" data
-          const maxRowId = Math.max(...rows.map(r => r.latest_rowid || 0));
           
           rows.forEach((row) => {
             const archipelago = islandToArchipelago[row.islandname] || row.archipelago || 'Unknown';
-            const rowid = row.latest_rowid || 0;
+            const timestamp = row.timestamp;
             const commodityCount = row.commodity_count || 0;
             
             let ageText: string;
-            if (commodityCount === 0) {
+            if (commodityCount === 0 || !timestamp) {
               ageText = "No data";
             } else {
-              // Calculate relative age based on rowid difference
-              // This is an approximation: larger rowid gaps suggest older data
-              const rowidDiff = maxRowId - rowid;
+              // Convert Unix timestamp to actual date and calculate days ago
+              const uploadDate = new Date(timestamp * 1000); // Convert from Unix timestamp
+              const now = new Date();
+              const diffMs = now.getTime() - uploadDate.getTime();
+              const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+              const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+              const diffMinutes = Math.floor(diffMs / (1000 * 60));
               
-              if (rowidDiff < 1000) {
-                ageText = "Today";
-              } else if (rowidDiff < 10000) {
-                ageText = "1 day ago";
-              } else if (rowidDiff < 50000) {
-                const days = Math.floor(rowidDiff / 10000) + 1;
-                ageText = `${days} days ago`;
-              } else if (rowidDiff < 200000) {
-                const days = Math.floor(rowidDiff / 25000) + 2;
-                ageText = `${days} days ago`;
+              if (diffDays > 365) {
+                const years = Math.floor(diffDays / 365);
+                ageText = `${years} year${years === 1 ? '' : 's'} ago`;
+              } else if (diffDays > 30) {
+                const months = Math.floor(diffDays / 30);
+                ageText = `${months} month${months === 1 ? '' : 's'} ago`;
+              } else if (diffDays > 7) {
+                const weeks = Math.floor(diffDays / 7);
+                ageText = `${weeks} week${weeks === 1 ? '' : 's'} ago`;
+              } else if (diffDays > 0) {
+                ageText = `${diffDays} day${diffDays === 1 ? '' : 's'} ago`;
+              } else if (diffHours > 0) {
+                ageText = `${diffHours} hour${diffHours === 1 ? '' : 's'} ago`;
+              } else if (diffMinutes > 5) {
+                ageText = `${diffMinutes} minutes ago`;
               } else {
-                const weeks = Math.floor(rowidDiff / 100000);
-                if (weeks < 4) {
-                  ageText = `${weeks + 1} weeks ago`;
-                } else {
-                  const months = Math.floor(weeks / 4);
-                  ageText = `${months + 1} months ago`;
-                }
+                ageText = "Just now";
               }
             }
 
@@ -1051,7 +1051,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             });
           });
 
-          console.log(`Calculated age data for ${rows.length} islands using rowid analysis`);
+          console.log(`Calculated actual age data for ${rows.length} islands using upload timestamps`);
           resolve(rows);
         });
       });
