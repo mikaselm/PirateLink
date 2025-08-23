@@ -960,23 +960,20 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                       } catch {
                         return "unknown time ago";
                       }
-                    })()}</div>
-                    <div className="opacity-75 mt-1">
-                      {(() => {
+                    })()} - {(() => {
                         try {
                           const updatedDate = new Date(lastUpdatedTime);
                           const hoursAgo = Math.floor((new Date().getTime() - updatedDate.getTime()) / (1000 * 60 * 60));
                           const daysAgo = Math.floor(hoursAgo / 24);
-                          if (hoursAgo < 1) return "Updated recently";
-                          if (hoursAgo < 6) return `${hoursAgo} hours ago (fresh)`;
-                          if (hoursAgo < 24) return `${hoursAgo} hours ago (moderate)`;
-                          if (daysAgo >= 7) return `${daysAgo} days ago (very stale - prices may be inaccurate)`;
-                          return `${daysAgo} days ago (stale)`;
+                          if (hoursAgo < 1) return "updated recently";
+                          if (hoursAgo < 6) return "fresh";
+                          if (hoursAgo < 24) return "moderate";
+                          if (daysAgo >= 7) return "very stale - prices may be inaccurate";
+                          return "stale";
                         } catch {
-                          return "Date parsing error";
+                          return "date parsing error";
                         }
-                      })()}
-                    </div>
+                      })()}</div>
                   </div>
                 )}
                 {autoFetchPrices && !prices.lastUpdated && (
