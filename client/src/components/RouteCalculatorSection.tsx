@@ -1170,8 +1170,28 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                       const currentCannonballs = parseFloat(prices[cannonballKey]) || null;
                       const currentRumSpice = parseFloat(prices.rumSpice) || null;
 
+                      // Check if this island's data is more than 2 weeks old
+                      let isDataOld = false;
+                      try {
+                        if (archipelagoPrices.dataAge) {
+                          const dataDate = new Date(archipelagoPrices.dataAge);
+                          const now = new Date();
+                          const diffMs = now.getTime() - dataDate.getTime();
+                          const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                          isDataOld = diffDays >= 14;
+                        }
+                      } catch {
+                        // If we can't parse the date, assume it's not old
+                        isDataOld = false;
+                      }
+
+                      const rowStyle = {
+                        ...(isCurrentIsland ? { backgroundColor: 'rgba(118, 54, 12, 0.15)' } : {}),
+                        ...(isDataOld ? { opacity: 0.75 } : {})
+                      };
+
                       return (
-                        <tr key={island} className={isCurrentIsland ? '' : ''} style={isCurrentIsland ? { backgroundColor: 'rgba(118, 54, 12, 0.15)' } : {}}>
+                        <tr key={island} style={rowStyle}>
                           <td className={`p-2 font-fell ${isCurrentIsland ? 'font-bold' : ''}`} style={{ color: '#76360C' }}>
                             {island}
                             {isCurrentIsland && <span className="ml-1 text-xs opacity-75">(current)</span>}
