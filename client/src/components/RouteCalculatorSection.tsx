@@ -924,55 +924,45 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                     lastUpdatedTime ? (
                       <div className={`p-2 border rounded ${(() => {
                         const updatedDate = new Date(lastUpdatedTime);
-                        const hoursAgo = Math.floor((new Date().getTime() - updatedDate.getTime()) / (1000 * 60 * 60));
-                        if (hoursAgo >= 24 * 7) return "bg-red-100/20 border-red-700/30"; // 7+ days
-                        if (hoursAgo >= 24) return "bg-yellow-100/20 border-yellow-700/30"; // 1+ days
+                        const daysAgo = Math.floor((new Date().getTime() - updatedDate.getTime()) / (1000 * 60 * 60 * 24));
+                        if (daysAgo >= 14) return "bg-red-100/20 border-red-700/30"; // 2+ weeks - very stale
+                        if (daysAgo >= 1) return "bg-yellow-100/20 border-yellow-700/30"; // 1+ days
                         return "bg-white/10 border-amber-700/20"; // Recent
                       })()}`}>
-                        Yarrg prices updated {(() => {
-                          try {
-                            const uploadDate = new Date(lastUpdatedTime);
-                            const now = new Date();
-                            const diffMs = now.getTime() - uploadDate.getTime();
-                            const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-                            const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
-                            const diffMinutes = Math.floor(diffMs / (1000 * 60));
-                            
-                            if (diffDays > 365) {
-                              const years = Math.floor(diffDays / 365);
-                              return `${years} year${years === 1 ? '' : 's'} ago`;
-                            } else if (diffDays > 30) {
-                              const months = Math.floor(diffDays / 30);
-                              return `${months} month${months === 1 ? '' : 's'} ago`;
-                            } else if (diffDays > 7) {
-                              const weeks = Math.floor(diffDays / 7);
-                              return `${weeks} week${weeks === 1 ? '' : 's'} ago`;
-                            } else if (diffDays > 0) {
-                              return `${diffDays} day${diffDays === 1 ? '' : 's'} ago`;
-                            } else if (diffHours > 0) {
-                              return `${diffHours} hour${diffHours === 1 ? '' : 's'} ago`;
-                            } else if (diffMinutes > 5) {
-                              return `${diffMinutes} minutes ago`;
-                            } else {
-                              return "just now";
-                            }
-                          } catch {
-                            return "unknown time ago";
-                          }
-                        })()} - {(() => {
+                        <div>Yarrg updates periodically, not in real-time.</div>
+                        <div className="mt-1">
+                          Prices Updated {(() => {
                             try {
-                              const updatedDate = new Date(lastUpdatedTime);
-                              const hoursAgo = Math.floor((new Date().getTime() - updatedDate.getTime()) / (1000 * 60 * 60));
-                              const daysAgo = Math.floor(hoursAgo / 24);
-                              if (hoursAgo < 1) return "updated recently";
-                              if (hoursAgo < 6) return "fresh";
-                              if (hoursAgo < 24) return "moderate";
-                              if (daysAgo >= 7) return "very stale - prices may be inaccurate";
-                              return "stale";
+                              const uploadDate = new Date(lastUpdatedTime);
+                              const now = new Date();
+                              const diffMs = now.getTime() - uploadDate.getTime();
+                              const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                              
+                              if (diffDays === 0) {
+                                return "Today";
+                              } else if (diffDays === 1) {
+                                return "1 Day Ago";
+                              } else if (diffDays > 1) {
+                                return `${diffDays} Days Ago`;
+                              }
+                              return "Today";
                             } catch {
-                              return "date parsing error";
+                              return "Unknown Time Ago";
                             }
-                          })()} - Yarrg updates periodically, not in real-time.
+                          })()}.
+                        </div>
+                        {(() => {
+                          try {
+                            const updatedDate = new Date(lastUpdatedTime);
+                            const daysAgo = Math.floor((new Date().getTime() - updatedDate.getTime()) / (1000 * 60 * 60 * 24));
+                            if (daysAgo >= 14) {
+                              return <div className="mt-1 font-bold text-red-700">Warning! This data is very stale and may be inaccurate!</div>;
+                            }
+                            return null;
+                          } catch {
+                            return null;
+                          }
+                        })()}
                       </div>
                     ) : (
                       "Yarrg database prices - updates periodically, not in real-time"
