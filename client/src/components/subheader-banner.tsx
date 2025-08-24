@@ -15,17 +15,13 @@ export default function SubHeaderBanner({ title, className }: SubHeaderBannerPro
         timeZone: 'America/Los_Angeles',
         hour: 'numeric',
         minute: '2-digit',
-        second: '2-digit',
-        hour12: true,
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric'
+        hour12: true
       });
-      setPirateTime(`PIRATE TIME: ${pacificTime}`);
+      setPirateTime(`${pacificTime} PIRATE TIME`);
     };
 
     updateTime();
-    const interval = setInterval(updateTime, 1000);
+    const interval = setInterval(updateTime, 60000); // Update every minute instead of every second
 
     return () => clearInterval(interval);
   }, []);
