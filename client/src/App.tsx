@@ -9,9 +9,10 @@ import Home from "@/pages/home";
 import TrophiesPage from "@/pages/trophies";
 import PillageCalculatorPage from "@/pages/pillage-calculator";
 import YarrgAgePage from "@/pages/yarrg-age";
+import NewPage from "@/pages/new";
 
 function App() {
-  const [activeTab, setActiveTab] = useState<'home' | 'trophies' | 'pillage' | 'yarrg-age'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new'>('home');
 
   const renderCurrentTab = () => {
     switch (activeTab) {
@@ -23,6 +24,8 @@ function App() {
         return <PillageCalculatorPage />;
       case 'yarrg-age':
         return <YarrgAgePage />;
+      case 'new':
+        return <NewPage />;
       default:
         return <Home />;
     }

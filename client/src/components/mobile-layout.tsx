@@ -7,8 +7,8 @@ import { usePirate } from "@/context/pirate-context";
 
 interface MobileLayoutProps {
   children: React.ReactNode;
-  activeTab: 'home' | 'trophies' | 'pillage' | 'yarrg-age';
-  onTabChange: (tab: 'home' | 'trophies' | 'pillage' | 'yarrg-age') => void;
+  activeTab: 'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new';
+  onTabChange: (tab: 'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new') => void;
 }
 
 export default function MobileLayout({ children, activeTab, onTabChange }: MobileLayoutProps) {
@@ -125,8 +125,26 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             Pillage
           </Button>
 
-          </div>
-      </nav>
+          <Button
+            onClick={() => onTabChange('yarrg-age')}
+            className={`bg-transparent hover:bg-black/10 p-2 rounded-full ${
+              activeTab === 'yarrg-age' ? 'ring-2 ring-white' : ''
+            }`}
+            style={{ color: 'var(--icon-color, white)' }}
+          >
+            <span className="text-xs font-medium" style={{ color: 'var(--icon-color, white)' }}>YPP Age</span>
+          </Button>
+
+          <Button
+            onClick={() => onTabChange('new')}
+            className={`bg-transparent hover:bg-black/10 p-2 rounded-full ${
+              activeTab === 'new' ? 'ring-2 ring-white' : ''
+            }`}
+            style={{ color: 'var(--icon-color, white)' }}
+          >
+            <span className="text-xs font-medium" style={{ color: 'var(--icon-color, white)' }}>New</span>
+          </Button>
+        </nav>
     </div>
   );
 }
