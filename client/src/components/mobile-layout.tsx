@@ -112,7 +112,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             }`}
             style={{ color: 'var(--icon-color, white)' }}
           >
-            <span className="text-xs font-medium" style={{ color: 'var(--icon-color, white)' }}>Home</span>
+            <span className="text-xs font-medium" style={{ color: 'var(--icon-color, white)' }}>Pirate</span>
           </Button>
 
           <Button
