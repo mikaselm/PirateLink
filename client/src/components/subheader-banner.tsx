@@ -30,7 +30,7 @@ export default function SubHeaderBanner({ title, className }: SubHeaderBannerPro
     return () => clearInterval(interval);
   }, []);
 
-  const displayText = title === 'NEW' ? pirateTime : title.toUpperCase();
+  const displayText = title.toUpperCase() === 'NEW' ? pirateTime : title.toUpperCase();
 
   return (
     <div
