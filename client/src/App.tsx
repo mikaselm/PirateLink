@@ -12,7 +12,7 @@ import YarrgAgePage from "@/pages/yarrg-age";
 import NewPage from "@/pages/new";
 
 function App() {
-  const [activeTab, setActiveTab] = useState<'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new'>('new');
 
   const renderCurrentTab = () => {
     switch (activeTab) {
