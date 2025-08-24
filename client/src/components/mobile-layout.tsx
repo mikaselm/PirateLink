@@ -144,7 +144,8 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
           >
             <span className="text-xs font-medium" style={{ color: 'var(--icon-color, white)' }}>New</span>
           </Button>
-        </nav>
+        </div>
+      </nav>
     </div>
   );
 }
