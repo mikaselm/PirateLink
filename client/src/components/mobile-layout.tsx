@@ -84,11 +84,11 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
           <h1 
             className="font-fell-sc text-3xl font-bold tracking-wider absolute inset-0 flex items-center justify-center doodle-text cursor-pointer hover:opacity-80 transition-opacity" 
             style={{ color: '#76360C', transform: 'translateY(-3px)' }}
-            data-text={displayName.toUpperCase()}
+            data-text="GAME STATUS"
             onClick={() => setSettingsOpen(true)}
             title="Click to change pirate"
           >
-            {displayName.toUpperCase()}
+            GAME STATUS
           </h1>
         </div>
       </div>
