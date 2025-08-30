@@ -99,96 +99,12 @@ export default function SinkCalc() {
         </CardContent>
       </Card>
 
-      {/* Dub Configuration Section */}
+      {/* Dub Prices Section */}
       <div className="space-y-2">
-        <SubHeaderBanner title="Dub Configuration" />
+        <SubHeaderBanner title="Dub Prices" />
         <Card className="bg-transparent">
           <CardContent className="pt-8 p-6 pb-8">
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(calculateDub)} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <FormField
-                    control={form.control}
-                    name="dubType"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="section-title">Dub Type</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
-                          <FormControl>
-                            <SelectTrigger className="doodle-input">
-                              <SelectValue placeholder="Select dub type" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            {DUB_TYPES.map((dub) => (
-                              <SelectItem key={dub.name} value={dub.name}>
-                                {dub.name} ({dub.basePrice} PoE)
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="quantity"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="section-title">Quantity</FormLabel>
-                        <FormControl>
-                          <Input
-                            type="number"
-                            min="1"
-                            className="doodle-input"
-                            {...field}
-                            onChange={(e) => field.onChange(parseInt(e.target.value) || 1)}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="targetPrice"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="section-title">Target Price (PoE)</FormLabel>
-                        <FormControl>
-                          <Input
-                            type="number"
-                            min="0"
-                            step="0.01"
-                            className="doodle-input"
-                            {...field}
-                            onChange={(e) => field.onChange(parseFloat(e.target.value) || 0)}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-
-                {selectedDub && (
-                  <div className="p-4 bg-white/10 rounded-lg">
-                    <div className="text-sm font-medium text-pirate-brown mb-2">Current Selection</div>
-                    <div className="text-xs text-pirate-brown opacity-75">
-                      Base Market Price: {selectedDub.basePrice} PoE per unit
-                    </div>
-                  </div>
-                )}
-
-                <Button type="submit" className="doodle-button w-full">
-                  <i className="fas fa-calculator mr-2"></i>
-                  Calculate Dub Value
-                </Button>
-              </form>
-            </Form>
+            {/* Content will be added later */}
           </CardContent>
         </Card>
       </div>
