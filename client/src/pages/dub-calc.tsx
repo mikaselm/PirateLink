@@ -10,6 +10,23 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import SubHeaderBanner from "@/components/subheader-banner";
+import { SHIP_TYPES } from "@shared/schema";
+
+// Import ship images
+import sloopImage from "/attached_assets/Sloop_dock_1755466173806.png";
+import cutterImage from "/attached_assets/Cutter_dock_1755466173807.png";
+import dhowImage from "/attached_assets/Dhow_dock_1755466173806.png";
+import fanchuanImage from "/attached_assets/Fanchuan_dock_1755466173805.png";
+import longshipImage from "/attached_assets/Longship_dock_1755466173805.png";
+import baghlaImage from "/attached_assets/Baghlah_dock_1755466173804.png";
+import junkImage from "/attached_assets/Junk_dock_1755466173804.png";
+import merchantBrigImage from "/attached_assets/Merchant_brig_dock_1755466173803.png";
+import warBrigImage from "/attached_assets/War_brig_dock_1755466173802.png";
+import merchantGalleonImage from "/attached_assets/Merchant_galleon_dock_1755466173802.png";
+import warGalleonImage from "/attached_assets/War_galleon_dock_1755466173801.png";
+import xebecImage from "/attached_assets/Xebec_dock_1755466173800.png";
+import warFrigateImage from "/attached_assets/War_frigate_dock_1755466173799.png";
+import grandFrigateImage from "/attached_assets/Grand_frigate_dock_1755466173797.png";
 
 const dubCalcSchema = z.object({
   dubType: z.string().min(1, "Dub type is required"),
@@ -105,6 +122,83 @@ export default function SinkCalc() {
         <Card className="bg-transparent">
           <CardContent className="pt-8 p-6 pb-8">
             {/* Content will be added later */}
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Ships Table Section */}
+      <div className="space-y-2">
+        <SubHeaderBanner title="Ships" />
+        <Card className="bg-transparent">
+          <CardContent className="pt-8 p-6 pb-8">
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead>
+                  <tr className="border-b-2 border-pirate-brown/30">
+                    <th className="text-left py-3 px-2 font-fell-sc font-bold text-base" style={{ color: '#76360C' }}>
+                      Ship
+                    </th>
+                    <th className="text-center py-3 px-2 font-fell-sc font-bold text-base" style={{ color: '#76360C' }}>
+                      Ship Price (PoE)
+                    </th>
+                    <th className="text-center py-3 px-2 font-fell-sc font-bold text-base" style={{ color: '#76360C' }}>
+                      Dubloon Price
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {SHIP_TYPES.map((ship) => {
+                    // Map ship names to their corresponding images
+                    const getShipImage = (shipName: string) => {
+                      const shipImageMap: { [key: string]: string } = {
+                        'Sloop': sloopImage,
+                        'Cutter': cutterImage,
+                        'Dhow': dhowImage,
+                        'Fanchuan': fanchuanImage,
+                        'Longship': longshipImage,
+                        'Baghlah': baghlaImage,
+                        'Junk': junkImage,
+                        'Merchant brig': merchantBrigImage,
+                        'War brig': warBrigImage,
+                        'Merchant galleon': merchantGalleonImage,
+                        'War galleon': warGalleonImage,
+                        'Xebec': xebecImage,
+                        'War frigate': warFrigateImage,
+                        'Grand frigate': grandFrigateImage,
+                      };
+                      return shipImageMap[shipName] || sloopImage;
+                    };
+
+                    return (
+                      <tr key={ship.name} className="border-b border-pirate-brown/20">
+                        <td className="py-4 px-2">
+                          <div className="flex items-center space-x-3">
+                            <img 
+                              src={getShipImage(ship.name)} 
+                              alt={ship.name}
+                              className="w-12 h-8 object-contain"
+                            />
+                            <span className="font-fell font-medium text-sm" style={{ color: '#76360C' }}>
+                              {ship.name}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="py-4 px-2 text-center">
+                          <span className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
+                            {ship.basePrice?.toLocaleString() || 'TBD'} PoE
+                          </span>
+                        </td>
+                        <td className="py-4 px-2 text-center">
+                          <span className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
+                            {ship.dubloonPrice || 'TBD'} Dubloons
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </CardContent>
         </Card>
       </div>
