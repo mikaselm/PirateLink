@@ -21,7 +21,7 @@ import longshipImage from '@assets/Longship_dock_1755466173805.png';
 import baghlaImage from '@assets/Baghlah_dock_1755466173804.png';
 import junkImage from '@assets/Junk_dock_1755466173804.png';
 import merchantBrigImage from '@assets/Merchant_brig_dock_1755466173803.png';
-import warBrigImage from '@assets/War_brig_dock_1755466173802.png';
+import warBrigImage from '@assets/War_brig_dock_1755466173803.png';
 import merchantGalleonImage from '@assets/Merchant_galleon_dock_1755466173802.png';
 import warGalleonImage from '@assets/War_galleon_dock_1755466173801.png';
 import xebecImage from '@assets/Xebec_dock_1755466173800.png';
