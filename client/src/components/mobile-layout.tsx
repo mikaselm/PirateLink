@@ -7,8 +7,8 @@ import { usePirate } from "@/context/pirate-context";
 
 interface MobileLayoutProps {
   children: React.ReactNode;
-  activeTab: 'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new';
-  onTabChange: (tab: 'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new') => void;
+  activeTab: 'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new' | 'dub-calc';
+  onTabChange: (tab: 'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new' | 'dub-calc') => void;
 }
 
 export default function MobileLayout({ children, activeTab, onTabChange }: MobileLayoutProps) {
@@ -124,16 +124,24 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             <i className="fas fa-calculator mr-1" />
             Pillage
           </Button>
-
-          <Button
+          <button
             onClick={() => onTabChange('new')}
-            className={`bg-transparent hover:bg-black/10 p-2 rounded-full ${
-              activeTab === 'new' ? 'ring-2 ring-white' : ''
+            className={`flex flex-col items-center justify-center px-2 py-1 text-xs font-medium transition-colors ${
+              activeTab === 'new' ? 'text-white' : 'text-white/70 hover:text-white'
             }`}
-            style={{ color: 'var(--icon-color, white)' }}
           >
-            <span className="text-xs font-medium" style={{ color: 'var(--icon-color, white)' }}>New</span>
-          </Button>
+            <i className="fas fa-star text-base mb-1"></i>
+            New
+          </button>
+          <button
+            onClick={() => onTabChange('dub-calc')}
+            className={`flex flex-col items-center justify-center px-2 py-1 text-xs font-medium transition-colors ${
+              activeTab === 'dub-calc' ? 'text-white' : 'text-white/70 hover:text-white'
+            }`}
+          >
+            <i className="fas fa-coins text-base mb-1"></i>
+            Dub Calc
+          </button>
         </div>
       </nav>
     </div>
