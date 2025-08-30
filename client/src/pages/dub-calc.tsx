@@ -13,20 +13,20 @@ import SubHeaderBanner from "@/components/subheader-banner";
 import { SHIP_TYPES } from "@shared/schema";
 
 // Import ship images
-import sloopImage from "/attached_assets/Sloop_dock_1755466173806.png";
-import cutterImage from "/attached_assets/Cutter_dock_1755466173807.png";
-import dhowImage from "/attached_assets/Dhow_dock_1755466173806.png";
-import fanchuanImage from "/attached_assets/Fanchuan_dock_1755466173805.png";
-import longshipImage from "/attached_assets/Longship_dock_1755466173805.png";
-import baghlaImage from "/attached_assets/Baghlah_dock_1755466173804.png";
-import junkImage from "/attached_assets/Junk_dock_1755466173804.png";
-import merchantBrigImage from "/attached_assets/Merchant_brig_dock_1755466173803.png";
-import warBrigImage from "/attached_assets/War_brig_dock_1755466173802.png";
-import merchantGalleonImage from "/attached_assets/Merchant_galleon_dock_1755466173802.png";
-import warGalleonImage from "/attached_assets/War_galleon_dock_1755466173801.png";
-import xebecImage from "/attached_assets/Xebec_dock_1755466173800.png";
-import warFrigateImage from "/attached_assets/War_frigate_dock_1755466173799.png";
-import grandFrigateImage from "/attached_assets/Grand_frigate_dock_1755466173797.png";
+import sloopImage from '@assets/Sloop_dock_1755466173806.png';
+import cutterImage from '@assets/Cutter_dock_1755466173807.png';
+import dhowImage from '@assets/Dhow_dock_1755466173806.png';
+import fanchuanImage from '@assets/Fanchuan_dock_1755466173805.png';
+import longshipImage from '@assets/Longship_dock_1755466173805.png';
+import baghlaImage from '@assets/Baghlah_dock_1755466173804.png';
+import junkImage from '@assets/Junk_dock_1755466173804.png';
+import merchantBrigImage from '@assets/Merchant_brig_dock_1755466173803.png';
+import warBrigImage from '@assets/War_brig_dock_1755466173802.png';
+import merchantGalleonImage from '@assets/Merchant_galleon_dock_1755466173802.png';
+import warGalleonImage from '@assets/War_galleon_dock_1755466173801.png';
+import xebecImage from '@assets/Xebec_dock_1755466173800.png';
+import warFrigateImage from '@assets/War_frigate_dock_1755466173799.png';
+import grandFrigateImage from '@assets/Grand_frigate_dock_1755466173797.png';
 
 const dubCalcSchema = z.object({
   dubType: z.string().min(1, "Dub type is required"),
