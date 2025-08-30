@@ -140,7 +140,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             }`}
           >
             <i className="fas fa-coins text-base mb-1"></i>
-            Dub Calc
+            Sink Calc
           </button>
         </div>
       </nav>

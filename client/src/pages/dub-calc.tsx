@@ -27,7 +27,7 @@ const DUB_TYPES = [
   { name: "Molasses", basePrice: 55 }
 ];
 
-export default function DubCalc() {
+export default function SinkCalc() {
   const [calculation, setCalculation] = useState<any>(null);
 
   const form = useForm<DubCalcForm>({
@@ -64,7 +64,7 @@ export default function DubCalc() {
 
   return (
     <div className="container mx-auto px-4 py-6 space-y-6">
-      <SubHeaderBanner title="Dub Calc" />
+      <SubHeaderBanner title="Sink Calc" />
 
       {/* Dub Configuration Section */}
       <div className="space-y-2">
