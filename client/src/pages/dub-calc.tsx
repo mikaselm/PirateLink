@@ -170,20 +170,20 @@ export default function SinkCalc() {
 
                     // Dubloon construction prices from YPPedia
                     const dubPrices: Record<string, number> = {
-                      'Sloop': 80,
-                      'Cutter': 170,
-                      'Dhow': 170,
-                      'Fanchuan': 170,
-                      'Longship': 250,
-                      'Baghlah': 320,
-                      'Junk': 320,
-                      'Merchant brig': 420,
-                      'War brig': 420,
-                      'Merchant galleon': 500,
-                      'War galleon': 500,
-                      'Xebec': 650,
-                      'War frigate': 850,
-                      'Grand frigate': 1200
+                      'Sloop': 20,
+                      'Cutter': 45,
+                      'Dhow': 45,
+                      'Fanchuan': 45,
+                      'Longship': 75,
+                      'Baghlah': 135,
+                      'Junk': 135,
+                      'Merchant brig': 225,
+                      'War brig': 225,
+                      'Merchant galleon': 360,
+                      'War galleon': 360,
+                      'Xebec': 570,
+                      'War frigate': 900,
+                      'Grand frigate': 1500
                     };
 
                     // PoE construction prices from YPPedia
