@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -169,6 +168,42 @@ export default function SinkCalc() {
                       return shipImageMap[shipName] || sloopImage;
                     };
 
+                    // Dubloon construction prices from YPPedia
+                    const dubPrices: Record<string, number> = {
+                      'Sloop': 80,
+                      'Cutter': 170,
+                      'Dhow': 170,
+                      'Fanchuan': 170,
+                      'Longship': 250,
+                      'Baghlah': 320,
+                      'Junk': 320,
+                      'Merchant brig': 420,
+                      'War brig': 420,
+                      'Merchant galleon': 500,
+                      'War galleon': 500,
+                      'Xebec': 650,
+                      'War frigate': 850,
+                      'Grand frigate': 1200
+                    };
+
+                    // PoE construction prices from YPPedia
+                    const poePrices: Record<string, number> = {
+                      'Sloop': 7500,
+                      'Cutter': 22500,
+                      'Dhow': 22500,
+                      'Fanchuan': 22500,
+                      'Longship': 37500,
+                      'Baghlah': 67500,
+                      'Junk': 67500,
+                      'Merchant brig': 112500,
+                      'War brig': 112500,
+                      'Merchant galleon': 180000,
+                      'War galleon': 180000,
+                      'Xebec': 285000,
+                      'War frigate': 450000,
+                      'Grand frigate': 750000
+                    };
+
                     return (
                       <tr key={ship.name} className="border-b border-pirate-brown/20">
                         <td className="py-4 px-2">
@@ -185,12 +220,12 @@ export default function SinkCalc() {
                         </td>
                         <td className="py-4 px-2 text-center">
                           <span className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
-                            {ship.basePrice?.toLocaleString() || 'TBD'} PoE
+                            {poePrices[ship.name]?.toLocaleString() || 'TBD'} PoE
                           </span>
                         </td>
                         <td className="py-4 px-2 text-center">
                           <span className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
-                            {ship.dubloonPrice || 'TBD'} Dubloons
+                            {dubPrices[ship.name] || 'TBD'} Dubloons
                           </span>
                         </td>
                       </tr>
@@ -223,7 +258,7 @@ export default function SinkCalc() {
                     <span className="font-bold text-pirate-brown">{calculation.targetPrice} PoE</span>
                   </div>
                 </div>
-                
+
                 <div className="space-y-3">
                   <div className="flex justify-between items-center p-3 rounded" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
                     <span className="font-medium text-pirate-brown">Total Cost</span>
