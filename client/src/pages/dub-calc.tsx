@@ -8,6 +8,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Slider } from "@/components/ui/slider";
 import SubHeaderBanner from "@/components/subheader-banner";
 
 const dubCalcSchema = z.object({
@@ -29,6 +30,7 @@ const DUB_TYPES = [
 
 export default function SinkCalc() {
   const [calculation, setCalculation] = useState<any>(null);
+  const [unpaidSinkers, setUnpaidSinkers] = useState<number[]>([0]);
 
   const form = useForm<DubCalcForm>({
     resolver: zodResolver(dubCalcSchema),
@@ -65,6 +67,37 @@ export default function SinkCalc() {
   return (
     <div className="container mx-auto px-4 py-6 space-y-6">
       <SubHeaderBanner title="Sink Calc" />
+
+      {/* Unpaid Sinkers Slider */}
+      <Card className="bg-transparent">
+        <CardContent className="pt-6 p-6 pb-6">
+          <div className="space-y-4">
+            <div className="text-center">
+              <h3 className="text-lg font-fell font-bold mb-2" style={{ color: '#76360C' }}>
+                Unpaid Sinkers
+              </h3>
+              <div className="text-2xl font-fell font-bold mb-4" style={{ color: '#76360C' }}>
+                {unpaidSinkers[0]}
+              </div>
+            </div>
+            <div className="px-4">
+              <Slider
+                value={unpaidSinkers}
+                onValueChange={setUnpaidSinkers}
+                max={100}
+                min={0}
+                step={1}
+                className="w-full"
+              />
+              <div className="flex justify-between text-xs mt-2 opacity-75" style={{ color: '#76360C' }}>
+                <span>0</span>
+                <span>50</span>
+                <span>100</span>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Dub Configuration Section */}
       <div className="space-y-2">
