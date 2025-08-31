@@ -116,6 +116,31 @@ export default function SinkCalc() {
         </CardContent>
       </Card>
 
+      {/* Doubloon Exchange Rate Section */}
+      <div className="space-y-2">
+        <SubHeaderBanner title="Doubloon Exchange Rate" />
+        <Card className="bg-transparent">
+          <CardContent className="pt-8 p-6 pb-8">
+            <div className="text-center space-y-4">
+              <div className="flex items-center justify-center gap-4">
+                <div className="text-3xl font-fell font-bold" style={{ color: '#76360C' }}>
+                  1 Doubloon
+                </div>
+                <div className="text-2xl font-fell" style={{ color: '#76360C' }}>
+                  =
+                </div>
+                <div className="text-3xl font-fell font-bold" style={{ color: '#76360C' }}>
+                  80 PoE
+                </div>
+              </div>
+              <div className="text-sm font-fell opacity-75" style={{ color: '#76360C' }}>
+                Standard market exchange rate (approximate)
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
       {/* Dub Prices Section */}
       <div className="space-y-2">
         <SubHeaderBanner title="Dub Prices" />
