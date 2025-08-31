@@ -154,6 +154,9 @@ export default function SinkCalc() {
                       Ship
                     </th>
                     <th className="text-center py-3 px-2 font-fell-sc font-bold text-base" style={{ color: '#76360C' }}>
+                      Pirates
+                    </th>
+                    <th className="text-center py-3 px-2 font-fell-sc font-bold text-base" style={{ color: '#76360C' }}>
                       Doubs
                     </th>
                     <th className="text-center py-3 px-2 font-fell-sc font-bold text-base" style={{ color: '#76360C' }}>
@@ -230,6 +233,11 @@ export default function SinkCalc() {
                               {ship.name}
                             </span>
                           </div>
+                        </td>
+                        <td className="py-4 px-2 text-center">
+                          <span className="font-fell font-medium text-sm" style={{ color: '#76360C' }}>
+                            {ship.pirates}
+                          </span>
                         </td>
                         <td className="py-4 px-2 text-center">
                           <span className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
