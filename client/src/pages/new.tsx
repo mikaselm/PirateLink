@@ -77,9 +77,11 @@ export default function NewPage() {
               {puzzleGames.map((puzzle, puzzleIndex) => (
                 <tr key={puzzle.name} className={puzzleIndex % 2 === 0 ? 'bg-white/50' : 'bg-gray-50/50'}>
                   <td className="border border-parchment-medium p-3">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xl">{puzzle.icon}</span>
-                      <span className="pirate-body-text font-medium">{puzzle.name}</span>
+                    <div 
+                      className="flex items-center justify-center cursor-pointer"
+                      title={puzzle.name}
+                    >
+                      <span className="text-2xl hover:scale-110 transition-transform">{puzzle.icon}</span>
                     </div>
                   </td>
                   {daysOfWeek.map((day, dayIndex) => {
