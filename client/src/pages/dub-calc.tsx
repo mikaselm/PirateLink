@@ -51,7 +51,7 @@ const fetchExchangeRate = async (): Promise<number> => {
     // Try with CORS proxy first
     let response;
     let html;
-    
+
     try {
       // Try direct fetch first
       response = await fetch('https://ypp.mantid.org/doubloons/', {
@@ -61,7 +61,7 @@ const fetchExchangeRate = async (): Promise<number> => {
           'User-Agent': 'Mozilla/5.0 (compatible)'
         }
       });
-      
+
       if (response.ok) {
         html = await response.text();
       } else {
@@ -69,23 +69,23 @@ const fetchExchangeRate = async (): Promise<number> => {
       }
     } catch (corsError) {
       console.log('Direct fetch failed, trying CORS proxy:', corsError);
-      
+
       // Try with a public CORS proxy
       response = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent('https://ypp.mantid.org/doubloons/')}`);
-      
+
       if (!response.ok) {
         throw new Error(`CORS proxy failed: ${response.status}`);
       }
-      
+
       html = await response.text();
     }
-    
+
     if (!html) {
       throw new Error('No HTML content received');
     }
-    
+
     console.log('Received HTML, length:', html.length);
-    
+
     // Look for price patterns in the raw HTML text
     const pricePatterns = [
       /(\d+(?:\.\d+)?)\s*(?:poe|pieces?\s*of\s*eight)/i,
@@ -95,7 +95,7 @@ const fetchExchangeRate = async (): Promise<number> => {
       /doubloon[s]?[:\s]*(\d+(?:\.\d+)?)/i,
       /(\d+(?:\.\d+)?)[:\s]*(?:per|\/)\s*doubloon/i
     ];
-    
+
     for (const pattern of pricePatterns) {
       const match = html.match(pattern);
       if (match) {
@@ -106,14 +106,14 @@ const fetchExchangeRate = async (): Promise<number> => {
         }
       }
     }
-    
+
     // Create a temporary div to parse the HTML for better text extraction
     const tempDiv = document.createElement('div');
     tempDiv.innerHTML = html;
     const textContent = tempDiv.textContent || tempDiv.innerText || '';
-    
+
     console.log('Extracted text content, length:', textContent.length);
-    
+
     // Try patterns on the extracted text
     for (const pattern of pricePatterns) {
       const match = textContent.match(pattern);
@@ -125,21 +125,21 @@ const fetchExchangeRate = async (): Promise<number> => {
         }
       }
     }
-    
+
     // Look for any reasonable number in the 50-150 range as fallback
     const numbers = textContent.match(/\b(\d+(?:\.\d+)?)\b/g);
     if (numbers) {
       const reasonableRates = numbers
         .map(n => parseFloat(n))
         .filter(n => n >= 50 && n <= 150);
-      
+
       if (reasonableRates.length > 0) {
         const rate = reasonableRates[0]; // Take the first reasonable rate found
         console.log(`Found fallback exchange rate: ${rate} PoE per Doubloon`);
         return rate;
       }
     }
-    
+
     console.log('No exchange rate found in content, using default: 80');
     return 80;
   } catch (error) {
@@ -172,13 +172,13 @@ export default function SinkCalc() {
   React.useEffect(() => {
     const loadExchangeRate = async () => {
       setIsLoadingExchangeRate(true);
-      
+
       // First try to get saved rate from localStorage
       const savedRate = localStorage.getItem('sinkCalc_exchangeRate');
       if (savedRate) {
         setExchangeRate(Number(savedRate));
       }
-      
+
       // Then fetch the latest rate from Google Sheets
       try {
         const currentRate = await fetchExchangeRate();
@@ -379,10 +379,10 @@ export default function SinkCalc() {
                     const doubloonCost = doubloonConstructionPrices[ship.name] || 0;
                     const shipPoeCost = poePrices[ship.name] || 0;
                     const doubloonPoeEquivalent = doubloonCost * exchangeRate;
-                    
+
                     // Total ship cost = PoE cost + PoE equivalent of doubloon cost
                     const totalShipCost = shipPoeCost + doubloonPoeEquivalent;
-                    
+
                     // Calculate jobbers = total pirates - unpaid sinkers
                     const jobbers = Math.max(0, ship.pirates - unpaidSinkers);
                     const costPerJobber = jobbers > 0 ? Math.round(totalShipCost / jobbers) : 0;
