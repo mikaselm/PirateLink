@@ -208,7 +208,7 @@ export default function SinkCalc() {
                         </td>
                         <td className="py-4 px-2 text-center">
                           <span className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
-                            {doubloonCost} Doubloons
+                            {doubloonCost}
                           </span>
                         </td>
                         <td className="py-4 px-2 text-center">
