@@ -105,19 +105,20 @@ export default function NewPage() {
                           isToday ? 'bg-yellow-200/70' : ''
                         }`}
                       >
-                        {isFree ? (
-                          <div className={`inline-flex items-center justify-center w-10 h-10 rounded-full font-bold text-lg transition-all hover:scale-110 ${
-                            isToday ? 'bg-green-600 text-white shadow-lg' : 'bg-green-400 text-green-900'
-                          }`}>
-                            ⚓
-                          </div>
-                        ) : (
-                          <div className={`inline-flex items-center justify-center w-10 h-10 rounded-full font-bold text-lg transition-all hover:scale-110 ${
-                            isToday ? 'bg-red-600 text-white shadow-lg' : 'bg-red-300 text-red-800'
-                          }`}>
-                            ☠️
-                          </div>
-                        )}
+                        <div 
+                          className="flex items-center justify-center cursor-pointer"
+                          title={`${puzzle.name} - ${isFree ? 'Free' : 'Costs badges'} on ${day}`}
+                        >
+                          <span 
+                            className={`text-3xl transition-all hover:scale-110 ${
+                              isFree 
+                                ? (isToday ? 'filter brightness-125 drop-shadow-lg' : '') 
+                                : 'filter grayscale opacity-40'
+                            }`}
+                          >
+                            {puzzle.icon}
+                          </span>
+                        </div>
                       </td>
                     );
                   })}
