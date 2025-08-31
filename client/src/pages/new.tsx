@@ -107,20 +107,6 @@ export default function NewPage() {
           </div>
         </div>
       </div>
-
-      {/* Pirate Quote */}
-        <div className="doodle-border bg-transparent">
-          <div className="p-6">
-            <div className="text-center">
-              <p className="pirate-body-text italic text-lg">
-                "The sea be a harsh mistress, but her puzzles be fair game!" - Captain Redbeard
-              </p>
-              <div className="flex justify-center mt-2">
-                <span className="text-2xl">🦜</span>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   );
