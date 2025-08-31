@@ -173,19 +173,25 @@ export default function SinkCalc() {
     const loadExchangeRate = async () => {
       setIsLoadingExchangeRate(true);
 
-      // First try to get saved rate from localStorage
-      const savedRate = localStorage.getItem('sinkCalc_exchangeRate');
-      if (savedRate) {
-        setExchangeRate(Number(savedRate));
-      }
-
-      // Then fetch the latest rate from Google Sheets
       try {
+        // First try to get saved rate from localStorage
+        const savedRate = localStorage.getItem('sinkCalc_exchangeRate');
+        if (savedRate && !isNaN(Number(savedRate))) {
+          setExchangeRate(Number(savedRate));
+        }
+
+        // Then fetch the latest rate
         const currentRate = await fetchExchangeRate();
-        setExchangeRate(currentRate);
-        localStorage.setItem('sinkCalc_exchangeRate', currentRate.toString());
+        if (currentRate && !isNaN(currentRate)) {
+          setExchangeRate(currentRate);
+          localStorage.setItem('sinkCalc_exchangeRate', currentRate.toString());
+        }
       } catch (error) {
-        console.error('Failed to load current exchange rate:', error);
+        console.error('Failed to load exchange rate:', error);
+        // Keep using default rate if everything fails
+        if (!exchangeRate || exchangeRate === 0) {
+          setExchangeRate(80);
+        }
       } finally {
         setIsLoadingExchangeRate(false);
       }
@@ -288,9 +294,13 @@ export default function SinkCalc() {
                     setIsLoadingExchangeRate(true);
                     try {
                       const currentRate = await fetchExchangeRate();
-                      setExchangeRate(currentRate);
+                      if (currentRate && !isNaN(currentRate)) {
+                        setExchangeRate(currentRate);
+                        localStorage.setItem('sinkCalc_exchangeRate', currentRate.toString());
+                      }
                     } catch (error) {
                       console.error('Failed to refresh exchange rate:', error);
+                      // Keep current rate, don't crash
                     } finally {
                       setIsLoadingExchangeRate(false);
                     }
