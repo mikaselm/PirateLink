@@ -21,7 +21,7 @@ export default function SubHeaderBanner({ title, className }: SubHeaderBannerPro
         backgroundRepeat: 'no-repeat'
       }}
     >
-      <h2 className={`subheader-banner-text ${className || ''}`}
+      <h2 className="subheader-banner-text"
           data-text={displayText}>
         {displayText}
       </h2>
