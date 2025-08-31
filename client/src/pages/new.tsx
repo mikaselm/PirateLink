@@ -26,7 +26,7 @@ const puzzleGames: PuzzleGame[] = [
   { name: 'Shipwrightery', icon: '/attached_assets/Shipwrightery_1756684198764.png', category: 'crafting', freeOnDays: [6] }, // Saturday
   { name: 'Blacksmithing', icon: '/attached_assets/Blacksmith_1756684198764.png', category: 'crafting', freeOnDays: [0] }, // Sunday
   { name: 'Foraging', icon: '/attached_assets/Foraging_1756684198762.png', category: 'crafting', freeOnDays: [2] }, // Tuesday
-  { name: 'Weaving', icon: '/attached_assets/rope-icon.png', category: 'crafting', freeOnDays: [1] } // Monday
+  { name: 'Weaving', icon: '/attached_assets/weaving-icon.png', category: 'crafting', freeOnDays: [1] } // Monday
 ];
 
 const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -94,7 +94,7 @@ export default function NewPage() {
                               className={`w-6 h-6 sm:w-8 sm:h-8 transition-all hover:scale-110 ${
                                 isFree 
                                   ? (isToday ? 'filter brightness-125 drop-shadow-lg' : '') 
-                                  : 'filter grayscale opacity-40'
+                                  : 'filter grayscale opacity-60'
                               }`}
                             />
                           ) : (
@@ -102,7 +102,7 @@ export default function NewPage() {
                               className={`text-lg sm:text-2xl transition-all hover:scale-110 ${
                                 isFree 
                                   ? (isToday ? 'filter brightness-125 drop-shadow-lg' : '') 
-                                  : 'filter grayscale opacity-40'
+                                  : 'filter grayscale opacity-60'
                               }`}
                             >
                               {puzzle.icon}
