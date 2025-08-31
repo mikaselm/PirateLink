@@ -1230,6 +1230,160 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Doubloon exchange rate endpoint - scrapes ypp.mantid.org
+  app.get("/api/doubloon-exchange-rate", async (req, res) => {
+    try {
+      console.log('Fetching doubloon exchange rate from ypp.mantid.org...');
+      
+      const response = await fetch('https://ypp.mantid.org/doubloons/', {
+        headers: {
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          'User-Agent': 'Mozilla/5.0 (compatible; PuzzlePiratesCompanion/1.0)'
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      }
+
+      const html = await response.text();
+      
+      // Parse the HTML to extract buy and sell prices
+      // From the page format: "to Buy: 2,905" and "to Sell: 3,007"
+      console.log('HTML content length:', html.length);
+      console.log('Sample HTML content:', html.substring(0, 1000));
+      
+      // Parse the table that shows the current prices
+      // Look for the exact table content with the pricing info
+      // Try to find numbers around 2000-4000 range which are typical doubloon prices
+      const priceRangePattern = /(\d{1,4}(?:,\d{3})*)/g;
+      const allNumbers = html.match(priceRangePattern) || [];
+      const validPrices = allNumbers
+        .map(n => parseInt(n.replace(/,/g, '')))
+        .filter(n => n >= 2000 && n <= 5000);
+      
+      console.log('Found valid price range numbers:', validPrices);
+      
+      // If we found exactly 2 valid prices in the expected range, assume they are buy and sell
+      if (validPrices.length >= 2) {
+        const buyPrice = Math.min(...validPrices); // Buy price is usually lower
+        const sellPrice = Math.max(...validPrices); // Sell price is usually higher
+        const timeMatch = html.match(/\(as\s+of\s+([^)]+)\)/i);
+        const lastUpdated = timeMatch ? timeMatch[1].trim() : null;
+        
+        console.log(`✓ Using price range analysis - Buy: ${buyPrice}, Sell: ${sellPrice}`);
+        if (lastUpdated) console.log(`✓ Last updated: ${lastUpdated}`);
+        
+        res.json({
+          buyPrice,
+          sellPrice,
+          lastUpdated,
+          source: 'ypp.mantid.org',
+          scrapedAt: new Date().toISOString()
+        });
+        return;
+      }
+      
+      // Look for the specific table pattern
+      const tableMatch = html.match(/Recent\s+offer;[^|]*\|\s*to\s+Buy:\s*([\d,]+)[^|]*\|\s*to\s+Sell:\s*([\d,]+)/i);
+      
+      if (tableMatch) {
+        const buyPrice = parseInt(tableMatch[1].replace(/,/g, ''));
+        const sellPrice = parseInt(tableMatch[2].replace(/,/g, ''));
+        const timeMatch = html.match(/\(as\s+of\s+([^)]+)\)/i);
+        const lastUpdated = timeMatch ? timeMatch[1].trim() : null;
+        
+        console.log(`✓ Found table data - Buy: ${buyPrice}, Sell: ${sellPrice}`);
+        if (lastUpdated) console.log(`✓ Last updated: ${lastUpdated}`);
+        
+        res.json({
+          buyPrice,
+          sellPrice,
+          lastUpdated,
+          source: 'ypp.mantid.org',
+          scrapedAt: new Date().toISOString()
+        });
+        return;
+      }
+      
+      // Fallback patterns if table parsing fails
+      const buyPatterns = [
+        /to\s+Buy:\s*([\d,]+)/i,
+        /Buy:\s*([\d,]+)/i,
+        /buy[:\s]+([\d,]+)/i
+      ];
+      
+      const sellPatterns = [
+        /to\s+Sell:\s*([\d,]+)/i,
+        /Sell:\s*([\d,]+)/i,
+        /sell[:\s]+([\d,]+)/i
+      ];
+      
+      const timeMatch = html.match(/\(as\s+of\s+([^)]+)\)/i);
+      
+      let buyPrice = null;
+      let sellPrice = null;
+      let lastUpdated = null;
+      
+      // Try all buy patterns
+      for (const pattern of buyPatterns) {
+        const match = html.match(pattern);
+        if (match) {
+          buyPrice = parseInt(match[1].replace(/,/g, ''));
+          console.log(`Found buy price: ${buyPrice} using pattern: ${pattern}`);
+          break;
+        }
+      }
+      
+      // Try all sell patterns  
+      for (const pattern of sellPatterns) {
+        const match = html.match(pattern);
+        if (match) {
+          sellPrice = parseInt(match[1].replace(/,/g, ''));
+          console.log(`Found sell price: ${sellPrice} using pattern: ${pattern}`);
+          break;
+        }
+      }
+      
+      if (timeMatch) {
+        lastUpdated = timeMatch[1].trim();
+        console.log(`Found last updated: ${lastUpdated}`);
+      }
+      
+      // Log what we found for debugging
+      console.log('Parsing results:', { buyPrice, sellPrice, lastUpdated });
+      
+      if (!buyPrice || !sellPrice) {
+        // Log more detailed info for debugging
+        console.log('Failed to parse. Searching for numbers in HTML...');
+        const allNumbers = html.match(/\d{1,3}(?:,\d{3})*/g);
+        console.log('All numbers found in HTML:', allNumbers?.slice(0, 10));
+        
+        throw new Error(`Could not parse buy/sell prices from the page. Found buy: ${buyPrice}, sell: ${sellPrice}`);
+      }
+      
+      console.log(`✓ Doubloon rates: Buy ${buyPrice} PoE, Sell ${sellPrice} PoE`);
+      if (lastUpdated) {
+        console.log(`✓ Last updated: ${lastUpdated}`);
+      }
+      
+      res.json({
+        buyPrice,
+        sellPrice,
+        lastUpdated,
+        source: 'ypp.mantid.org',
+        scrapedAt: new Date().toISOString()
+      });
+      
+    } catch (error) {
+      console.error('Error fetching doubloon exchange rate:', error);
+      res.status(500).json({ 
+        error: 'Failed to fetch doubloon exchange rate',
+        message: error instanceof Error ? error.message : 'Unknown error'
+      });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
