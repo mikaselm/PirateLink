@@ -162,22 +162,22 @@ export default function SinkCalc() {
                       return shipImageMap[shipName] || sloopImage;
                     };
 
-                    // Dubloon construction prices from YPPedia construction section (regular midnight ocean ships, non-LE)
+                    // Dubloon construction prices (corrected values)
                     const dubConstructionPrices: Record<string, number> = {
                       'Sloop': 20,
-                      'Cutter': 45,
-                      'Dhow': 45,
-                      'Fanchuan': 45,
-                      'Longship': 75,
-                      'Baghlah': 135,
-                      'Junk': 135,
-                      'Merchant brig': 225,
-                      'War brig': 225,
-                      'Merchant galleon': 360,
-                      'War galleon': 360,
-                      'Xebec': 570,
-                      'War frigate': 900,
-                      'Grand frigate': 1500
+                      'Cutter': 30,
+                      'Dhow': 32,
+                      'Fanchuan': 32,
+                      'Longship': 36,
+                      'Baghlah': 38,
+                      'Junk': 38,
+                      'Merchant brig': 40,
+                      'War brig': 50,
+                      'Merchant galleon': 60,
+                      'War galleon': 60,
+                      'Xebec': 55,
+                      'War frigate': 75,
+                      'Grand frigate': 100
                     };
 
                     const dubCost = dubConstructionPrices[ship.name] || 0;
