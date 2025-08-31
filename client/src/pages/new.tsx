@@ -10,22 +10,22 @@ interface PuzzleGame {
 
 const puzzleGames: PuzzleGame[] = [
   // Piracy Games - Only Rumble and Sword Fighting need to be tracked
-  { name: 'Sword Fighting', icon: '⚔️', category: 'piracy', freeOnDays: [1, 4, 6] }, // Monday, Thursday, Saturday
-  { name: 'Rumble', icon: '👊', category: 'piracy', freeOnDays: [2, 4, 6] }, // Tuesday, Thursday, Saturday
+  { name: 'Sword Fighting', icon: '/attached_assets/SwordFight_1756684249688.png', category: 'piracy', freeOnDays: [1, 4, 6] }, // Monday, Thursday, Saturday
+  { name: 'Rumble', icon: '/attached_assets/Rumble_1756684249688.png', category: 'piracy', freeOnDays: [2, 4, 6] }, // Tuesday, Thursday, Saturday
 
   // Carousing Games - Require parlor badges when not free
-  { name: 'Drinking', icon: '🍺', category: 'carousing', freeOnDays: [0, 3] }, // Sunday, Wednesday
-  { name: 'Hearts', icon: '♥️', category: 'carousing', freeOnDays: [2, 3] }, // Tuesday, Wednesday
-  { name: 'Spades', icon: '♠️', category: 'carousing', freeOnDays: [1, 4] }, // Monday, Thursday
-  { name: 'Poker', icon: '🃏', category: 'carousing', freeOnDays: [1, 5] }, // Monday, Friday
-  { name: 'Treasure Drop', icon: '💎', category: 'carousing', freeOnDays: [2, 4, 6] }, // Tuesday, Thursday, Saturday
+  { name: 'Drinking', icon: '/attached_assets/Drinking_1756684198766.png', category: 'carousing', freeOnDays: [0, 3] }, // Sunday, Wednesday
+  { name: 'Hearts', icon: '/attached_assets/Hearts_1756684198761.png', category: 'carousing', freeOnDays: [2, 3] }, // Tuesday, Wednesday
+  { name: 'Spades', icon: '/attached_assets/Spades_1756684198766.png', category: 'carousing', freeOnDays: [1, 4] }, // Monday, Thursday
+  { name: 'Poker', icon: '/attached_assets/Poker_1756684198761.png', category: 'carousing', freeOnDays: [1, 5] }, // Monday, Friday
+  { name: 'Treasure Drop', icon: '/attached_assets/TreasureDrop_1756684198765.png', category: 'carousing', freeOnDays: [2, 4, 6] }, // Tuesday, Thursday, Saturday
 
   // Crafting Games - Require labor badges when not free
-  { name: 'Distilling', icon: '🧪', category: 'crafting', freeOnDays: [5] }, // Friday
-  { name: 'Alchemistry', icon: '⚗️', category: 'crafting', freeOnDays: [3] }, // Wednesday
-  { name: 'Shipwrightery', icon: '🚢', category: 'crafting', freeOnDays: [6] }, // Saturday
-  { name: 'Blacksmithing', icon: '⚒️', category: 'crafting', freeOnDays: [0] }, // Sunday
-  { name: 'Foraging', icon: '🌿', category: 'crafting', freeOnDays: [2] }, // Tuesday
+  { name: 'Distilling', icon: '/attached_assets/Distilling_1756684198765.png', category: 'crafting', freeOnDays: [5] }, // Friday
+  { name: 'Alchemistry', icon: '/attached_assets/Alchemy_1756684198763.png', category: 'crafting', freeOnDays: [3] }, // Wednesday
+  { name: 'Shipwrightery', icon: '/attached_assets/Shipwrightery_1756684198764.png', category: 'crafting', freeOnDays: [6] }, // Saturday
+  { name: 'Blacksmithing', icon: '/attached_assets/Blacksmith_1756684198764.png', category: 'crafting', freeOnDays: [0] }, // Sunday
+  { name: 'Foraging', icon: '/attached_assets/Foraging_1756684198762.png', category: 'crafting', freeOnDays: [2] }, // Tuesday
   { name: 'Weaving', icon: '🧶', category: 'crafting', freeOnDays: [1] } // Monday
 ];
 
@@ -87,15 +87,27 @@ export default function NewPage() {
                           className="flex items-center justify-center cursor-pointer"
                           title={`${puzzle.name} - ${isFree ? 'Free' : 'Costs badges'} on ${day}`}
                         >
-                          <span 
-                            className={`text-lg sm:text-2xl transition-all hover:scale-110 ${
-                              isFree 
-                                ? (isToday ? 'filter brightness-125 drop-shadow-lg' : '') 
-                                : 'filter grayscale opacity-40'
-                            }`}
-                          >
-                            {puzzle.icon}
-                          </span>
+                          {puzzle.icon.startsWith('/attached_assets/') ? (
+                            <img 
+                              src={puzzle.icon}
+                              alt={puzzle.name}
+                              className={`w-6 h-6 sm:w-8 sm:h-8 transition-all hover:scale-110 ${
+                                isFree 
+                                  ? (isToday ? 'filter brightness-125 drop-shadow-lg' : '') 
+                                  : 'filter grayscale opacity-40'
+                              }`}
+                            />
+                          ) : (
+                            <span 
+                              className={`text-lg sm:text-2xl transition-all hover:scale-110 ${
+                                isFree 
+                                  ? (isToday ? 'filter brightness-125 drop-shadow-lg' : '') 
+                                  : 'filter grayscale opacity-40'
+                              }`}
+                            >
+                              {puzzle.icon}
+                            </span>
+                          )}
                         </div>
                       </td>
                     );
