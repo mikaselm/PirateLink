@@ -162,18 +162,18 @@ export default function SinkCalc() {
                       return shipImageMap[shipName] || sloopImage;
                     };
 
-                    // Dubloon construction prices from YPPedia construction section (cheapest available for each class)
+                    // Dubloon construction prices from YPPedia construction section (regular midnight ocean ships, non-LE)
                     const dubConstructionPrices: Record<string, number> = {
                       'Sloop': 20,
                       'Cutter': 45,
-                      'Dhow': 45,   // Dhow and Fanchuan are both 45, using cheapest
+                      'Dhow': 45,
                       'Fanchuan': 45,
                       'Longship': 75,
-                      'Baghlah': 135, // Baghlah and Junk are both 135, using cheapest
+                      'Baghlah': 135,
                       'Junk': 135,
-                      'Merchant brig': 225, // Both brigs are 225, using cheapest
+                      'Merchant brig': 225,
                       'War brig': 225,
-                      'Merchant galleon': 360, // Both galleons are 360, using cheapest
+                      'Merchant galleon': 360,
                       'War galleon': 360,
                       'Xebec': 570,
                       'War frigate': 900,
@@ -293,18 +293,18 @@ export default function SinkCalc() {
                       return shipImageMap[shipName] || sloopImage;
                     };
 
-                    // Dubloon construction prices from YPPedia (cheapest available for each class)
+                    // Dubloon construction prices from YPPedia (regular midnight ocean ships, non-LE)
                     const dubPrices: Record<string, number> = {
                       'Sloop': 20,
                       'Cutter': 45,
-                      'Dhow': 45,   // Dhow and Fanchuan are both 45, using cheapest
+                      'Dhow': 45,
                       'Fanchuan': 45,
                       'Longship': 75,
-                      'Baghlah': 135, // Baghlah and Junk are both 135, using cheapest
+                      'Baghlah': 135,
                       'Junk': 135,
-                      'Merchant brig': 225, // Both brigs are 225, using cheapest
+                      'Merchant brig': 225,
                       'War brig': 225,
-                      'Merchant galleon': 360, // Both galleons are 360, using cheapest
+                      'Merchant galleon': 360,
                       'War galleon': 360,
                       'Xebec': 570,
                       'War frigate': 900,
