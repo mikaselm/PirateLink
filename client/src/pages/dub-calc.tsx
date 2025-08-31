@@ -46,7 +46,7 @@ const DUB_TYPES = [
 
 export default function SinkCalc() {
   const [calculation, setCalculation] = useState<any>(null);
-  const [unpaidSinkers, setUnpaidSinkers] = useState<number[]>([0]);
+  const [unpaidSinkers, setUnpaidSinkers] = useState<number>(1);
   const [poePrices, setPoePrices] = useState<{ [key: string]: number }>({});
   const [exchangeRate, setExchangeRate] = useState(80); // State for editable exchange rate
 
@@ -86,32 +86,23 @@ export default function SinkCalc() {
     <div className="container mx-auto px-4 py-6 space-y-6">
       <SubHeaderBanner title="Sink Calc" />
 
-      {/* Unpaid Sinkers Slider */}
+      {/* Unpaid Sinkers Input */}
       <Card className="bg-transparent">
         <CardContent className="pt-6 p-6 pb-6">
           <div className="space-y-4">
             <div className="text-center">
-              <h3 className="text-lg font-fell font-bold mb-2" style={{ color: '#76360C' }}>
+              <h3 className="text-lg font-fell font-bold mb-4" style={{ color: '#76360C' }}>
                 Unpaid Sinkers
               </h3>
-              <div className="text-2xl font-fell font-bold mb-4" style={{ color: '#76360C' }}>
-                {unpaidSinkers[0]}
-              </div>
-            </div>
-            <div className="px-4">
-              <Slider
+              <Input
+                type="number"
                 value={unpaidSinkers}
-                onValueChange={setUnpaidSinkers}
-                max={100}
-                min={0}
-                step={1}
-                className="w-full"
+                onChange={(e) => setUnpaidSinkers(Number(e.target.value) || 0)}
+                className="w-24 text-2xl font-fell font-bold text-center mx-auto doodle-input"
+                style={{ color: '#76360C' }}
+                min="0"
+                max="100"
               />
-              <div className="flex justify-between text-xs mt-2 opacity-75" style={{ color: '#76360C' }}>
-                <span>0</span>
-                <span>50</span>
-                <span>100</span>
-              </div>
             </div>
           </div>
         </CardContent>
@@ -225,7 +216,7 @@ export default function SinkCalc() {
                     const totalShipCost = shipPoeCost + doubloonPoeEquivalent;
                     
                     // Calculate jobbers = total pirates - unpaid sinkers
-                    const jobbers = Math.max(0, ship.pirates - unpaidSinkers[0]);
+                    const jobbers = Math.max(0, ship.pirates - unpaidSinkers);
                     const costPerJobber = jobbers > 0 ? Math.round(totalShipCost / jobbers) : 0;
 
                     const handlePoeChange = (shipName: string, value: number) => {
