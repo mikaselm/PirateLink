@@ -48,6 +48,7 @@ export default function SinkCalc() {
   const [calculation, setCalculation] = useState<any>(null);
   const [unpaidSinkers, setUnpaidSinkers] = useState<number[]>([0]);
   const [poePrices, setPoePrices] = useState<{ [key: string]: number }>({});
+  const [exchangeRate, setExchangeRate] = useState(80); // State for editable exchange rate
 
   const form = useForm<DubCalcForm>({
     resolver: zodResolver(dubCalcSchema),
@@ -129,8 +130,16 @@ export default function SinkCalc() {
                 <div className="text-2xl font-fell" style={{ color: '#76360C' }}>
                   =
                 </div>
+                <Input
+                  type="number"
+                  value={exchangeRate}
+                  onChange={(e) => setExchangeRate(Number(e.target.value))}
+                  className="w-24 text-3xl font-fell font-bold text-center"
+                  style={{ color: '#76360C', backgroundColor: 'transparent', border: 'none' }}
+                  min="0"
+                />
                 <div className="text-3xl font-fell font-bold" style={{ color: '#76360C' }}>
-                  80 PoE
+                  PoE
                 </div>
               </div>
               <div className="text-sm font-fell opacity-75" style={{ color: '#76360C' }}>
@@ -210,7 +219,7 @@ export default function SinkCalc() {
 
                     const doubloonCost = doubloonConstructionPrices[ship.name] || 0;
                     const shipPoeCost = poePrices[ship.name] || 0;
-                    const totalPoeCost = shipPoeCost > 0 ? shipPoeCost : doubloonCost * 80; // Use ship-specific input or default 80 PoE/doubloon rate
+                    const totalPoeCost = shipPoeCost > 0 ? shipPoeCost : doubloonCost * exchangeRate; // Use ship-specific input or dynamic exchange rate
                     const costPerJobber = ship.pirates > 0 ? Math.round(totalPoeCost / ship.pirates) : 0;
 
                     const handlePoeChange = (shipName: string, value: number) => {
@@ -249,7 +258,7 @@ export default function SinkCalc() {
                             type="number"
                             value={shipPoeCost || ''}
                             onChange={(e) => handlePoeChange(ship.name, Number(e.target.value))}
-                            placeholder={`${(doubloonCost * 80).toLocaleString()}`}
+                            placeholder={`${(doubloonCost * exchangeRate).toLocaleString()}`}
                             className="w-24 doodle-input text-center text-xs"
                             min="0"
                           />
@@ -265,16 +274,16 @@ export default function SinkCalc() {
                 </tbody>
               </table>
             </div>
-            
+
             <div className="mt-6 p-4 bg-blue-50 border-2 border-blue-300 rounded-lg">
               <h4 className="pirate-subtitle-text text-center mb-2" style={{ color: '#1e40af' }}>
                 Calculation Information
               </h4>
               <div className="text-center space-y-2">
-                <div className="text-sm pirate-body-text">
-                  Enter custom PoE prices or use default rate: 80 PoE = 1 Doubloon (approximate market rate)
+                <div className="text-sm font-fell">
+                  Enter custom PoE prices or use current exchange rate: {exchangeRate} PoE = 1 Doubloon
                 </div>
-                <div className="text-xs pirate-body-text opacity-75">
+                <div className="text-xs font-fell opacity-75">
                   Construction costs from YPPedia • Cost per jobber = Total PoE cost ÷ Max pirates
                 </div>
               </div>
@@ -283,7 +292,7 @@ export default function SinkCalc() {
         </Card>
       </div>
 
-      
+
 
       {calculation && (
         <div className="space-y-2">
