@@ -212,19 +212,14 @@ export default function SinkCalc() {
                           </span>
                         </td>
                         <td className="py-4 px-2 text-center">
-                          <div className="flex flex-col items-center gap-2">
-                            <Input
-                              type="number"
-                              value={shipPoeCost || ''}
-                              onChange={(e) => handlePoeChange(ship.name, Number(e.target.value))}
-                              placeholder={`${(dubCost * 80).toLocaleString()}`}
-                              className="w-24 doodle-input text-center text-xs"
-                              min="0"
-                            />
-                            <span className="font-fell font-bold text-xs" style={{ color: '#76360C' }}>
-                              {totalPoeCost.toLocaleString()} PoE
-                            </span>
-                          </div>
+                          <Input
+                            type="number"
+                            value={shipPoeCost || ''}
+                            onChange={(e) => handlePoeChange(ship.name, Number(e.target.value))}
+                            placeholder={`${(dubCost * 80).toLocaleString()}`}
+                            className="w-24 doodle-input text-center text-xs"
+                            min="0"
+                          />
                         </td>
                         <td className="py-4 px-2 text-center">
                           <span className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
