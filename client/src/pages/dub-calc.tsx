@@ -110,16 +110,10 @@ export default function SinkCalc() {
       setIsLoadingExchangeRate(true);
 
       try {
-        // First try to get saved rate from localStorage
-        const savedRate = localStorage.getItem('sinkCalc_exchangeRate');
-        if (savedRate && !isNaN(Number(savedRate))) {
-          setExchangeRate(Number(savedRate));
-        }
-
         // Clear any previous error
         setExchangeRateError(null);
 
-        // Then fetch the latest rate
+        // Try to fetch the latest rate from the server
         const currentRate = await fetchExchangeRate();
         if (currentRate && !isNaN(currentRate)) {
           setExchangeRate(currentRate);
@@ -129,10 +123,10 @@ export default function SinkCalc() {
         console.error('Failed to load exchange rate:', error);
         setExchangeRateError(error instanceof Error ? error.message : 'Failed to fetch exchange rate');
         
-        // Keep using default rate if everything fails
-        if (!exchangeRate || exchangeRate === 0) {
-          setExchangeRate(80);
-        }
+        // Don't use cached values that might be wrong like "2020"
+        // Clear any invalid cached rate and use a reasonable default
+        localStorage.removeItem('sinkCalc_exchangeRate');
+        setExchangeRate(80); // Use a conservative default rate
       } finally {
         setIsLoadingExchangeRate(false);
       }
