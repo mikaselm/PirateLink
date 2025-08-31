@@ -163,7 +163,7 @@ export default function SinkCalc() {
                     };
 
                     // Dubloon construction prices (corrected values)
-                    const dubConstructionPrices: Record<string, number> = {
+                    const dubloonConstructionPrices: Record<string, number> = {
                       'Sloop': 20,
                       'Cutter': 30,
                       'Dhow': 32,
@@ -180,9 +180,9 @@ export default function SinkCalc() {
                       'Grand frigate': 100
                     };
 
-                    const dubCost = dubConstructionPrices[ship.name] || 0;
+                    const dubloonCost = dubloonConstructionPrices[ship.name] || 0;
                     const shipPoeCost = poePrices[ship.name] || 0;
-                    const totalPoeCost = shipPoeCost > 0 ? shipPoeCost : dubCost * 80; // Use ship-specific input or default 80 PoE/dub rate
+                    const totalPoeCost = shipPoeCost > 0 ? shipPoeCost : dubloonCost * 80; // Use ship-specific input or default 80 PoE/dubloon rate
                     const costPerJobber = ship.pirates > 0 ? Math.round(totalPoeCost / ship.pirates) : 0;
 
                     const handlePoeChange = (shipName: string, value: number) => {
@@ -208,7 +208,7 @@ export default function SinkCalc() {
                         </td>
                         <td className="py-4 px-2 text-center">
                           <span className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
-                            {dubCost} Dubloons
+                            {dubloonCost} Dubloons
                           </span>
                         </td>
                         <td className="py-4 px-2 text-center">
@@ -216,7 +216,7 @@ export default function SinkCalc() {
                             type="number"
                             value={shipPoeCost || ''}
                             onChange={(e) => handlePoeChange(ship.name, Number(e.target.value))}
-                            placeholder={`${(dubCost * 80).toLocaleString()}`}
+                            placeholder={`${(dubloonCost * 80).toLocaleString()}`}
                             className="w-24 doodle-input text-center text-xs"
                             min="0"
                           />
