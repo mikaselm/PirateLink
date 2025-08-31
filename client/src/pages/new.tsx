@@ -61,7 +61,6 @@ export default function NewPage() {
             <thead>
               <tr className="bg-parchment-dark text-aged-paper">
                 <th className="border border-parchment-medium p-3 text-left font-bold">Puzzle</th>
-                <th className="border border-parchment-medium p-3 text-center font-bold">Category</th>
                 {daysOfWeek.map((day, index) => (
                   <th 
                     key={day} 
@@ -82,11 +81,6 @@ export default function NewPage() {
                       <span className="text-xl">{puzzle.icon}</span>
                       <span className="pirate-body-text font-medium">{puzzle.name}</span>
                     </div>
-                  </td>
-                  <td className="border border-parchment-medium p-3 text-center">
-                    <span className={`inline-block px-2 py-1 rounded-full text-xs font-semibold ${getCategoryColor(puzzle.category)}`}>
-                      {puzzle.category}
-                    </span>
                   </td>
                   {daysOfWeek.map((day, dayIndex) => {
                     const isFree = puzzle.freeOnDays.includes(dayIndex);
