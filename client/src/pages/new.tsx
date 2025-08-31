@@ -10,23 +10,23 @@ interface PuzzleGame {
 
 const puzzleGames: PuzzleGame[] = [
   // Piracy Games - Only Rumble and Sword Fighting need to be tracked
-  { name: 'Sword Fighting', icon: '⚔️', category: 'piracy', freeOnDays: [0, 2, 4, 6] },
-  { name: 'Rumble', icon: '👊', category: 'piracy', freeOnDays: [1, 3, 5] },
+  { name: 'Sword Fighting', icon: '⚔️', category: 'piracy', freeOnDays: [1, 4, 6] }, // Monday, Thursday, Saturday
+  { name: 'Rumble', icon: '👊', category: 'piracy', freeOnDays: [2, 4, 6] }, // Tuesday, Thursday, Saturday
 
   // Carousing Games - Require parlor badges when not free
-  { name: 'Drinking', icon: '🍺', category: 'carousing', freeOnDays: [4, 5, 6] },
-  { name: 'Hearts', icon: '♥️', category: 'carousing', freeOnDays: [0, 2, 4] },
-  { name: 'Spades', icon: '♠️', category: 'carousing', freeOnDays: [1, 3, 5] },
-  { name: 'Poker', icon: '🃏', category: 'carousing', freeOnDays: [2, 4, 6] },
-  { name: 'Treasure Drop', icon: '💎', category: 'carousing', freeOnDays: [0, 1, 3] },
+  { name: 'Drinking', icon: '🍺', category: 'carousing', freeOnDays: [0, 3] }, // Sunday, Wednesday
+  { name: 'Hearts', icon: '♥️', category: 'carousing', freeOnDays: [2, 3] }, // Tuesday, Wednesday
+  { name: 'Spades', icon: '♠️', category: 'carousing', freeOnDays: [1, 4] }, // Monday, Thursday
+  { name: 'Poker', icon: '🃏', category: 'carousing', freeOnDays: [1, 5] }, // Monday, Friday
+  { name: 'Treasure Drop', icon: '💎', category: 'carousing', freeOnDays: [2, 4, 6] }, // Tuesday, Thursday, Saturday
 
   // Crafting Games - Require labor badges when not free
-  { name: 'Distilling', icon: '🧪', category: 'crafting', freeOnDays: [5, 6] },
-  { name: 'Alchemistry', icon: '⚗️', category: 'crafting', freeOnDays: [0, 1] },
-  { name: 'Shipwrightery', icon: '🚢', category: 'crafting', freeOnDays: [2, 3] },
-  { name: 'Blacksmithing', icon: '⚒️', category: 'crafting', freeOnDays: [4, 5] },
-  { name: 'Foraging', icon: '🌿', category: 'crafting', freeOnDays: [1, 3, 5] },
-  { name: 'Weaving', icon: '🧶', category: 'crafting', freeOnDays: [0, 2, 4, 6] }
+  { name: 'Distilling', icon: '🧪', category: 'crafting', freeOnDays: [5] }, // Friday
+  { name: 'Alchemistry', icon: '⚗️', category: 'crafting', freeOnDays: [3] }, // Wednesday
+  { name: 'Shipwrightery', icon: '🚢', category: 'crafting', freeOnDays: [6] }, // Saturday
+  { name: 'Blacksmithing', icon: '⚒️', category: 'crafting', freeOnDays: [0] }, // Sunday
+  { name: 'Foraging', icon: '🌿', category: 'crafting', freeOnDays: [2] }, // Tuesday
+  { name: 'Weaving', icon: '🧶', category: 'crafting', freeOnDays: [1] } // Monday
 ];
 
 const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
