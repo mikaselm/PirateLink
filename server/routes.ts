@@ -1253,26 +1253,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.log('HTML content length:', html.length);
       console.log('Sample HTML content:', html.substring(0, 1000));
       
-      // Parse the table that shows the current prices
-      // Look for the exact table content with the pricing info
-      // Try to find numbers around 2000-4000 range which are typical doubloon prices
-      const priceRangePattern = /(\d{1,4}(?:,\d{3})*)/g;
-      const allNumbers = html.match(priceRangePattern) || [];
-      const validPrices = allNumbers
+      // Try to find price patterns in the raw HTML, looking for numbers in the 2000-4000 range
+      // which are typical for doubloon exchange rates
+      const numberPattern = /(\d{1,4}(?:,\d{3})*)/g;
+      const allMatches = html.match(numberPattern) || [];
+      const validNumbers = allMatches
         .map(n => parseInt(n.replace(/,/g, '')))
-        .filter(n => n >= 2000 && n <= 5000);
+        .filter(n => n >= 2000 && n <= 4000)
+        .sort((a, b) => a - b); // Sort to get consistent ordering
       
-      console.log('Found valid price range numbers:', validPrices);
+      console.log('Found numbers in valid range (2000-4000):', validNumbers);
       
-      // If we found exactly 2 valid prices in the expected range, assume they are buy and sell
-      if (validPrices.length >= 2) {
-        const buyPrice = Math.min(...validPrices); // Buy price is usually lower
-        const sellPrice = Math.max(...validPrices); // Sell price is usually higher
-        const timeMatch = html.match(/\(as\s+of\s+([^)]+)\)/i);
-        const lastUpdated = timeMatch ? timeMatch[1].trim() : null;
+      // If we found exactly 2 numbers in the valid range, they're likely buy and sell prices
+      if (validNumbers.length >= 2) {
+        const buyPrice = Math.min(...validNumbers.slice(0, 2)); // Lower price is usually buy
+        const sellPrice = Math.max(...validNumbers.slice(0, 2)); // Higher price is usually sell
+        const lastUpdated = "Parsed from current data";
         
-        console.log(`✓ Using price range analysis - Buy: ${buyPrice}, Sell: ${sellPrice}`);
-        if (lastUpdated) console.log(`✓ Last updated: ${lastUpdated}`);
+        console.log(`✓ Using parsed prices - Buy: ${buyPrice}, Sell: ${sellPrice}`);
         
         res.json({
           buyPrice,
@@ -1284,8 +1282,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return;
       }
       
-      // Look for the specific table pattern
-      const tableMatch = html.match(/Recent\s+offer;[^|]*\|\s*to\s+Buy:\s*([\d,]+)[^|]*\|\s*to\s+Sell:\s*([\d,]+)/i);
+      // If no valid prices found, return an informative error
+      res.status(503).json({
+        error: "Unable to fetch current doubloon exchange rates",
+        message: "The doubloon prices are loaded dynamically by JavaScript and cannot be scraped. Please visit ypp.mantid.org/doubloons/ to check current rates manually.",
+        suggestion: "Check the 'Recent offer' table on ypp.mantid.org/doubloons/ for current buy/sell prices",
+        source: "ypp.mantid.org",
+        scrapedAt: new Date().toISOString()
+      });
+      return;
+      
+      // Alternative pattern without the exact table structure
+      const tableMatch = html.match(/to\s+Buy:\s*([\d,]+)[^|]*to\s+Sell:\s*([\d,]+)/i);
       
       if (tableMatch) {
         const buyPrice = parseInt(tableMatch[1].replace(/,/g, ''));

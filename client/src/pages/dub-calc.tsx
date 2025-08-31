@@ -78,9 +78,8 @@ const fetchExchangeRate = async (): Promise<number> => {
   } catch (error) {
     console.error('Failed to fetch exchange rate from server API:', error);
     
-    // Fallback to a reasonable default rate
-    console.log('Using fallback exchange rate: 90 PoE per Doubloon');
-    return 90;
+    // Instead of using a fallback rate, throw the error so the UI can show the issue
+    throw new Error('Unable to fetch current doubloon exchange rates. Please visit ypp.mantid.org/doubloons/ to check the "Recent offer" table for current buy/sell prices.');
   }
 };
 
@@ -94,6 +93,7 @@ export default function SinkCalc() {
   });
   const [exchangeRate, setExchangeRate] = useState(80);
   const [isLoadingExchangeRate, setIsLoadingExchangeRate] = useState(true);
+  const [exchangeRateError, setExchangeRateError] = useState<string | null>(null);
 
   const form = useForm<DubCalcForm>({
     resolver: zodResolver(dubCalcSchema),
@@ -116,6 +116,9 @@ export default function SinkCalc() {
           setExchangeRate(Number(savedRate));
         }
 
+        // Clear any previous error
+        setExchangeRateError(null);
+
         // Then fetch the latest rate
         const currentRate = await fetchExchangeRate();
         if (currentRate && !isNaN(currentRate)) {
@@ -124,6 +127,8 @@ export default function SinkCalc() {
         }
       } catch (error) {
         console.error('Failed to load exchange rate:', error);
+        setExchangeRateError(error instanceof Error ? error.message : 'Failed to fetch exchange rate');
+        
         // Keep using default rate if everything fails
         if (!exchangeRate || exchangeRate === 0) {
           setExchangeRate(80);
@@ -398,7 +403,15 @@ export default function SinkCalc() {
               <div className="text-center space-y-2">
                 <div className="text-sm font-fell">
                   Enter custom PoE prices or use current exchange rate: {exchangeRate} PoE = 1 Doubloon
+                  {isLoadingExchangeRate && <span className="text-blue-600"> (loading...)</span>}
                 </div>
+                {exchangeRateError && (
+                  <div className="text-xs font-fell text-red-600 bg-red-50 p-2 rounded border border-red-300">
+                    <div className="font-bold">Exchange Rate Service Issue:</div>
+                    <div>Please visit ypp.mantid.org/doubloons/ to check current buy/sell prices in the "Recent offer" table.</div>
+                    <div className="mt-1 opacity-75">Using fallback rate of {exchangeRate} PoE per Doubloon for calculations.</div>
+                  </div>
+                )}
                 <div className="text-xs font-fell opacity-75">
                   Total Ship Cost = Custom PoE + (Doubloons × Exchange Rate) • Cost per jobber = Total Ship Cost ÷ (Max pirates - Unpaid sinkers)
                 </div>
