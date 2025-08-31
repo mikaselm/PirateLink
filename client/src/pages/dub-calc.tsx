@@ -47,6 +47,7 @@ const DUB_TYPES = [
 export default function SinkCalc() {
   const [calculation, setCalculation] = useState<any>(null);
   const [unpaidSinkers, setUnpaidSinkers] = useState<number[]>([0]);
+  const [poePrice, setPoePrice] = useState<number>(0);
 
   const form = useForm<DubCalcForm>({
     resolver: zodResolver(dubCalcSchema),
@@ -120,6 +121,22 @@ export default function SinkCalc() {
         <SubHeaderBanner title="Dub Prices" />
         <Card className="bg-transparent">
           <CardContent className="pt-8 p-6 pb-8">
+            {/* PoE Price Input */}
+            <div className="mb-6 flex items-center justify-center gap-4">
+              <label className="font-fell font-bold text-base" style={{ color: '#76360C' }}>
+                PoE Price:
+              </label>
+              <Input
+                type="number"
+                value={poePrice}
+                onChange={(e) => setPoePrice(Number(e.target.value))}
+                placeholder="Enter PoE price"
+                className="w-32 doodle-input"
+                min="0"
+              />
+              <span className="font-fell text-sm" style={{ color: '#76360C' }}>PoE</span>
+            </div>
+
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
@@ -131,7 +148,10 @@ export default function SinkCalc() {
                       Construction Cost (Dubloons)
                     </th>
                     <th className="text-center py-3 px-2 font-fell-sc font-bold text-base" style={{ color: '#76360C' }}>
-                      PoE Equivalent (80 PoE/Dub)
+                      PoE Cost
+                    </th>
+                    <th className="text-center py-3 px-2 font-fell-sc font-bold text-base" style={{ color: '#76360C' }}>
+                      Cost per Jobber
                     </th>
                   </tr>
                 </thead>
@@ -177,7 +197,8 @@ export default function SinkCalc() {
                     };
 
                     const dubCost = dubConstructionPrices[ship.name] || 0;
-                    const poeEquivalent = dubCost * 80; // 80 PoE per dubloon exchange rate
+                    const totalPoeCost = poePrice > 0 ? poePrice : dubCost * 80; // Use input or default 80 PoE/dub rate
+                    const costPerJobber = ship.pirates > 0 ? Math.round(totalPoeCost / ship.pirates) : 0;
 
                     return (
                       <tr key={ship.name} className="border-b border-pirate-brown/20">
@@ -200,7 +221,12 @@ export default function SinkCalc() {
                         </td>
                         <td className="py-4 px-2 text-center">
                           <span className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
-                            {poeEquivalent.toLocaleString()} PoE
+                            {totalPoeCost.toLocaleString()} PoE
+                          </span>
+                        </td>
+                        <td className="py-4 px-2 text-center">
+                          <span className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
+                            {costPerJobber.toLocaleString()} PoE
                           </span>
                         </td>
                       </tr>
@@ -212,14 +238,17 @@ export default function SinkCalc() {
             
             <div className="mt-6 p-4 bg-blue-50 border-2 border-blue-300 rounded-lg">
               <h4 className="pirate-subtitle-text text-center mb-2" style={{ color: '#1e40af' }}>
-                Exchange Rate Information
+                Calculation Information
               </h4>
               <div className="text-center space-y-2">
                 <div className="text-sm pirate-body-text">
-                  Conversion rate: 80 PoE = 1 Dubloon (approximate market rate)
+                  {poePrice > 0 
+                    ? `Using custom PoE price: ${poePrice.toLocaleString()} PoE`
+                    : "Default rate: 80 PoE = 1 Dubloon (approximate market rate)"
+                  }
                 </div>
                 <div className="text-xs pirate-body-text opacity-75">
-                  Construction costs are from YPPedia's ship construction section
+                  Construction costs from YPPedia • Cost per jobber = Total PoE cost ÷ Max pirates
                 </div>
               </div>
             </div>
