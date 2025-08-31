@@ -92,16 +92,16 @@ export default function NewPage() {
                               alt={puzzle.name}
                               className={`w-6 h-6 sm:w-8 sm:h-8 transition-all hover:scale-110 ${
                                 isFree
-                                  ? (isToday ? 'filter brightness-125 drop-shadow-lg' : '')
-                                  : 'filter grayscale opacity-60'
+                                  ? (isToday ? 'puzzle-game-today' : 'puzzle-game-free')
+                                  : 'puzzle-game-paid'
                               }`}
                             />
                           ) : (
                             <span
                               className={`text-lg sm:text-2xl transition-all hover:scale-110 ${
                                 isFree
-                                  ? (isToday ? 'filter brightness-125 drop-shadow-lg' : '')
-                                  : 'filter grayscale opacity-60'
+                                  ? (isToday ? 'puzzle-game-today' : 'puzzle-game-free')
+                                  : 'puzzle-game-paid'
                               }`}
                             >
                               {puzzle.icon}

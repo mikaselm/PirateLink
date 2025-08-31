@@ -998,3 +998,21 @@ font-size:3em!important;
 nav {z-index: 99999;}
 
 .settings-panel {background: rgba(255, 255, 255, 0.3)!important}
+
+/* Puzzle Game Schedule Styling */
+.puzzle-game-free {
+  /* Games that are free on this day - normal appearance */
+  filter: none;
+  opacity: 1;
+}
+
+.puzzle-game-paid {
+  /* Games that cost badges on this day - desaturated and more transparent */
+  filter: grayscale(100%);
+  opacity: 0.3;
+}
+
+.puzzle-game-today {
+  /* Today's highlight effect */
+  filter: brightness(125%) drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+}
