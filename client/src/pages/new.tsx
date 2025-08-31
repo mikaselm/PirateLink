@@ -63,23 +63,21 @@ export default function NewPage() {
         </div>
 
         {/* Weekly Schedule Table */}
-        <div className="overflow-x-auto doodle-border-subtle bg-aged-paper/30 p-4 rounded-lg">
-          <table className="w-full border-collapse bg-aged-paper/90 rounded-lg shadow-lg doodle-border-subtle">
+        <div className="overflow-x-auto doodle-border-subtle bg-aged-paper/30 p-2 rounded-lg">
+          <table className="w-full border-collapse bg-aged-paper/90 rounded-lg shadow-lg doodle-border-subtle text-xs sm:text-base">
             <thead>
               <tr className="bg-parchment-dark text-aged-paper">
-                <th className="border-2 border-parchment-medium p-4 text-center font-bold pirate-header-text text-aged-paper">
-                  ⚔️ Puzzle ⚔️
-                </th>
                 {daysOfWeek.map((day, index) => (
                   <th 
                     key={day} 
-                    className={`border-2 border-parchment-medium p-4 text-center font-bold pirate-header-text ${
+                    className={`border border-parchment-medium p-1 sm:p-2 text-center font-bold pirate-header-text text-xs sm:text-base ${
                       index === today ? 'bg-yellow-300 text-parchment-dark' : 'text-aged-paper'
                     }`}
                   >
-                    {index === today && '🌟 '}
-                    {day}
-                    {index === today && ' 🌟'}
+                    {index === today && '🌟'}
+                    <span className="block sm:hidden">{day.charAt(0)}</span>
+                    <span className="hidden sm:block">{day}</span>
+                    {index === today && '🌟'}
                   </th>
                 ))}
               </tr>
@@ -87,21 +85,13 @@ export default function NewPage() {
             <tbody>
               {puzzleGames.map((puzzle, puzzleIndex) => (
                 <tr key={puzzle.name} className={`${puzzleIndex % 2 === 0 ? 'bg-aged-paper/70' : 'bg-parchment-light/40'} hover:bg-yellow-100/50 transition-colors`}>
-                  <td className="border-2 border-parchment-medium p-4">
-                    <div 
-                      className="flex items-center justify-center cursor-pointer group"
-                      title={puzzle.name}
-                    >
-                      <span className="text-3xl hover:scale-125 transition-transform group-hover:animate-bounce">{puzzle.icon}</span>
-                    </div>
-                  </td>
                   {daysOfWeek.map((day, dayIndex) => {
                     const isFree = puzzle.freeOnDays.includes(dayIndex);
                     const isToday = dayIndex === today;
                     return (
                       <td 
                         key={day} 
-                        className={`border-2 border-parchment-medium p-4 text-center ${
+                        className={`border border-parchment-medium p-1 sm:p-2 text-center ${
                           isToday ? 'bg-yellow-200/70' : ''
                         }`}
                       >
@@ -110,7 +100,7 @@ export default function NewPage() {
                           title={`${puzzle.name} - ${isFree ? 'Free' : 'Costs badges'} on ${day}`}
                         >
                           <span 
-                            className={`text-3xl transition-all hover:scale-110 ${
+                            className={`text-lg sm:text-2xl transition-all hover:scale-110 ${
                               isFree 
                                 ? (isToday ? 'filter brightness-125 drop-shadow-lg' : '') 
                                 : 'filter grayscale opacity-40'
