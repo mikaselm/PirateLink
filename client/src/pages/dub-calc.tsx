@@ -45,6 +45,54 @@ const DUB_TYPES = [
   { name: "Molasses", basePrice: 55 }
 ];
 
+// Function to fetch current exchange rate from Google Sheets
+const fetchExchangeRate = async (): Promise<number> => {
+  try {
+    // Convert Google Sheets URL to CSV format
+    const csvUrl = 'https://docs.google.com/spreadsheets/d/1OPp7X3-d4IM1HStIt7Hq3629TurOICP4hUV8KPzISBY/export?format=csv';
+    
+    const response = await fetch(csvUrl);
+    const csvText = await response.text();
+    
+    // Parse CSV to find exchange rate
+    const lines = csvText.split('\n');
+    
+    // Look for a line containing "doubloon" or "exchange" (case insensitive)
+    for (const line of lines) {
+      const lowerLine = line.toLowerCase();
+      if (lowerLine.includes('doubloon') || lowerLine.includes('exchange')) {
+        // Extract numbers from the line
+        const numbers = line.match(/\d+(\.\d+)?/g);
+        if (numbers && numbers.length > 0) {
+          const rate = parseFloat(numbers[numbers.length - 1]); // Take the last number found
+          if (rate && rate > 0) {
+            return rate;
+          }
+        }
+      }
+    }
+    
+    // Fallback: look for any reasonable exchange rate value (between 50-150)
+    for (const line of lines) {
+      const numbers = line.match(/\d+(\.\d+)?/g);
+      if (numbers) {
+        for (const num of numbers) {
+          const rate = parseFloat(num);
+          if (rate >= 50 && rate <= 150) {
+            return rate;
+          }
+        }
+      }
+    }
+    
+    // If no rate found, return default
+    return 80;
+  } catch (error) {
+    console.error('Failed to fetch exchange rate:', error);
+    return 80; // Fallback to default
+  }
+};
+
 export default function SinkCalc() {
   const [calculation, setCalculation] = useState<any>(null);
   const [unpaidSinkers, setUnpaidSinkers] = useState<number>(1);
@@ -53,11 +101,8 @@ export default function SinkCalc() {
     const savedPrices = localStorage.getItem('sinkCalc_poePrices');
     return savedPrices ? JSON.parse(savedPrices) : {};
   });
-  const [exchangeRate, setExchangeRate] = useState(() => {
-    // Load saved exchange rate from localStorage
-    const savedRate = localStorage.getItem('sinkCalc_exchangeRate');
-    return savedRate ? Number(savedRate) : 80;
-  });
+  const [exchangeRate, setExchangeRate] = useState(80);
+  const [isLoadingExchangeRate, setIsLoadingExchangeRate] = useState(true);
 
   const form = useForm<DubCalcForm>({
     resolver: zodResolver(dubCalcSchema),
@@ -68,14 +113,42 @@ export default function SinkCalc() {
     }
   });
 
+  // Fetch current exchange rate on component mount
+  React.useEffect(() => {
+    const loadExchangeRate = async () => {
+      setIsLoadingExchangeRate(true);
+      
+      // First try to get saved rate from localStorage
+      const savedRate = localStorage.getItem('sinkCalc_exchangeRate');
+      if (savedRate) {
+        setExchangeRate(Number(savedRate));
+      }
+      
+      // Then fetch the latest rate from Google Sheets
+      try {
+        const currentRate = await fetchExchangeRate();
+        setExchangeRate(currentRate);
+        localStorage.setItem('sinkCalc_exchangeRate', currentRate.toString());
+      } catch (error) {
+        console.error('Failed to load current exchange rate:', error);
+      } finally {
+        setIsLoadingExchangeRate(false);
+      }
+    };
+
+    loadExchangeRate();
+  }, []);
+
   // Save data to localStorage whenever poePrices or exchangeRate changes
   React.useEffect(() => {
     localStorage.setItem('sinkCalc_poePrices', JSON.stringify(poePrices));
   }, [poePrices]);
 
   React.useEffect(() => {
-    localStorage.setItem('sinkCalc_exchangeRate', exchangeRate.toString());
-  }, [exchangeRate]);
+    if (!isLoadingExchangeRate) {
+      localStorage.setItem('sinkCalc_exchangeRate', exchangeRate.toString());
+    }
+  }, [exchangeRate, isLoadingExchangeRate]);
 
   const watchedDubType = form.watch("dubType");
   const selectedDub = DUB_TYPES.find(dub => dub.name === watchedDubType);
@@ -141,18 +214,40 @@ export default function SinkCalc() {
                 </div>
                 <Input
                   type="number"
-                  value={exchangeRate}
+                  value={isLoadingExchangeRate ? '' : exchangeRate}
                   onChange={(e) => setExchangeRate(Number(e.target.value))}
                   className="w-24 text-3xl font-fell font-bold text-center"
                   style={{ color: '#76360C', backgroundColor: 'transparent', border: 'none' }}
                   min="0"
+                  placeholder={isLoadingExchangeRate ? '...' : ''}
+                  disabled={isLoadingExchangeRate}
                 />
                 <div className="text-3xl font-fell font-bold" style={{ color: '#76360C' }}>
                   PoE
                 </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={async () => {
+                    setIsLoadingExchangeRate(true);
+                    try {
+                      const currentRate = await fetchExchangeRate();
+                      setExchangeRate(currentRate);
+                    } catch (error) {
+                      console.error('Failed to refresh exchange rate:', error);
+                    } finally {
+                      setIsLoadingExchangeRate(false);
+                    }
+                  }}
+                  disabled={isLoadingExchangeRate}
+                  className="ml-2"
+                >
+                  {isLoadingExchangeRate ? '...' : '↻'}
+                </Button>
               </div>
               <div className="text-sm font-fell opacity-75" style={{ color: '#76360C' }}>
-                Standard market exchange rate (approximate)
+                {isLoadingExchangeRate ? 'Loading current market rate...' : 'Current market exchange rate (auto-updated)'}
               </div>
             </div>
           </CardContent>
