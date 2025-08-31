@@ -47,24 +47,31 @@ export default function NewPage() {
     <div className="doodle-border doodle-shadow bg-transparent min-h-screen p-6">
       <SubHeaderBanner title="⚓ Daily Puzzle Schedule ⚓" className="section-title mb-8" />
       
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-8">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <span className="text-3xl">🏴‍☠️</span>
-            <p className="pirate-body-text text-lg font-bold">
-              Chart yer course through the daily puzzles, matey!
-            </p>
-            <span className="text-3xl">🏴‍☠️</span>
+      <div className="max-w-7xl mx-auto space-y-6">
+        {/* Introduction Section */}
+        <div className="doodle-border bg-transparent">
+          <div className="p-6">
+            <div className="text-center">
+              <div className="flex items-center justify-center gap-2 mb-4">
+                <span className="text-3xl">🏴‍☠️</span>
+                <p className="pirate-body-text text-lg font-bold">
+                  Chart yer course through the daily puzzles, matey!
+                </p>
+                <span className="text-3xl">🏴‍☠️</span>
+              </div>
+              <p className="pirate-body-text bg-parchment-light/20 p-4 rounded-lg border-2 border-parchment-medium doodle-border-subtle">
+                🦜 Most piracy puzzles be always free - only Rumble and Sword Fighting have scheduled free days. <br/>
+                ⚒️ Crafting puzzles require labor badges and 🍺 carousing puzzles require parlor badges when not free.
+              </p>
+            </div>
           </div>
-          <p className="pirate-body-text bg-parchment-light/20 p-4 rounded-lg border-2 border-parchment-medium doodle-border-subtle">
-            🦜 Most piracy puzzles be always free - only Rumble and Sword Fighting have scheduled free days. <br/>
-            ⚒️ Crafting puzzles require labor badges and 🍺 carousing puzzles require parlor badges when not free.
-          </p>
         </div>
 
         {/* Weekly Schedule Table */}
-        <div className="overflow-x-auto doodle-border-subtle bg-aged-paper/30 p-2 rounded-lg">
-          <table className="w-full border-collapse bg-aged-paper/90 rounded-lg shadow-lg doodle-border-subtle text-xs sm:text-base">
+        <div className="doodle-border bg-transparent">
+          <div className="p-6">
+            <div className="overflow-x-auto bg-aged-paper/30 p-2 rounded-lg">
+              <table className="w-full border-collapse bg-aged-paper/90 rounded-lg shadow-lg doodle-border-subtle text-xs sm:text-base">
             <thead>
               <tr className="bg-parchment-dark text-aged-paper">
                 {daysOfWeek.map((day, index) => (
@@ -115,11 +122,14 @@ export default function NewPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+            </table>
+          </div>
         </div>
+      </div>
 
-        {/* Pirate Legend */}
-        <div className="mt-8 bg-parchment-light/20 p-6 rounded-lg border-2 border-parchment-medium doodle-border-subtle">
+      {/* Pirate Legend */}
+      <div className="doodle-border bg-transparent">
+        <div className="p-6">
           <div className="text-center mb-4">
             <h3 className="pirate-header-text text-xl mb-2">🗺️ Legend of the Seven Seas 🗺️</h3>
           </div>
@@ -153,16 +163,21 @@ export default function NewPage() {
               <span className="text-lg">⚒️</span>
               <span className="pirate-body-text font-bold text-purple-800">Crafting</span>
             </div>
+            </div>
           </div>
         </div>
 
         {/* Pirate Quote */}
-        <div className="mt-6 text-center">
-          <p className="pirate-body-text italic text-lg">
-            "The sea be a harsh mistress, but her puzzles be fair game!" - Captain Redbeard
-          </p>
-          <div className="flex justify-center mt-2">
-            <span className="text-2xl">🦜</span>
+        <div className="doodle-border bg-transparent">
+          <div className="p-6">
+            <div className="text-center">
+              <p className="pirate-body-text italic text-lg">
+                "The sea be a harsh mistress, but her puzzles be fair game!" - Captain Redbeard
+              </p>
+              <div className="flex justify-center mt-2">
+                <span className="text-2xl">🦜</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
