@@ -129,7 +129,7 @@ export default function SinkCalc() {
                       Ship
                     </th>
                     <th className="text-center py-3 px-2 font-fell-sc font-bold text-base" style={{ color: '#76360C' }}>
-                      Construction Cost (Dubloons)
+                      Construction Cost (Doubloons)
                     </th>
                     <th className="text-center py-3 px-2 font-fell-sc font-bold text-base" style={{ color: '#76360C' }}>
                       PoE Cost
@@ -162,8 +162,8 @@ export default function SinkCalc() {
                       return shipImageMap[shipName] || sloopImage;
                     };
 
-                    // Dubloon construction prices (corrected values)
-                    const dubloonConstructionPrices: Record<string, number> = {
+                    // Doubloon construction prices (corrected values)
+                    const doubloonConstructionPrices: Record<string, number> = {
                       'Sloop': 20,
                       'Cutter': 30,
                       'Dhow': 32,
@@ -171,18 +171,18 @@ export default function SinkCalc() {
                       'Longship': 36,
                       'Baghlah': 38,
                       'Junk': 38,
-                      'Merchant brig': 40,
-                      'War brig': 50,
-                      'Merchant galleon': 60,
-                      'War galleon': 60,
+                      'Merchant Brig': 40,
+                      'War Brig': 50,
+                      'Merchant Galleon': 60,
+                      'War Galleon': 60,
                       'Xebec': 55,
-                      'War frigate': 75,
-                      'Grand frigate': 100
+                      'War Frigate': 75,
+                      'Grand Frigate': 100
                     };
 
-                    const dubloonCost = dubloonConstructionPrices[ship.name] || 0;
+                    const doubloonCost = doubloonConstructionPrices[ship.name] || 0;
                     const shipPoeCost = poePrices[ship.name] || 0;
-                    const totalPoeCost = shipPoeCost > 0 ? shipPoeCost : dubloonCost * 80; // Use ship-specific input or default 80 PoE/dubloon rate
+                    const totalPoeCost = shipPoeCost > 0 ? shipPoeCost : doubloonCost * 80; // Use ship-specific input or default 80 PoE/doubloon rate
                     const costPerJobber = ship.pirates > 0 ? Math.round(totalPoeCost / ship.pirates) : 0;
 
                     const handlePoeChange = (shipName: string, value: number) => {
@@ -208,7 +208,7 @@ export default function SinkCalc() {
                         </td>
                         <td className="py-4 px-2 text-center">
                           <span className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
-                            {dubloonCost} Dubloons
+                            {doubloonCost} Doubloons
                           </span>
                         </td>
                         <td className="py-4 px-2 text-center">
@@ -216,7 +216,7 @@ export default function SinkCalc() {
                             type="number"
                             value={shipPoeCost || ''}
                             onChange={(e) => handlePoeChange(ship.name, Number(e.target.value))}
-                            placeholder={`${(dubloonCost * 80).toLocaleString()}`}
+                            placeholder={`${(doubloonCost * 80).toLocaleString()}`}
                             className="w-24 doodle-input text-center text-xs"
                             min="0"
                           />
@@ -239,7 +239,7 @@ export default function SinkCalc() {
               </h4>
               <div className="text-center space-y-2">
                 <div className="text-sm pirate-body-text">
-                  Enter custom PoE prices or use default rate: 80 PoE = 1 Dubloon (approximate market rate)
+                  Enter custom PoE prices or use default rate: 80 PoE = 1 Doubloon (approximate market rate)
                 </div>
                 <div className="text-xs pirate-body-text opacity-75">
                   Construction costs from YPPedia • Cost per jobber = Total PoE cost ÷ Max pirates
