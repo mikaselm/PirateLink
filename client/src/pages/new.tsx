@@ -59,7 +59,7 @@ export default function NewPage() {
                 </p>
                 <span className="text-3xl">🏴‍☠️</span>
               </div>
-              <p className="pirate-body-text bg-parchment-light/20 p-4 rounded-lg border-2 border-parchment-medium doodle-border-subtle">
+              <p className="pirate-body-text bg-parchment-light/20 p-4 rounded-lg border-2 border-parchment-medium">
                 🦜 Most piracy puzzles be always free - only Rumble and Sword Fighting have scheduled free days. <br/>
                 ⚒️ Crafting puzzles require labor badges and 🍺 carousing puzzles require parlor badges when not free.
               </p>
