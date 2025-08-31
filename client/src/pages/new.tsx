@@ -44,7 +44,7 @@ export default function NewPage() {
   const today = new Date().getDay();
 
   return (
-    <div className="doodle-border doodle-shadow bg-transparent min-h-screen p-6">
+    <div className="bg-transparent min-h-screen p-6">
       <SubHeaderBanner title="⚓ Daily Puzzle Schedule ⚓" className="section-title mb-8" />
       
       <div className="max-w-7xl mx-auto space-y-6">
