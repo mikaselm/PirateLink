@@ -50,7 +50,7 @@ export default function NewPage() {
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Introduction Section */}
         <div className="bg-transparent">
-          <div className="p-6"></div>
+          <div className="p-6">
             <div className="text-center">
               <div className="flex items-center justify-center gap-2 mb-4">
                 <span className="text-3xl">🏴‍☠️</span>
