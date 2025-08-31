@@ -4,7 +4,12 @@ interface SubHeaderBannerProps {
 }
 
 export default function SubHeaderBanner({ title, className }: SubHeaderBannerProps) {
-  const displayText = title.toUpperCase() === 'NEW' ? 'GAME STATS' : title.toUpperCase();
+  let displayText = title.toUpperCase() === 'NEW' ? 'GAME STATS' : title.toUpperCase();
+  
+  // Handle the specific case for puzzle schedule
+  if (displayText === '⚓ DAILY PUZZLE SCHEDULE ⚓') {
+    displayText = 'PUZZLE SCHEDULE';
+  }
 
   return (
     <div
