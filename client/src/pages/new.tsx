@@ -108,47 +108,7 @@ export default function NewPage() {
         </div>
       </div>
 
-      {/* Pirate Legend */}
-      <div className="doodle-border bg-transparent">
-        <div className="p-6">
-          <div className="text-center mb-4">
-            <h3 className="pirate-header-text text-xl mb-2">🗺️ Legend of the Seven Seas 🗺️</h3>
-          </div>
-          
-          <div className="flex flex-wrap justify-center gap-6 text-sm mb-6">
-            <div className="flex items-center gap-3 bg-aged-paper/50 p-3 rounded-lg border border-parchment-medium">
-              <div className="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center font-bold">⚓</div>
-              <span className="pirate-body-text font-bold">Free to plunder, ye scurvy dog!</span>
-            </div>
-            <div className="flex items-center gap-3 bg-aged-paper/50 p-3 rounded-lg border border-parchment-medium">
-              <div className="w-6 h-6 bg-red-300 rounded-full flex items-center justify-center font-bold">☠️</div>
-              <span className="pirate-body-text font-bold">Costs badges, savvy?</span>
-            </div>
-            <div className="flex items-center gap-3 bg-yellow-200/70 p-3 rounded-lg border border-parchment-medium">
-              <div className="w-6 h-6 bg-yellow-300 rounded-full flex items-center justify-center font-bold">🌟</div>
-              <span className="pirate-body-text font-bold">Today's treasure!</span>
-            </div>
-          </div>
-
-          {/* Pirate Categories */}
-          <div className="flex flex-wrap justify-center gap-4">
-            <div className="flex items-center gap-2 bg-blue-100/70 px-4 py-2 rounded-full border-2 border-blue-300">
-              <span className="text-lg">🏴‍☠️</span>
-              <span className="pirate-body-text font-bold text-blue-800">Piracy</span>
-            </div>
-            <div className="flex items-center gap-2 bg-green-100/70 px-4 py-2 rounded-full border-2 border-green-300">
-              <span className="text-lg">🍺</span>
-              <span className="pirate-body-text font-bold text-green-800">Carousing</span>
-            </div>
-            <div className="flex items-center gap-2 bg-purple-100/70 px-4 py-2 rounded-full border-2 border-purple-300">
-              <span className="text-lg">⚒️</span>
-              <span className="pirate-body-text font-bold text-purple-800">Crafting</span>
-            </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Pirate Quote */}
+      {/* Pirate Quote */}
         <div className="doodle-border bg-transparent">
           <div className="p-6">
             <div className="text-center">
