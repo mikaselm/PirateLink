@@ -45,50 +45,57 @@ const DUB_TYPES = [
   { name: "Molasses", basePrice: 55 }
 ];
 
-// Function to fetch current exchange rate from Google Sheets
+// Function to fetch current exchange rate from ypp.mantid.org
 const fetchExchangeRate = async (): Promise<number> => {
   try {
-    // Convert Google Sheets URL to CSV format
-    const csvUrl = 'https://docs.google.com/spreadsheets/d/1OPp7X3-d4IM1HStIt7Hq3629TurOICP4hUV8KPzISBY/export?format=csv';
+    const response = await fetch('https://ypp.mantid.org/doubloons/');
+    const html = await response.text();
     
-    const response = await fetch(csvUrl);
-    const csvText = await response.text();
+    // Create a temporary div to parse the HTML
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = html;
     
-    // Parse CSV to find exchange rate
-    const lines = csvText.split('\n');
+    // Look for price information in the page
+    // The site likely has the current sale price displayed
+    const textContent = tempDiv.textContent || tempDiv.innerText || '';
     
-    // Look for a line containing "doubloon" or "exchange" (case insensitive)
-    for (const line of lines) {
-      const lowerLine = line.toLowerCase();
-      if (lowerLine.includes('doubloon') || lowerLine.includes('exchange')) {
-        // Extract numbers from the line
-        const numbers = line.match(/\d+(\.\d+)?/g);
-        if (numbers && numbers.length > 0) {
-          const rate = parseFloat(numbers[numbers.length - 1]); // Take the last number found
-          if (rate && rate > 0) {
-            return rate;
-          }
+    // Look for patterns like "80 PoE" or "price: 80" or similar
+    const pricePatterns = [
+      /(\d+(?:\.\d+)?)\s*poe/i,
+      /price[:\s]+(\d+(?:\.\d+)?)/i,
+      /selling[:\s]+(\d+(?:\.\d+)?)/i,
+      /current[:\s]+(\d+(?:\.\d+)?)/i,
+      /(\d+(?:\.\d+)?)\s*pieces?\s*of\s*eight/i
+    ];
+    
+    for (const pattern of pricePatterns) {
+      const match = textContent.match(pattern);
+      if (match) {
+        const rate = parseFloat(match[1]);
+        if (rate && rate > 0 && rate <= 200) { // Reasonable range check
+          console.log(`Found exchange rate: ${rate} PoE per Doubloon`);
+          return rate;
         }
       }
     }
     
-    // Fallback: look for any reasonable exchange rate value (between 50-150)
-    for (const line of lines) {
-      const numbers = line.match(/\d+(\.\d+)?/g);
-      if (numbers) {
-        for (const num of numbers) {
-          const rate = parseFloat(num);
-          if (rate >= 50 && rate <= 150) {
-            return rate;
-          }
+    // Look for any number between 50-150 as a fallback
+    const numbers = textContent.match(/\b(\d+(?:\.\d+)?)\b/g);
+    if (numbers) {
+      for (const numStr of numbers) {
+        const rate = parseFloat(numStr);
+        if (rate >= 50 && rate <= 150) {
+          console.log(`Found fallback exchange rate: ${rate} PoE per Doubloon`);
+          return rate;
         }
       }
     }
     
     // If no rate found, return default
+    console.log('No exchange rate found, using default: 80');
     return 80;
   } catch (error) {
-    console.error('Failed to fetch exchange rate:', error);
+    console.error('Failed to fetch exchange rate from ypp.mantid.org:', error);
     return 80; // Fallback to default
   }
 };
