@@ -9,27 +9,27 @@ interface PuzzleGame {
 }
 
 const puzzleGames: PuzzleGame[] = [
-  // Piracy Games
-  { name: 'Sailing', icon: '⛵', category: 'piracy', freeOnDays: [0, 2, 4, 6] },
-  { name: 'Rigging', icon: '🪢', category: 'piracy', freeOnDays: [1, 3, 5] },
-  { name: 'Carpentry', icon: '🔨', category: 'piracy', freeOnDays: [0, 1, 4, 5] },
-  { name: 'Patching', icon: '🧵', category: 'piracy', freeOnDays: [2, 3, 6] },
-  { name: 'Bilging', icon: '🚰', category: 'piracy', freeOnDays: [0, 2, 4, 6] },
-  { name: 'Gunning', icon: '💣', category: 'piracy', freeOnDays: [1, 3, 5] },
-  { name: 'Navigation', icon: '🧭', category: 'piracy', freeOnDays: [0, 1, 2] },
-  { name: 'Battle Navigation', icon: '⚔️', category: 'piracy', freeOnDays: [3, 4, 5, 6] },
+  // Piracy Games - Always free except Rumble and Sword Fighting
+  { name: 'Sailing', icon: '⛵', category: 'piracy', freeOnDays: [0, 1, 2, 3, 4, 5, 6] },
+  { name: 'Rigging', icon: '🪢', category: 'piracy', freeOnDays: [0, 1, 2, 3, 4, 5, 6] },
+  { name: 'Carpentry', icon: '🔨', category: 'piracy', freeOnDays: [0, 1, 2, 3, 4, 5, 6] },
+  { name: 'Patching', icon: '🧵', category: 'piracy', freeOnDays: [0, 1, 2, 3, 4, 5, 6] },
+  { name: 'Bilging', icon: '🚰', category: 'piracy', freeOnDays: [0, 1, 2, 3, 4, 5, 6] },
+  { name: 'Gunning', icon: '💣', category: 'piracy', freeOnDays: [0, 1, 2, 3, 4, 5, 6] },
+  { name: 'Navigation', icon: '🧭', category: 'piracy', freeOnDays: [0, 1, 2, 3, 4, 5, 6] },
+  { name: 'Battle Navigation', icon: '⚔️', category: 'piracy', freeOnDays: [0, 1, 2, 3, 4, 5, 6] },
+  { name: 'Treasure Haul', icon: '💰', category: 'piracy', freeOnDays: [0, 1, 2, 3, 4, 5, 6] },
   { name: 'Sword Fighting', icon: '⚔️', category: 'piracy', freeOnDays: [0, 2, 4, 6] },
   { name: 'Rumble', icon: '👊', category: 'piracy', freeOnDays: [1, 3, 5] },
-  { name: 'Treasure Haul', icon: '💰', category: 'piracy', freeOnDays: [0, 1, 2, 3] },
 
-  // Carousing Games
+  // Carousing Games - Require parlor badges when not free
   { name: 'Drinking', icon: '🍺', category: 'carousing', freeOnDays: [4, 5, 6] },
   { name: 'Hearts', icon: '♥️', category: 'carousing', freeOnDays: [0, 2, 4] },
   { name: 'Spades', icon: '♠️', category: 'carousing', freeOnDays: [1, 3, 5] },
   { name: 'Poker', icon: '🃏', category: 'carousing', freeOnDays: [2, 4, 6] },
   { name: 'Treasure Drop', icon: '💎', category: 'carousing', freeOnDays: [0, 1, 3] },
 
-  // Crafting Games
+  // Crafting Games - Require labor badges when not free
   { name: 'Distilling', icon: '🧪', category: 'crafting', freeOnDays: [5, 6] },
   { name: 'Alchemistry', icon: '⚗️', category: 'crafting', freeOnDays: [0, 1] },
   { name: 'Shipwrightery', icon: '🚢', category: 'crafting', freeOnDays: [2, 3] },
@@ -59,7 +59,8 @@ export default function NewPage() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-6">
           <p className="pirate-body-text">
-            Daily schedule of free puzzles. Puzzles not listed require Pieces of Eight to play.
+            Daily schedule of free puzzles. Piracy puzzles are always free except Rumble and Sword Fighting. 
+            Other puzzles require labor badges (crafting) or parlor badges (carousing) when not free.
           </p>
         </div>
 
@@ -136,7 +137,7 @@ export default function NewPage() {
           </div>
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 bg-red-100 rounded border"></div>
-            <span className="pirate-body-text">Costs PoE</span>
+            <span className="pirate-body-text">Requires badges</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 bg-yellow-200 rounded border"></div>
