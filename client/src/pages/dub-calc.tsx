@@ -162,18 +162,18 @@ export default function SinkCalc() {
                       return shipImageMap[shipName] || sloopImage;
                     };
 
-                    // Dubloon construction prices from YPPedia construction section
+                    // Dubloon construction prices from YPPedia construction section (cheapest available for each class)
                     const dubConstructionPrices: Record<string, number> = {
                       'Sloop': 20,
                       'Cutter': 45,
-                      'Dhow': 45,
+                      'Dhow': 45,   // Dhow and Fanchuan are both 45, using cheapest
                       'Fanchuan': 45,
                       'Longship': 75,
-                      'Baghlah': 135,
+                      'Baghlah': 135, // Baghlah and Junk are both 135, using cheapest
                       'Junk': 135,
-                      'Merchant brig': 225,
+                      'Merchant brig': 225, // Both brigs are 225, using cheapest
                       'War brig': 225,
-                      'Merchant galleon': 360,
+                      'Merchant galleon': 360, // Both galleons are 360, using cheapest
                       'War galleon': 360,
                       'Xebec': 570,
                       'War frigate': 900,
@@ -293,18 +293,18 @@ export default function SinkCalc() {
                       return shipImageMap[shipName] || sloopImage;
                     };
 
-                    // Dubloon construction prices from YPPedia
+                    // Dubloon construction prices from YPPedia (cheapest available for each class)
                     const dubPrices: Record<string, number> = {
                       'Sloop': 20,
                       'Cutter': 45,
-                      'Dhow': 45,
+                      'Dhow': 45,   // Dhow and Fanchuan are both 45, using cheapest
                       'Fanchuan': 45,
                       'Longship': 75,
-                      'Baghlah': 135,
+                      'Baghlah': 135, // Baghlah and Junk are both 135, using cheapest
                       'Junk': 135,
-                      'Merchant brig': 225,
+                      'Merchant brig': 225, // Both brigs are 225, using cheapest
                       'War brig': 225,
-                      'Merchant galleon': 360,
+                      'Merchant galleon': 360, // Both galleons are 360, using cheapest
                       'War galleon': 360,
                       'Xebec': 570,
                       'War frigate': 900,
