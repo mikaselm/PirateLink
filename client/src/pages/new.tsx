@@ -9,16 +9,7 @@ interface PuzzleGame {
 }
 
 const puzzleGames: PuzzleGame[] = [
-  // Piracy Games - Always free except Rumble and Sword Fighting
-  { name: 'Sailing', icon: '⛵', category: 'piracy', freeOnDays: [0, 1, 2, 3, 4, 5, 6] },
-  { name: 'Rigging', icon: '🪢', category: 'piracy', freeOnDays: [0, 1, 2, 3, 4, 5, 6] },
-  { name: 'Carpentry', icon: '🔨', category: 'piracy', freeOnDays: [0, 1, 2, 3, 4, 5, 6] },
-  { name: 'Patching', icon: '🧵', category: 'piracy', freeOnDays: [0, 1, 2, 3, 4, 5, 6] },
-  { name: 'Bilging', icon: '🚰', category: 'piracy', freeOnDays: [0, 1, 2, 3, 4, 5, 6] },
-  { name: 'Gunning', icon: '💣', category: 'piracy', freeOnDays: [0, 1, 2, 3, 4, 5, 6] },
-  { name: 'Navigation', icon: '🧭', category: 'piracy', freeOnDays: [0, 1, 2, 3, 4, 5, 6] },
-  { name: 'Battle Navigation', icon: '⚔️', category: 'piracy', freeOnDays: [0, 1, 2, 3, 4, 5, 6] },
-  { name: 'Treasure Haul', icon: '💰', category: 'piracy', freeOnDays: [0, 1, 2, 3, 4, 5, 6] },
+  // Piracy Games - Only Rumble and Sword Fighting need to be tracked
   { name: 'Sword Fighting', icon: '⚔️', category: 'piracy', freeOnDays: [0, 2, 4, 6] },
   { name: 'Rumble', icon: '👊', category: 'piracy', freeOnDays: [1, 3, 5] },
 
@@ -59,8 +50,8 @@ export default function NewPage() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-6">
           <p className="pirate-body-text">
-            Daily schedule of free puzzles. Piracy puzzles are always free except Rumble and Sword Fighting. 
-            Other puzzles require labor badges (crafting) or parlor badges (carousing) when not free.
+            Daily schedule of free puzzles. Most piracy puzzles are always free - only Rumble and Sword Fighting have scheduled free days. 
+            Crafting puzzles require labor badges and carousing puzzles require parlor badges when not free.
           </p>
         </div>
 
