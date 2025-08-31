@@ -1,4 +1,3 @@
-
 import SubHeaderBanner from "@/components/subheader-banner";
 
 interface PuzzleGame {
@@ -46,7 +45,7 @@ export default function NewPage() {
   return (
     <div className="bg-transparent min-h-screen p-6">
       <SubHeaderBanner title="⚓ Daily Puzzle Schedule ⚓" className="section-title mb-8" />
-      
+
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Weekly Schedule Table */}
         <div className="doodle-border bg-transparent">
@@ -56,8 +55,8 @@ export default function NewPage() {
             <thead>
               <tr className="bg-parchment-dark text-aged-paper">
                 {daysOfWeek.map((day, index) => (
-                  <th 
-                    key={day} 
+                  <th
+                    key={day}
                     className={`border border-parchment-medium p-1 sm:p-2 text-center font-bold pirate-header-text text-xs sm:text-base ${
                       index === today ? 'bg-yellow-300 text-parchment-dark' : 'text-aged-paper'
                     }`}
@@ -77,31 +76,31 @@ export default function NewPage() {
                     const isFree = puzzle.freeOnDays.includes(dayIndex);
                     const isToday = dayIndex === today;
                     return (
-                      <td 
-                        key={day} 
+                      <td
+                        key={day}
                         className={`border border-parchment-medium p-1 sm:p-2 text-center ${
                           isToday ? 'bg-yellow-200/70' : ''
                         }`}
                       >
-                        <div 
+                        <div
                           className="flex items-center justify-center cursor-pointer"
                           title={`${puzzle.name} - ${isFree ? 'Free' : 'Costs badges'} on ${day}`}
                         >
                           {puzzle.icon.startsWith('/attached_assets/') ? (
-                            <img 
+                            <img
                               src={puzzle.icon}
                               alt={puzzle.name}
                               className={`w-6 h-6 sm:w-8 sm:h-8 transition-all hover:scale-110 ${
-                                isFree 
-                                  ? (isToday ? 'filter brightness-125 drop-shadow-lg' : '') 
+                                isFree
+                                  ? (isToday ? 'filter brightness-125 drop-shadow-lg' : '')
                                   : 'filter grayscale opacity-60'
                               }`}
                             />
                           ) : (
-                            <span 
+                            <span
                               className={`text-lg sm:text-2xl transition-all hover:scale-110 ${
-                                isFree 
-                                  ? (isToday ? 'filter brightness-125 drop-shadow-lg' : '') 
+                                isFree
+                                  ? (isToday ? 'filter brightness-125 drop-shadow-lg' : '')
                                   : 'filter grayscale opacity-60'
                               }`}
                             >
