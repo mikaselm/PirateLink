@@ -120,7 +120,109 @@ export default function SinkCalc() {
         <SubHeaderBanner title="Dub Prices" />
         <Card className="bg-transparent">
           <CardContent className="pt-8 p-6 pb-8">
-            {/* Content will be added later */}
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead>
+                  <tr className="border-b-2 border-pirate-brown/30">
+                    <th className="text-left py-3 px-2 font-fell-sc font-bold text-base" style={{ color: '#76360C' }}>
+                      Ship
+                    </th>
+                    <th className="text-center py-3 px-2 font-fell-sc font-bold text-base" style={{ color: '#76360C' }}>
+                      Construction Cost (Dubloons)
+                    </th>
+                    <th className="text-center py-3 px-2 font-fell-sc font-bold text-base" style={{ color: '#76360C' }}>
+                      PoE Equivalent (80 PoE/Dub)
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {SHIP_TYPES.map((ship) => {
+                    // Map ship names to their corresponding images
+                    const getShipImage = (shipName: string) => {
+                      const shipImageMap: { [key: string]: string } = {
+                        'Sloop': sloopImage,
+                        'Cutter': cutterImage,
+                        'Dhow': dhowImage,
+                        'Fanchuan': fanchuanImage,
+                        'Longship': longshipImage,
+                        'Baghlah': baghlaImage,
+                        'Junk': junkImage,
+                        'Merchant brig': merchantBrigImage,
+                        'War brig': warBrigImage,
+                        'Merchant galleon': merchantGalleonImage,
+                        'War galleon': warGalleonImage,
+                        'Xebec': xebecImage,
+                        'War frigate': warFrigateImage,
+                        'Grand frigate': grandFrigateImage,
+                      };
+                      return shipImageMap[shipName] || sloopImage;
+                    };
+
+                    // Dubloon construction prices from YPPedia construction section
+                    const dubConstructionPrices: Record<string, number> = {
+                      'Sloop': 20,
+                      'Cutter': 45,
+                      'Dhow': 45,
+                      'Fanchuan': 45,
+                      'Longship': 75,
+                      'Baghlah': 135,
+                      'Junk': 135,
+                      'Merchant brig': 225,
+                      'War brig': 225,
+                      'Merchant galleon': 360,
+                      'War galleon': 360,
+                      'Xebec': 570,
+                      'War frigate': 900,
+                      'Grand frigate': 1500
+                    };
+
+                    const dubCost = dubConstructionPrices[ship.name] || 0;
+                    const poeEquivalent = dubCost * 80; // 80 PoE per dubloon exchange rate
+
+                    return (
+                      <tr key={ship.name} className="border-b border-pirate-brown/20">
+                        <td className="py-4 px-2">
+                          <div className="flex items-center space-x-3">
+                            <img 
+                              src={getShipImage(ship.name)} 
+                              alt={ship.name}
+                              className="w-12 h-8 object-contain"
+                            />
+                            <span className="font-fell font-medium text-sm" style={{ color: '#76360C' }}>
+                              {ship.name}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="py-4 px-2 text-center">
+                          <span className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
+                            {dubCost} Dubloons
+                          </span>
+                        </td>
+                        <td className="py-4 px-2 text-center">
+                          <span className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
+                            {poeEquivalent.toLocaleString()} PoE
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            
+            <div className="mt-6 p-4 bg-blue-50 border-2 border-blue-300 rounded-lg">
+              <h4 className="pirate-subtitle-text text-center mb-2" style={{ color: '#1e40af' }}>
+                Exchange Rate Information
+              </h4>
+              <div className="text-center space-y-2">
+                <div className="text-sm pirate-body-text">
+                  Conversion rate: 80 PoE = 1 Dubloon (approximate market rate)
+                </div>
+                <div className="text-xs pirate-body-text opacity-75">
+                  Construction costs are from YPPedia's ship construction section
+                </div>
+              </div>
+            </div>
           </CardContent>
         </Card>
       </div>
