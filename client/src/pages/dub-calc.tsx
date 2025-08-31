@@ -1,4 +1,5 @@
 import { useState } from "react";
+import * as React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -47,8 +48,16 @@ const DUB_TYPES = [
 export default function SinkCalc() {
   const [calculation, setCalculation] = useState<any>(null);
   const [unpaidSinkers, setUnpaidSinkers] = useState<number>(1);
-  const [poePrices, setPoePrices] = useState<{ [key: string]: number }>({});
-  const [exchangeRate, setExchangeRate] = useState(80); // State for editable exchange rate
+  const [poePrices, setPoePrices] = useState<{ [key: string]: number }>(() => {
+    // Load saved prices from localStorage
+    const savedPrices = localStorage.getItem('sinkCalc_poePrices');
+    return savedPrices ? JSON.parse(savedPrices) : {};
+  });
+  const [exchangeRate, setExchangeRate] = useState(() => {
+    // Load saved exchange rate from localStorage
+    const savedRate = localStorage.getItem('sinkCalc_exchangeRate');
+    return savedRate ? Number(savedRate) : 80;
+  });
 
   const form = useForm<DubCalcForm>({
     resolver: zodResolver(dubCalcSchema),
@@ -58,6 +67,15 @@ export default function SinkCalc() {
       targetPrice: 0
     }
   });
+
+  // Save data to localStorage whenever poePrices or exchangeRate changes
+  React.useEffect(() => {
+    localStorage.setItem('sinkCalc_poePrices', JSON.stringify(poePrices));
+  }, [poePrices]);
+
+  React.useEffect(() => {
+    localStorage.setItem('sinkCalc_exchangeRate', exchangeRate.toString());
+  }, [exchangeRate]);
 
   const watchedDubType = form.watch("dubType");
   const selectedDub = DUB_TYPES.find(dub => dub.name === watchedDubType);
