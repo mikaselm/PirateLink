@@ -45,43 +45,54 @@ export default function NewPage() {
 
   return (
     <div className="doodle-border doodle-shadow bg-transparent min-h-screen p-6">
-      <SubHeaderBanner title="Puzzle Schedule" className="section-title mb-8" />
+      <SubHeaderBanner title="⚓ Daily Puzzle Schedule ⚓" className="section-title mb-8" />
       
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-6">
-          <p className="pirate-body-text">
-            Daily schedule of free puzzles. Most piracy puzzles are always free - only Rumble and Sword Fighting have scheduled free days. 
-            Crafting puzzles require labor badges and carousing puzzles require parlor badges when not free.
+        <div className="text-center mb-8">
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <span className="text-3xl">🏴‍☠️</span>
+            <p className="pirate-body-text text-lg font-bold">
+              Chart yer course through the daily puzzles, matey!
+            </p>
+            <span className="text-3xl">🏴‍☠️</span>
+          </div>
+          <p className="pirate-body-text bg-parchment-light/20 p-4 rounded-lg border-2 border-parchment-medium doodle-border-subtle">
+            🦜 Most piracy puzzles be always free - only Rumble and Sword Fighting have scheduled free days. <br/>
+            ⚒️ Crafting puzzles require labor badges and 🍺 carousing puzzles require parlor badges when not free.
           </p>
         </div>
 
         {/* Weekly Schedule Table */}
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse bg-white/90 rounded-lg shadow-lg">
+        <div className="overflow-x-auto doodle-border-subtle bg-aged-paper/30 p-4 rounded-lg">
+          <table className="w-full border-collapse bg-aged-paper/90 rounded-lg shadow-lg doodle-border-subtle">
             <thead>
               <tr className="bg-parchment-dark text-aged-paper">
-                <th className="border border-parchment-medium p-3 text-left font-bold">Puzzle</th>
+                <th className="border-2 border-parchment-medium p-4 text-center font-bold pirate-header-text text-aged-paper">
+                  ⚔️ Puzzle ⚔️
+                </th>
                 {daysOfWeek.map((day, index) => (
                   <th 
                     key={day} 
-                    className={`border border-parchment-medium p-3 text-center font-bold ${
-                      index === today ? 'bg-yellow-200 text-parchment-dark' : ''
+                    className={`border-2 border-parchment-medium p-4 text-center font-bold pirate-header-text ${
+                      index === today ? 'bg-yellow-300 text-parchment-dark' : 'text-aged-paper'
                     }`}
                   >
+                    {index === today && '🌟 '}
                     {day}
+                    {index === today && ' 🌟'}
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {puzzleGames.map((puzzle, puzzleIndex) => (
-                <tr key={puzzle.name} className={puzzleIndex % 2 === 0 ? 'bg-white/50' : 'bg-gray-50/50'}>
-                  <td className="border border-parchment-medium p-3">
+                <tr key={puzzle.name} className={`${puzzleIndex % 2 === 0 ? 'bg-aged-paper/70' : 'bg-parchment-light/40'} hover:bg-yellow-100/50 transition-colors`}>
+                  <td className="border-2 border-parchment-medium p-4">
                     <div 
-                      className="flex items-center justify-center cursor-pointer"
+                      className="flex items-center justify-center cursor-pointer group"
                       title={puzzle.name}
                     >
-                      <span className="text-2xl hover:scale-110 transition-transform">{puzzle.icon}</span>
+                      <span className="text-3xl hover:scale-125 transition-transform group-hover:animate-bounce">{puzzle.icon}</span>
                     </div>
                   </td>
                   {daysOfWeek.map((day, dayIndex) => {
@@ -90,21 +101,21 @@ export default function NewPage() {
                     return (
                       <td 
                         key={day} 
-                        className={`border border-parchment-medium p-3 text-center ${
-                          isToday ? 'bg-yellow-100' : ''
+                        className={`border-2 border-parchment-medium p-4 text-center ${
+                          isToday ? 'bg-yellow-200/70' : ''
                         }`}
                       >
                         {isFree ? (
-                          <div className={`inline-flex items-center justify-center w-8 h-8 rounded-full ${
-                            isToday ? 'bg-green-500 text-white' : 'bg-green-200 text-green-800'
+                          <div className={`inline-flex items-center justify-center w-10 h-10 rounded-full font-bold text-lg transition-all hover:scale-110 ${
+                            isToday ? 'bg-green-600 text-white shadow-lg' : 'bg-green-400 text-green-900'
                           }`}>
-                            ✓
+                            ⚓
                           </div>
                         ) : (
-                          <div className={`inline-flex items-center justify-center w-8 h-8 rounded-full ${
-                            isToday ? 'bg-red-400 text-white' : 'bg-red-100 text-red-600'
+                          <div className={`inline-flex items-center justify-center w-10 h-10 rounded-full font-bold text-lg transition-all hover:scale-110 ${
+                            isToday ? 'bg-red-600 text-white shadow-lg' : 'bg-red-300 text-red-800'
                           }`}>
-                            ✗
+                            ☠️
                           </div>
                         )}
                       </td>
@@ -116,33 +127,52 @@ export default function NewPage() {
           </table>
         </div>
 
-        {/* Legend */}
-        <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm">
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 bg-green-200 rounded border"></div>
-            <span className="pirate-body-text">Free to play</span>
+        {/* Pirate Legend */}
+        <div className="mt-8 bg-parchment-light/20 p-6 rounded-lg border-2 border-parchment-medium doodle-border-subtle">
+          <div className="text-center mb-4">
+            <h3 className="pirate-header-text text-xl mb-2">🗺️ Legend of the Seven Seas 🗺️</h3>
           </div>
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 bg-red-100 rounded border"></div>
-            <span className="pirate-body-text">Requires badges</span>
+          
+          <div className="flex flex-wrap justify-center gap-6 text-sm mb-6">
+            <div className="flex items-center gap-3 bg-aged-paper/50 p-3 rounded-lg border border-parchment-medium">
+              <div className="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center font-bold">⚓</div>
+              <span className="pirate-body-text font-bold">Free to plunder, ye scurvy dog!</span>
+            </div>
+            <div className="flex items-center gap-3 bg-aged-paper/50 p-3 rounded-lg border border-parchment-medium">
+              <div className="w-6 h-6 bg-red-300 rounded-full flex items-center justify-center font-bold">☠️</div>
+              <span className="pirate-body-text font-bold">Costs badges, savvy?</span>
+            </div>
+            <div className="flex items-center gap-3 bg-yellow-200/70 p-3 rounded-lg border border-parchment-medium">
+              <div className="w-6 h-6 bg-yellow-300 rounded-full flex items-center justify-center font-bold">🌟</div>
+              <span className="pirate-body-text font-bold">Today's treasure!</span>
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 bg-yellow-200 rounded border"></div>
-            <span className="pirate-body-text">Today</span>
+
+          {/* Pirate Categories */}
+          <div className="flex flex-wrap justify-center gap-4">
+            <div className="flex items-center gap-2 bg-blue-100/70 px-4 py-2 rounded-full border-2 border-blue-300">
+              <span className="text-lg">🏴‍☠️</span>
+              <span className="pirate-body-text font-bold text-blue-800">Piracy</span>
+            </div>
+            <div className="flex items-center gap-2 bg-green-100/70 px-4 py-2 rounded-full border-2 border-green-300">
+              <span className="text-lg">🍺</span>
+              <span className="pirate-body-text font-bold text-green-800">Carousing</span>
+            </div>
+            <div className="flex items-center gap-2 bg-purple-100/70 px-4 py-2 rounded-full border-2 border-purple-300">
+              <span className="text-lg">⚒️</span>
+              <span className="pirate-body-text font-bold text-purple-800">Crafting</span>
+            </div>
           </div>
         </div>
 
-        {/* Categories Legend */}
-        <div className="mt-4 flex flex-wrap justify-center gap-4">
-          <span className={`inline-block px-3 py-1 rounded-full text-sm font-semibold ${getCategoryColor('piracy')}`}>
-            Piracy
-          </span>
-          <span className={`inline-block px-3 py-1 rounded-full text-sm font-semibold ${getCategoryColor('carousing')}`}>
-            Carousing
-          </span>
-          <span className={`inline-block px-3 py-1 rounded-full text-sm font-semibold ${getCategoryColor('crafting')}`}>
-            Crafting
-          </span>
+        {/* Pirate Quote */}
+        <div className="mt-6 text-center">
+          <p className="pirate-body-text italic text-lg">
+            "The sea be a harsh mistress, but her puzzles be fair game!" - Captain Redbeard
+          </p>
+          <div className="flex justify-center mt-2">
+            <span className="text-2xl">🦜</span>
+          </div>
         </div>
       </div>
     </div>
