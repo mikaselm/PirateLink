@@ -48,25 +48,6 @@ export default function NewPage() {
       <SubHeaderBanner title="⚓ Daily Puzzle Schedule ⚓" className="section-title mb-8" />
       
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Introduction Section */}
-        <div className="bg-transparent">
-          <div className="p-6">
-            <div className="text-center">
-              <div className="flex items-center justify-center gap-2 mb-4">
-                <span className="text-3xl">🏴‍☠️</span>
-                <p className="pirate-body-text text-lg font-bold">
-                  Chart yer course through the daily puzzles, matey!
-                </p>
-                <span className="text-3xl">🏴‍☠️</span>
-              </div>
-              <p className="pirate-body-text bg-parchment-light/20 p-4 rounded-lg border-2 border-parchment-medium">
-                🦜 Most piracy puzzles be always free - only Rumble and Sword Fighting have scheduled free days. <br/>
-                ⚒️ Crafting puzzles require labor badges and 🍺 carousing puzzles require parlor badges when not free.
-              </p>
-            </div>
-          </div>
-        </div>
-
         {/* Weekly Schedule Table */}
         <div className="doodle-border bg-transparent">
           <div className="p-6">
