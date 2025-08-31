@@ -129,7 +129,7 @@ export default function SinkCalc() {
                       Ship
                     </th>
                     <th className="text-center py-3 px-2 font-fell-sc font-bold text-base" style={{ color: '#76360C' }}>
-                      Construction Cost (Doubloons)
+                      Doubs
                     </th>
                     <th className="text-center py-3 px-2 font-fell-sc font-bold text-base" style={{ color: '#76360C' }}>
                       PoE Cost
