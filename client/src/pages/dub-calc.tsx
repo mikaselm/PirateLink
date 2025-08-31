@@ -48,51 +48,99 @@ const DUB_TYPES = [
 // Function to fetch current exchange rate from ypp.mantid.org
 const fetchExchangeRate = async (): Promise<number> => {
   try {
-    const response = await fetch('https://ypp.mantid.org/doubloons/');
-    const html = await response.text();
+    // Try with CORS proxy first
+    let response;
+    let html;
     
-    // Create a temporary div to parse the HTML
-    const tempDiv = document.createElement('div');
-    tempDiv.innerHTML = html;
+    try {
+      // Try direct fetch first
+      response = await fetch('https://ypp.mantid.org/doubloons/', {
+        mode: 'cors',
+        headers: {
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          'User-Agent': 'Mozilla/5.0 (compatible)'
+        }
+      });
+      
+      if (response.ok) {
+        html = await response.text();
+      } else {
+        throw new Error(`HTTP ${response.status}`);
+      }
+    } catch (corsError) {
+      console.log('Direct fetch failed, trying CORS proxy:', corsError);
+      
+      // Try with a public CORS proxy
+      response = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent('https://ypp.mantid.org/doubloons/')}`);
+      
+      if (!response.ok) {
+        throw new Error(`CORS proxy failed: ${response.status}`);
+      }
+      
+      html = await response.text();
+    }
     
-    // Look for price information in the page
-    // The site likely has the current sale price displayed
-    const textContent = tempDiv.textContent || tempDiv.innerText || '';
+    if (!html) {
+      throw new Error('No HTML content received');
+    }
     
-    // Look for patterns like "80 PoE" or "price: 80" or similar
+    console.log('Received HTML, length:', html.length);
+    
+    // Look for price patterns in the raw HTML text
     const pricePatterns = [
-      /(\d+(?:\.\d+)?)\s*poe/i,
-      /price[:\s]+(\d+(?:\.\d+)?)/i,
-      /selling[:\s]+(\d+(?:\.\d+)?)/i,
-      /current[:\s]+(\d+(?:\.\d+)?)/i,
-      /(\d+(?:\.\d+)?)\s*pieces?\s*of\s*eight/i
+      /(\d+(?:\.\d+)?)\s*(?:poe|pieces?\s*of\s*eight)/i,
+      /price[:\s]*(\d+(?:\.\d+)?)/i,
+      /selling[:\s]*(\d+(?:\.\d+)?)/i,
+      /current[:\s]*(\d+(?:\.\d+)?)/i,
+      /doubloon[s]?[:\s]*(\d+(?:\.\d+)?)/i,
+      /(\d+(?:\.\d+)?)[:\s]*(?:per|\/)\s*doubloon/i
     ];
     
+    for (const pattern of pricePatterns) {
+      const match = html.match(pattern);
+      if (match) {
+        const rate = parseFloat(match[1]);
+        if (rate && rate > 0 && rate <= 200) { // Reasonable range check
+          console.log(`Found exchange rate: ${rate} PoE per Doubloon using pattern: ${pattern}`);
+          return rate;
+        }
+      }
+    }
+    
+    // Create a temporary div to parse the HTML for better text extraction
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = html;
+    const textContent = tempDiv.textContent || tempDiv.innerText || '';
+    
+    console.log('Extracted text content, length:', textContent.length);
+    
+    // Try patterns on the extracted text
     for (const pattern of pricePatterns) {
       const match = textContent.match(pattern);
       if (match) {
         const rate = parseFloat(match[1]);
-        if (rate && rate > 0 && rate <= 200) { // Reasonable range check
-          console.log(`Found exchange rate: ${rate} PoE per Doubloon`);
+        if (rate && rate > 0 && rate <= 200) {
+          console.log(`Found exchange rate in text: ${rate} PoE per Doubloon`);
           return rate;
         }
       }
     }
     
-    // Look for any number between 50-150 as a fallback
+    // Look for any reasonable number in the 50-150 range as fallback
     const numbers = textContent.match(/\b(\d+(?:\.\d+)?)\b/g);
     if (numbers) {
-      for (const numStr of numbers) {
-        const rate = parseFloat(numStr);
-        if (rate >= 50 && rate <= 150) {
-          console.log(`Found fallback exchange rate: ${rate} PoE per Doubloon`);
-          return rate;
-        }
+      const reasonableRates = numbers
+        .map(n => parseFloat(n))
+        .filter(n => n >= 50 && n <= 150);
+      
+      if (reasonableRates.length > 0) {
+        const rate = reasonableRates[0]; // Take the first reasonable rate found
+        console.log(`Found fallback exchange rate: ${rate} PoE per Doubloon`);
+        return rate;
       }
     }
     
-    // If no rate found, return default
-    console.log('No exchange rate found, using default: 80');
+    console.log('No exchange rate found in content, using default: 80');
     return 80;
   } catch (error) {
     console.error('Failed to fetch exchange rate from ypp.mantid.org:', error);
