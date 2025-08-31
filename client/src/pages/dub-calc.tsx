@@ -47,7 +47,7 @@ const DUB_TYPES = [
 export default function SinkCalc() {
   const [calculation, setCalculation] = useState<any>(null);
   const [unpaidSinkers, setUnpaidSinkers] = useState<number[]>([0]);
-  const [poePrice, setPoePrice] = useState<number>(0);
+  const [poePrices, setPoePrices] = useState<{ [key: string]: number }>({});
 
   const form = useForm<DubCalcForm>({
     resolver: zodResolver(dubCalcSchema),
@@ -121,22 +121,6 @@ export default function SinkCalc() {
         <SubHeaderBanner title="Dub Prices" />
         <Card className="bg-transparent">
           <CardContent className="pt-8 p-6 pb-8">
-            {/* PoE Price Input */}
-            <div className="mb-6 flex items-center justify-center gap-4">
-              <label className="font-fell font-bold text-base" style={{ color: '#76360C' }}>
-                PoE Price:
-              </label>
-              <Input
-                type="number"
-                value={poePrice}
-                onChange={(e) => setPoePrice(Number(e.target.value))}
-                placeholder="Enter PoE price"
-                className="w-32 doodle-input"
-                min="0"
-              />
-              <span className="font-fell text-sm" style={{ color: '#76360C' }}>PoE</span>
-            </div>
-
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
@@ -197,8 +181,16 @@ export default function SinkCalc() {
                     };
 
                     const dubCost = dubConstructionPrices[ship.name] || 0;
-                    const totalPoeCost = poePrice > 0 ? poePrice : dubCost * 80; // Use input or default 80 PoE/dub rate
+                    const shipPoeCost = poePrices[ship.name] || 0;
+                    const totalPoeCost = shipPoeCost > 0 ? shipPoeCost : dubCost * 80; // Use ship-specific input or default 80 PoE/dub rate
                     const costPerJobber = ship.pirates > 0 ? Math.round(totalPoeCost / ship.pirates) : 0;
+
+                    const handlePoeChange = (shipName: string, value: number) => {
+                      setPoePrices(prev => ({
+                        ...prev,
+                        [shipName]: value
+                      }));
+                    };
 
                     return (
                       <tr key={ship.name} className="border-b border-pirate-brown/20">
@@ -220,9 +212,19 @@ export default function SinkCalc() {
                           </span>
                         </td>
                         <td className="py-4 px-2 text-center">
-                          <span className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
-                            {totalPoeCost.toLocaleString()} PoE
-                          </span>
+                          <div className="flex flex-col items-center gap-2">
+                            <Input
+                              type="number"
+                              value={shipPoeCost || ''}
+                              onChange={(e) => handlePoeChange(ship.name, Number(e.target.value))}
+                              placeholder={`${(dubCost * 80).toLocaleString()}`}
+                              className="w-24 doodle-input text-center text-xs"
+                              min="0"
+                            />
+                            <span className="font-fell font-bold text-xs" style={{ color: '#76360C' }}>
+                              {totalPoeCost.toLocaleString()} PoE
+                            </span>
+                          </div>
                         </td>
                         <td className="py-4 px-2 text-center">
                           <span className="font-fell font-bold text-sm" style={{ color: '#76360C' }}>
@@ -242,10 +244,7 @@ export default function SinkCalc() {
               </h4>
               <div className="text-center space-y-2">
                 <div className="text-sm pirate-body-text">
-                  {poePrice > 0 
-                    ? `Using custom PoE price: ${poePrice.toLocaleString()} PoE`
-                    : "Default rate: 80 PoE = 1 Dubloon (approximate market rate)"
-                  }
+                  Enter custom PoE prices or use default rate: 80 PoE = 1 Dubloon (approximate market rate)
                 </div>
                 <div className="text-xs pirate-body-text opacity-75">
                   Construction costs from YPPedia • Cost per jobber = Total PoE cost ÷ Max pirates
