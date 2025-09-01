@@ -1021,3 +1021,7 @@ nav {z-index: 99999;}
   /* Today's highlight effect */
   filter: brightness(125%) drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
 }
+
+.schedule-icon {width:200px;
+               height:100%;}
+
