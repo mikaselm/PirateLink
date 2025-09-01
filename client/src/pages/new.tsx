@@ -62,7 +62,7 @@ export default function NewPage() {
       <div className="doodle-border bg-transparent mb-8">
         <div className="p-6">
           <div className="space-y-4 text-center">
-            <div className="pirate-body-text text-sm mb-2">
+            <div className="pirate-body-text text-sm mb-6">
               Game Time: {new Date().toLocaleTimeString('en-US', {
                 timeZone: 'America/Los_Angeles',
                 hour: 'numeric',
