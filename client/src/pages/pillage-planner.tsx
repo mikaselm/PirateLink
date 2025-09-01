@@ -358,7 +358,7 @@ export default function PillagePlanner() {
                         </FormControl>
                         <div className="flex justify-between text-sm text-muted-foreground">
                           <span>0%</span>
-                          <span>{maxSwabbies} max</span>
+                          <span>100%</span>
                         </div>
                         <FormMessage />
                       </FormItem>
