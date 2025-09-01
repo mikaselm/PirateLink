@@ -1,15 +1,29 @@
 {
   "name": "Puzzle Pirates Companion",
-  "short_name": "PP Companion",
+  "short_name": "PP Companion", 
   "description": "Complete trading and exploration companion for Puzzle Pirates players",
   "start_url": "/",
+  "id": "/",
   "display": "standalone",
   "background_color": "#2c1810",
   "theme_color": "#8b4513",
   "orientation": "portrait-primary",
   "scope": "/",
   "lang": "en",
+  "dir": "ltr",
   "categories": ["games", "productivity", "utilities"],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "screenshots": [
+    {
+      "src": "/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Puzzle Pirates Companion main interface"
+    }
+  ],
   "icons": [
     {
       "src": "/app-icon.png",
