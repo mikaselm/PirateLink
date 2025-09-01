@@ -149,8 +149,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
     return pairMapResult;
   }, [lpPairs]);
 
-  const ship = useMemo(() => cfg.defaultShipType || "sloop", [cfg.defaultShipType]); // Initialize with default or 'sloop'
-  const setShip = useState<Ship>(ship)[1]; // Dummy setShip to satisfy type checker, actual state is managed by prop
+  const [ship, setShip] = useState<Ship>("sloop"); // Proper state management for ship selection
 
   const [legs, setLegs] = useState<Leg[]>([{ from: "", to: "" }]);
   const [prices, setPrices] = useState<any>({});
@@ -989,9 +988,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 {drinkAnalysis.analysis.rum && !isNaN(drinkAnalysis.analysis.rum.costPerUnit) && (
                   <div className="text-sm font-fell opacity-75 mt-1 flex items-center justify-center gap-1" style={{ color: '#76360C' }}>
                     {drinkAnalysis.analysis.rum.costPerUnit.toFixed(1)} 
-                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-5 h-5" style={{ imageRendering: 'pixelated', imageRendering: 'crisp-edges' }} />
+                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-5 h-5" style={{ imageRendering: 'pixelated' }} />
                     /
-                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="h-5 w-auto" style={{ imageRendering: 'pixelated', imageRendering: 'crisp-edges' }} />
+                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="h-5 w-auto" style={{ imageRendering: 'pixelated' }} />
                   </div>
                 )}
               </div>
@@ -1005,9 +1004,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 {drinkAnalysis.analysis.grog && !isNaN(drinkAnalysis.analysis.grog.costPerUnit) && (
                   <div className="text-sm font-fell opacity-75 mt-1 flex items-center justify-center gap-1" style={{ color: '#76360C' }}>
                     {drinkAnalysis.analysis.grog.costPerUnit.toFixed(1)} 
-                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-5 h-5" style={{ imageRendering: 'pixelated', imageRendering: 'crisp-edges' }} />
+                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-5 h-5" style={{ imageRendering: 'pixelated' }} />
                     /
-                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="h-5 w-auto" style={{ imageRendering: 'pixelated', imageRendering: 'crisp-edges' }} />
+                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="h-5 w-auto" style={{ imageRendering: 'pixelated' }} />
                   </div>
                 )}
               </div>
@@ -1021,9 +1020,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
                 {drinkAnalysis.analysis.swill && !isNaN(drinkAnalysis.analysis.swill.costPerUnit) && (
                   <div className="text-sm font-fell opacity-75 mt-1 flex items-center justify-center gap-1" style={{ color: '#76360C' }}>
                     {drinkAnalysis.analysis.swill.costPerUnit.toFixed(1)} 
-                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-5 h-5" style={{ imageRendering: 'pixelated', imageRendering: 'crisp-edges' }} />
+                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-5 h-5" style={{ imageRendering: 'pixelated' }} />
                     /
-                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="h-5 w-auto" style={{ imageRendering: 'pixelated', imageRendering: 'crisp-edges' }} />
+                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="h-5 w-auto" style={{ imageRendering: 'pixelated' }} />
                   </div>
                 )}
               </div>
@@ -1034,9 +1033,9 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
               <div className="mt-3 p-2 bg-white/10 rounded-lg">
                 <div className="flex items-center justify-center gap-3 text-xs font-fell" style={{ color: '#76360C' }}>
                   <div className="flex items-center gap-1">
-                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-4 h-4" style={{ imageRendering: 'pixelated', imageRendering: 'crisp-edges' }} />
+                    <img src="/attached_assets/Piecesofeight_1755982797615.png" alt="PoE" className="w-4 h-4" style={{ imageRendering: 'pixelated' }} />
                     /
-                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="h-4 w-auto" style={{ imageRendering: 'pixelated', imageRendering: 'crisp-edges' }} />
+                    <img src="/attached_assets/Fine-rum_1755982797616.png" alt="Fine Rum" className="h-4 w-auto" style={{ imageRendering: 'pixelated' }} />
                   </div>
                   <span className="opacity-75">-</span>
                   <span>Fine Rum Equivalency Prices</span>
