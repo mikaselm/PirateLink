@@ -7,8 +7,8 @@ import { usePirate } from "@/context/pirate-context";
 
 interface MobileLayoutProps {
   children: React.ReactNode;
-  activeTab: 'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new' | 'dub-calc' | 'privacy-policy';
-  onTabChange: (tab: 'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new' | 'dub-calc' | 'privacy-policy') => void;
+  activeTab: 'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new' | 'dub-calc';
+  onTabChange: (tab: 'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new' | 'dub-calc') => void;
 }
 
 export default function MobileLayout({ children, activeTab, onTabChange }: MobileLayoutProps) {
@@ -45,7 +45,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
               <span className="sr-only">Settings</span>
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="settings-panel overflow-y-auto" style={{ backgroundColor: 'rgba(253, 247, 241, 0.95) !important' }}>
+          <SheetContent side="right" className="content-overlay settings-panel">
             <SheetHeader>
               <SheetTitle className="flex items-center space-x-2">
                 <div
@@ -63,11 +63,8 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
                 Configure your default pirate settings
               </SheetDescription>
             </SheetHeader>
-            <div className="mt-6 pb-6">
-              <SettingsContent 
-              onClose={() => setSettingsOpen(false)} 
-              onNavigateToPrivacyPolicy={() => onTabChange('privacy-policy')}
-            />
+            <div className="mt-6">
+              <SettingsContent onClose={() => setSettingsOpen(false)} />
             </div>
           </SheetContent>
         </Sheet>

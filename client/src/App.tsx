@@ -11,10 +11,9 @@ import PillageCalculatorPage from "@/pages/pillage-calculator";
 import YarrgAgePage from "@/pages/yarrg-age";
 import NewPage from "@/pages/new";
 import SinkCalc from "@/pages/dub-calc";
-import PrivacyPolicyPage from "@/pages/privacy-policy";
 
 function App() {
-  const [activeTab, setActiveTab] = useState<'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new' | 'dub-calc' | 'privacy-policy'>('new');
+  const [activeTab, setActiveTab] = useState<'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new' | 'dub-calc'>('new');
 
   const renderCurrentTab = () => {
     switch (activeTab) {
@@ -30,8 +29,6 @@ function App() {
         return <NewPage />;
       case 'dub-calc':
         return <SinkCalc />;
-      case 'privacy-policy':
-        return <PrivacyPolicyPage />;
       default:
         return <Home />;
     }

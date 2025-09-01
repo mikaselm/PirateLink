@@ -10,11 +10,6 @@ packages = ["sqlite", "unzip", "openjdk17", "android-tools"]
 deploymentTarget = "autoscale"
 build = ["npm", "run", "build"]
 run = ["npm", "run", "start"]
-ignoredPaths = [".config", "temp"]
-
-[[deployment.rewrites]]
-from = "/*"
-to = "/index.html"
 
 [[ports]]
 localPort = 5000
@@ -24,7 +19,7 @@ externalPort = 80
 PORT = "5000"
 
 [workflows]
-runButton = "Development Server"
+runButton = "Project"
 
 [[workflows.workflow]]
 name = "Project"
@@ -43,14 +38,5 @@ author = "agent"
 task = "shell.exec"
 args = "npm run dev"
 waitForPort = 5000
-
-[[workflows.workflow]]
-name = "Development Server"
-author = 45819563
-mode = "sequential"
-
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "npm run dev"
 
 [agent]

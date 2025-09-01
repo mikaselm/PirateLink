@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Shield } from "lucide-react";
+// Removed lucide-react imports, using Font Awesome duotone icons instead
 import { useToast } from "@/hooks/use-toast";
 import { PUZZLE_PIRATES_OCEANS } from "@shared/schema";
 import { usePirate } from "@/context/pirate-context";
@@ -20,10 +20,9 @@ type SettingsForm = z.infer<typeof settingsSchema>;
 
 interface SettingsContentProps {
   onClose?: () => void;
-  onNavigateToPrivacyPolicy: () => void;
 }
 
-export default function SettingsContent({ onClose, onNavigateToPrivacyPolicy }: SettingsContentProps) {
+export default function SettingsContent({ onClose }: SettingsContentProps) {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [isSearching, setIsSearching] = useState(false);
@@ -42,7 +41,7 @@ export default function SettingsContent({ onClose, onNavigateToPrivacyPolicy }: 
     try {
       // Check if pirate name or ocean changed
       const pirateChanged = data.defaultPirateName !== defaultPirateName || data.defaultOcean !== defaultOcean;
-
+      
       setDefaults(data.defaultPirateName, data.defaultOcean);
 
       // If pirate changed, also refresh the entire app
@@ -84,7 +83,7 @@ export default function SettingsContent({ onClose, onNavigateToPrivacyPolicy }: 
     try {
       // First refresh the app to clear all cached data
       refreshAppForNewPirate();
-
+      
       // Save the new settings (this will also trigger cache invalidation)
       setDefaults(formData.defaultPirateName, formData.defaultOcean);
 
@@ -196,23 +195,6 @@ export default function SettingsContent({ onClose, onNavigateToPrivacyPolicy }: 
             </Button>
           </div>
       </form>
-          
-      {/* Privacy Policy Link */}
-      <div className="mt-6 pt-4 border-t border-gray-200">
-        <Button
-          variant="outline"
-          className="w-full"
-          onClick={() => {
-            onNavigateToPrivacyPolicy();
-            if (onClose) {
-              onClose();
-            }
-          }}
-        >
-          <Shield className="mr-2" size={16} />
-          Privacy Policy
-        </Button>
-      </div>
     </Form>
   );
 }

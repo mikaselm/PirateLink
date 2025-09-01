@@ -1007,11 +1007,6 @@ nav {z-index: 99999;}
 
 .settings-panel {background: transparent!important}
 
-/* Override settings panel background with higher specificity */
-.settings-panel.overflow-y-auto {
-  background: rgba(253, 247, 241, 0.95) !important;
-}
-
 /* Puzzle Game Schedule Styling */
 .schedule-icon {
   width: 64px;

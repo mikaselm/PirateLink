@@ -648,8 +648,29 @@ export const YPPEDIA_TROPHY_IMAGES: Record<string, string> = {
   "Waterlogged Spyglass": "https://yppedia.puzzlepirates.com/images/0/0e/Trophy-Waterlogged_Spyglass.png",
   "Hasty Sketch": "https://yppedia.puzzlepirates.com/images/3/35/Trophy-Hasty_Sketch.png",
 
-  // Additional unique trophies
+  // Ultimate skill trophies
+  "Ultimate Battle Navigator": "https://yppedia.puzzlepirates.com/images/f/fd/Trophy-Ultimate_Battle_Navigator.png",
+  "Ultimate Bilger": "https://yppedia.puzzlepirates.com/images/2/28/Trophy-Ultimate_Bilger.png",
+  "Ultimate Carpenter": "https://yppedia.puzzlepirates.com/images/0/01/Trophy-Ultimate_Carpenter.png",
+  "Ultimate Gunner": "https://yppedia.puzzlepirates.com/images/9/95/Trophy-Ultimate_Gunner.png",
+  "Ultimate Navigator": "https://yppedia.puzzlepirates.com/images/d/df/Trophy-Ultimate_Navigator.png",
   "Ultimate Patcher": "https://yppedia.puzzlepirates.com/images/d/db/Trophy-Ultimate_Patcher.png",
+  "Ultimate Rigger": "https://yppedia.puzzlepirates.com/images/1/18/Trophy-Ultimate_Rigger.png",
+  "Ultimate Rumbler": "https://yppedia.puzzlepirates.com/images/9/9a/Trophy-Ultimate_Rumbler.png",
+  "Ultimate Sailor": "https://yppedia.puzzlepirates.com/images/e/e1/Trophy-Ultimate_Sailor.png",
+  "Ultimate Swordfighter": "https://yppedia.puzzlepirates.com/images/3/3f/Trophy-Ultimate_Swordfighter.png",
+  "Ultimate Treasure Hauler": "https://yppedia.puzzlepirates.com/images/f/fe/Trophy-Ultimate_Treasure_Hauler.png",
+  "Ultimate Drinker": "https://yppedia.puzzlepirates.com/images/4/4b/Trophy-Ultimate_Drinker.png",
+  "Ultimate Hearts Player": "https://yppedia.puzzlepirates.com/images/c/c5/Trophy-Ultimate_Hearts_Player.png",
+  "Ultimate Poker Player": "https://yppedia.puzzlepirates.com/images/f/fe/Trophy-Ultimate_Poker_Player.png",
+  "Ultimate Spades Player": "https://yppedia.puzzlepirates.com/images/6/64/Trophy-Ultimate_Spades_Player.png",
+  "Ultimate Treasure Drop Player": "https://yppedia.puzzlepirates.com/images/c/cc/Trophy-Ultimate_Treasure_Drop_Player.png",
+  "Ultimate Alchemist": "https://yppedia.puzzlepirates.com/images/d/df/Trophy-Ultimate_Alchemist.png",
+  "Ultimate Blacksmith": "https://yppedia.puzzlepirates.com/images/f/fe/Trophy-Ultimate_Blacksmith.png",
+  "Ultimate Distiller": "https://yppedia.puzzlepirates.com/images/2/26/Trophy-Ultimate_Distiller.png",
+  "Ultimate Forager": "https://yppedia.puzzlepirates.com/images/7/77/Trophy-Ultimate_Forager.png",
+  "Ultimate Shipwright": "https://yppedia.puzzlepirates.com/images/9/9d/Trophy-Ultimate_Shipwright.png",
+  "Ultimate Weaver": "https://yppedia.puzzlepirates.com/images/7/76/Trophy-Ultimate_Weaver.png",
 
   // Special trophies
   "Ultimate Pirate": "https://yppedia.puzzlepirates.com/images/5/56/Trophy-Ultimate_Pirate.png",

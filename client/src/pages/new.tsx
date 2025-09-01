@@ -45,7 +45,7 @@ export default function NewPage() {
   return (
     <div className="bg-transparent min-h-screen p-6">
       {/* Additional Section */}
-      <div
+      <div 
         className="w-full h-16 flex items-center justify-center relative mb-2 z-20"
         style={{
           backgroundImage: `url('/attached_assets/SubHeader_1754082223445.png')`,
@@ -136,7 +136,7 @@ export default function NewPage() {
                     return (
                       <td
                         key={day}
-                        className="border border-parchment-medium px-1 py-0.5 text-center"
+                        className={`border border-parchment-medium px-1 py-0.5 text-center`}
                         style={isToday ? { backgroundColor: '#dfc38c' } : {}}
                       >
                         <div
@@ -174,21 +174,6 @@ export default function NewPage() {
             </table>
           </div>
         </div>
-      </div>
-
-      {/* Disclaimer */}
-      <div className="w-full mt-16 mb-12 py-6 px-4 text-center"
-           style={{
-             borderRadius: '8px'
-           }}>
-        <p className="font-fell" style={{
-          color: '#76360C',
-          fontWeight: 'bold',
-          fontSize: '14px',
-          lineHeight: '1.5'
-        }}>
-          Yohoho Puzzle Pirates is a trademark of Grey Havens. This app is not endorsed or sponsored by Grey Havens.
-        </p>
       </div>
       </div>
     </div>

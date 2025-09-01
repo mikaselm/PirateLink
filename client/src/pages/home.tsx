@@ -88,23 +88,6 @@ export default function Home() {
           </Card>
         </div>
       )}
-
-      {/* Disclaimer - Positioned at bottom with clear visibility */}
-      <div className="w-full mt-16 mb-12 py-6 px-4 text-center border-t-2" 
-           style={{ 
-             borderColor: '#76360C', 
-             backgroundColor: 'rgba(253, 247, 241, 0.8)',
-             borderRadius: '8px'
-           }}>
-        <p className="font-fell" style={{ 
-          color: '#76360C', 
-          fontWeight: 'bold', 
-          fontSize: '14px',
-          lineHeight: '1.5'
-        }}>
-          Yohoho Puzzle Pirates is a trademark of Grey Havens. This app is not endorsed or sponsored by Grey Havens.
-        </p>
-      </div>
     </div>
   );
 }
