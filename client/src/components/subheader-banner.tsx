@@ -21,6 +21,11 @@ export default function SubHeaderBanner({ title, className }: SubHeaderBannerPro
     displayText = 'EXCHANGE RATE';
   }
 
+  // Handle the specific case for dub prices
+  if (displayText === 'DUB PRICES') {
+    displayText = 'COSTS';
+  }
+
   return (
     <div
       className="w-full h-16 flex items-center justify-center relative mb-2 z-20"
