@@ -121,21 +121,21 @@ export default function NewPage() {
 
       {/* Additional Doodle Border Section */}
       <div className="doodle-border bg-transparent">
-        <div className="p-6">
-          <div 
-            className="w-full h-16 flex items-center justify-center relative mb-6"
-            style={{
-              backgroundImage: `url('/attached_assets/SubHeader_1754082223445.png')`,
-              backgroundSize: 'contain',
-              backgroundPosition: 'center',
-              backgroundRepeat: 'no-repeat'
-            }}
-          >
-            <h2 className="subheader-banner-text">
-              Additional Section
-            </h2>
-          </div>
+        <div 
+          className="w-full h-16 flex items-center justify-center relative mb-6"
+          style={{
+            backgroundImage: `url('/attached_assets/SubHeader_1754082223445.png')`,
+            backgroundSize: 'contain',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat'
+          }}
+        >
+          <h2 className="subheader-banner-text">
+            Additional Section
+          </h2>
+        </div>
 
+        <div className="p-6">
           <div className="space-y-4 text-center">
             <p className="pirate-body-text text-base">
               This is an additional section for future content or features.
