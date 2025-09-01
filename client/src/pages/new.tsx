@@ -120,9 +120,9 @@ export default function NewPage() {
                   <th
                     key={day}
                     className={`border border-parchment-medium p-1 sm:p-2 text-center font-bold pirate-header-text text-xs sm:text-base w-1/7 ${
-                      index === today ? 'text-parchment-dark' : 'text-aged-paper'
+                      index === today ? 'text-parchment-dark' : ''
                     }`}
-                    style={index === today ? { backgroundColor: '#dfc38c', width: '14.28%' } : { width: '14.28%' }}
+                    style={index === today ? { backgroundColor: '#dfc38c', width: '14.28%' } : { width: '14.28%', color: '#dfc38c' }}
                   >
                     {day.charAt(0)}
                   </th>
