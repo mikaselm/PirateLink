@@ -88,6 +88,13 @@ export default function Home() {
           </Card>
         </div>
       )}
+
+      {/* Disclaimer */}
+      <div className="text-center mt-8 pb-4">
+        <p className="text-xs text-muted-foreground font-fell" style={{ color: '#9ca3af', fontSize: '0.75rem' }}>
+          This app is not affiliated with or endorsed by Grey Havens, the owners of Yohoho Puzzle Pirates.
+        </p>
+      </div>
     </div>
   );
 }
