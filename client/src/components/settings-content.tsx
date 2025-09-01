@@ -36,7 +36,7 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
       defaultPirateName,
       defaultOcean,
       minutesPerBattle: localStorage.getItem("minutesPerBattle") || "8",
-      cannonballsPerBattle: localStorage.getItem("cannonballsPerBattle") || "2",
+      cannonballsPerBattle: localStorage.getItem("cannonballsPerBattle") || "30",
     },
   });
 
@@ -219,7 +219,7 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
               </FormLabel>
               <FormControl>
                 <Input
-                  placeholder="2"
+                  placeholder="30"
                   className="focus:ring-ocean-teal focus:border-ocean-teal"
                   {...field}
                 />

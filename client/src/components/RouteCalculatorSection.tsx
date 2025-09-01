@@ -75,7 +75,7 @@ const DEFAULTS: Config = {
   battlesPerLP: 0.20,
   battleDurationMin: 8,
   cannonballsPerBattle: shipConfig.cannonballsPerBattle as any,
-  cannonballsPerLP: 2,
+  cannonballsPerLP: 30,
   // YPPedia exact ship capacities
   maxCrewByShip: shipConfig.maxCrewByShip as any,
   maxSwabbiesByShip: shipConfig.maxSwabbiesByShip as any,

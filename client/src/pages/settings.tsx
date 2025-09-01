@@ -30,7 +30,7 @@ export default function SettingsPage() {
       defaultPirateName: localStorage.getItem("defaultPirateName") || "",
       defaultOcean: localStorage.getItem("defaultOcean") || "emerald",
       minutesPerBattle: localStorage.getItem("minutesPerBattle") || "8",
-      cannonballsPerBattle: localStorage.getItem("cannonballsPerBattle") || "2",
+      cannonballsPerBattle: localStorage.getItem("cannonballsPerBattle") || "30",
     },
   });
 
@@ -163,7 +163,7 @@ export default function SettingsPage() {
                     </FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="2"
+                        placeholder="30"
                         className="focus:ring-ocean-teal focus:border-ocean-teal"
                         {...field}
                       />
