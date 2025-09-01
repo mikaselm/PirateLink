@@ -119,8 +119,8 @@ export default function NewPage() {
                 {daysOfWeek.map((day, index) => (
                   <th
                     key={day}
-                    className={`border border-parchment-medium p-1 sm:p-2 text-center font-bold pirate-header-text text-xs sm:text-base w-1/7`}
-                    style={index === today ? { backgroundColor: '#dfc38c', width: '14.28%', color: '#76360C' } : { width: '14.28%', color: '#dfc38c' }}
+                    className="border border-parchment-medium p-1 sm:p-2 text-center font-bold pirate-header-text w-1/7"
+                    style={index === today ? { backgroundColor: '#dfc38c', width: '14.28%', color: '#76360C', fontSize: '1rem' } : { width: '14.28%', color: '#dfc38c', fontSize: '1rem' }}
                   >
                     {day.charAt(0)}
                   </th>
