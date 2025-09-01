@@ -948,7 +948,10 @@ div[role="listbox"] {
 }
 
 
-.p-4 {border:dotted 1px rgba(110,55,0,.4)!important}
+.p-4 {
+  border:dotted 1px rgba(110,55,0,.4)!important;
+  background: transparent !important;
+}
 
 /* Remove border from CardContent on home page only */
 .piracy-skills-page-container .p-4 {
