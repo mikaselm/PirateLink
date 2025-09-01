@@ -71,7 +71,7 @@ export default function NewPage() {
               })}
             </div>
             <h3 className="pirate-subtitle-text mb-4">Today's Free Games</h3>
-            <div className="flex flex-wrap justify-center gap-4">
+            <div className="flex flex-wrap justify-center gap-8">
               {puzzleGames
                 .filter(game => game.freeOnDays.includes(today))
                 .map(game => (
