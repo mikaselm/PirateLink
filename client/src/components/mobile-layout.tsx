@@ -103,9 +103,10 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
         <div className="flex justify-around items-center py-2">
           <button
             onClick={() => onTabChange('new')}
-            className={`flex flex-col items-center justify-center px-3 pt-0 pb-1 text-xs font-medium transition-colors ${
+            className={`flex flex-col items-center justify-center px-3 pb-1 text-xs font-medium transition-colors ${
               activeTab === 'new' ? 'text-white' : 'text-white/70 hover:text-white'
             }`}
+            style={{ paddingTop: '0px' }}
           >
             <i className="fas fa-star text-base mb-1"></i>
             Home
@@ -113,9 +114,10 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
 
           <button
             onClick={() => onTabChange('home')}
-            className={`flex flex-col items-center justify-center px-3 pt-0 pb-1 text-xs font-medium transition-colors ${
+            className={`flex flex-col items-center justify-center px-3 pb-1 text-xs font-medium transition-colors ${
               activeTab === 'home' ? 'text-white' : 'text-white/70 hover:text-white'
             }`}
+            style={{ paddingTop: '0px' }}
           >
             <i className="fas fa-user text-base mb-1"></i>
             Pirate
@@ -123,9 +125,10 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
 
           <button
             onClick={() => onTabChange('pillage')}
-            className={`flex flex-col items-center justify-center px-3 pt-0 pb-1 text-xs font-medium transition-colors ${
+            className={`flex flex-col items-center justify-center px-3 pb-1 text-xs font-medium transition-colors ${
               activeTab === 'pillage' ? 'text-white' : 'text-white/70 hover:text-white'
             }`}
+            style={{ paddingTop: '0px' }}
           >
             <i className="fas fa-calculator text-base mb-1"></i>
             Pillage
@@ -133,9 +136,10 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
 
           <button
             onClick={() => onTabChange('dub-calc')}
-            className={`flex flex-col items-center justify-center px-3 pt-0 pb-1 text-xs font-medium transition-colors ${
+            className={`flex flex-col items-center justify-center px-3 pb-1 text-xs font-medium transition-colors ${
               activeTab === 'dub-calc' ? 'text-white' : 'text-white/70 hover:text-white'
             }`}
+            style={{ paddingTop: '0px' }}
           >
             <i className="fas fa-coins text-base mb-1"></i>
             Sink
