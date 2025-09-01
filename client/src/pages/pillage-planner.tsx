@@ -100,12 +100,33 @@ export default function PillagePlanner() {
 
   const selectedShip = SHIP_TYPES.find(ship => ship.name === watchedShipType);
 
-  // Total available spots for mercenaries (ship capacity - 1 pirate)
+  // Mercenaries are limited to maxMercs - pirates (one pirate must always be aboard)
   const availableMercSpots = selectedShip ? selectedShip.maxMercs - selectedShip.pirates : 0;
   const mercenariesHired = selectedShip ? Math.floor((watchedMercPercentage / 100) * availableMercSpots) : 0;
 
-  // Swabbies can only be hired up to the number of mercenaries hired
-  const maxSwabbies = mercenariesHired;
+  // Swabbies have their own separate limit for each ship type
+  // For now, we'll use a reasonable default since swabbie limits aren't in the schema yet
+  const getMaxSwabbies = (shipName: string): number => {
+    const swabbieLimits: { [key: string]: number } = {
+      'Sloop': 4,
+      'Cutter': 8,
+      'Dhow': 8,
+      'Fanchuan': 8,
+      'Longship': 10,
+      'Baghlah': 12,
+      'Junk': 12,
+      'Merchant Brig': 14,
+      'War Brig': 20,
+      'Merchant Galleon': 20,
+      'War Galleon': 26,
+      'Xebec': 30,
+      'War Frigate': 50,
+      'Grand Frigate': 105
+    };
+    return swabbieLimits[shipName] || 0;
+  };
+
+  const maxSwabbies = selectedShip ? getMaxSwabbies(selectedShip.name) : 0;
   const swabbiesHired = Math.floor((watchedSwabbiePercentage / 100) * maxSwabbies);
 
   const startIslandInfo = watchedStartIsland ? getIslandInfo(watchedStartIsland) : null;
@@ -338,7 +359,7 @@ export default function PillagePlanner() {
                         </FormControl>
                         <div className="flex justify-between text-sm text-muted-foreground">
                           <span>0%</span>
-                          <span>{mercenariesHired} max</span>
+                          <span>{maxSwabbies} max</span>
                         </div>
                         <FormMessage />
                       </FormItem>
@@ -353,7 +374,10 @@ export default function PillagePlanner() {
                           Pirates: {selectedShip.pirates}
                         </div>
                         <div className="text-xs text-pirate-brown opacity-75">
-                          Max Mercs: {selectedShip.maxMercs}
+                          Available Mercs: {availableMercSpots}/{selectedShip.maxMercs}
+                        </div>
+                        <div className="text-xs text-pirate-brown opacity-75">
+                          Max Swabbies: {maxSwabbies}
                         </div>
                         <div className="text-xs text-pirate-brown opacity-75">
                           Speed: {selectedShip.minSpeedLP}-{selectedShip.maxSpeedLP} min/LP
