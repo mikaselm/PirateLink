@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -15,6 +15,26 @@ import PrivacyPolicyPage from "@/pages/privacy-policy";
 
 function App() {
   const [activeTab, setActiveTab] = useState<'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new' | 'dub-calc' | 'privacy-policy'>('new');
+
+  // Handle direct URL navigation
+  useEffect(() => {
+    const path = window.location.pathname;
+    if (path === '/privacy-policy') {
+      setActiveTab('privacy-policy');
+    } else if (path === '/trophies') {
+      setActiveTab('trophies');
+    } else if (path === '/pillage') {
+      setActiveTab('pillage');
+    } else if (path === '/yarrg-age') {
+      setActiveTab('yarrg-age');
+    } else if (path === '/dub-calc') {
+      setActiveTab('dub-calc');
+    } else if (path === '/home') {
+      setActiveTab('home');
+    } else if (path === '/') {
+      setActiveTab('new');
+    }
+  }, []);
 
   const renderCurrentTab = () => {
     switch (activeTab) {
@@ -33,7 +53,7 @@ function App() {
       case 'privacy-policy':
         return <PrivacyPolicyPage />;
       default:
-        return <Home />;
+        return <NewPage />;
     }
   };
 
