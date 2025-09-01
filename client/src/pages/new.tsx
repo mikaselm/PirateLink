@@ -120,8 +120,9 @@ export default function NewPage() {
                   <th
                     key={day}
                     className={`border border-parchment-medium p-1 sm:p-2 text-center font-bold pirate-header-text text-xs sm:text-base ${
-                      index === today ? 'bg-yellow-300 text-parchment-dark' : 'text-aged-paper'
+                      index === today ? 'text-parchment-dark' : 'text-aged-paper'
                     }`}
+                    style={index === today ? { backgroundColor: '#dfc38c' } : {}}
                   >
                     {index === today && '🌟'}
                     <span className="block sm:hidden">{day.charAt(0)}</span>
