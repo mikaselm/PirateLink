@@ -102,6 +102,16 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
       <nav className="fixed bottom-0 left-0 right-0 bg-parchment-dark border-t border-parchment-medium shadow-lg">
         <div className="flex justify-around items-center py-2">
           <button
+            onClick={() => onTabChange('new')}
+            className={`flex flex-col items-center justify-center px-3 py-2 text-xs font-medium transition-colors ${
+              activeTab === 'new' ? 'text-white' : 'text-white/70 hover:text-white'
+            }`}
+          >
+            <i className="fas fa-star text-base mb-1"></i>
+            Home
+          </button>
+          
+          <button
             onClick={() => onTabChange('home')}
             className={`flex flex-col items-center justify-center px-3 py-2 text-xs font-medium transition-colors ${
               activeTab === 'home' ? 'text-white' : 'text-white/70 hover:text-white'
@@ -119,16 +129,6 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
           >
             <i className="fas fa-calculator text-base mb-1"></i>
             Pillage
-          </button>
-          
-          <button
-            onClick={() => onTabChange('new')}
-            className={`flex flex-col items-center justify-center px-3 py-2 text-xs font-medium transition-colors ${
-              activeTab === 'new' ? 'text-white' : 'text-white/70 hover:text-white'
-            }`}
-          >
-            <i className="fas fa-star text-base mb-1"></i>
-            Home
           </button>
           
           <button
