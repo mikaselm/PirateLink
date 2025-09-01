@@ -45,12 +45,23 @@ const createShipConfig = () => {
   const maxSwabbiesByShip: Record<string, number> = {};
   const maxMercenariesByShip: Record<string, number> = {};
 
+  // Specific max swabbie counts per user requirements
+  const specificSwabbieCounts: Record<string, number> = {
+    'warbrig': 22,
+    'wargalleon': 32,
+    'xebec': 36,
+    'warfrigate': 54,
+    'grandfrigate': 75
+  };
+
   SHIP_TYPES.forEach(ship => {
     const key = ship.name.toLowerCase().replace(/ /g, '');
     minutesPerLP[key] = ship.minSpeedLP * 3.5; // Base sloop timing scaled by speed
     cannonballsPerBattle[key] = ship.shots; // Based on guns and shots
     maxCrewByShip[key] = ship.pirates;
-    maxSwabbiesByShip[key] = Math.max(1, ship.pirates - 2); // Leave room for a few pirates
+    
+    // Use specific swabbie count if defined, otherwise use formula
+    maxSwabbiesByShip[key] = specificSwabbieCounts[key] || Math.max(1, ship.pirates - 2);
     maxMercenariesByShip[key] = ship.maxMercs;
   });
 
@@ -420,15 +431,6 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
   const maxSwabbies = cfg.maxSwabbiesByShip[ship];
   const maxMercenaries = cfg.maxMercenariesByShip[ship];
   const maxCrew = cfg.maxCrewByShip[ship];
-  
-  // Debug logging for ship config lookup
-  console.log('Ship selection debug:', {
-    ship,
-    maxSwabbies,
-    maxMercenaries, 
-    maxCrew,
-    availableKeys: Object.keys(cfg.maxCrewByShip)
-  });
 
   // Calculate desired bot numbers based on percentages
   const desiredSwabbies = Math.floor((swabbiePercent / 100) * maxSwabbies) || 0;
