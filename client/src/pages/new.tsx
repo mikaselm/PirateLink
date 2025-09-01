@@ -119,15 +119,12 @@ export default function NewPage() {
                 {daysOfWeek.map((day, index) => (
                   <th
                     key={day}
-                    className={`border border-parchment-medium p-1 sm:p-2 text-center font-bold pirate-header-text text-xs sm:text-base ${
+                    className={`border border-parchment-medium p-1 sm:p-2 text-center font-bold pirate-header-text text-xs sm:text-base w-1/7 ${
                       index === today ? 'text-parchment-dark' : 'text-aged-paper'
                     }`}
-                    style={index === today ? { backgroundColor: '#dfc38c' } : {}}
+                    style={index === today ? { backgroundColor: '#dfc38c', width: '14.28%' } : { width: '14.28%' }}
                   >
-                    {index === today && '🌟'}
-                    <span className="block sm:hidden">{day.charAt(0)}</span>
-                    <span className="hidden sm:block">{day}</span>
-                    {index === today && '🌟'}
+                    {day.charAt(0)}
                   </th>
                 ))}
               </tr>
