@@ -119,7 +119,7 @@ export default function NewPage() {
                 {daysOfWeek.map((day, index) => (
                   <th
                     key={day}
-                    className="border border-parchment-medium p-1 text-center font-bold pirate-header-text w-1/7"
+                    className="border border-parchment-medium px-1 py-0.5 text-center font-bold pirate-header-text w-1/7"
                     style={index === today ? { backgroundColor: '#dfc38c', width: '14.28%', color: '#76360C', fontSize: '1rem' } : { width: '14.28%', color: '#dfc38c', fontSize: '1rem' }}
                   >
                     {day.charAt(0)}
@@ -136,7 +136,7 @@ export default function NewPage() {
                     return (
                       <td
                         key={day}
-                        className={`border border-parchment-medium p-1 text-center`}
+                        className={`border border-parchment-medium px-1 py-0.5 text-center`}
                         style={isToday ? { backgroundColor: '#dfc38c' } : {}}
                       >
                         <div
