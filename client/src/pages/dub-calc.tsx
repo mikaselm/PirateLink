@@ -49,22 +49,22 @@ const DUB_TYPES = [
 const fetchExchangeRate = async (): Promise<number> => {
   try {
     console.log('Fetching doubloon exchange rate from server API...');
-    
+
     const response = await fetch('/api/doubloon-exchange-rate');
-    
+
     if (!response.ok) {
       throw new Error(`Server API failed: ${response.status}`);
     }
-    
+
     const data = await response.json();
-    
+
     if (data.error) {
       throw new Error(data.message || 'Server returned error');
     }
-    
+
     // Use the sell price since that's what players would get for their doubloons
     const rate = data.sellPrice;
-    
+
     if (rate && rate > 0) {
       console.log(`✓ Got exchange rate from server: ${rate} PoE per Doubloon (sell price)`);
       console.log(`📊 Current rates - Buy: ${data.buyPrice}, Sell: ${data.sellPrice}`);
@@ -77,7 +77,7 @@ const fetchExchangeRate = async (): Promise<number> => {
     }
   } catch (error) {
     console.error('Failed to fetch exchange rate from server API:', error);
-    
+
     // Instead of using a fallback rate, throw the error so the UI can show the issue
     throw new Error('Unable to fetch current doubloon exchange rates. Please visit ypp.mantid.org/doubloons/ to check the "Recent offer" table for current buy/sell prices.');
   }
@@ -122,7 +122,7 @@ export default function SinkCalc() {
       } catch (error) {
         console.error('Failed to load exchange rate:', error);
         setExchangeRateError(error instanceof Error ? error.message : 'Failed to fetch exchange rate');
-        
+
         // Don't use cached values that might be wrong like "2020"
         // Clear any invalid cached rate and use a reasonable default
         localStorage.removeItem('sinkCalc_exchangeRate');
@@ -174,7 +174,7 @@ export default function SinkCalc() {
       <SubHeaderBanner title="Sink Calc" />
 
       {/* Unpaid Sinkers Input */}
-      <Card className="bg-transparent">
+      <Card className="doodle-border">
         <CardContent className="pt-6 p-6 pb-6">
           <div className="space-y-4">
             <div className="text-center">
@@ -198,7 +198,7 @@ export default function SinkCalc() {
       {/* Doubloon Exchange Rate Section */}
       <div className="space-y-2">
         <SubHeaderBanner title="Doubloon Exchange Rate" />
-        <Card className="bg-transparent">
+        <Card className="doodle-border">
           <CardContent className="pt-8 p-6 pb-8">
             <div className="text-center space-y-4">
               <div className="flex items-center justify-center gap-4">
@@ -257,7 +257,7 @@ export default function SinkCalc() {
       {/* Dub Prices Section */}
       <div className="space-y-2">
         <SubHeaderBanner title="Dub Prices" />
-        <Card className="bg-transparent">
+        <Card className="doodle-border">
           <CardContent className="pt-8 p-6 pb-8">
             <div className="overflow-x-auto">
               <table className="w-full">
@@ -296,7 +296,7 @@ export default function SinkCalc() {
                         'War brig': warBrigImage,
                         'Merchant galleon': merchantGalleonImage,
                         'War galleon': warGalleonImage,
-                        'Xebec': xebecImage,
+                        'Xebec': warFrigateImage,
                         'War frigate': warFrigateImage,
                         'Grand frigate': grandFrigateImage,
                       };
@@ -343,8 +343,8 @@ export default function SinkCalc() {
                       <tr key={ship.name} className="border-b border-pirate-brown/20">
                         <td className="py-4 px-2">
                           <div className="flex items-center space-x-3">
-                            <img 
-                              src={getShipImage(ship.name)} 
+                            <img
+                              src={getShipImage(ship.name)}
                               alt={ship.name}
                               className="w-12 h-8 object-contain"
                             />
@@ -420,7 +420,7 @@ export default function SinkCalc() {
       {calculation && (
         <div className="space-y-2">
           <SubHeaderBanner title="Calculation Results" />
-          <Card className="bg-transparent">
+          <Card className="doodle-border">
             <CardContent className="pt-8 p-6 pb-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-3">
