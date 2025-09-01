@@ -7,8 +7,8 @@ import { usePirate } from "@/context/pirate-context";
 
 interface MobileLayoutProps {
   children: React.ReactNode;
-  activeTab: 'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new' | 'dub-calc';
-  onTabChange: (tab: 'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new' | 'dub-calc') => void;
+  activeTab: 'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new' | 'dub-calc' | 'privacy-policy';
+  onTabChange: (tab: 'home' | 'trophies' | 'pillage' | 'yarrg-age' | 'new' | 'dub-calc' | 'privacy-policy') => void;
 }
 
 export default function MobileLayout({ children, activeTab, onTabChange }: MobileLayoutProps) {
@@ -64,7 +64,10 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
               </SheetDescription>
             </SheetHeader>
             <div className="mt-6">
-              <SettingsContent onClose={() => setSettingsOpen(false)} />
+              <SettingsContent 
+              onClose={() => setSettingsOpen(false)} 
+              onNavigateToPrivacyPolicy={() => onTabChange('privacy-policy')}
+            />
             </div>
           </SheetContent>
         </Sheet>
