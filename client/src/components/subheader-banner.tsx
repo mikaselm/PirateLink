@@ -28,7 +28,7 @@ export default function SubHeaderBanner({ title, className }: SubHeaderBannerPro
     >
       <h2 className="subheader-banner-text"
           data-text={displayText}
-          style={{ transform: 'translateY(3px)' }}>
+          style={{ transform: 'translateY(7px)' }}>
         {displayText}
       </h2>
     </div>
