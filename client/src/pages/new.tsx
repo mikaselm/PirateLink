@@ -46,8 +46,8 @@ export default function NewPage() {
     <div className="bg-transparent min-h-screen p-6">
       <SubHeaderBanner title="⚓ Daily Puzzle Schedule ⚓" className="section-title mb-8" />
 
-      <div className="max-w-7xl mx-auto space-y-6">
-        {/* Additional Section with Header Image */}
+      {/* Additional Section with Header Image */}
+      <div className="max-w-7xl mx-auto mb-6">
         <div className="doodle-border bg-transparent">
           <div className="p-6">
             <div 
@@ -85,7 +85,9 @@ export default function NewPage() {
             </div>
           </div>
         </div>
+      </div>
 
+      <div className="max-w-7xl mx-auto space-y-6">
         {/* Weekly Schedule Table */}
         <div className="doodle-border bg-transparent">
           <div className="p-6">
