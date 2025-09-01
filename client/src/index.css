@@ -1014,5 +1014,8 @@ nav {z-index: 99999;}
 
 .puzzle-game-today {
   /* Today's highlight effect */
-  filter: brightness(125%) drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+  background-color: #dfc38c;
+  border-radius: 4px;
+  padding: 2px;
 }
