@@ -93,6 +93,33 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
         </div>
       </div>
 
+      {/* Additional Doodle Border Section */}
+      <div className="max-w-7xl mx-auto mb-6">
+        <div className="doodle-border bg-transparent">
+          <div className="p-6">
+            <div 
+              className="w-full h-16 flex items-center justify-center relative mb-6"
+              style={{
+                backgroundImage: `url('/attached_assets/SubHeader_1754082223445.png')`,
+                backgroundSize: 'contain',
+                backgroundPosition: 'center',
+                backgroundRepeat: 'no-repeat'
+              }}
+            >
+              <h2 className="subheader-banner-text">
+                Pirate Dashboard
+              </h2>
+            </div>
+
+            <div className="space-y-4 text-center">
+              <p className="pirate-body-text text-base">
+                Welcome to your personal pirate command center! Navigate through your stats and tools.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Main Content */}
       <main className="container mx-auto px-4 py-2 pb-20 font-fell">
         {children}
