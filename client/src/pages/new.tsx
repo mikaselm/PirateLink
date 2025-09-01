@@ -1,4 +1,7 @@
 import SubHeaderBanner from "@/components/subheader-banner";
+import { Card, CardContent } from "@/components/ui/card";
+import RouteCalculatorSection from "@/components/RouteCalculatorSection";
+import DataCredits from "@/components/data-credits";
 
 interface PuzzleGame {
   name: string;
@@ -146,7 +149,7 @@ export default function NewPage() {
                           {puzzle.icon.startsWith('/attached_assets/') ? (
                             <img
                               src={puzzle.icon}
-                              alt={puzzle.name}
+                              alt={game.name}
                               className={`schedule-icon transition-all hover:scale-110 ${
                                 isFree
                                   ? (isToday ? 'puzzle-game-today' : 'puzzle-game-free')
@@ -176,13 +179,67 @@ export default function NewPage() {
         </div>
       </div>
 
-      {/* Trademark Disclaimer */}
-      <div className="text-center mt-8 mb-4">
-        <p className="pirate-body-text text-xs text-muted-foreground">
-          Yohoho Puzzle Pirates is a trademark of Grey Havens. This app is not endorsed or sponsored by Grey Havens.
-        </p>
+      {/* Crew and Flag Advertisement */}
+      <div>
+        <SubHeaderBanner title="Join Our Crew" className="section-title" />
+        <Card className="bg-transparent doodle-border doodle-shadow">
+          <CardContent className="pt-6 p-6">
+            <div className="text-center space-y-4">
+              <p className="pirate-body-text text-lg font-semibold" style={{ color: '#76360C' }}>
+                This app created by{' '}
+                <a 
+                  href="https://emerald.puzzlepirates.com/yoweb/pirate.wm?target=Mikassa" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  style={{ color: '#76360C' }}
+                  className="underline font-semibold"
+                >
+                  Mikassa
+                </a>
+                {' '}of the Emerald Ocean
+              </p>
+
+              <div className="space-y-3">
+                <p className="pirate-body-text" style={{ color: '#76360C' }}>
+                  Captain of the crew{' '}
+                  <a 
+                    href="https://emerald.puzzlepirates.com/yoweb/crew/info.wm?crewid=5030222&classic=false" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    style={{ color: '#76360C' }}
+                    className="underline font-semibold"
+                  >
+                    Unevolved Atlanteans
+                  </a>
+                </p>
+
+                <p className="pirate-body-text" style={{ color: '#76360C' }}>
+                  and of the flag{' '}
+                  <a 
+                    href="https://emerald.puzzlepirates.com/yoweb/flag/info.wm?flagid=10007105&classic=false" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    style={{ color: '#76360C' }}
+                    className="underline font-semibold"
+                  >
+                    High Spirits
+                  </a>
+                </p>
+              </div>
+
+              <div className="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+                <p className="pirate-body-text text-sm" style={{ color: '#76360C' }}>
+                  <strong>New pirates looking for a crew?</strong><br />
+                  Contact Mikassa or any senior officer for an invite!
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
       </div>
-      </div>
+
+      {/* Data Credits */}
+      <DataCredits />
     </div>
   );
 }
