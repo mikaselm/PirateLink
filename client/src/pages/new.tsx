@@ -44,9 +44,9 @@ export default function NewPage() {
 
   return (
     <div className="bg-transparent min-h-screen p-6">
-      {/* Additional Section Header */}
+      {/* Additional Section */}
       <div 
-        className="w-full h-16 flex items-center justify-center relative mb-6"
+        className="w-full h-16 flex items-center justify-center relative mb-2"
         style={{
           backgroundImage: `url('/attached_assets/SubHeader_1754082223445.png')`,
           backgroundSize: 'contain',
@@ -59,7 +59,6 @@ export default function NewPage() {
         </h2>
       </div>
 
-      {/* Additional Section Content */}
       <div className="doodle-border bg-transparent mb-8">
         <div className="p-6">
           <div className="space-y-4 text-center">
