@@ -240,6 +240,5 @@ export default function NewPage() {
 
       {/* Data Credits */}
       <DataCredits />
-    </div>
   );
 }
