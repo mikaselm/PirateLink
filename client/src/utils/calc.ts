@@ -119,7 +119,7 @@ export function computeTotals(
   const totalHours = totalMinutes / 60;
 
   // Use the user's cannonballs per battle setting from config
-  const baseAmmo = Math.ceil(roundedBattles * cfg.cannonballsPerLP + totalLP * cfg.cannonballsPerLP);
+  const baseAmmo = Math.ceil(roundedBattles * cfg.cannonballsPerLP);
   const ammoSafetyMargin = Math.ceil(baseAmmo * cfg.cannonballSafetyMargin);
   const totalAmmo = baseAmmo + ammoSafetyMargin;
 
