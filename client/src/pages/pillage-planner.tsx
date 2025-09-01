@@ -108,19 +108,19 @@ export default function PillagePlanner() {
   const getMaxSwabbies = (shipName: string): number => {
     const swabbieLimits: { [key: string]: number } = {
       'Sloop': 4,         // 6 mercs, 4 swabbies
-      'Cutter': 8,        // 10 mercs, 8 swabbies  
-      'Dhow': 8,          // 10 mercs, 8 swabbies
-      'Fanchuan': 8,      // 10 mercs, 8 swabbies
-      'Longship': 10,     // 13 mercs, 10 swabbies
-      'Baghlah': 12,      // 16 mercs, 12 swabbies
-      'Junk': 12,         // 16 mercs, 12 swabbies
-      'Merchant Brig': 14, // 18 mercs, 14 swabbies
-      'War Brig': 18,     // 23 mercs, 18 swabbies
-      'Merchant Galleon': 20, // 28 mercs, 20 swabbies
-      'War Galleon': 24,  // 32 mercs, 24 swabbies
-      'Xebec': 28,        // 36 mercs, 28 swabbies
-      'War Frigate': 40,  // 54 mercs, 40 swabbies
-      'Grand Frigate': 60 // 75 mercs, 60 swabbies
+      'Cutter': 9,        // 11 mercs, 9 swabbies  
+      'Dhow': 9,          // 11 mercs, 9 swabbies
+      'Fanchuan': 9,      // 11 mercs, 9 swabbies
+      'Longship': 12,     // 14 mercs, 12 swabbies
+      'Baghlah': 15,      // 17 mercs, 15 swabbies
+      'Junk': 15,         // 17 mercs, 15 swabbies
+      'Merchant Brig': 17, // 19 mercs, 17 swabbies
+      'War Brig': 26,     // 29 mercs, 26 swabbies
+      'Merchant Galleon': 26, // 29 mercs, 26 swabbies
+      'War Galleon': 36,  // 39 mercs, 36 swabbies
+      'Xebec': 40,        // 44 mercs, 40 swabbies
+      'War Frigate': 68,  // 74 mercs, 68 swabbies
+      'Grand Frigate': 140 // 158 mercs, 140 swabbies
     };
     return swabbieLimits[shipName] || 0;
   };
