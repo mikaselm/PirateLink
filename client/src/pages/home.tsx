@@ -88,6 +88,62 @@ export default function Home() {
           </Card>
         </div>
       )}
+
+      {/* Crew and Flag Advertisement */}
+      <div>
+        <SubHeaderBanner title="Join Our Crew" className="section-title" />
+        <Card className="bg-transparent doodle-border doodle-shadow">
+          <CardContent className="pt-6 p-6">
+            <div className="text-center space-y-4">
+              <p className="pirate-body-text text-lg font-semibold" style={{ color: '#76360C' }}>
+                This app created by{' '}
+                <a 
+                  href="https://emerald.puzzlepirates.com/yoweb/pirate.wm?target=Mikassa" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-blue-600 hover:text-blue-800 underline"
+                >
+                  Mikassa
+                </a>
+                {' '}of the Emerald Ocean
+              </p>
+              
+              <div className="space-y-3">
+                <p className="pirate-body-text" style={{ color: '#76360C' }}>
+                  Captain of the crew{' '}
+                  <a 
+                    href="https://emerald.puzzlepirates.com/yoweb/crew/info.wm?crewid=5030222&classic=false" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:text-blue-800 underline font-semibold"
+                  >
+                    Unevolved Atlanteans
+                  </a>
+                </p>
+                
+                <p className="pirate-body-text" style={{ color: '#76360C' }}>
+                  and of the flag{' '}
+                  <a 
+                    href="https://emerald.puzzlepirates.com/yoweb/flag/info.wm?flagid=10007105&classic=false" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:text-blue-800 underline font-semibold"
+                  >
+                    High Spirits
+                  </a>
+                </p>
+              </div>
+              
+              <div className="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+                <p className="pirate-body-text text-sm" style={{ color: '#76360C' }}>
+                  <strong>New pirates looking for a crew?</strong><br />
+                  Contact Mikassa or any senior officer for an invite!
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }
