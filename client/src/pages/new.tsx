@@ -141,9 +141,8 @@ export default function NewPage() {
                     return (
                       <td
                         key={day}
-                        className={`border border-parchment-medium p-1 sm:p-2 text-center ${
-                          isToday ? 'bg-yellow-200/70' : ''
-                        }`}
+                        className={`border border-parchment-medium p-1 sm:p-2 text-center`}
+                        style={isToday ? { backgroundColor: '#dfc38c' } : {}}
                       >
                         <div
                           className="flex items-center justify-center cursor-pointer"
