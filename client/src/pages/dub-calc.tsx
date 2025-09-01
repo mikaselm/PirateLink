@@ -247,7 +247,7 @@ export default function SinkCalc() {
                 </Button>
               </div>
               <div className="text-sm font-fell opacity-75" style={{ color: '#76360C' }}>
-                {isLoadingExchangeRate ? 'Loading current market rate...' : 'Current market exchange rate (auto-updated)'}
+                {isLoadingExchangeRate ? 'Loading current market rate...' : 'Current market exchange rate'}
               </div>
             </div>
           </CardContent>
