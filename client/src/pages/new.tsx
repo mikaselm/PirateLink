@@ -45,7 +45,7 @@ export default function NewPage() {
   return (
     <div className="bg-transparent min-h-screen p-6">
       {/* Additional Section */}
-      <div 
+      <div
         className="w-full h-16 flex items-center justify-center relative mb-2 z-20"
         style={{
           backgroundImage: `url('/attached_assets/SubHeader_1754082223445.png')`,
@@ -175,6 +175,12 @@ export default function NewPage() {
           </div>
         </div>
       </div>
+
+      {/* Trademark Disclaimer */}
+      <div className="text-center mt-8 mb-4">
+        <p className="pirate-body-text text-xs text-muted-foreground">
+          Yohoho Puzzle Pirates is a trademark of Grey Havens. This app is not endorsed or sponsored by Grey Havens.
+        </p>
       </div>
     </div>
   );
