@@ -75,8 +75,8 @@ export default function NewPage() {
               {puzzleGames
                 .filter(game => game.freeOnDays.includes(today))
                 .map(game => (
-                  <div key={game.name} className="flex flex-col items-center space-y-2">
-                    <div className="w-12 h-12 flex items-center justify-center">
+                  <div key={game.name} className="flex flex-col items-center space-y-3">
+                    <div className="w-20 h-20 flex items-center justify-center">
                       {game.icon.startsWith('/attached_assets/') ? (
                         <img
                           src={game.icon}
