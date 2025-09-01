@@ -201,25 +201,27 @@ export default function SinkCalc() {
         <Card className="doodle-border">
           <CardContent className="pt-8 p-6 pb-8">
             <div className="text-center space-y-4">
-              <div className="flex items-center justify-center gap-4">
-                <div className="text-3xl font-fell font-bold" style={{ color: '#76360C' }}>
-                  1 Doubloon
-                </div>
-                <div className="text-2xl font-fell" style={{ color: '#76360C' }}>
-                  =
-                </div>
-                <Input
-                  type="number"
-                  value={isLoadingExchangeRate ? '' : exchangeRate}
-                  onChange={(e) => setExchangeRate(Number(e.target.value))}
-                  className="w-24 text-3xl font-fell font-bold text-center"
-                  style={{ color: '#76360C', backgroundColor: 'transparent', border: 'none' }}
-                  min="0"
-                  placeholder={isLoadingExchangeRate ? '...' : ''}
-                  disabled={isLoadingExchangeRate}
-                />
-                <div className="text-3xl font-fell font-bold" style={{ color: '#76360C' }}>
-                  PoE
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+                <div className="flex items-center gap-2 sm:gap-4">
+                  <div className="text-2xl sm:text-3xl font-fell font-bold" style={{ color: '#76360C' }}>
+                    1 Doubloon
+                  </div>
+                  <div className="text-xl sm:text-2xl font-fell" style={{ color: '#76360C' }}>
+                    =
+                  </div>
+                  <Input
+                    type="number"
+                    value={isLoadingExchangeRate ? '' : exchangeRate}
+                    onChange={(e) => setExchangeRate(Number(e.target.value))}
+                    className="w-20 sm:w-24 text-2xl sm:text-3xl font-fell font-bold text-center"
+                    style={{ color: '#76360C', backgroundColor: 'transparent', border: 'none' }}
+                    min="0"
+                    placeholder={isLoadingExchangeRate ? '...' : ''}
+                    disabled={isLoadingExchangeRate}
+                  />
+                  <div className="text-2xl sm:text-3xl font-fell font-bold" style={{ color: '#76360C' }}>
+                    PoE
+                  </div>
                 </div>
                 <Button
                   type="button"
