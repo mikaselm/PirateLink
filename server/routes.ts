@@ -523,6 +523,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       if (shouldDownload) {
         console.log(`Downloading Yarrg database for ${oceanName}...`);
+        const dbUrl = `http://yarrg.chiark.net/RSYNC/${dbFileName}`;
         const response = await fetch(dbUrl);
 
         if (!response.ok) {
@@ -649,7 +650,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       ];
 
       const timestamps: any = {};
-      let oldestTimestamp = null;
+      let oldestTimestamp: string | null = null;
       let timestampColumnFound = false;
 
       // Try each possible timestamp query
@@ -711,7 +712,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       try {
         // Query uploads table for real timestamp data for this specific island
         const islandIdQuery = `SELECT islandid FROM islands WHERE islandname = ?`;
-        let islandId = null;
+        let islandId: number | null = null;
 
         await new Promise((resolve, reject) => {
           db.all(islandIdQuery, [island], (err, rows: any[]) => {
@@ -748,7 +749,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           });
         }
       } catch (error) {
-        console.log('Error querying uploads table:', error.message);
+        console.log('Error querying uploads table:', error instanceof Error ? error.message : 'Unknown error');
         console.log('Falling back to file modification time');
       }
 
@@ -1100,7 +1101,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Find islands in the specified archipelago that are colonized (inhabited)
-      const archipelagoIslands = archipelagoData[archipelago];
+      const archipelagoIslands = archipelagoData[archipelago as string];
       if (!archipelagoIslands || !Array.isArray(archipelagoIslands)) {
         return res.status(404).json({ error: `Archipelago "${archipelago}" not found` });
       }
