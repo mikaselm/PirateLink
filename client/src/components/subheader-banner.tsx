@@ -18,7 +18,7 @@ export default function SubHeaderBanner({ title, className }: SubHeaderBannerPro
 
   return (
     <div
-      className="w-full h-16 flex items-center justify-center relative mb-6 z-10"
+      className="w-full h-16 flex items-center justify-center relative mb-2 z-20"
       style={{
         backgroundImage: `url('/attached_assets/SubHeader_1754082223445.png')`,
         backgroundSize: 'contain',
