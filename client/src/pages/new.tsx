@@ -180,7 +180,6 @@ export default function NewPage() {
       <div className="w-full mt-16 mb-12 py-6 px-4 text-center border-t-2"
            style={{
              borderColor: '#76360C',
-             backgroundColor: 'rgba(253, 247, 241, 0.8)',
              borderRadius: '8px'
            }}>
         <p className="font-fell" style={{
