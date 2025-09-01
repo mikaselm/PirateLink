@@ -955,13 +955,13 @@ div[role="listbox"] {
   border: none !important;
 }
 
-.bg-background {background-color: rgba(118, 54, 12, 0.05)!important;}
+.bg-background {background-color: transparent!important;}
 
 button[role="combobox"] {border:solid rgba(110,55,0,.8) 1px}
 
-.bg-white\/10 {background-color: rgba(118, 54, 12, 0.05);}
+.bg-white\/10 {background-color: transparent;}
 
-.bg-white\/20 {background-color: rgba(118, 54, 12, 0.05);}
+.bg-white\/20 {background-color: transparent;}
 
 h4 {font-size:1.4rem!important;
    color: var(--parchment-dark-text)!important;}
@@ -997,7 +997,7 @@ font-size:3em!important;
 
 nav {z-index: 99999;}
 
-.settings-panel {background: rgba(255, 255, 255, 0.3)!important}
+.settings-panel {background: transparent!important}
 
 /* Puzzle Game Schedule Styling */
 .schedule-icon {
