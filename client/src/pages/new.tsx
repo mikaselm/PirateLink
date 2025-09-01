@@ -117,127 +117,124 @@ export default function NewPage() {
           <div className="p-6">
             <div className="overflow-x-auto bg-aged-paper/30 p-2 rounded-lg">
               <table className="w-full border-collapse bg-aged-paper/90 rounded-lg shadow-lg doodle-border-subtle text-xs sm:text-base">
-                <thead>
-                  <tr className="bg-parchment-dark text-aged-paper">
-                    {daysOfWeek.map((day, index) => (
-                      <th
+            <thead>
+              <tr className="bg-parchment-dark text-aged-paper">
+                {daysOfWeek.map((day, index) => (
+                  <th
+                    key={day}
+                    className="border border-parchment-medium px-1 py-0.5 text-center font-bold pirate-header-text w-1/7"
+                    style={index === today ? { backgroundColor: '#dfc38c', width: '14.28%', color: '#76360C', fontSize: '1rem' } : { width: '14.28%', color: '#dfc38c', fontSize: '1rem' }}
+                  >
+                    {day.charAt(0)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {puzzleGames.map((puzzle, puzzleIndex) => (
+                <tr key={puzzle.name} className={`${puzzleIndex % 2 === 0 ? 'bg-aged-paper/70' : 'bg-parchment-light/40'} hover:bg-yellow-100/50 transition-colors`}>
+                  {daysOfWeek.map((day, dayIndex) => {
+                    const isFree = puzzle.freeOnDays.includes(dayIndex);
+                    const isToday = dayIndex === today;
+                    return (
+                      <td
                         key={day}
-                        className="border border-parchment-medium px-1 py-0.5 text-center font-bold pirate-header-text w-1/7"
-                        style={index === today ? { backgroundColor: '#dfc38c', width: '14.28%', color: '#76360C', fontSize: '1rem' } : { width: '14.28%', color: '#dfc38c', fontSize: '1rem' }}
+                        className={`border border-parchment-medium px-1 py-0.5 text-center`}
+                        style={isToday ? { backgroundColor: '#dfc38c' } : {}}
                       >
-                        {day.charAt(0)}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {puzzleGames.map((puzzle, puzzleIndex) => (
-                    <tr key={puzzle.name} className={`${puzzleIndex % 2 === 0 ? 'bg-aged-paper/70' : 'bg-parchment-light/40'} hover:bg-yellow-100/50 transition-colors`}>
-                      {daysOfWeek.map((day, dayIndex) => {
-                        const isFree = puzzle.freeOnDays.includes(dayIndex);
-                        const isToday = dayIndex === today;
-                        return (
-                          <td
-                            key={day}
-                            className={`border border-parchment-medium px-1 py-0.5 text-center`}
-                            style={isToday ? { backgroundColor: '#dfc38c' } : {}}
-                          >
-                            <div
-                              className="flex items-center justify-center cursor-pointer"
-                              title={`${puzzle.name} - ${isFree ? 'Free' : 'Costs badges'} on ${day}`}
+                        <div
+                          className="flex items-center justify-center cursor-pointer"
+                          title={`${puzzle.name} - ${isFree ? 'Free' : 'Costs badges'} on ${day}`}
+                        >
+                          {puzzle.icon.startsWith('/attached_assets/') ? (
+                            <img
+                              src={puzzle.icon}
+                              alt={puzzle.name}
+                              className={`schedule-icon transition-all hover:scale-110 ${
+                                isFree
+                                  ? (isToday ? 'puzzle-game-today' : 'puzzle-game-free')
+                                  : 'puzzle-game-paid'
+                              }`}
+                            />
+                          ) : (
+                            <span
+                              className={`schedule-icon transition-all hover:scale-110 ${
+                                isFree
+                                  ? (isToday ? 'puzzle-game-today' : 'puzzle-game-free')
+                                  : 'puzzle-game-paid'
+                              }`}
                             >
-                              {puzzle.icon.startsWith('/attached_assets/') ? (
-                                <img
-                                  src={puzzle.icon}
-                                  alt={puzzle.name}
-                                  className={`schedule-icon transition-all hover:scale-110 ${
-                                    isFree
-                                      ? (isToday ? 'puzzle-game-today' : 'puzzle-game-free')
-                                      : 'puzzle-game-paid'
-                                  }`}
-                                />
-                              ) : (
-                                <span
-                                  className={`schedule-icon transition-all hover:scale-110 ${
-                                    isFree
-                                      ? (isToday ? 'puzzle-game-today' : 'puzzle-game-free')
-                                      : 'puzzle-game-paid'
-                                  }`}
-                                >
-                                  {puzzle.icon}
-                                </span>
-                              )}
-                            </div>
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                              {puzzle.icon}
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+            </table>
           </div>
         </div>
       </div>
 
       {/* Crew and Flag Advertisement */}
-      <div>
-        <SubHeaderBanner title="Join Our Crew" className="section-title" />
-        <Card className="bg-transparent doodle-border doodle-shadow">
-          <CardContent className="pt-6 p-6">
-            <div className="text-center space-y-4">
-              <p className="pirate-body-text text-lg font-semibold" style={{ color: '#76360C' }}>
-                This app created by{' '}
+      <SubHeaderBanner title="Join Our Crew" className="section-title" />
+      <Card className="bg-transparent doodle-border doodle-shadow">
+        <CardContent className="pt-6 p-6">
+          <div className="text-center space-y-4">
+            <p className="pirate-body-text text-lg font-semibold" style={{ color: '#76360C' }}>
+              This app created by{' '}
+              <a 
+                href="https://emerald.puzzlepirates.com/yoweb/pirate.wm?target=Mikassa" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                style={{ color: '#76360C' }}
+                className="underline font-semibold"
+              >
+                Mikassa
+              </a>
+              {' '}of the Emerald Ocean
+            </p>
+
+            <div className="space-y-3">
+              <p className="pirate-body-text" style={{ color: '#76360C' }}>
+                Captain of the crew{' '}
                 <a 
-                  href="https://emerald.puzzlepirates.com/yoweb/pirate.wm?target=Mikassa" 
+                  href="https://emerald.puzzlepirates.com/yoweb/crew/info.wm?crewid=5030222&classic=false" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   style={{ color: '#76360C' }}
                   className="underline font-semibold"
                 >
-                  Mikassa
+                  Unevolved Atlanteans
                 </a>
-                {' '}of the Emerald Ocean
               </p>
 
-              <div className="space-y-3">
-                <p className="pirate-body-text" style={{ color: '#76360C' }}>
-                  Captain of the crew{' '}
-                  <a 
-                    href="https://emerald.puzzlepirates.com/yoweb/crew/info.wm?crewid=5030222&classic=false" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    style={{ color: '#76360C' }}
-                    className="underline font-semibold"
-                  >
-                    Unevolved Atlanteans
-                  </a>
-                </p>
-
-                <p className="pirate-body-text" style={{ color: '#76360C' }}>
-                  and of the flag{' '}
-                  <a 
-                    href="https://emerald.puzzlepirates.com/yoweb/flag/info.wm?flagid=10007105&classic=false" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    style={{ color: '#76360C' }}
-                    className="underline font-semibold"
-                  >
-                    High Spirits
-                  </a>
-                </p>
-              </div>
-
-              <div className="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-lg">
-                <p className="pirate-body-text text-sm" style={{ color: '#76360C' }}>
-                  <strong>New pirates looking for a crew?</strong><br />
-                  Contact Mikassa or any senior officer for an invite!
-                </p>
-              </div>
+              <p className="pirate-body-text" style={{ color: '#76360C' }}>
+                and of the flag{' '}
+                <a 
+                  href="https://emerald.puzzlepirates.com/yoweb/flag/info.wm?flagid=10007105&classic=false" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  style={{ color: '#76360C' }}
+                  className="underline font-semibold"
+                >
+                  High Spirits
+                </a>
+              </p>
             </div>
-          </CardContent>
-        </Card>
-      </div>
+
+            <div className="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+              <p className="pirate-body-text text-sm" style={{ color: '#76360C' }}>
+                <strong>New pirates looking for a crew?</strong><br />
+                Contact Mikassa or any senior officer for an invite!
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Data Credits */}
       <DataCredits />
