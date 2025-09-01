@@ -118,13 +118,8 @@ export function computeTotals(
   const totalMinutes = Math.ceil(baseMinutes + battleMinutes);
   const totalHours = totalMinutes / 60;
 
-  // Determine cannonballs per battle based on ship gun configuration
-  // Single shot ships: 35 cannonballs per battle
-  // Double shot ships: 60 cannonballs per battle
-  const singleShotShips: Ship[] = ["sloop", "cutter", "dhow", "fanchuan", "longship", "baghlah", "junk"];
-  const cannonballsPerBattle = singleShotShips.includes(ship) ? 35 : 60;
-  
-  const baseAmmo = Math.ceil(roundedBattles * cannonballsPerBattle + totalLP * cfg.cannonballsPerLP);
+  // Use the user's cannonballs per battle setting from config
+  const baseAmmo = Math.ceil(roundedBattles * cfg.cannonballsPerLP + totalLP * cfg.cannonballsPerLP);
   const ammoSafetyMargin = Math.ceil(baseAmmo * cfg.cannonballSafetyMargin);
   const totalAmmo = baseAmmo + ammoSafetyMargin;
 
