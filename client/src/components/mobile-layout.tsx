@@ -108,7 +108,6 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             }`}
             style={{ paddingTop: '5px' }}
           >
-            <i className="fas fa-star text-base"></i>
             Home
           </button>
 
@@ -119,7 +118,6 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             }`}
             style={{ paddingTop: '5px' }}
           >
-            <i className="fas fa-user text-base"></i>
             Pirate
           </button>
 
@@ -130,7 +128,6 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             }`}
             style={{ paddingTop: '5px' }}
           >
-            <i className="fas fa-calculator text-base"></i>
             Pillage
           </button>
 
@@ -141,7 +138,6 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             }`}
             style={{ paddingTop: '5px' }}
           >
-            <i className="fas fa-coins text-base"></i>
             Sink
           </button>
         </div>
