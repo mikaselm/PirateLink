@@ -1005,7 +1005,12 @@ font-size:3em!important;
 
 nav {z-index: 99999;}
 
-.settings-panel {background: transparent!important}
+.settings-panel {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(8px) !important;
+  overflow-y: auto !important;
+  max-height: 90vh !important;
+}
 
 /* Puzzle Game Schedule Styling */
 .schedule-icon {
