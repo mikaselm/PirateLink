@@ -81,12 +81,12 @@ export default function NewPage() {
                         <img
                           src={game.icon}
                           alt={game.name}
-                          className="schedule-icon puzzle-game-today"
+                          className="today-free-icon puzzle-game-today"
                           title={`${game.name} - Free today!`}
                         />
                       ) : (
                         <span
-                          className="schedule-icon puzzle-game-today"
+                          className="today-free-icon puzzle-game-today"
                           title={`${game.name} - Free today!`}
                         >
                           {game.icon}

@@ -1001,8 +1001,13 @@ nav {z-index: 99999;}
 
 /* Puzzle Game Schedule Styling */
 .schedule-icon {
-  width: 48px;
-  height: 48px;
+  width: 64px;
+  height: 64px;
+}
+
+.today-free-icon {
+  width: 80px;
+  height: 80px;
 }
 
 .puzzle-game-free {
@@ -1021,7 +1026,4 @@ nav {z-index: 99999;}
   /* Today's highlight effect */
   filter: brightness(125%) drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
 }
-
-.schedule-icon {width:200px;
-               height:100%;}
 
