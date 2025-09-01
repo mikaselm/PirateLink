@@ -182,6 +182,7 @@ export default function NewPage() {
           Yohoho Puzzle Pirates is a trademark of Grey Havens. This app is not endorsed or sponsored by Grey Havens.
         </p>
       </div>
+      </div>
     </div>
   );
 }
