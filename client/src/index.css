@@ -1000,6 +1000,11 @@ nav {z-index: 99999;}
 .settings-panel {background: rgba(255, 255, 255, 0.3)!important}
 
 /* Puzzle Game Schedule Styling */
+.schedule-icon {
+  width: 32px;
+  height: 32px;
+}
+
 .puzzle-game-free {
   /* Games that are free on this day - normal appearance */
   filter: none;
