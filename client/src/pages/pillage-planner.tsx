@@ -108,7 +108,7 @@ export default function PillagePlanner() {
   const getMaxSwabbies = (shipName: string): number => {
     const swabbieLimits: { [key: string]: number } = {
       'Sloop': 4,         // 6 mercs, 4 swabbies
-      'Cutter': 9,        // 11 mercs, 9 swabbies  
+      'Cutter': 10,       // 11 mercs, 10 swabbies  
       'Dhow': 9,          // 11 mercs, 9 swabbies
       'Fanchuan': 9,      // 11 mercs, 9 swabbies
       'Longship': 12,     // 14 mercs, 12 swabbies
@@ -127,16 +127,6 @@ export default function PillagePlanner() {
 
   const maxSwabbies = selectedShip ? getMaxSwabbies(selectedShip.name) : 0;
   const swabbiesHired = Math.floor((watchedSwabbiePercentage / 100) * maxSwabbies);
-  
-  // Debug logging for Grand Frigate
-  if (selectedShip?.name === 'Grand Frigate') {
-    console.log('Grand Frigate Debug:', {
-      maxSwabbies,
-      watchedSwabbiePercentage,
-      swabbiesHired,
-      calculation: (watchedSwabbiePercentage / 100) * maxSwabbies
-    });
-  }
 
   const startIslandInfo = watchedStartIsland ? getIslandInfo(watchedStartIsland) : null;
   const endIslandInfo = watchedEndIsland ? getIslandInfo(watchedEndIsland) : null;
