@@ -390,27 +390,7 @@ export default function SinkCalc() {
               </table>
             </div>
 
-            <div className="mt-6 p-4 doodle-border">
-              <h4 className="pirate-subtitle-text text-center mb-2" style={{ color: '#76360C' }}>
-                Calculation Information
-              </h4>
-              <div className="text-center space-y-2">
-                <div className="text-sm font-fell" style={{ color: '#76360C' }}>
-                  Enter custom PoE prices or use current exchange rate: {exchangeRate} PoE = 1 Doubloon
-                  {isLoadingExchangeRate && <span style={{ color: '#76360C' }}> (loading...)</span>}
-                </div>
-                {exchangeRateError && (
-                  <div className="text-xs font-fell p-2 rounded doodle-border" style={{ color: '#76360C' }}>
-                    <div className="font-bold">Exchange Rate Service Issue:</div>
-                    <div>Please visit ypp.mantid.org/doubloons/ to check current buy/sell prices in the "Recent offer" table.</div>
-                    <div className="mt-1 opacity-75">Using fallback rate of {exchangeRate} PoE per Doubloon for calculations.</div>
-                  </div>
-                )}
-                <div className="text-xs font-fell opacity-75" style={{ color: '#76360C' }}>
-                  Total Ship Cost = Custom PoE + (Doubloons × Exchange Rate) • Cost per jobber = Total Ship Cost ÷ (Max pirates - Unpaid sinkers)
-                </div>
-              </div>
-            </div>
+            
           </CardContent>
         </Card>
       </div>
