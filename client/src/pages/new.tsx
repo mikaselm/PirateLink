@@ -176,6 +176,7 @@ export default function NewPage() {
             </tbody>
             </table>
           </div>
+          </div>
         </div>
       </div>
 
