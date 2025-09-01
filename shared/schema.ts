@@ -291,6 +291,7 @@ export interface PillageCalculation {
   leaguePoints: number;
   travelTimeMinutes: number;
   mercenariesHired: number;
+  swabbiesHired?: number;
   rumCost: number;
   rumSpiceCost: number;
   totalCost: number;

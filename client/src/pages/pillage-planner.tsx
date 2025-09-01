@@ -21,6 +21,7 @@ const pillageFormSchema = z.object({
   startIsland: z.string().min(1, "Starting island is required"),
   endIsland: z.string().min(1, "Ending island is required"),
   mercenaryPercentage: z.number().min(0, "Cannot be negative").max(100, "Cannot exceed 100%"),
+  swabbiePercentage: z.number().min(0, "Cannot be negative").max(100, "Cannot exceed 100%"), // Added swabbiePercentage
   ocean: z.string().min(1, "Ocean is required")
 });
 
@@ -51,6 +52,7 @@ export default function PillagePlanner() {
       startIsland: "",
       endIsland: "",
       mercenaryPercentage: 0,
+      swabbiePercentage: 0, // Added default value for swabbiePercentage
       ocean: defaultOcean
     }
   });
@@ -92,14 +94,23 @@ export default function PillagePlanner() {
 
   const watchedShipType = form.watch("shipType");
   const watchedMercPercentage = form.watch("mercenaryPercentage");
+  const watchedSwabbiePercentage = form.watch("swabbiePercentage"); // Watch swabbie percentage
   const watchedStartIsland = form.watch("startIsland");
   const watchedEndIsland = form.watch("endIsland");
 
   const selectedShip = SHIP_TYPES.find(ship => ship.name === watchedShipType);
+
+  // Total available spots for mercenaries (ship capacity - 1 pirate)
+  const availableMercSpots = selectedShip ? selectedShip.maxMercs - selectedShip.pirates : 0;
+  const mercenariesHired = selectedShip ? Math.floor((watchedMercPercentage / 100) * availableMercSpots) : 0;
+
+  // Swabbies can only be hired up to the number of mercenaries hired
+  const maxSwabbies = mercenariesHired;
+  const swabbiesHired = Math.floor((watchedSwabbiePercentage / 100) * maxSwabbies);
+
   const startIslandInfo = watchedStartIsland ? getIslandInfo(watchedStartIsland) : null;
   const endIslandInfo = watchedEndIsland ? getIslandInfo(watchedEndIsland) : null;
 
-  const mercenariesHired = selectedShip ? Math.floor((watchedMercPercentage / 100) * selectedShip.maxMercs) : 0;
 
   const calculatePillage = (data: PillageForm) => {
     const ship = SHIP_TYPES.find(s => s.name === data.shipType);
@@ -114,10 +125,11 @@ export default function PillagePlanner() {
     const travelTimeMinutes = baseLeaguePoints * avgSpeedLP;
 
     // Mercenary costs (1 fine rum + 1.6 rum spice per merc per hour)
+    // Use the actual number of hired mercenaries and swabbies
+    const totalCrew = mercenariesHired + swabbiesHired;
     const voyageHours = travelTimeMinutes / 60;
-    const actualMercsHired = Math.floor((data.mercenaryPercentage / 100) * ship.maxMercs);
-    const rumCost = actualMercsHired * voyageHours * 1; // 1 fine rum per hour
-    const rumSpiceCost = actualMercsHired * voyageHours * 1.6; // 1.6 rum spice per hour
+    const rumCost = totalCrew * voyageHours * 1; // 1 fine rum per hour
+    const rumSpiceCost = totalCrew * voyageHours * 1.6; // 1.6 rum spice per hour
 
     // More realistic costs (current market prices)
     const rumCostPoE = rumCost * 80; // ~80 PoE per fine rum
@@ -130,7 +142,8 @@ export default function PillagePlanner() {
       endIsland: data.endIsland,
       leaguePoints: baseLeaguePoints,
       travelTimeMinutes: Math.round(travelTimeMinutes),
-      mercenariesHired: actualMercsHired,
+      mercenariesHired: mercenariesHired, // Display hired mercenaries
+      swabbiesHired: swabbiesHired,      // Display hired swabbies
       rumCost: Math.round(rumCost * 10) / 10,
       rumSpiceCost: Math.round(rumSpiceCost * 10) / 10,
       totalCost: Math.round(totalCost)
@@ -305,6 +318,33 @@ export default function PillagePlanner() {
                     )}
                   />
 
+                  {/* Swabbie Slider */}
+                  <FormField
+                    control={form.control}
+                    name="swabbiePercentage"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="section-title">
+                          Swabbie Percentage: {field.value}% ({swabbiesHired} swabbies)
+                        </FormLabel>
+                        <FormControl>
+                          <Slider
+                            value={[field.value]}
+                            onValueChange={(value) => field.onChange(value[0])}
+                            max={100} // Max percentage of hired mercenaries
+                            step={1}
+                            className="w-full"
+                          />
+                        </FormControl>
+                        <div className="flex justify-between text-sm text-muted-foreground">
+                          <span>0%</span>
+                          <span>{mercenariesHired} max</span>
+                        </div>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
                   {selectedShip && (
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-white/10 rounded-lg mt-4">
                       <div className="space-y-2">
@@ -343,7 +383,10 @@ export default function PillagePlanner() {
                           Mercenaries: {mercenariesHired}
                         </div>
                         <div className="text-xs text-pirate-brown opacity-75">
-                          Total: {selectedShip.pirates + mercenariesHired}
+                          Swabbies: {swabbiesHired}
+                        </div>
+                        <div className="text-xs text-pirate-brown opacity-75">
+                          Total Crew: {selectedShip.pirates + mercenariesHired + swabbiesHired}
                         </div>
                       </div>
                     </div>
