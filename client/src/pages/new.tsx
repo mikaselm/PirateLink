@@ -149,7 +149,7 @@ export default function NewPage() {
                           {puzzle.icon.startsWith('/attached_assets/') ? (
                             <img
                               src={puzzle.icon}
-                              alt={game.name}
+                              alt={puzzle.name}
                               className={`schedule-icon transition-all hover:scale-110 ${
                                 isFree
                                   ? (isToday ? 'puzzle-game-today' : 'puzzle-game-free')
