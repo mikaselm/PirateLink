@@ -262,7 +262,7 @@ export default function SinkCalc() {
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="border-b-2 border-pirate-brown/30">
+                  <tr className="border-b-2" style={{ borderColor: '#76360C' }}>
                     <th className="text-left py-3 px-2 font-fell-sc font-bold text-base" style={{ color: '#76360C' }}>
                       Ship
                     </th>
@@ -340,7 +340,7 @@ export default function SinkCalc() {
                     };
 
                     return (
-                      <tr key={ship.name} className="border-b border-pirate-brown/20">
+                      <tr key={ship.name} className="border-b" style={{ borderColor: '#76360C' }}>
                         <td className="py-4 px-2">
                           <div className="flex items-center space-x-3">
                             <img
