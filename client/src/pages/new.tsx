@@ -62,9 +62,38 @@ export default function NewPage() {
       <div className="doodle-border bg-transparent mb-8">
         <div className="p-6">
           <div className="space-y-4 text-center">
-            <p className="pirate-body-text text-base">
-              This is an additional section for future content or features.
-            </p>
+            <h3 className="pirate-subtitle-text mb-4">Today's Free Games</h3>
+            <div className="flex flex-wrap justify-center gap-4">
+              {puzzleGames
+                .filter(game => game.freeOnDays.includes(today))
+                .map(game => (
+                  <div key={game.name} className="flex flex-col items-center space-y-2">
+                    <div className="w-12 h-12 flex items-center justify-center">
+                      {game.icon.startsWith('/attached_assets/') ? (
+                        <img
+                          src={game.icon}
+                          alt={game.name}
+                          className="w-10 h-10 puzzle-game-today"
+                          title={`${game.name} - Free today!`}
+                        />
+                      ) : (
+                        <span
+                          className="text-2xl puzzle-game-today"
+                          title={`${game.name} - Free today!`}
+                        >
+                          {game.icon}
+                        </span>
+                      )}
+                    </div>
+                    <span className="pirate-small-text text-xs">{game.name}</span>
+                  </div>
+                ))}
+            </div>
+            {puzzleGames.filter(game => game.freeOnDays.includes(today)).length === 0 && (
+              <p className="pirate-body-text text-sm text-muted-foreground">
+                No free games today - all games require badges
+              </p>
+            )}
           </div>
         </div>
       </div>
