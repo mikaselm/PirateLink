@@ -106,7 +106,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             className={`flex flex-col items-center justify-center px-3 pb-1 text-xs font-medium transition-colors ${
               activeTab === 'new' ? 'text-white' : 'text-white/70 hover:text-white'
             }`}
-            style={{ paddingTop: '0px' }}
+            style={{ paddingTop: '5px' }}
           >
             <i className="fas fa-star text-base mb-1"></i>
             Home
@@ -117,7 +117,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             className={`flex flex-col items-center justify-center px-3 pb-1 text-xs font-medium transition-colors ${
               activeTab === 'home' ? 'text-white' : 'text-white/70 hover:text-white'
             }`}
-            style={{ paddingTop: '0px' }}
+            style={{ paddingTop: '5px' }}
           >
             <i className="fas fa-user text-base mb-1"></i>
             Pirate
@@ -128,7 +128,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             className={`flex flex-col items-center justify-center px-3 pb-1 text-xs font-medium transition-colors ${
               activeTab === 'pillage' ? 'text-white' : 'text-white/70 hover:text-white'
             }`}
-            style={{ paddingTop: '0px' }}
+            style={{ paddingTop: '5px' }}
           >
             <i className="fas fa-calculator text-base mb-1"></i>
             Pillage
@@ -139,7 +139,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             className={`flex flex-col items-center justify-center px-3 pb-1 text-xs font-medium transition-colors ${
               activeTab === 'dub-calc' ? 'text-white' : 'text-white/70 hover:text-white'
             }`}
-            style={{ paddingTop: '0px' }}
+            style={{ paddingTop: '5px' }}
           >
             <i className="fas fa-coins text-base mb-1"></i>
             Sink
