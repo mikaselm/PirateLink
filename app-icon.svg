@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Background -->
+  <circle cx="256" cy="256" r="240" fill="#2B1810" stroke="#8B4513" stroke-width="32"/>
+  
+  <!-- Aged paper background -->
+  <circle cx="256" cy="256" r="200" fill="#F4E4BC" opacity="0.9"/>
+  
+  <!-- Pirate ship silhouette -->
+  <g transform="translate(256,200) scale(0.8)">
+    <!-- Ship hull -->
+    <ellipse cx="0" cy="40" rx="80" ry="25" fill="#4A2C17"/>
+    
+    <!-- Main mast -->
+    <rect x="-3" y="-60" width="6" height="100" fill="#8B4513"/>
+    
+    <!-- Main sail -->
+    <path d="M -40,-50 Q -60,-40 -40,-30 L -40,0 Q -60,10 -40,20 L 40,20 Q 60,10 40,0 L 40,-30 Q 60,-40 40,-50 Z" 
+          fill="#E8E8E8" stroke="#999" stroke-width="2"/>
+    
+    <!-- Skull and crossbones on sail -->
+    <g transform="translate(0,-15) scale(0.5)">
+      <!-- Skull -->
+      <circle cx="0" cy="0" r="15" fill="#F0F0F0"/>
+      <circle cx="-6" cy="-3" r="3" fill="#000"/>
+      <circle cx="6" cy="-3" r="3" fill="#000"/>
+      <path d="M -3,5 L 3,5 L 0,10 Z" fill="#000"/>
+      
+      <!-- Crossbones -->
+      <g transform="rotate(45)">
+        <rect x="-20" y="-2" width="40" height="4" fill="#F0F0F0"/>
+        <circle cx="-18" cy="0" r="4" fill="#F0F0F0"/>
+        <circle cx="18" cy="0" r="4" fill="#F0F0F0"/>
+      </g>
+      <g transform="rotate(-45)">
+        <rect x="-20" y="-2" width="40" height="4" fill="#F0F0F0"/>
+        <circle cx="-18" cy="0" r="4" fill="#F0F0F0"/>
+        <circle cx="18" cy="0" r="4" fill="#F0F0F0"/>
+      </g>
+    </g>
+    
+    <!-- Flag -->
+    <rect x="35" y="-50" width="25" height="15" fill="#DC143C"/>
+    <path d="M 60,-50 L 75,-42.5 L 60,-35" fill="#DC143C"/>
+  </g>
+  
+  <!-- Compass/Calculator overlay -->
+  <g transform="translate(350,350) scale(0.7)">
+    <circle cx="0" cy="0" r="60" fill="#8B4513" stroke="#CD853F" stroke-width="6"/>
+    <circle cx="0" cy="0" r="45" fill="#F4E4BC"/>
+    
+    <!-- Compass points -->
+    <g stroke="#8B4513" stroke-width="3" fill="#8B4513">
+      <line x1="0" y1="-35" x2="0" y2="-25"/>
+      <line x1="35" y1="0" x2="25" y2="0"/>
+      <line x1="0" y1="35" x2="0" y2="25"/>
+      <line x1="-35" y1="0" x2="-25" y2="0"/>
+    </g>
+    
+    <!-- Calculator symbols -->
+    <text x="0" y="-15" text-anchor="middle" font-family="serif" font-size="12" fill="#8B4513">⚡</text>
+    <text x="15" y="8" text-anchor="middle" font-family="serif" font-size="12" fill="#8B4513">⚓</text>
+    <text x="-15" y="8" text-anchor="middle" font-family="serif" font-size="12" fill="#8B4513">⚔</text>
+  </g>
+  
+  <!-- Treasure coins -->
+  <g transform="translate(160,350)">
+    <circle cx="0" cy="0" r="15" fill="#FFD700" stroke="#DAA520" stroke-width="2"/>
+    <text x="0" y="6" text-anchor="middle" font-family="serif" font-size="16" fill="#B8860B">₽</text>
+  </g>
+  
+  <g transform="translate(190,370)">
+    <circle cx="0" cy="0" r="12" fill="#FFD700" stroke="#DAA520" stroke-width="2"/>
+    <text x="0" y="5" text-anchor="middle" font-family="serif" font-size="12" fill="#B8860B">₽</text>
+  </g>
+  
+  <!-- Border decoration -->
+  <circle cx="256" cy="256" r="240" fill="none" stroke="#8B4513" stroke-width="8"/>
+  <circle cx="256" cy="256" r="235" fill="none" stroke="#CD853F" stroke-width="3"/>
+</svg>

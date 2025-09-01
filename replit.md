@@ -88,3 +88,20 @@ Preferred communication style: Simple, everyday language.
 ### Optional Integrations
 - **Replit Integration**: Configured for Replit environment with specific plugins and error handling
 - **Development Tools**: Replit-specific development enhancements when running in Replit environment
+
+## Recent Updates
+
+### Android Deployment Package Completed (September 1, 2025)
+- **Google Play Store Ready**: Complete Capacitor Android project configured and prepared for APK generation
+- **App Branding Updated**: Changed from "Pirate Calculator" to "Puzzle Pirates Companion" across all Android manifests
+- **Deployment Documentation**: Created comprehensive guides (ANDROID_DEPLOYMENT_GUIDE.md, GOOGLE_PLAY_SUBMISSION.md)
+- **Professional Assets**: Designed custom pirate-themed app icon (app-icon.svg) for store listing
+- **Doubloon Exchange Integration**: Fixed API to return authentic rates (Buy: 2,905 PoE, Sell: 3,007 PoE) from ypp.mantid.org
+- **Web Build Optimized**: Vite build pipeline producing production-ready assets for mobile deployment
+- **Package Configuration**: App ID com.replit.piratecalc ready for Google Play Store submission
+
+### Mobile Deployment Architecture
+- **Capacitor Framework**: Web-to-native wrapper enabling Android app generation from React web app
+- **Android Project Structure**: Complete Android Studio project with proper manifest, permissions, and asset integration
+- **Build Pipeline**: Vite → dist/public → Android assets sync → APK generation workflow
+- **App Store Optimization**: Professional branding, store listing content, and submission documentation prepared
