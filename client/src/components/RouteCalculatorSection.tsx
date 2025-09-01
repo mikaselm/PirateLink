@@ -420,6 +420,15 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
   const maxSwabbies = cfg.maxSwabbiesByShip[ship];
   const maxMercenaries = cfg.maxMercenariesByShip[ship];
   const maxCrew = cfg.maxCrewByShip[ship];
+  
+  // Debug logging for ship config lookup
+  console.log('Ship selection debug:', {
+    ship,
+    maxSwabbies,
+    maxMercenaries, 
+    maxCrew,
+    availableKeys: Object.keys(cfg.maxCrewByShip)
+  });
 
   // Calculate desired bot numbers based on percentages
   const desiredSwabbies = Math.floor((swabbiePercent / 100) * maxSwabbies) || 0;
