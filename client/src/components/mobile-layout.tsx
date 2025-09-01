@@ -138,7 +138,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             }`}
           >
             <i className="fas fa-coins text-base mb-1"></i>
-            Sink Calc
+            Sink
           </button>
         </div>
       </nav>
