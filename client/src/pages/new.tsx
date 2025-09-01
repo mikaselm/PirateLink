@@ -46,7 +46,7 @@ export default function NewPage() {
     <div className="bg-transparent min-h-screen p-6">
       {/* Additional Section */}
       <div 
-        className="w-full h-16 flex items-center justify-center relative mb-2"
+        className="w-full h-16 flex items-center justify-center relative mb-2 z-20"
         style={{
           backgroundImage: `url('/attached_assets/SubHeader_1754082223445.png')`,
           backgroundSize: 'contain',
