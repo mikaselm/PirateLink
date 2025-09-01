@@ -147,7 +147,7 @@ export default function NewPage() {
                             <img
                               src={puzzle.icon}
                               alt={puzzle.name}
-                              className={`w-6 h-6 sm:w-8 sm:h-8 transition-all hover:scale-110 ${
+                              className={`w-4 h-4 sm:w-6 sm:h-6 md:w-8 md:h-8 lg:w-10 lg:h-10 xl:w-12 xl:h-12 transition-all hover:scale-110 ${
                                 isFree
                                   ? (isToday ? 'puzzle-game-today' : 'puzzle-game-free')
                                   : 'puzzle-game-paid'
@@ -155,7 +155,7 @@ export default function NewPage() {
                             />
                           ) : (
                             <span
-                              className={`text-lg sm:text-2xl transition-all hover:scale-110 ${
+                              className={`text-sm sm:text-lg md:text-xl lg:text-2xl xl:text-3xl transition-all hover:scale-110 ${
                                 isFree
                                   ? (isToday ? 'puzzle-game-today' : 'puzzle-game-free')
                                   : 'puzzle-game-paid'
