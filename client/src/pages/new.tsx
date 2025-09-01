@@ -46,7 +46,7 @@ export default function NewPage() {
     <div className="bg-transparent min-h-screen p-6">
       <SubHeaderBanner title="⚓ Daily Puzzle Schedule ⚓" className="section-title mb-8" />
 
-      {/* First Additional Section with Header Image */}
+      {/* Additional Section with Header Image */}
       <div className="max-w-7xl mx-auto mb-6">
         <div className="doodle-border bg-transparent">
           <div className="p-6">
@@ -63,7 +63,7 @@ export default function NewPage() {
                 Puzzle Game Information
               </h2>
             </div>
-
+            
             <div className="space-y-4 text-center">
               <p className="pirate-body-text text-base">
                 Track which puzzle games are free each day to maximize your gameplay efficiency!
@@ -87,45 +87,8 @@ export default function NewPage() {
         </div>
       </div>
 
-      {/* Second Additional Section with Header Image */}
-      <div className="max-w-7xl mx-auto mb-6">
-        <div className="doodle-border bg-transparent">
-          <div className="p-6">
-            <div 
-              className="w-full h-16 flex items-center justify-center relative mb-6"
-              style={{
-                backgroundImage: `url('/attached_assets/SubHeader_1754082223445.png')`,
-                backgroundSize: 'contain',
-                backgroundPosition: 'center',
-                backgroundRepeat: 'no-repeat'
-              }}
-            >
-              <h2 className="subheader-banner-text">
-                Weekly Strategy Guide
-              </h2>
-            </div>
-
-            <div className="space-y-4 text-center">
-              <p className="pirate-body-text text-base">
-                Plan your week ahead to make the most of free puzzle days and badge opportunities!
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                <div className="bg-amber-100/50 p-3 rounded-lg border border-amber-300">
-                  <h3 className="font-bold text-amber-800 mb-2">💰 Badge Management</h3>
-                  <p className="text-amber-700">Save parlor and labor badges for premium puzzle days</p>
-                </div>
-                <div className="bg-cyan-100/50 p-3 rounded-lg border border-cyan-300">
-                  <h3 className="font-bold text-cyan-800 mb-2">🎯 Skill Focus</h3>
-                  <p className="text-cyan-700">Prioritize free games that match your skill goals</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Weekly Schedule Table */}
       <div className="max-w-7xl mx-auto space-y-6">
+        {/* Weekly Schedule Table */}
         <div className="doodle-border bg-transparent">
           <div className="p-6">
             <div className="overflow-x-auto bg-aged-paper/30 p-2 rounded-lg">
