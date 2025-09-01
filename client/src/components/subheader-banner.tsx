@@ -16,6 +16,11 @@ export default function SubHeaderBanner({ title, className }: SubHeaderBannerPro
     displayText = 'EXCEPTIONS';
   }
 
+  // Handle the specific case for doubloon exchange rate
+  if (displayText === 'DOUBLOON EXCHANGE RATE') {
+    displayText = 'EXCHANGE RATE';
+  }
+
   return (
     <div
       className="w-full h-16 flex items-center justify-center relative mb-2 z-20"
