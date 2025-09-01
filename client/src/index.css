@@ -1003,11 +1003,13 @@ nav {z-index: 99999;}
 .schedule-icon {
   width: 64px;
   height: 64px;
+  object-fit: contain;
 }
 
 .today-free-icon {
   width: 64px;
   height: 64px;
+  object-fit: contain;
 }
 
 .puzzle-game-free {
