@@ -105,7 +105,7 @@ export const SHIP_TYPES = [
   { name: 'War Galleon', pirates: 40, sails: 12, carp: 8, bilge: 7, guns: 6, gunSize: 'large', shots: 24, mass: 90000, volume: 135000, maxMercs: 39, minSpeedLP: 1.67, maxSpeedLP: 5.0 },
   { name: 'Xebec', pirates: 45, sails: 14, carp: 9, bilge: 8, guns: 6, gunSize: 'medium', shots: 24, mass: 121500, volume: 182250, maxMercs: 44, minSpeedLP: 1.67, maxSpeedLP: 5.0 },
   { name: 'War Frigate', pirates: 75, sails: 18, carp: 18, bilge: 12, guns: 6, gunSize: 'large', shots: 24, mass: 216000, volume: 324000, maxMercs: 74, minSpeedLP: 1.67, maxSpeedLP: 5.0 },
-  { name: 'Grand Frigate', pirates: 159, sails: 30, carp: 24, bilge: 16, guns: 6, gunSize: 'large', shots: 24, mass: 540000, volume: 810000, maxMercs: 158, minSpeedLP: 1.67, maxSpeedLP: 5.0 }
+  { name: 'Grand Frigate', pirates: 159, sails: 30, carp: 24, bilge: 16, guns: 6, gunSize: 'large', shots: 24, mass: 540000, volume: 810000, maxMercs: 76, minSpeedLP: 1.67, maxSpeedLP: 5.0 }
 ] as const;
 
 // Emerald Ocean archipelago and colonization data
