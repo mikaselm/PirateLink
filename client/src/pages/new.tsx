@@ -177,9 +177,8 @@ export default function NewPage() {
       </div>
 
       {/* Disclaimer */}
-      <div className="w-full mt-16 mb-12 py-6 px-4 text-center border-t-2"
+      <div className="w-full mt-16 mb-12 py-6 px-4 text-center"
            style={{
-             borderColor: '#76360C',
              borderRadius: '8px'
            }}>
         <p className="font-fell" style={{
