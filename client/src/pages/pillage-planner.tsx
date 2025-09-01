@@ -115,12 +115,12 @@ export default function PillagePlanner() {
       'Baghlah': 15,      // 17 mercs, 15 swabbies
       'Junk': 15,         // 17 mercs, 15 swabbies
       'Merchant Brig': 17, // 19 mercs, 17 swabbies
-      'War Brig': 26,     // 29 mercs, 26 swabbies
+      'War Brig': 22,     // 29 mercs, 22 swabbies
       'Merchant Galleon': 26, // 29 mercs, 26 swabbies
-      'War Galleon': 36,  // 39 mercs, 36 swabbies
-      'Xebec': 40,        // 44 mercs, 40 swabbies
-      'War Frigate': 68,  // 74 mercs, 68 swabbies
-      'Grand Frigate': 140 // 158 mercs, 140 swabbies
+      'War Galleon': 32,  // 39 mercs, 32 swabbies
+      'Xebec': 36,        // 44 mercs, 36 swabbies
+      'War Frigate': 54,  // 74 mercs, 54 swabbies
+      'Grand Frigate': 75 // 158 mercs, 75 swabbies
     };
     return swabbieLimits[shipName] || 0;
   };
