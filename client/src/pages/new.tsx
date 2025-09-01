@@ -55,7 +55,7 @@ export default function NewPage() {
         }}
       >
         <h2 className="subheader-banner-text">
-          Additional Section
+          AT A GLANCE
         </h2>
       </div>
 
