@@ -7,13 +7,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Settings, User, Anchor, Save } from "lucide-react";
+import { Settings, User, Anchor, Save, Clock, Bomb } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { PUZZLE_PIRATES_OCEANS } from "@shared/schema";
 
 const settingsSchema = z.object({
   defaultPirateName: z.string().min(1, "Pirate name is required"),
   defaultOcean: z.string().min(1, "Ocean selection is required"),
+  minutesPerBattle: z.string().min(1, "Minutes per battle is required").refine(val => !isNaN(Number(val)) && Number(val) > 0, "Must be a positive number"),
+  cannonballsPerBattle: z.string().min(1, "Cannonballs per battle is required").refine(val => !isNaN(Number(val)) && Number(val) > 0, "Must be a positive number"),
 });
 
 type SettingsForm = z.infer<typeof settingsSchema>;
@@ -27,6 +29,8 @@ export default function SettingsPage() {
     defaultValues: {
       defaultPirateName: localStorage.getItem("defaultPirateName") || "",
       defaultOcean: localStorage.getItem("defaultOcean") || "emerald",
+      minutesPerBattle: localStorage.getItem("minutesPerBattle") || "8",
+      cannonballsPerBattle: localStorage.getItem("cannonballsPerBattle") || "2",
     },
   });
 
@@ -36,6 +40,8 @@ export default function SettingsPage() {
       // Save to localStorage
       localStorage.setItem("defaultPirateName", data.defaultPirateName);
       localStorage.setItem("defaultOcean", data.defaultOcean);
+      localStorage.setItem("minutesPerBattle", data.minutesPerBattle);
+      localStorage.setItem("cannonballsPerBattle", data.cannonballsPerBattle);
       
       toast({
         title: "Settings Saved",
@@ -53,7 +59,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="content-overlay rounded-xl shadow-lg p-6 max-w-2xl mx-auto">
+    <div className="bg-white/90 backdrop-blur-sm rounded-xl shadow-lg p-6 max-w-2xl mx-auto">
       <div className="flex items-center space-x-2 mb-6">
         <Settings className="text-ocean-teal text-xl" />
         <h1 className="text-2xl font-bold text-slate-dark">Settings</h1>
@@ -118,6 +124,50 @@ export default function SettingsPage() {
                         ))}
                       </SelectContent>
                     </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              {/* Minutes per Battle */}
+              <FormField
+                control={form.control}
+                name="minutesPerBattle"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="flex items-center text-slate-dark">
+                      <Clock className="text-ocean-teal mr-1" size={16} />
+                      Minutes per Battle
+                    </FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="8"
+                        className="focus:ring-ocean-teal focus:border-ocean-teal"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              {/* Cannonballs per Battle */}
+              <FormField
+                control={form.control}
+                name="cannonballsPerBattle"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="flex items-center text-slate-dark">
+                      <Bomb className="text-ocean-teal mr-1" size={16} />
+                      Cannonballs per Battle
+                    </FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="2"
+                        className="focus:ring-ocean-teal focus:border-ocean-teal"
+                        {...field}
+                      />
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}

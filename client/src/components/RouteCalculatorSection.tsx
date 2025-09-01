@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import { computeTotals, pairMap, bestDrink, type Ship, type Leg, type Config } from "@/utils/calc";
 import { SHIP_TYPES } from "../../../shared/schema";
 import { Card, CardContent } from "@/components/ui/card";
@@ -103,7 +103,34 @@ const SHIP_OPTIONS = SHIP_TYPES.map(ship => ({
 }));
 
 export default function RouteCalculatorSection({ islands, graph, lpPairs: initialLPPairs, defaultConfig, selectedOcean }: Props) {
-  const cfg = { ...DEFAULTS, ...defaultConfig };
+  // Read battle settings from localStorage
+  const [minutesPerBattle, setMinutesPerBattle] = useState(() => 
+    Number(localStorage.getItem("minutesPerBattle")) || 8
+  );
+  const [cannonballsPerBattle, setCannonballsPerBattle] = useState(() => 
+    Number(localStorage.getItem("cannonballsPerBattle")) || 2
+  );
+
+  // Update config with user settings
+  const cfg = { 
+    ...DEFAULTS, 
+    ...defaultConfig,
+    battleDurationMin: minutesPerBattle,
+    cannonballsPerLP: cannonballsPerBattle
+  };
+
+  // Listen for localStorage changes (when settings are updated)
+  useEffect(() => {
+    const handleStorageChange = () => {
+      const newMinutesPerBattle = Number(localStorage.getItem("minutesPerBattle")) || 8;
+      const newCannonballsPerBattle = Number(localStorage.getItem("cannonballsPerBattle")) || 2;
+      setMinutesPerBattle(newMinutesPerBattle);
+      setCannonballsPerBattle(newCannonballsPerBattle);
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, []);
 
   // Load LP data for the selected ocean
   const { data: lpData, isLoading: lpLoading } = useQuery({

@@ -45,7 +45,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
               <span className="sr-only">Settings</span>
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="content-overlay settings-panel">
+          <SheetContent side="right" className="bg-white/90 backdrop-blur-sm settings-panel">
             <SheetHeader>
               <SheetTitle className="flex items-center space-x-2">
                 <div

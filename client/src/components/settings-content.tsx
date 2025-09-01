@@ -14,6 +14,8 @@ import { usePirate } from "@/context/pirate-context";
 const settingsSchema = z.object({
   defaultPirateName: z.string().min(1, "Pirate name is required"),
   defaultOcean: z.string().min(1, "Ocean selection is required"),
+  minutesPerBattle: z.string().min(1, "Minutes per battle is required").refine(val => !isNaN(Number(val)) && Number(val) > 0, "Must be a positive number"),
+  cannonballsPerBattle: z.string().min(1, "Cannonballs per battle is required").refine(val => !isNaN(Number(val)) && Number(val) > 0, "Must be a positive number"),
 });
 
 type SettingsForm = z.infer<typeof settingsSchema>;
@@ -33,6 +35,8 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
     defaultValues: {
       defaultPirateName,
       defaultOcean,
+      minutesPerBattle: localStorage.getItem("minutesPerBattle") || "8",
+      cannonballsPerBattle: localStorage.getItem("cannonballsPerBattle") || "2",
     },
   });
 
@@ -43,6 +47,10 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
       const pirateChanged = data.defaultPirateName !== defaultPirateName || data.defaultOcean !== defaultOcean;
       
       setDefaults(data.defaultPirateName, data.defaultOcean);
+      
+      // Save battle settings to localStorage
+      localStorage.setItem("minutesPerBattle", data.minutesPerBattle);
+      localStorage.setItem("cannonballsPerBattle", data.cannonballsPerBattle);
 
       // If pirate changed, also refresh the entire app
       if (pirateChanged) {
@@ -86,6 +94,10 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
       
       // Save the new settings (this will also trigger cache invalidation)
       setDefaults(formData.defaultPirateName, formData.defaultOcean);
+      
+      // Save battle settings to localStorage
+      localStorage.setItem("minutesPerBattle", formData.minutesPerBattle);
+      localStorage.setItem("cannonballsPerBattle", formData.cannonballsPerBattle);
 
       // Then search for and load the pirate
       const response = await fetch(`/api/pirate-profile?pirateName=${encodeURIComponent(formData.defaultPirateName)}&ocean=${formData.defaultOcean}`);
@@ -168,6 +180,50 @@ export default function SettingsContent({ onClose }: SettingsContentProps) {
                   ))}
                 </SelectContent>
               </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        {/* Minutes per Battle */}
+        <FormField
+          control={form.control}
+          name="minutesPerBattle"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className="flex items-center text-slate-dark">
+                <i className="fa-duotone fa-clock mr-1"></i>
+                Minutes per Battle
+              </FormLabel>
+              <FormControl>
+                <Input
+                  placeholder="8"
+                  className="focus:ring-ocean-teal focus:border-ocean-teal"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        {/* Cannonballs per Battle */}
+        <FormField
+          control={form.control}
+          name="cannonballsPerBattle"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className="flex items-center text-slate-dark">
+                <i className="fa-duotone fa-bomb mr-1"></i>
+                Cannonballs per Battle
+              </FormLabel>
+              <FormControl>
+                <Input
+                  placeholder="2"
+                  className="focus:ring-ocean-teal focus:border-ocean-teal"
+                  {...field}
+                />
+              </FormControl>
               <FormMessage />
             </FormItem>
           )}
