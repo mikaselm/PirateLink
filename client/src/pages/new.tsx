@@ -62,6 +62,14 @@ export default function NewPage() {
       <div className="doodle-border bg-transparent mb-8">
         <div className="p-6">
           <div className="space-y-4 text-center">
+            <div className="pirate-body-text text-sm mb-2">
+              Game Time: {new Date().toLocaleTimeString('en-US', {
+                timeZone: 'America/Los_Angeles',
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true
+              })}
+            </div>
             <h3 className="pirate-subtitle-text mb-4">Today's Free Games</h3>
             <div className="flex flex-wrap justify-center gap-4">
               {puzzleGames
