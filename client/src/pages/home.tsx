@@ -101,7 +101,8 @@ export default function Home() {
                   href="https://emerald.puzzlepirates.com/yoweb/pirate.wm?target=Mikassa" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:text-blue-800 underline"
+                  style={{ color: '#76360C' }}
+                  className="underline font-semibold"
                 >
                   Mikassa
                 </a>
@@ -115,7 +116,8 @@ export default function Home() {
                     href="https://emerald.puzzlepirates.com/yoweb/crew/info.wm?crewid=5030222&classic=false" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-blue-600 hover:text-blue-800 underline font-semibold"
+                    style={{ color: '#76360C' }}
+                    className="underline font-semibold"
                   >
                     Unevolved Atlanteans
                   </a>
@@ -127,7 +129,8 @@ export default function Home() {
                     href="https://emerald.puzzlepirates.com/yoweb/flag/info.wm?flagid=10007105&classic=false" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-blue-600 hover:text-blue-800 underline font-semibold"
+                    style={{ color: '#76360C' }}
+                    className="underline font-semibold"
                   >
                     High Spirits
                   </a>
