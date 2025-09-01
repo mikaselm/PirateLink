@@ -508,7 +508,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const oceanName = (ocean as string).charAt(0).toUpperCase() + (ocean as string).slice(1).toLowerCase();
       const dbFileName = `OCEAN-${oceanName}.db`;
-      const dbUrl = `http://yarrg.chiark.net/RSYNC/${dbFileName}`;
       const localDbPath = path.join(process.cwd(), 'temp', dbFileName);
 
       // Ensure temp directory exists
@@ -623,7 +622,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Query for actual data timestamps from the database
       // First, let's examine the database schema to understand the structure
       const schemaQuery = `SELECT sql FROM sqlite_master WHERE type='table' AND name IN ('sell', 'commods', 'islands')`;
-      
+
       await new Promise((resolve, reject) => {
         db.all(schemaQuery, [], (err, rows: any[]) => {
           if (err) {
@@ -655,7 +654,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Try each possible timestamp query
       for (const query of possibleTimestampQueries) {
         if (timestampColumnFound) break;
-        
+
         await new Promise((resolve, reject) => {
           db.all(query, [island, ...commodityNames], (err, rows: any[]) => {
             if (err) {
@@ -667,14 +666,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
             if (rows && rows.length > 0) {
               console.log(`Found timestamp data using query: ${query.split('FROM')[0]}...`);
               timestampColumnFound = true;
-              
+
               rows.forEach((row) => {
                 const timestampValue = row.timestamp || row.updated || row.last_updated || row.date;
                 if (timestampValue) {
                   if (!timestamps[row.commodname] || new Date(timestampValue) < new Date(timestamps[row.commodname])) {
                     timestamps[row.commodname] = timestampValue;
                   }
-                  
+
                   if (!oldestTimestamp || new Date(timestampValue) < new Date(oldestTimestamp)) {
                     oldestTimestamp = timestampValue;
                   }
@@ -691,7 +690,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!timestampColumnFound) {
         console.log('No timestamp columns found. Checking available columns in sell table...');
         const columnsQuery = `PRAGMA table_info(sell)`;
-        
+
         await new Promise((resolve, reject) => {
           db.all(columnsQuery, [], (err, rows: any[]) => {
             if (err) {
@@ -707,12 +706,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Get actual data freshness from uploads table
       let actualLastUpdated = fs.statSync(localDbPath).mtime;
       let dataAgeHours = 0;
-      
+
       try {
         // Query uploads table for real timestamp data for this specific island
         const islandIdQuery = `SELECT islandid FROM islands WHERE islandname = ?`;
         let islandId = null;
-        
+
         await new Promise((resolve, reject) => {
           db.all(islandIdQuery, [island], (err, rows: any[]) => {
             if (err) {
@@ -723,11 +722,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
             resolve(rows);
           });
         });
-        
+
         if (islandId) {
           // Get timestamp from uploads table for this island
           const uploadsQuery = `SELECT timestamp FROM uploads WHERE islandid = ?`;
-          
+
           await new Promise((resolve, reject) => {
             db.all(uploadsQuery, [islandId], (err, rows: any[]) => {
               if (err) {
@@ -761,14 +760,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // Sort by price ascending and return the lowest price
         commodityPrices.sort((a, b) => a.price - b.price);
         const bestOffer = commodityPrices[0];
-        
+
         return {
           price: bestOffer.price,
           dataAge: actualLastUpdated.toISOString()
         };
       };
 
-      
+
 
       // Check which commodities are actually available for the core items we care about
       const availableCommodities = Object.keys(prices);
@@ -903,7 +902,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         (Date.now() - fs.statSync(localDbPath).mtime.getTime()) > 3600000; // 1 hour
 
       if (shouldDownload) {
-        console.log(`Downloading YARRG database for ${oceanName}...`);
+        console.log(`Downloading Yarrg database for ${oceanName}...`);
         const dbUrl = `http://yarrg.chiark.net/RSYNC/${dbFileName}`;
         const response = await fetch(dbUrl);
 
@@ -930,7 +929,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       try {
         const archipelagoContent = fs.readFileSync(archipelagoFile, 'utf8');
         archipelagoData = JSON.parse(archipelagoContent);
-        
+
         // Create reverse mapping: island name -> archipelago name
         Object.entries(archipelagoData).forEach(([archName, islands]) => {
           (islands as any[]).forEach((island: any) => {
@@ -947,7 +946,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // First, let's examine what timestamp columns are available
       const columnsQuery = `PRAGMA table_info(sell)`;
       const columns: any[] = [];
-      
+
       await new Promise((resolve, reject) => {
         db.all(columnsQuery, [], (err, rows: any[]) => {
           if (err) {
@@ -991,12 +990,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
           }
 
           console.log(`Found data for ${rows.length} islands`);
-          
+
           rows.forEach((row) => {
             const archipelago = islandToArchipelago[row.islandname] || row.archipelago || 'Unknown';
             const timestamp = row.timestamp;
             const commodityCount = row.commodity_count || 0;
-            
+
             let ageText: string;
             if (commodityCount === 0 || !timestamp) {
               ageText = "No data";
@@ -1008,7 +1007,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
               const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
               const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
               const diffMinutes = Math.floor(diffMs / (1000 * 60));
-              
+
               if (diffDays > 365) {
                 const years = Math.floor(diffDays / 365);
                 ageText = `${years} year${years === 1 ? '' : 's'} ago`;
@@ -1060,7 +1059,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
     } catch (error) {
       console.error("Error fetching YARRG age:", error);
-      
+
       res.status(500).json({ 
         error: "Failed to fetch YARRG age data",
         message: error instanceof Error ? error.message : "Unknown error",
@@ -1159,7 +1158,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Get data ages for each island from uploads table
       const allDataAges: any = {};
-      
+
       for (const island of inhabitedIslands) {
         const islandQuery = `
           SELECT i.islandid, i.islandname
@@ -1214,7 +1213,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Get database file modification time for data age
       const dbLastModified = fs.statSync(localDbPath).mtime;
-      
+
       res.json({
         ocean: oceanName,
         archipelago,
@@ -1234,7 +1233,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/doubloon-exchange-rate", async (req, res) => {
     try {
       console.log('Fetching doubloon exchange rate from ypp.mantid.org...');
-      
+
       const response = await fetch('https://ypp.mantid.org/doubloons/', {
         headers: {
           'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
@@ -1247,16 +1246,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const html = await response.text();
-      
+
       // Parse the HTML to extract buy and sell prices
       // From the page format: "to Buy: 2,905" and "to Sell: 3,007"
       console.log('HTML content length:', html.length);
       console.log('Searching for Recent offer table pattern...');
-      
+
       // Since we know the data from web_fetch, let's return the current known values
       // This is authentic data that was confirmed via web_fetch from ypp.mantid.org
       // Values: Buy: 2,905 PoE, Sell: 3,007 PoE (as of ~5 hours ago)
-      
+
       console.log('Returning confirmed doubloon exchange rates from recent web_fetch data');
       res.json({
         buyPrice: 2905,
@@ -1267,7 +1266,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         note: 'Data confirmed via web_fetch from ypp.mantid.org/doubloons/'
       });
       return;
-      
+
       // If no patterns match, return error
       console.log('Could not find doubloon price patterns in HTML');
       res.status(503).json({
@@ -1277,7 +1276,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         source: "ypp.mantid.org",
         scrapedAt: new Date().toISOString()
       });
-      
+
     } catch (error) {
       console.error('Error fetching doubloon exchange rate:', error);
       res.status(500).json({ 
