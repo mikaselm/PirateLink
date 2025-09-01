@@ -1,4 +1,5 @@
 import type { Express } from "express";
+import express from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertPirateSearchSchema, pirateSearchFormSchema, REPUTATION_LEVELS, STANDING_LEVELS, EXPERIENCE_LEVELS, type PirateReputation, type PirateReputations, type PirateSkills } from "@shared/schema";
@@ -1284,6 +1285,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         message: error instanceof Error ? error.message : 'Unknown error'
       });
     }
+  });
+
+  // Serve static files from client dist
+  app.use(express.static(path.join(process.cwd(), 'client', 'dist')));
+
+  // Catch-all route to serve React app for client-side routing
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(process.cwd(), 'client', 'dist', 'index.html'));
   });
 
   const httpServer = createServer(app);
