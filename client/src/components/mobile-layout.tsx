@@ -45,7 +45,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
               <span className="sr-only">Settings</span>
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="settings-panel overflow-y-auto" style={{ backgroundColor: 'rgba(253, 247, 241, 0.95)' }}>
+          <SheetContent side="right" className="settings-panel overflow-y-auto" style={{ backgroundColor: 'rgba(253, 247, 241, 0.95) !important' }}>
             <SheetHeader>
               <SheetTitle className="flex items-center space-x-2">
                 <div
