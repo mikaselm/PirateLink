@@ -127,6 +127,16 @@ export default function PillagePlanner() {
 
   const maxSwabbies = selectedShip ? getMaxSwabbies(selectedShip.name) : 0;
   const swabbiesHired = Math.floor((watchedSwabbiePercentage / 100) * maxSwabbies);
+  
+  // Debug logging for Grand Frigate
+  if (selectedShip?.name === 'Grand Frigate') {
+    console.log('Grand Frigate Debug:', {
+      maxSwabbies,
+      watchedSwabbiePercentage,
+      swabbiesHired,
+      calculation: (watchedSwabbiePercentage / 100) * maxSwabbies
+    });
+  }
 
   const startIslandInfo = watchedStartIsland ? getIslandInfo(watchedStartIsland) : null;
   const endIslandInfo = watchedEndIsland ? getIslandInfo(watchedEndIsland) : null;
