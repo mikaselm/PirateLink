@@ -89,12 +89,13 @@ export default function Home() {
         </div>
       )}
 
-      {/* Disclaimer */}
-      <div className="text-center mt-8 pb-4">
-        <p className="text-xs text-muted-foreground font-fell" style={{ color: '#9ca3af', fontSize: '0.75rem' }}>
-          Yohoho Puzzle Pirates is a trademark of Grey Havens. This app is not endorsed or sponsored by Grey Havens.
-        </p>
       </div>
+
+    {/* Disclaimer - Outside main container */}
+    <div className="text-center mt-8 pb-8">
+      <p className="text-xs font-fell" style={{ color: '#76360C', fontSize: '0.8rem', fontWeight: 'bold' }}>
+        Yohoho Puzzle Pirates is a trademark of Grey Havens. This app is not endorsed or sponsored by Grey Havens.
+      </p>
     </div>
   );
 }
