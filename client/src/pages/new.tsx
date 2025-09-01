@@ -17,7 +17,7 @@ const puzzleGames: PuzzleGame[] = [
   { name: 'Hearts', icon: '/attached_assets/Hearts_1756684198761.png', category: 'carousing', freeOnDays: [2, 3] }, // Tuesday, Wednesday
   { name: 'Spades', icon: '/attached_assets/Spades_1756684198766.png', category: 'carousing', freeOnDays: [1, 4] }, // Monday, Thursday
   { name: 'Poker', icon: '/attached_assets/Poker_1756684198761.png', category: 'carousing', freeOnDays: [0, 5] }, // Sunday, Friday
-  { name: 'Treasure Drop', icon: '/attached_assets/TreasureDrop_1756684198765.png', category: 'carousing', freeOnDays: [2, 4, 6] }, // Tuesday, Thursday, Saturday
+  { name: 'Treasure Drop', icon: '/attached_assets/TreasureDrop_1756684198765.png', category: 'carousing', freeOnDays: [2, 5] }, // Tuesday, Friday
 
   // Crafting Games - Require labor badges when not free
   { name: 'Distilling', icon: '/attached_assets/Distilling_1756684198765.png', category: 'crafting', freeOnDays: [5] }, // Friday
