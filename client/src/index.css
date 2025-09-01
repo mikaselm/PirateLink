@@ -953,6 +953,11 @@ div[role="listbox"] {
   background: transparent !important;
 }
 
+/* Remove white background from Card components */
+[data-component-name="Card"] {
+  background: transparent !important;
+}
+
 /* Remove border from CardContent on home page only */
 .piracy-skills-page-container .p-4 {
   border: none !important;
