@@ -11,6 +11,11 @@ export default function SubHeaderBanner({ title, className }: SubHeaderBannerPro
     displayText = 'PUZZLE SCHEDULE';
   }
 
+  // Handle the specific case for sink calc
+  if (displayText === 'SINK CALC') {
+    displayText = 'EXCEPTIONS';
+  }
+
   return (
     <div
       className="w-full h-16 flex items-center justify-center relative mb-2 z-10"
