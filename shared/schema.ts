@@ -100,7 +100,7 @@ export const SHIP_TYPES = [
   { name: 'Baghlah', pirates: 18, sails: 6, carp: 4, bilge: 4, guns: 3, gunSize: 'medium', shots: 12, mass: 18000, volume: 27000, maxMercs: 17, minSpeedLP: 1.25, maxSpeedLP: 5.0 },
   { name: 'Junk', pirates: 18, sails: 6, carp: 4, bilge: 4, guns: 3, gunSize: 'large', shots: 12, mass: 18000, volume: 27000, maxMercs: 17, minSpeedLP: 1.42, maxSpeedLP: 5.0 },
   { name: 'Merchant Brig', pirates: 20, sails: 6, carp: 9, bilge: 6, guns: 2, gunSize: 'medium', shots: 8, mass: 90000, volume: 135000, maxMercs: 19, minSpeedLP: 1.25, maxSpeedLP: 5.0 },
-  { name: 'War Brig', pirates: 30, sails: 9, carp: 6, bilge: 4, guns: 4, gunSize: 'medium', shots: 16, mass: 54000, volume: 81000, maxMercs: 29, minSpeedLP: 1.25, maxSpeedLP: 5.0 },
+  { name: 'War Brig', pirates: 30, sails: 9, carp: 6, bilge: 4, guns: 4, gunSize: 'medium', shots: 16, mass: 54000, volume: 81000, maxMercs: 22, minSpeedLP: 1.25, maxSpeedLP: 5.0 },
   { name: 'Merchant Galleon', pirates: 30, sails: 9, carp: 14, bilge: 14, guns: 3, gunSize: 'large', shots: 12, mass: 270000, volume: 405000, maxMercs: 29, minSpeedLP: 1.67, maxSpeedLP: 5.0 },
   { name: 'War Galleon', pirates: 40, sails: 12, carp: 8, bilge: 7, guns: 6, gunSize: 'large', shots: 24, mass: 90000, volume: 135000, maxMercs: 39, minSpeedLP: 1.67, maxSpeedLP: 5.0 },
   { name: 'Xebec', pirates: 45, sails: 14, carp: 9, bilge: 8, guns: 6, gunSize: 'medium', shots: 24, mass: 121500, volume: 182250, maxMercs: 44, minSpeedLP: 1.67, maxSpeedLP: 5.0 },
