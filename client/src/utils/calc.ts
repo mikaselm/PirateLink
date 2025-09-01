@@ -119,7 +119,7 @@ export function computeTotals(
   const totalHours = totalMinutes / 60;
 
   // Determine if ship has double shots (fires twice per turn)
-  const singleShotShips: Ship[] = ["sloop", "cutter", "dhow", "fanchuan", "longship", "baghlah", "junk"];
+  const singleShotShips: Ship[] = ["sloop", "cutter", "dhow", "fanchuan", "junk", "merchantbrig", "merchantgalleon"];
   const cannonballMultiplier = singleShotShips.includes(ship) ? 1 : 2;
   
   // Use the user's cannonballs per battle setting, doubled for ships with two shots
