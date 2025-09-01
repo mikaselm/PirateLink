@@ -10,6 +10,11 @@ packages = ["sqlite", "unzip", "openjdk17", "android-tools"]
 deploymentTarget = "autoscale"
 build = ["npm", "run", "build"]
 run = ["npm", "run", "start"]
+ignoredPaths = [".config", "temp"]
+
+[[deployment.rewrites]]
+from = "/*"
+to = "/index.html"
 
 [[ports]]
 localPort = 5000
