@@ -100,28 +100,27 @@ export default function PillagePlanner() {
 
   const selectedShip = SHIP_TYPES.find(ship => ship.name === watchedShipType);
 
-  // Mercenaries are limited to maxMercs - pirates (one pirate must always be aboard)
-  const availableMercSpots = selectedShip ? selectedShip.maxMercs - selectedShip.pirates : 0;
+  // Mercenaries: maxMercs represents the total mercenaries that can be hired
+  const availableMercSpots = selectedShip ? selectedShip.maxMercs : 0;
   const mercenariesHired = selectedShip ? Math.floor((watchedMercPercentage / 100) * availableMercSpots) : 0;
 
-  // Swabbies have their own separate limit for each ship type
-  // For now, we'll use a reasonable default since swabbie limits aren't in the schema yet
+  // Swabbies have their own separate limit for each ship type, always less than merc limit
   const getMaxSwabbies = (shipName: string): number => {
     const swabbieLimits: { [key: string]: number } = {
-      'Sloop': 4,
-      'Cutter': 8,
-      'Dhow': 8,
-      'Fanchuan': 8,
-      'Longship': 10,
-      'Baghlah': 12,
-      'Junk': 12,
-      'Merchant Brig': 14,
-      'War Brig': 20,
-      'Merchant Galleon': 20,
-      'War Galleon': 26,
-      'Xebec': 30,
-      'War Frigate': 50,
-      'Grand Frigate': 105
+      'Sloop': 4,         // 6 mercs, 4 swabbies
+      'Cutter': 8,        // 10 mercs, 8 swabbies  
+      'Dhow': 8,          // 10 mercs, 8 swabbies
+      'Fanchuan': 8,      // 10 mercs, 8 swabbies
+      'Longship': 10,     // 13 mercs, 10 swabbies
+      'Baghlah': 12,      // 16 mercs, 12 swabbies
+      'Junk': 12,         // 16 mercs, 12 swabbies
+      'Merchant Brig': 14, // 18 mercs, 14 swabbies
+      'War Brig': 18,     // 23 mercs, 18 swabbies
+      'Merchant Galleon': 20, // 28 mercs, 20 swabbies
+      'War Galleon': 24,  // 32 mercs, 24 swabbies
+      'Xebec': 28,        // 36 mercs, 28 swabbies
+      'War Frigate': 40,  // 54 mercs, 40 swabbies
+      'Grand Frigate': 60 // 75 mercs, 60 swabbies
     };
     return swabbieLimits[shipName] || 0;
   };
@@ -374,7 +373,7 @@ export default function PillagePlanner() {
                           Pirates: {selectedShip.pirates}
                         </div>
                         <div className="text-xs text-pirate-brown opacity-75">
-                          Available Mercs: {availableMercSpots}/{selectedShip.maxMercs}
+                          Max Mercs: {selectedShip.maxMercs}
                         </div>
                         <div className="text-xs text-pirate-brown opacity-75">
                           Max Swabbies: {maxSwabbies}
