@@ -84,11 +84,23 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
           <h1
             className="font-fell-sc text-3xl font-bold tracking-wider absolute inset-0 flex items-center justify-center doodle-text cursor-pointer hover:opacity-80 transition-opacity"
             style={{ color: '#76360C', transform: 'translateY(-3px)' }}
-            data-text="SINK RUNS"
+            data-text={
+              activeTab === 'new' ? 'GAME STATUS' :
+              activeTab === 'home' ? displayName.toUpperCase() :
+              activeTab === 'pillage' ? 'PILLAGE' :
+              activeTab === 'dub-calc' ? 'SINK RUNS' :
+              'SINK RUNS'
+            }
             onClick={() => setSettingsOpen(true)}
             title="Click to change pirate"
           >
-            SINK RUNS
+            {
+              activeTab === 'new' ? 'GAME STATUS' :
+              activeTab === 'home' ? displayName.toUpperCase() :
+              activeTab === 'pillage' ? 'PILLAGE' :
+              activeTab === 'dub-calc' ? 'SINK RUNS' :
+              'SINK RUNS'
+            }
           </h1>
         </div>
       </div>
