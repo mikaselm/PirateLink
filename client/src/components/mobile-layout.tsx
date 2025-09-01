@@ -101,41 +101,39 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
       {/* Bottom Navigation */}
       <nav className="fixed bottom-0 left-0 right-0 bg-parchment-dark border-t border-parchment-medium shadow-lg">
         <div className="flex justify-around items-center py-2">
-          <Button
-            variant="ghost"
-            size="lg"
+          <button
             onClick={() => onTabChange('home')}
-            className={`doodle-tab flex flex-col items-center space-y-1 px-4 py-3 ${
-              activeTab === 'home' 
-                ? 'active text-aged-paper bg-parchment-medium/20' 
-                : 'text-aged-paper hover:bg-parchment-medium/10'
+            className={`flex flex-col items-center justify-center px-3 py-2 text-xs font-medium transition-colors ${
+              activeTab === 'home' ? 'text-white' : 'text-white/70 hover:text-white'
             }`}
-            style={{ color: 'var(--icon-color, white)' }}
           >
-            <span className="text-xs font-medium" style={{ color: 'var(--icon-color, white)' }}>Pirate</span>
-          </Button>
-
-          <Button
-            variant={activeTab === 'pillage' ? "default" : "ghost"}
-            size="sm"
+            <i className="fas fa-user text-base mb-1"></i>
+            Pirate
+          </button>
+          
+          <button
             onClick={() => onTabChange('pillage')}
-            className="flex-1 text-xs"
+            className={`flex flex-col items-center justify-center px-3 py-2 text-xs font-medium transition-colors ${
+              activeTab === 'pillage' ? 'text-white' : 'text-white/70 hover:text-white'
+            }`}
           >
-            <i className="fas fa-calculator mr-1" />
+            <i className="fas fa-calculator text-base mb-1"></i>
             Pillage
-          </Button>
+          </button>
+          
           <button
             onClick={() => onTabChange('new')}
-            className={`flex flex-col items-center justify-center px-2 py-1 text-xs font-medium transition-colors ${
+            className={`flex flex-col items-center justify-center px-3 py-2 text-xs font-medium transition-colors ${
               activeTab === 'new' ? 'text-white' : 'text-white/70 hover:text-white'
             }`}
           >
             <i className="fas fa-star text-base mb-1"></i>
             Home
           </button>
+          
           <button
             onClick={() => onTabChange('dub-calc')}
-            className={`flex flex-col items-center justify-center px-2 py-1 text-xs font-medium transition-colors ${
+            className={`flex flex-col items-center justify-center px-3 py-2 text-xs font-medium transition-colors ${
               activeTab === 'dub-calc' ? 'text-white' : 'text-white/70 hover:text-white'
             }`}
           >
