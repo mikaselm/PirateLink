@@ -45,7 +45,7 @@ export default function NewPage() {
   return (
     <div className="bg-transparent min-h-screen p-6">
       {/* Additional Section */}
-      <div
+      <div 
         className="w-full h-16 flex items-center justify-center relative mb-2 z-20"
         style={{
           backgroundImage: `url('/attached_assets/SubHeader_1754082223445.png')`,
@@ -116,21 +116,17 @@ export default function NewPage() {
               <table className="w-full border-collapse bg-aged-paper/90 rounded-lg shadow-lg doodle-border-subtle text-xs sm:text-base">
             <thead>
               <tr className="bg-parchment-dark text-aged-paper">
-                <th className="border border-parchment-medium p-2 text-center pirate-small-text" style={{ color: '#dfc38c' }}>
-                  Puzzle
-                </th>
-                {daysOfWeek.map(day => (
+                {daysOfWeek.map((day, index) => (
                   <th
                     key={day}
-                    className={`border border-parchment-medium p-1 sm:p-2 text-center pirate-small-text ${
-                      day === daysOfWeek[today] ? 'bg-yellow-200/70' : ''
+                    className={`border border-parchment-medium p-1 sm:p-2 text-center font-bold pirate-header-text text-xs sm:text-base ${
+                      index === today ? 'bg-yellow-300 text-parchment-dark' : 'text-aged-paper'
                     }`}
-                    style={{ color: '#dfc38c' }}
                   >
-                    {day === daysOfWeek[today] && '🌟'}
+                    {index === today && '🌟'}
                     <span className="block sm:hidden">{day.charAt(0)}</span>
                     <span className="hidden sm:block">{day}</span>
-                    {day === daysOfWeek[today] && '🌟'}
+                    {index === today && '🌟'}
                   </th>
                 ))}
               </tr>
