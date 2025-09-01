@@ -1,5 +1,13 @@
 modules = ["nodejs-20", "web", "postgresql-16"]
 run = "npm run dev"
+
+[deployment]
+build = ["npm", "run", "build"]
+run = ["npm", "start"]
+
+[[deployment.rewrites]]
+from = "/*"
+to = "/index.html"
 hidden = [".config", ".git", "generated-icon.png", "node_modules", "dist"]
 
 [nix]
