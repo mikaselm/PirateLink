@@ -131,7 +131,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             }`}
           >
             <i className="fas fa-star text-base mb-1"></i>
-            New
+            Home
           </button>
           <button
             onClick={() => onTabChange('dub-calc')}
