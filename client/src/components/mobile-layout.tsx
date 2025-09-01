@@ -33,7 +33,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
               variant="ghost"
               size="sm"
               className="bg-transparent hover:bg-black/10 p-2 rounded-full"
-              style={{ 
+              style={{
                 backgroundImage: `url('/attached_assets/settings Gear_1754081683034.png')`,
                 backgroundSize: '32px 32px',
                 backgroundRepeat: 'no-repeat',
@@ -48,9 +48,9 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
           <SheetContent side="right" className="content-overlay settings-panel">
             <SheetHeader>
               <SheetTitle className="flex items-center space-x-2">
-                <div 
+                <div
                   className="w-5 h-5"
-                  style={{ 
+                  style={{
                     backgroundImage: `url('/attached_assets/settings Gear_1754081683034.png')`,
                     backgroundSize: 'contain',
                     backgroundRepeat: 'no-repeat',
@@ -72,7 +72,7 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
 
       {/* Pirate Header */}
       <div className="relative pt-4 pb-0">
-        <div 
+        <div
           className="w-full h-20 flex items-center justify-center relative max-w-full"
           style={{
             backgroundImage: `url('/attached_assets/Full Width Header_1754082223445.png')`,
@@ -81,8 +81,8 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
             backgroundRepeat: 'no-repeat'
           }}
         >
-          <h1 
-            className="font-fell-sc text-3xl font-bold tracking-wider absolute inset-0 flex items-center justify-center doodle-text cursor-pointer hover:opacity-80 transition-opacity" 
+          <h1
+            className="font-fell-sc text-3xl font-bold tracking-wider absolute inset-0 flex items-center justify-center doodle-text cursor-pointer hover:opacity-80 transition-opacity"
             style={{ color: '#76360C', transform: 'translateY(-3px)' }}
             data-text="GAME STATUS"
             onClick={() => setSettingsOpen(true)}
@@ -103,37 +103,37 @@ export default function MobileLayout({ children, activeTab, onTabChange }: Mobil
         <div className="flex justify-around items-center py-2">
           <button
             onClick={() => onTabChange('new')}
-            className={`flex flex-col items-center justify-center px-3 py-2 text-xs font-medium transition-colors ${
+            className={`flex flex-col items-center justify-center px-3 py-1 text-xs font-medium transition-colors ${
               activeTab === 'new' ? 'text-white' : 'text-white/70 hover:text-white'
             }`}
           >
             <i className="fas fa-star text-base mb-1"></i>
             Home
           </button>
-          
+
           <button
             onClick={() => onTabChange('home')}
-            className={`flex flex-col items-center justify-center px-3 py-2 text-xs font-medium transition-colors ${
+            className={`flex flex-col items-center justify-center px-3 py-1 text-xs font-medium transition-colors ${
               activeTab === 'home' ? 'text-white' : 'text-white/70 hover:text-white'
             }`}
           >
             <i className="fas fa-user text-base mb-1"></i>
             Pirate
           </button>
-          
+
           <button
             onClick={() => onTabChange('pillage')}
-            className={`flex flex-col items-center justify-center px-3 py-2 text-xs font-medium transition-colors ${
+            className={`flex flex-col items-center justify-center px-3 py-1 text-xs font-medium transition-colors ${
               activeTab === 'pillage' ? 'text-white' : 'text-white/70 hover:text-white'
             }`}
           >
             <i className="fas fa-calculator text-base mb-1"></i>
             Pillage
           </button>
-          
+
           <button
             onClick={() => onTabChange('dub-calc')}
-            className={`flex flex-col items-center justify-center px-3 py-2 text-xs font-medium transition-colors ${
+            className={`flex flex-col items-center justify-center px-3 py-1 text-xs font-medium transition-colors ${
               activeTab === 'dub-calc' ? 'text-white' : 'text-white/70 hover:text-white'
             }`}
           >
