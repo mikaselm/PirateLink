@@ -10,7 +10,7 @@ interface PuzzleGame {
 const puzzleGames: PuzzleGame[] = [
   // Piracy Games - Only Rumble and Sword Fighting need to be tracked
   { name: 'Sword Fighting', icon: '/attached_assets/SwordFight_1756684249688.png', category: 'piracy', freeOnDays: [1, 4, 6] }, // Monday, Thursday, Saturday
-  { name: 'Rumble', icon: '/attached_assets/Rumble_1756684249688.png', category: 'piracy', freeOnDays: [2, 4, 6] }, // Tuesday, Thursday, Saturday
+  { name: 'Rumble', icon: '/attached_assets/Rumble_1756684249688.png', category: 'piracy', freeOnDays: [1, 4, 6] }, // Monday, Thursday, Saturday
 
   // Carousing Games - Require parlor badges when not free
   { name: 'Drinking', icon: '/attached_assets/Drinking_1756684198766.png', category: 'carousing', freeOnDays: [0, 3] }, // Sunday, Wednesday
