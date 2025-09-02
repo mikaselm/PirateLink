@@ -232,6 +232,9 @@ export default function NewPage() {
                 <strong>New pirates looking for a crew?</strong><br />
                 Contact Mikassa or any senior officer for an invite!
               </p>
+              <p className="pirate-body-text text-xs mt-2 opacity-75" style={{ color: '#76360C' }}>
+                Already run a crew? Consider joining High Spirits for fun flag events, contests, and friends.
+              </p>
             </div>
           </div>
         </CardContent>
