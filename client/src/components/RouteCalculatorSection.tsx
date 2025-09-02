@@ -59,7 +59,7 @@ const createShipConfig = () => {
     minutesPerLP[key] = ship.minSpeedLP * 3.5; // Base sloop timing scaled by speed
     cannonballsPerBattle[key] = ship.shots; // Based on guns and shots
     maxCrewByShip[key] = ship.pirates;
-    
+
     // Use specific swabbie count if defined, otherwise use formula
     maxSwabbiesByShip[key] = specificSwabbieCounts[key] || Math.max(1, ship.pirates - 2);
     maxMercenariesByShip[key] = ship.maxMercs;
@@ -1170,7 +1170,7 @@ export default function RouteCalculatorSection({ islands, graph, lpPairs: initia
           {archipelagoPrices && selectedIslandForPrices && (
             <div className="mt-4 p-4 bg-white/20 border border-amber-700/30 rounded-lg" style={{ backgroundColor: 'rgba(118, 54, 12, 0.05)' }}>
               <h4 className="text-base font-fell font-semibold mb-3" style={{ color: '#76360C' }}>
-                {archipelagoPrices.archipelago} Archipelago Price Comparison
+                {archipelagoPrices.archipelago} Price Comparison
               </h4>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
