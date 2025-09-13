@@ -1,5 +1,5 @@
 // Service Worker for Puzzle Pirates Companion PWA
-const CACHE_NAME = 'pp-companion-v1';
+const CACHE_NAME = 'pirate-companion-v2';
 const urlsToCache = [
   '/',
   '/app-icon.png',
