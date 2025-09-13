@@ -5,6 +5,7 @@ const config: CapacitorConfig = {
   appName: 'Puzzle Pirates Companion',
   webDir: 'dist/public',
   server: {
+    url: 'https://your-replit-app-url.replit.app',
     androidScheme: 'https'
   }
 };
