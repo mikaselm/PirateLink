@@ -308,3 +308,9 @@ main { max-width: 960px; margin: 0 auto; padding: 0 16px 16px; }
 .trophy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; margin-top: 12px; }
 .trophy-grid figure { margin: 0; text-align: center; color: var(--ink); font-size: 0.8rem; }
 .trophy-grid img { width: 56px; height: 56px; object-fit: contain; display: block; margin: 0 auto 4px; }
+
+/* How old Yarrg's prices are. */
+.price-age { display: flex; align-items: flex-start; justify-content: center; gap: 8px; margin: 0 auto 12px; max-width: 560px; color: var(--ink); text-align: center; }
+.price-age .dot { flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: #3f9b3f; }
+.price-age.old { padding: 8px 10px; border: 2px dashed #b33a2a; border-radius: 6px; background: rgba(179, 58, 42, 0.08); }
+.price-age.old .dot { background: #b33a2a; }

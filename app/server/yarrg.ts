@@ -1,6 +1,7 @@
 // Market prices, islands and sailing routes from Yarrg (yarrg.chiark.net).
-// Yarrg publishes one small SQLite file per ocean; we keep a copy and refresh it
-// at most once an hour, asking Yarrg only whether it changed.
+// Yarrg publishes one small SQLite file per ocean. Every time the app asks, we check
+// Yarrg for a newer file (asking only whether it changed), at most once every few
+// minutes so repeated reloads don't hammer Yarrg.
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -9,7 +10,7 @@ import { findOcean } from "../shared/oceans.js";
 import { FetchError, fetchRaw } from "./http.js";
 
 const CACHE_DIR = path.resolve(process.env.PIRATELINK_CACHE ?? ".cache");
-const REFRESH_MS = 60 * 60 * 1000;
+const REFRESH_MS = 3 * 60 * 1000;
 
 let sqlPromise: Promise<SqlJsStatic> | null = null;
 function sql(): Promise<SqlJsStatic> {
@@ -99,6 +100,11 @@ export async function getIslands(ocean: string): Promise<Island[]> {
 export interface Route { from: string; to: string; lp: number }
 
 /** Direct sailing lanes and their length in league points. */
+/** Seconds since 1970 of the newest price upload anywhere on the ocean. */
+export function newestUpload(islands: Island[]): number | null {
+  return islands.reduce<number | null>((max, i) => (i.updated && (!max || i.updated > max) ? i.updated : max), null);
+}
+
 export async function getRoutes(ocean: string): Promise<Route[]> {
   const db = await openOcean(ocean);
   const all = rows<Route>(

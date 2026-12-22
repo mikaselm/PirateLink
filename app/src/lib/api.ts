@@ -15,7 +15,7 @@ async function get<T>(path: string, params: Record<string, string>): Promise<T> 
   const url = `${BASE}/api/${path}?${new URLSearchParams(params)}`;
   let res: Response;
   try {
-    res = await fetch(url);
+    res = await fetch(url, { cache: "no-store" });
   } catch {
     throw new ApiError("Can't reach the PirateLink server right now.");
   }

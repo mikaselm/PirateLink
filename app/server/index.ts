@@ -14,8 +14,10 @@ const app = express();
 app.disable("x-powered-by");
 
 // The Android app loads from its own origin, so allow cross-origin reads of the API.
-app.use("/api", (_req, res, next) => {
+app.use("/api", (req, res, next) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
+  // Game data should be read fresh each time a screen loads; pictures set their own caching.
+  if (!req.path.startsWith("/img/")) res.setHeader("Cache-Control", "no-store");
   next();
 });
 

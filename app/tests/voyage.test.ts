@@ -60,3 +60,16 @@ describe("sink split", () => {
     expect(splitSink(findShip("sloop"), 0, 3000, 10).each).toBe(0);
   });
 });
+
+import { priceAgeText } from "../src/components/PriceAge";
+
+describe("price age", () => {
+  it("says plainly when prices are old", () => {
+    const now = Date.parse("2026-12-22T22:00:00Z");
+    const feb11 = Date.parse("2026-02-11T18:00:00Z") / 1000;
+    const r = priceAgeText(feb11, now);
+    expect(r.old).toBe(true);
+    expect(r.text).toMatch(/Feb 11, 2026 \(314 days ago\)/);
+    expect(priceAgeText(now / 1000 - 3600, now).old).toBe(false);
+  });
+});

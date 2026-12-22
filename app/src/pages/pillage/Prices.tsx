@@ -1,6 +1,6 @@
 import { bestDrink, type Drink } from "@shared/voyage";
 import type { ShipDef } from "@shared/ships";
-import { DataAge } from "../../components/Frame";
+import PriceAge from "../../components/PriceAge";
 import { fetchPrices } from "../../lib/api";
 import { useAsync } from "../../lib/useAsync";
 
@@ -28,7 +28,7 @@ export default function Prices({ ocean, island, ship }: { ocean: string; island:
 
   return (
     <div className="prices">
-      <div className="center"><DataAge at={data.updated} staleAfterMin={24 * 60} /></div>
+      <PriceAge label={`Prices at ${island} uploaded`} seconds={data.updated} />
       <table>
         <tbody>
           {rows.map(([key, label]) => (

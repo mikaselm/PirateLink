@@ -9,6 +9,8 @@ import { useAsync } from "../lib/useAsync";
 import Legs from "./pillage/Legs";
 import Prices from "./pillage/Prices";
 import Results from "./pillage/Results";
+import PriceAge from "../components/PriceAge";
+import { findOcean } from "@shared/oceans";
 
 function useStored<T>(key: string, initial: T) {
   const [v, setV] = useState<T>(() => {
@@ -39,6 +41,7 @@ export default function PillagePage() {
   const next = useMemo(() => neighbours(map.data?.routes ?? []), [map.data]);
   const islands = useMemo(() => (map.data?.islands ?? []).map((i) => i.name).filter((n) => next[n]), [map.data, next]);
   const done = legs.filter((l) => l.from && l.to);
+  const newest = (map.data?.islands ?? []).reduce<number | null>((m, i) => (i.updated && (!m || i.updated > m) ? i.updated : m), null);
   const result = done.length ? planVoyage(ship, done, lp, cfg) : null;
   const wantSwab = Math.floor((cfg.swabbiePercent / 100) * ship.maxSwabbies);
   const wantMerc = Math.floor((cfg.mercPercent / 100) * ship.maxMercs);
@@ -47,6 +50,7 @@ export default function PillagePage() {
     <div className="page">
       <Banner title="Voyage" />
       <Panel>
+        {map.data && !map.data.offline && <PriceAge label={`Newest Yarrg prices on ${findOcean(ocean)?.name ?? ocean}`} seconds={newest} />}
         <h3 className="group-title">Ship</h3>
         <ShipPicker value={shipKey} onChange={setShipKey} />
         <p className="center ship-chosen">{ship.name} · up to {ship.crew} aboard · {ship.gunSize} guns</p>
