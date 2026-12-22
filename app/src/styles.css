@@ -242,3 +242,51 @@ main { max-width: 960px; margin: 0 auto; padding: 0 16px 16px; }
 .sheet label { display: flex; flex-direction: column; gap: 4px; margin-top: 16px; color: var(--ink); font-weight: bold; }
 .sheet-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
 .credits { margin-top: 28px; font-size: 0.8rem; color: var(--ink); opacity: 0.85; }
+
+/* Home: free games and weekly schedule. */
+.game-time { margin: 0 0 12px; color: var(--ink); }
+.free-today { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+.free-today figure { margin: 0; text-align: center; color: var(--ink); }
+.free-today img { width: 88px; height: 88px; filter: brightness(1.15) drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3)); }
+.schedule { width: 100%; border-collapse: collapse; table-layout: fixed; background: rgba(243, 230, 205, 0.6); }
+.schedule th { font-family: var(--fell-sc); font-size: 1rem; color: #dfc38c; background: var(--paper-dark); padding: 2px; }
+.schedule th.today { background: #dfc38c; color: var(--ink); }
+.schedule td { border: 1px solid rgba(110, 80, 40, 0.35); text-align: center; padding: 2px; }
+.schedule td.today { background: rgba(223, 195, 140, 0.8); }
+.schedule img { width: 100%; max-width: 56px; aspect-ratio: 1; display: block; margin: 0 auto; }
+.schedule img.paid { filter: grayscale(1); opacity: 0.25; }
+.schedule tr:nth-child(even) td:not(.today) { background: rgba(255, 255, 255, 0.15); }
+.crew-ad p { color: var(--ink); margin: 0 0 8px; }
+.small { font-size: 0.9rem; opacity: 0.85; }
+
+/* Pillage. */
+.ship-picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.ship { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; min-width: 64px; min-height: 64px; padding: 6px; border: 2px solid transparent; border-radius: 8px; background: none; color: var(--ink); font: 0.75rem var(--fell); cursor: pointer; }
+.ship img { image-rendering: pixelated; max-height: 63px; }
+.ship.selected { border-color: var(--ink); background: rgba(223, 195, 140, 0.35); }
+.ship-chosen { color: var(--ink); font-weight: bold; }
+.sliders { display: grid; gap: 12px; max-width: 520px; margin: 12px auto; }
+.sliders label { display: grid; gap: 4px; color: var(--ink); font-weight: bold; }
+.sliders input[type="range"] { width: 100%; accent-color: #8b4513; height: 28px; }
+.sliders input.merc { accent-color: #b0202f; }
+.legs { display: grid; gap: 8px; max-width: 640px; margin: 0 auto; }
+.leg { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 3.5em auto; align-items: center; gap: 6px; }
+.leg select { width: 100%; }
+.arrow, .leg-lp { color: var(--ink); text-align: center; }
+.legs > .doodle-button { justify-self: center; }
+.battle-settings { max-width: 520px; margin: 16px auto 0; color: var(--ink); }
+.battle-settings summary { cursor: pointer; font-weight: bold; }
+.battle-settings label { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+.battle-settings input { width: 6em; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 640px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.stat { text-align: center; padding: 12px 6px; border-radius: 8px; background: rgba(118, 54, 12, 0.06); color: var(--ink); }
+.stat-label { min-height: 2em; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+.stat-value { font-size: 2.6rem; font-weight: bold; line-height: 1.1; margin: 4px 0; }
+.stat-note { font-size: 0.8rem; opacity: 0.75; }
+.drink-pick { border: 0; background: transparent; color: var(--ink); font: bold 1rem var(--fell); }
+.prices table { margin: 8px auto; border-collapse: collapse; color: var(--ink); min-width: 260px; }
+.prices td { padding: 4px 10px; border-bottom: 1px dotted rgba(110, 55, 0, 0.4); }
+.prices td + td { text-align: right; }
+.prices tr.best td { font-weight: bold; background: rgba(223, 195, 140, 0.45); }
+.prices p { color: var(--ink); }

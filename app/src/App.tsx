@@ -2,6 +2,8 @@ import { useCallback, useState } from "react";
 import Layout, { type Tab } from "./components/Layout";
 import SettingsSheet from "./components/SettingsSheet";
 import PiratePage from "./pages/Pirate";
+import HomePage from "./pages/Home";
+import PillagePage from "./pages/Pillage";
 import { Banner, Panel } from "./components/Frame";
 import { useSettings } from "./lib/settings";
 
@@ -29,8 +31,8 @@ export default function App() {
     <>
       <Layout title={title} tab={tab} onTab={setTab} onSettings={() => setSettingsOpen(true)}>
         {tab === "pirate" && <PiratePage onName={onName} />}
-        {tab === "home" && <ComingSoon what="At a Glance" />}
-        {tab === "pillage" && <ComingSoon what="Voyage" />}
+        {tab === "home" && <HomePage />}
+        {tab === "pillage" && <PillagePage />}
         {tab === "sink" && <ComingSoon what="Sink Calc" />}
       </Layout>
       {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} />}
