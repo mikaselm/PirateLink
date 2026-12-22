@@ -5,6 +5,7 @@ import { Banner, DataAge, Panel } from "../components/Frame";
 import { ReputationGauge, SkillGauge } from "../components/Gauges";
 import { fetchPirate, type PirateProfile } from "../lib/api";
 import { useSettings } from "../lib/settings";
+import Trophies from "../components/Trophies";
 
 const GROUPS: SkillGroup[] = ["piracy", "carousing", "crafting"];
 
@@ -97,6 +98,11 @@ export default function PiratePage({ onName }: { onName: (n: string) => void }) 
               );
             })}
             {Object.keys(profile.skills).length === 0 && <p className="no-data">No skills showed on this pirate's page.</p>}
+          </Panel>
+
+          <Banner title="Trophies" />
+          <Panel>
+            <Trophies key={`${profile.ocean}:${profile.name}`} profile={profile} />
           </Panel>
         </>
       )}

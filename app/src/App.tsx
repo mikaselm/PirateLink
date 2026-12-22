@@ -4,19 +4,10 @@ import SettingsSheet from "./components/SettingsSheet";
 import PiratePage from "./pages/Pirate";
 import HomePage from "./pages/Home";
 import PillagePage from "./pages/Pillage";
-import { Banner, Panel } from "./components/Frame";
+import SinkPage from "./pages/Sink";
 import { useSettings } from "./lib/settings";
 
 const TITLES: Record<Tab, string> = { home: "Game Status", pirate: "", pillage: "Pillage", sink: "Sink Runs" };
-
-function ComingSoon({ what }: { what: string }) {
-  return (
-    <div className="page">
-      <Banner title={what} />
-      <Panel><p className="center">This screen is next in the rebuild.</p></Panel>
-    </div>
-  );
-}
 
 export default function App() {
   const settings = useSettings();
@@ -33,7 +24,7 @@ export default function App() {
         {tab === "pirate" && <PiratePage onName={onName} />}
         {tab === "home" && <HomePage />}
         {tab === "pillage" && <PillagePage />}
-        {tab === "sink" && <ComingSoon what="Sink Calc" />}
+        {tab === "sink" && <SinkPage />}
       </Layout>
       {settingsOpen && <SettingsSheet onClose={() => setSettingsOpen(false)} />}
     </>

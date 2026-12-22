@@ -290,3 +290,21 @@ main { max-width: 960px; margin: 0 auto; padding: 0 16px 16px; }
 .prices td + td { text-align: right; }
 .prices tr.best td { font-weight: bold; background: rgba(223, 195, 140, 0.45); }
 .prices p { color: var(--ink); }
+
+/* Sink. */
+.rate-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; color: var(--ink); font-size: 1.5rem; font-weight: bold; }
+.doodle-input.big { width: 5.5em; font-size: 1.5rem; font-weight: bold; text-align: center; }
+.sink-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
+.sink-inputs label { display: grid; gap: 4px; color: var(--ink); font-weight: bold; }
+.small-value { font-size: 1.6rem; }
+.sink-table { width: 100%; border-collapse: collapse; color: var(--ink); font-size: 0.95rem; }
+.sink-table th { font-family: var(--fell-sc); text-align: left; border-bottom: 2px solid var(--border); padding: 4px; }
+.sink-table td { padding: 4px; border-bottom: 1px dotted rgba(110, 55, 0, 0.35); }
+.sink-table td img { height: 24px; vertical-align: middle; image-rendering: pixelated; }
+.sink-table tr { cursor: pointer; }
+.sink-table tr.chosen td { background: rgba(223, 195, 140, 0.45); font-weight: bold; }
+
+/* Trophies. */
+.trophy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; margin-top: 12px; }
+.trophy-grid figure { margin: 0; text-align: center; color: var(--ink); font-size: 0.8rem; }
+.trophy-grid img { width: 56px; height: 56px; object-fit: contain; display: block; margin: 0 auto 4px; }

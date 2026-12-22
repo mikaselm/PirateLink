@@ -8,6 +8,7 @@ import { getPirate } from "./yoweb.js";
 import { getIslands, getPrices, getRoutes } from "./yarrg.js";
 import { getDoubloonRate } from "./doubloons.js";
 import { yppediaImage } from "./yppedia.js";
+import { getTrophies } from "./trophies.js";
 
 const app = express();
 app.disable("x-powered-by");
@@ -34,6 +35,7 @@ const q = (req: express.Request, key: string) => String(req.query[key] ?? "");
 
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
 app.get("/api/pirate", wrap((req) => getPirate(q(req, "ocean"), q(req, "name"))));
+app.get("/api/trophies", wrap((req) => getTrophies(q(req, "ocean"), q(req, "name"))));
 app.get("/api/islands", wrap((req) => getIslands(q(req, "ocean"))));
 app.get("/api/routes", wrap((req) => getRoutes(q(req, "ocean"))));
 app.get("/api/prices", wrap((req) => getPrices(q(req, "ocean"), q(req, "island"))));

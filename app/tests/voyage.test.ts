@@ -46,3 +46,17 @@ describe("puzzle schedule", () => {
     expect(freeToday(1).map((p) => p.name)).toContain("Weaving");
   });
 });
+
+import { splitSink } from "../shared/sink";
+
+describe("sink split", () => {
+  it("shares hull plus doubloons among paying jobbers", () => {
+    const r = splitSink(findShip("sloop"), 10000, 3000, 1);
+    expect(r.dubsInPoe).toBe(60000);
+    expect(r.payers).toBe(6);
+    expect(r.each).toBe(Math.ceil(70000 / 6));
+  });
+  it("never divides by zero", () => {
+    expect(splitSink(findShip("sloop"), 0, 3000, 10).each).toBe(0);
+  });
+});

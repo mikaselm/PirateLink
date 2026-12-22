@@ -3,6 +3,7 @@ import type { PirateProfile } from "../../server/yoweb";
 import { samplePirate } from "./sample";
 import type { Island, PriceInfo, Route } from "../../server/yarrg";
 import type { DoubloonRate } from "../../server/doubloons";
+import type { TrophyList } from "../../server/trophies";
 import emerald from "../data/emerald.json";
 
 const BASE = (import.meta.env.VITE_API_BASE as string | undefined) ?? "";
@@ -57,6 +58,11 @@ export async function fetchOceanMap(ocean: string): Promise<OceanMap> {
 export function fetchPrices(ocean: string, island: string): Promise<PriceInfo> {
   if (DEMO) return Promise.reject(new ApiError("Prices show once the app is running with its server."));
   return get("prices", { ocean, island });
+}
+
+export function fetchTrophies(ocean: string, name: string): Promise<TrophyList> {
+  if (DEMO) return Promise.reject(new ApiError("Trophies show once the app is running with its server."));
+  return get("trophies", { ocean, name });
 }
 
 export function fetchDoubloonRate(): Promise<DoubloonRate> {

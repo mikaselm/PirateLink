@@ -26,7 +26,10 @@ export function parseDoubloonPage(html: string): { buy: number | null; sell: num
   const lines: string[] = [];
   $("tr, p, li, div").each((_, el) => {
     if ($(el).children("tr, p, li, div").length) return;
-    lines.push($(el).text().replace(/\s+/g, " ").trim());
+    // Join cells with spaces so "2,905" and "1,000" in next-door cells stay apart.
+    const cells = $(el).children("td, th");
+    const text = cells.length ? cells.map((_, c) => $(c).text()).get().join(" ") : $(el).text();
+    lines.push(text.replace(/\s+/g, " ").trim());
   });
   for (const line of lines) {
     const lower = line.toLowerCase();
